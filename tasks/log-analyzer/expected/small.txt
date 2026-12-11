@@ -1,0 +1,102 @@
+lines=3000
+requests=2987
+malformed=13
+unique_ips=1651
+bytes=110327075
+status 1xx 14 0.47
+status 2xx 2723 91.16
+status 3xx 167 5.59
+status 4xx 71 2.38
+status 5xx 12 0.40
+hour 2026-12-07T00 41
+hour 2026-12-07T01 42
+hour 2026-12-07T02 41
+hour 2026-12-07T03 42
+hour 2026-12-07T04 42
+hour 2026-12-07T05 41
+hour 2026-12-07T06 42
+hour 2026-12-07T07 42
+hour 2026-12-07T08 41
+hour 2026-12-07T09 42
+hour 2026-12-07T10 42
+hour 2026-12-07T11 41
+hour 2026-12-07T12 41
+hour 2026-12-07T13 42
+hour 2026-12-07T14 39
+hour 2026-12-07T15 42
+hour 2026-12-07T16 42
+hour 2026-12-07T17 41
+hour 2026-12-07T18 42
+hour 2026-12-07T19 42
+hour 2026-12-07T20 41
+hour 2026-12-07T21 41
+hour 2026-12-07T22 42
+hour 2026-12-07T23 41
+hour 2026-12-08T00 41
+hour 2026-12-08T01 41
+hour 2026-12-08T02 41
+hour 2026-12-08T03 42
+hour 2026-12-08T04 42
+hour 2026-12-08T05 40
+hour 2026-12-08T06 42
+hour 2026-12-08T07 42
+hour 2026-12-08T08 41
+hour 2026-12-08T09 42
+hour 2026-12-08T10 42
+hour 2026-12-08T11 41
+hour 2026-12-08T12 42
+hour 2026-12-08T13 41
+hour 2026-12-08T14 41
+hour 2026-12-08T15 42
+hour 2026-12-08T16 41
+hour 2026-12-08T17 41
+hour 2026-12-08T18 42
+hour 2026-12-08T19 41
+hour 2026-12-08T20 41
+hour 2026-12-08T21 42
+hour 2026-12-08T22 42
+hour 2026-12-08T23 41
+hour 2026-12-09T00 42
+hour 2026-12-09T01 42
+hour 2026-12-09T02 40
+hour 2026-12-09T03 42
+hour 2026-12-09T04 42
+hour 2026-12-09T05 41
+hour 2026-12-09T06 42
+hour 2026-12-09T07 42
+hour 2026-12-09T08 41
+hour 2026-12-09T09 42
+hour 2026-12-09T10 42
+hour 2026-12-09T11 41
+hour 2026-12-09T12 42
+hour 2026-12-09T13 42
+hour 2026-12-09T14 41
+hour 2026-12-09T15 42
+hour 2026-12-09T16 42
+hour 2026-12-09T17 40
+hour 2026-12-09T18 42
+hour 2026-12-09T19 42
+hour 2026-12-09T20 41
+hour 2026-12-09T21 42
+hour 2026-12-09T22 42
+hour 2026-12-09T23 41
+top_count 1 334 /
+top_count 2 330 /index.html
+top_count 3 227 /products
+top_count 4 185 /search
+top_count 5 152 /static/style.css
+top_count 6 150 /favicon.ico
+top_count 7 147 /static/app.js
+top_count 8 147 /static/logo.png
+top_count 9 131 /api/v1/orders
+top_count 10 38 /api/v1/reports/daily
+top_p95 1 1371138 22 /api/v1/export.csv
+top_p95 2 390729 38 /api/v1/reports/daily
+top_p95 3 47584 37 /login
+top_p95 4 27901 185 /search
+top_p95 5 18207 131 /api/v1/orders
+top_p95 6 9247 227 /products
+top_p95 7 1407 330 /index.html
+top_p95 8 1394 334 /
+top_p95 9 393 150 /favicon.ico
+top_p95 10 390 147 /static/app.js

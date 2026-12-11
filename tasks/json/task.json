@@ -1,0 +1,16 @@
+{
+  "id": "json",
+  "order": 9,
+  "title": "JSON parse, query and serialize",
+  "group": "desktop",
+  "category": "data-formats",
+  "kind": "batch",
+  "summary": "Parse a 26 MB JSON document (escapes, surrogate pairs, exponent numbers), aggregate it, and write a filtered, sorted subset back out as JSON.",
+  "sizes": {
+    "small":   { "args": ["{data}/records-small.json", "{tmp}/json-out.json"] },
+    "default": { "args": ["{data}/records-default.json", "{tmp}/json-out.json"] }
+  },
+  "compare": "numeric",
+  "tolerance": 1e-9,
+  "output_file": { "arg": 1, "expected_json_from": "expected/{size}.json" }
+}

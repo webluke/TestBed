@@ -1,0 +1,12 @@
+cabal-version: 3.0
+name:          bench-net-http-client
+version:       0.1
+synopsis:      Haskell third-party variant net-http-client: http-client for biz-desktop's customer A
+build-type:    Simple
+
+executable biz-desktop
+  default-language: Haskell2010
+  ghc-options:      -O2
+  hs-source-dirs:   .
+  main-is:          biz-desktop.hs
+  build-depends:    base, bytestring, http-client ==0.7.19, http-types

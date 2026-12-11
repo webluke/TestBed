@@ -1,0 +1,15 @@
+{
+  "id": "sensor-decode",
+  "order": 24,
+  "title": "Sensor packet stream decoder",
+  "group": "apps",
+  "category": "device",
+  "kind": "batch",
+  "profiles": ["embedded"],
+  "summary": "Decode a 150 MB binary stream of sensor packets (sync byte, type, length, payload, CRC-16/CCITT) in 64 KiB chunks, resynchronise after corrupt, truncated and garbage regions, and report per-type statistics in integer maths.",
+  "sizes": {
+    "small":   { "args": ["{data}/sensor-small.bin"] },
+    "default": { "args": ["{data}/sensor-default.bin"] }
+  },
+  "compare": "exact"
+}

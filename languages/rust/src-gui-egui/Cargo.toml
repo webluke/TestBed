@@ -1,0 +1,26 @@
+# Third-party variant "gui-egui": eframe/egui (winit + glow/OpenGL). Exact version (=) and the
+# committed Cargo.lock pin the whole tree.
+[package]
+name = "bench-gui-egui"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+eframe = "=0.38.0"
+
+[[bin]]
+name = "ui-window"
+path = "ui-window.rs"
+
+[[bin]]
+name = "ui-list"
+path = "ui-list.rs"
+
+[[bin]]
+name = "photo-edit"
+path = "photo-edit.rs"
+
+[[bin]]
+name = "biz-desktop"
+path = "biz-desktop.rs"

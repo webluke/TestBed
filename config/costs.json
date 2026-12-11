@@ -1,0 +1,267 @@
+{
+  "//": "Cost model inputs. Every number here is an ASSUMPTION you should replace with your own (local salaries, your cloud's prices). The report recomputes everything from this file. See docs/METHODOLOGY.md.",
+  "currency": "USD",
+  "developer": {
+    "//": "Developer cost to write one implementation = (code_lines / loc_per_hour + overhead_hours_per_task) * hourly_rate. loc_per_hour is finished, tested, documented code for a small well-specified program (design + debugging included).",
+    "loc_per_hour": 20,
+    "overhead_hours_per_task": 0.5,
+    "hourly_rate_default": 70,
+    "hourly_rate": {
+      "c": 75,
+      "cpp": 80,
+      "rust": 85,
+      "go": 80,
+      "swift": 75,
+      "objc": 70,
+      "fortran": 75,
+      "asm": 90,
+      "csharp": 70,
+      "vb": 60,
+      "java": 72,
+      "kotlin": 75,
+      "javascript": 65,
+      "typescript": 70,
+      "python": 70,
+      "php": 55,
+      "perl": 65,
+      "lua": 60,
+      "r": 65,
+      "lisp": 80,
+      "haskell": 85
+    },
+    "rates_note": "Illustrative fully-loaded US hourly rates by language specialty; replace with your own."
+  },
+  "ai": {
+    "//": "AI cost to generate one implementation with an LLM. output tokens = estimated tokens of the final source * attempts (drafts + fixes); input tokens per attempt = context_tokens (spec, instructions, errors) + the previous draft.",
+    "attempts": 3,
+    "context_tokens_per_attempt": 6000,
+    "pricing_as_of": "2026-12-10, standard (non-batch, short-context) list prices per million tokens, from each vendor's pricing page (see 'source'). Prices change often - re-check before relying on them.",
+    "models": [
+      {
+        "provider": "Anthropic",
+        "name": "Claude Haiku 5.5",
+        "input_per_mtok": 0.1,
+        "output_per_mtok": 0.5,
+        "source": "https://www.anthropic.com/pricing",
+        "note": "prompts up to 100K tokens"
+      },
+      {
+        "provider": "Anthropic",
+        "name": "Claude Sonnet 5.5",
+        "input_per_mtok": 2.0,
+        "output_per_mtok": 10.0,
+        "source": "https://www.anthropic.com/pricing"
+      },
+      {
+        "provider": "Anthropic",
+        "name": "Claude Opus 5.5",
+        "input_per_mtok": 4.0,
+        "output_per_mtok": 20.0,
+        "source": "https://www.anthropic.com/pricing"
+      },
+      {
+        "provider": "Anthropic",
+        "name": "Claude Fable 5.2",
+        "input_per_mtok": 8.0,
+        "output_per_mtok": 40.0,
+        "source": "https://www.anthropic.com/pricing"
+      },
+      {
+        "provider": "OpenAI",
+        "name": "GPT-6 Luna",
+        "input_per_mtok": 0.1,
+        "output_per_mtok": 0.5,
+        "source": "https://developers.openai.com/api/docs/pricing"
+      },
+      {
+        "provider": "OpenAI",
+        "name": "GPT-6.1 Terra",
+        "input_per_mtok": 1.0,
+        "output_per_mtok": 5.0,
+        "source": "https://developers.openai.com/api/docs/pricing"
+      },
+      {
+        "provider": "OpenAI",
+        "name": "GPT-6.2 Sol",
+        "input_per_mtok": 2.0,
+        "output_per_mtok": 10.0,
+        "source": "https://developers.openai.com/api/docs/pricing"
+      },
+      {
+        "provider": "OpenAI",
+        "name": "GPT-6.2 Astra",
+        "input_per_mtok": 8.0,
+        "output_per_mtok": 40.0,
+        "source": "https://developers.openai.com/api/docs/pricing"
+      },
+      {
+        "provider": "Google",
+        "name": "Gemini 3.1 Flash-Lite",
+        "input_per_mtok": 0.25,
+        "output_per_mtok": 1.5,
+        "source": "https://aistudio.google.com/docs/pricing"
+      },
+      {
+        "provider": "Google",
+        "name": "Gemini 3.8 Flash",
+        "input_per_mtok": 0.75,
+        "output_per_mtok": 3.75,
+        "source": "https://aistudio.google.com/docs/pricing",
+        "note": "price doubles to $1.50/$7.50 on 2027-01-01"
+      },
+      {
+        "provider": "Google",
+        "name": "Gemini 4 Hydrogen",
+        "input_per_mtok": 1.5,
+        "output_per_mtok": 7.5,
+        "source": "https://aistudio.google.com/docs/pricing"
+      },
+      {
+        "provider": "Google",
+        "name": "Gemini 4 Neon",
+        "input_per_mtok": 3.0,
+        "output_per_mtok": 15.0,
+        "source": "https://aistudio.google.com/docs/pricing"
+      },
+      {
+        "provider": "Google",
+        "name": "Gemini 4 Carbon",
+        "input_per_mtok": 4.0,
+        "output_per_mtok": 20.0,
+        "source": "https://aistudio.google.com/docs/pricing"
+      },
+      {
+        "provider": "xAI",
+        "name": "Grok 4.3",
+        "input_per_mtok": 1.25,
+        "output_per_mtok": 2.5,
+        "source": "https://docs.grok.com/docs/models"
+      },
+      {
+        "provider": "xAI",
+        "name": "Grok 4.7",
+        "input_per_mtok": 2.0,
+        "output_per_mtok": 6.0,
+        "source": "https://docs.grok.com/docs/models"
+      },
+      {
+        "provider": "DeepSeek",
+        "name": "DeepSeek Flash",
+        "input_per_mtok": 0.3,
+        "output_per_mtok": 1.2,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing",
+        "note": "open weights; peak price, off-peak is half"
+      },
+      {
+        "provider": "DeepSeek",
+        "name": "DeepSeek V4 Pro",
+        "input_per_mtok": 1.32,
+        "output_per_mtok": 3.96,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing",
+        "note": "open weights; peak price, off-peak is half"
+      },
+      {
+        "provider": "Mistral",
+        "name": "Mistral Small 4",
+        "input_per_mtok": 0.15,
+        "output_per_mtok": 0.6,
+        "source": "https://docs.mistral.ai/inference/pricing",
+        "note": "open weights"
+      },
+      {
+        "provider": "Mistral",
+        "name": "Mistral Large 4",
+        "input_per_mtok": 0.7,
+        "output_per_mtok": 2.1,
+        "source": "https://docs.mistral.ai/inference/pricing",
+        "note": "open weights"
+      },
+      {
+        "provider": "Alibaba (via Together AI)",
+        "name": "Qwen3.7 Plus",
+        "input_per_mtok": 0.32,
+        "output_per_mtok": 1.28,
+        "source": "https://www.together.ai/pricing",
+        "note": "open weights; hosted price varies by provider"
+      },
+      {
+        "provider": "Alibaba (via Together AI)",
+        "name": "Qwen4 Max",
+        "input_per_mtok": 1.5,
+        "output_per_mtok": 4.5,
+        "source": "https://www.together.ai/pricing",
+        "note": "hosted price varies by provider"
+      },
+      {
+        "provider": "Moonshot (via Together AI)",
+        "name": "Kimi K3",
+        "input_per_mtok": 3.0,
+        "output_per_mtok": 15.0,
+        "source": "https://www.together.ai/pricing",
+        "note": "open weights; hosted price varies by provider"
+      },
+      {
+        "provider": "Zhipu (via Together AI)",
+        "name": "GLM-5.3",
+        "input_per_mtok": 1.26,
+        "output_per_mtok": 3.96,
+        "source": "https://www.together.ai/pricing",
+        "note": "open weights; hosted price varies by provider"
+      }
+    ],
+    "default_model": "Claude Opus 5.5"
+  },
+  "servers": {
+    "//": "Running cost. VM profiles: a run uses cpu_ms of CPU and peak memory for wall_ms; throughput/hour = min(vcpu*3.6e6/cpu_ms, floor(mem/peak)*3.6e6/wall_ms). Serverless: billed GB-seconds (memory rounded up to the step) + per-request fee. Prices are illustrative on-demand list prices for typical instance classes; replace with your provider's.",
+    "profiles": [
+      {
+        "id": "small",
+        "name": "Small VM (2 vCPU, 4 GB)",
+        "type": "vm",
+        "vcpu": 2,
+        "memory_gb": 4,
+        "usd_per_hour": 0.042
+      },
+      {
+        "id": "general",
+        "name": "General VM (4 vCPU, 16 GB)",
+        "type": "vm",
+        "vcpu": 4,
+        "memory_gb": 16,
+        "usd_per_hour": 0.192
+      },
+      {
+        "id": "arm",
+        "name": "ARM VM (4 vCPU, 8 GB)",
+        "type": "vm",
+        "vcpu": 4,
+        "memory_gb": 8,
+        "usd_per_hour": 0.136
+      },
+      {
+        "id": "compute",
+        "name": "Compute VM (16 vCPU, 32 GB)",
+        "type": "vm",
+        "vcpu": 16,
+        "memory_gb": 32,
+        "usd_per_hour": 0.68
+      },
+      {
+        "id": "lambda",
+        "name": "Serverless function",
+        "type": "serverless",
+        "usd_per_gb_second": 1.66667e-05,
+        "usd_per_million_requests": 0.2,
+        "memory_step_mb": 128,
+        "memory_min_mb": 128
+      }
+    ],
+    "arm_note": "Measured on x86-64; ARM results need an ARM host run. The ARM profile assumes the same CPU time per run."
+  },
+  "scenario": {
+    "//": "Default total-cost-of-ownership scenario shown in the report (editable on the page).",
+    "executions_per_month": 1000000,
+    "months": 12,
+    "profile": "general"
+  }
+}

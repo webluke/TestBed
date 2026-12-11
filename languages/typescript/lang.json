@@ -1,0 +1,950 @@
+{
+  "id": "typescript",
+  "name": "TypeScript",
+  "order": 31,
+  "family": "scripting",
+  "typing": "static (gradual, structural), erased at run time",
+  "execution": "types stripped at load time, then JIT-compiled as JavaScript (V8 in Node.js and Deno, JavaScriptCore in Bun)",
+  "website": "https://www.typescriptlang.org",
+  "description": "JavaScript with a static type system. The .ts sources run directly, with no build step: Node.js strips the types, Deno and Bun transpile them on load. Type-checking is a separate, optional step (deno check) and is not part of the measured run.",
+  "source": "src/{task}.ts",
+  "comments": { "line": ["//"], "block": [["/*", "*/"]] },
+  "imports": [
+    "^\\s*import\\s+(?:[\\w*{}\\s,]+\\s+from\\s+)?[\"']([^\"']+)[\"']",
+    "\\brequire\\(\\s*[\"']([^\"']+)[\"']\\s*\\)"
+  ],
+  "third_party": [],
+  "variants": [
+    {
+      "id": "node",
+      "label": "Node.js (type stripping)",
+      "default": true,
+      "tools": {
+        "node": {
+          "windows": ["node", "C:/Program Files/nodejs/node.exe", "~/AppData/Local/Programs/nodejs/node.exe"],
+          "darwin": ["node", "/opt/homebrew/bin/node", "/usr/local/bin/node"],
+          "default": ["node", "/usr/local/bin/node", "/usr/bin/node"]
+        }
+      },
+      "version": ["{node}", "--version"],
+      "build": [],
+      "run": ["{node}", "--experimental-ffi", "{src}"],
+      "artifact": "{src}"
+    },
+    {
+      "id": "deno",
+      "label": "Deno",
+      "default": true,
+      "set_env": { "DENO_NO_UPDATE_CHECK": "1", "NO_COLOR": "1" },
+      "tools": {
+        "deno": {
+          "windows": ["deno", "~/.deno/bin/deno.exe", "~/AppData/Local/Microsoft/WinGet/Links/deno.exe", "~/scoop/shims/deno.exe"],
+          "darwin": ["deno", "~/.deno/bin/deno", "/opt/homebrew/bin/deno", "/usr/local/bin/deno"],
+          "default": ["deno", "~/.deno/bin/deno", "/usr/local/bin/deno"]
+        }
+      },
+      "version": ["{deno}", "--version"],
+      "build": [],
+      "run": ["{deno}", "run", "--no-config", "--no-lock", "--allow-read", "--allow-write", "--allow-net", "--allow-ffi", "--allow-env=BENCH_HOLD_MS", "{src}"],
+      "artifact": "{src}"
+    },
+    {
+      "id": "bun",
+      "label": "Bun",
+      "default": true,
+      "tools": {
+        "bun": {
+          "windows": ["bun", "~/.bun/bin/bun.exe", "~/scoop/shims/bun.exe"],
+          "darwin": ["bun", "~/.bun/bin/bun", "/opt/homebrew/bin/bun"],
+          "default": ["bun", "~/.bun/bin/bun"]
+        }
+      },
+      "version": ["{bun}", "--version"],
+      "build": [],
+      "run": ["{bun}", "run", "{src}"],
+      "artifact": "{src}"
+    },
+    {
+      "id": "web-express-node",
+      "label": "Express 5.3.0, Node.js",
+      "default": true,
+      "tasks": ["http", "biz-web", "orders-api"],
+      "source": "src-web-express/{task}.ts",
+      "third_party": [
+        "accepts@2.0.0",
+        "body-parser@2.4.0",
+        "bytes@3.1.2",
+        "call-bind-apply-helpers@1.0.2",
+        "call-bound@1.0.4",
+        "content-disposition@2.0.1",
+        "content-type@2.1.0",
+        "cookie-signature@1.2.2",
+        "cookie@0.7.2",
+        "debug@4.4.3",
+        "depd@2.0.0",
+        "dunder-proto@1.0.1",
+        "ee-first@1.1.1",
+        "encodeurl@2.0.3",
+        "es-define-property@1.0.1",
+        "es-errors@1.3.0",
+        "es-object-atoms@1.1.2",
+        "escape-html@1.0.3",
+        "etag@1.8.1",
+        "express@5.3.0",
+        "finalhandler@2.1.1",
+        "forwarded@0.2.0",
+        "fresh@2.0.0",
+        "function-bind@1.1.2",
+        "get-intrinsic@1.3.0",
+        "get-proto@1.0.1",
+        "gopd@1.2.0",
+        "has-symbols@1.1.0",
+        "hasown@2.0.4",
+        "http-errors@2.0.1",
+        "iconv-lite@0.7.3",
+        "inherits@2.0.4",
+        "ipaddr.js@1.9.1",
+        "is-promise@4.0.0",
+        "math-intrinsics@1.1.0",
+        "media-typer@1.1.1",
+        "merge-descriptors@2.0.0",
+        "mime-db@1.54.0",
+        "mime-types@3.0.2",
+        "ms@2.1.3",
+        "negotiator@1.1.0",
+        "object-inspect@1.14.0",
+        "on-finished@2.4.2",
+        "once@1.4.0",
+        "parseurl@1.3.3",
+        "path-to-regexp@8.4.2",
+        "proxy-addr@2.0.8",
+        "qs@6.17.2",
+        "range-parser@1.3.0",
+        "raw-body@3.0.2",
+        "router@2.3.0",
+        "safer-buffer@2.1.2",
+        "send@1.2.1",
+        "serve-static@2.2.1",
+        "setprototypeof@1.2.0",
+        "side-channel-list@1.0.1",
+        "side-channel-map@1.0.1",
+        "side-channel-weakmap@1.0.2",
+        "side-channel@1.1.1",
+        "statuses@2.0.2",
+        "toidentifier@1.0.1",
+        "type-is@2.1.0",
+        "unpipe@1.0.0",
+        "vary@1.1.2",
+        "wrappy@1.0.2"
+      ],
+      "notes": "Web-group third-party variant: Express 5.3.0 (npm, MIT; 65 packages with its dependencies; 225M weekly downloads). Routing is case-sensitive and strict, ETag and X-Powered-By are off; Express adds '; charset=utf-8' to text responses and a Date header. The sources import Express without type packages (types are erased at run time; @types/express 5.0.6 would only be needed for deno check). Install: the build step (tp/setup.mjs) copies the task source with package.json and the pinned package-lock.json into the build folder and runs `npm ci` there (npm cache in build/npm-cache), so the artifact is the program plus its node_modules.",
+      "task_status": {
+        "http": {"notes": "Express app.get routes + res.json for /json (JSON.stringify gives the exact bytes); connection handling is node:http's"},
+        "biz-web": {
+          "notes": "Express routes with :id parameters, req.query and express.urlencoded (extended: false, i.e. qs without nesting) for the forms, the standard-library source's template literals and escaper; a first middleware 404s every method other than GET and POST"
+        },
+        "orders-api": {
+          "notes": "Express routes, express.json for every content type with the source-text reviver that rejects 2.0 and 2e0; parse errors become bad_request in an error handler so the 404 checks keep their order; journal appended with fs.writeSync before res.json"
+        }
+      },
+      "tools": {
+        "node": {
+          "windows": ["node", "C:/Program Files/nodejs/node.exe", "~/AppData/Local/Programs/nodejs/node.exe"],
+          "darwin": ["node", "/opt/homebrew/bin/node", "/usr/local/bin/node"],
+          "default": ["node", "~/.local/bin/node", "/usr/local/bin/node", "/usr/bin/node"]
+        }
+      },
+      "version": ["{node}", "--version"],
+      "build": [
+        ["{node}", "{langdir}/tp/setup.mjs", "{root}", "{srcdir}", "{out}", "{task}.ts"]
+      ],
+      "run": ["{node}", "{out}/{task}.ts"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "web-express-deno",
+      "label": "Express 5.3.0, Deno",
+      "default": true,
+      "tasks": ["http", "biz-web", "orders-api"],
+      "source": "src-web-express/{task}.ts",
+      "third_party": [
+        "accepts@2.0.0",
+        "body-parser@2.4.0",
+        "bytes@3.1.2",
+        "call-bind-apply-helpers@1.0.2",
+        "call-bound@1.0.4",
+        "content-disposition@2.0.1",
+        "content-type@2.1.0",
+        "cookie-signature@1.2.2",
+        "cookie@0.7.2",
+        "debug@4.4.3",
+        "depd@2.0.0",
+        "dunder-proto@1.0.1",
+        "ee-first@1.1.1",
+        "encodeurl@2.0.3",
+        "es-define-property@1.0.1",
+        "es-errors@1.3.0",
+        "es-object-atoms@1.1.2",
+        "escape-html@1.0.3",
+        "etag@1.8.1",
+        "express@5.3.0",
+        "finalhandler@2.1.1",
+        "forwarded@0.2.0",
+        "fresh@2.0.0",
+        "function-bind@1.1.2",
+        "get-intrinsic@1.3.0",
+        "get-proto@1.0.1",
+        "gopd@1.2.0",
+        "has-symbols@1.1.0",
+        "hasown@2.0.4",
+        "http-errors@2.0.1",
+        "iconv-lite@0.7.3",
+        "inherits@2.0.4",
+        "ipaddr.js@1.9.1",
+        "is-promise@4.0.0",
+        "math-intrinsics@1.1.0",
+        "media-typer@1.1.1",
+        "merge-descriptors@2.0.0",
+        "mime-db@1.54.0",
+        "mime-types@3.0.2",
+        "ms@2.1.3",
+        "negotiator@1.1.0",
+        "object-inspect@1.14.0",
+        "on-finished@2.4.2",
+        "once@1.4.0",
+        "parseurl@1.3.3",
+        "path-to-regexp@8.4.2",
+        "proxy-addr@2.0.8",
+        "qs@6.17.2",
+        "range-parser@1.3.0",
+        "raw-body@3.0.2",
+        "router@2.3.0",
+        "safer-buffer@2.1.2",
+        "send@1.2.1",
+        "serve-static@2.2.1",
+        "setprototypeof@1.2.0",
+        "side-channel-list@1.0.1",
+        "side-channel-map@1.0.1",
+        "side-channel-weakmap@1.0.2",
+        "side-channel@1.1.1",
+        "statuses@2.0.2",
+        "toidentifier@1.0.1",
+        "type-is@2.1.0",
+        "unpipe@1.0.0",
+        "vary@1.1.2",
+        "wrappy@1.0.2"
+      ],
+      "notes": "Web-group third-party variant: Express 5.3.0 (npm, MIT; 65 packages with its dependencies; 225M weekly downloads). Routing is case-sensitive and strict, ETag and X-Powered-By are off; Express adds '; charset=utf-8' to text responses and a Date header. The sources import Express without type packages (types are erased at run time; @types/express 5.0.6 would only be needed for deno check). Install: the build step (tp/setup.mjs) copies the task source with package.json and the pinned package-lock.json into the build folder and runs `npm ci` there (npm cache in build/npm-cache), so the artifact is the program plus its node_modules.",
+      "task_status": {
+        "http": {"notes": "Express app.get routes + res.json for /json (JSON.stringify gives the exact bytes); connection handling is node:http's"},
+        "biz-web": {
+          "notes": "Express routes with :id parameters, req.query and express.urlencoded (extended: false, i.e. qs without nesting) for the forms, the standard-library source's template literals and escaper; a first middleware 404s every method other than GET and POST"
+        },
+        "orders-api": {
+          "notes": "Express routes, express.json for every content type with the source-text reviver that rejects 2.0 and 2e0; parse errors become bad_request in an error handler so the 404 checks keep their order; journal appended with fs.writeSync before res.json"
+        }
+      },
+      "set_env": {"DENO_NO_UPDATE_CHECK": "1", "NO_COLOR": "1"},
+      "tools": {
+        "node": {
+          "windows": ["node", "C:/Program Files/nodejs/node.exe", "~/AppData/Local/Programs/nodejs/node.exe"],
+          "darwin": ["node", "/opt/homebrew/bin/node", "/usr/local/bin/node"],
+          "default": ["node", "~/.local/bin/node", "/usr/local/bin/node", "/usr/bin/node"]
+        },
+        "deno": {
+          "windows": ["deno", "~/.deno/bin/deno.exe", "~/AppData/Local/Microsoft/WinGet/Links/deno.exe", "~/scoop/shims/deno.exe"],
+          "darwin": ["deno", "~/.deno/bin/deno", "/opt/homebrew/bin/deno", "/usr/local/bin/deno"],
+          "default": ["deno", "~/.deno/bin/deno", "/usr/local/bin/deno"]
+        }
+      },
+      "version": ["{deno}", "--version"],
+      "build": [
+        ["{node}", "{langdir}/tp/setup.mjs", "{root}", "{srcdir}", "{out}", "{task}.ts"]
+      ],
+      "run": ["{deno}", "run", "--no-config", "--no-lock", "--node-modules-dir=manual", "--allow-read", "--allow-write", "--allow-net", "--allow-env", "--allow-sys", "{out}/{task}.ts"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "web-express-bun",
+      "label": "Express 5.3.0, Bun",
+      "default": true,
+      "tasks": ["http", "biz-web", "orders-api"],
+      "source": "src-web-express/{task}.ts",
+      "third_party": [
+        "accepts@2.0.0",
+        "body-parser@2.4.0",
+        "bytes@3.1.2",
+        "call-bind-apply-helpers@1.0.2",
+        "call-bound@1.0.4",
+        "content-disposition@2.0.1",
+        "content-type@2.1.0",
+        "cookie-signature@1.2.2",
+        "cookie@0.7.2",
+        "debug@4.4.3",
+        "depd@2.0.0",
+        "dunder-proto@1.0.1",
+        "ee-first@1.1.1",
+        "encodeurl@2.0.3",
+        "es-define-property@1.0.1",
+        "es-errors@1.3.0",
+        "es-object-atoms@1.1.2",
+        "escape-html@1.0.3",
+        "etag@1.8.1",
+        "express@5.3.0",
+        "finalhandler@2.1.1",
+        "forwarded@0.2.0",
+        "fresh@2.0.0",
+        "function-bind@1.1.2",
+        "get-intrinsic@1.3.0",
+        "get-proto@1.0.1",
+        "gopd@1.2.0",
+        "has-symbols@1.1.0",
+        "hasown@2.0.4",
+        "http-errors@2.0.1",
+        "iconv-lite@0.7.3",
+        "inherits@2.0.4",
+        "ipaddr.js@1.9.1",
+        "is-promise@4.0.0",
+        "math-intrinsics@1.1.0",
+        "media-typer@1.1.1",
+        "merge-descriptors@2.0.0",
+        "mime-db@1.54.0",
+        "mime-types@3.0.2",
+        "ms@2.1.3",
+        "negotiator@1.1.0",
+        "object-inspect@1.14.0",
+        "on-finished@2.4.2",
+        "once@1.4.0",
+        "parseurl@1.3.3",
+        "path-to-regexp@8.4.2",
+        "proxy-addr@2.0.8",
+        "qs@6.17.2",
+        "range-parser@1.3.0",
+        "raw-body@3.0.2",
+        "router@2.3.0",
+        "safer-buffer@2.1.2",
+        "send@1.2.1",
+        "serve-static@2.2.1",
+        "setprototypeof@1.2.0",
+        "side-channel-list@1.0.1",
+        "side-channel-map@1.0.1",
+        "side-channel-weakmap@1.0.2",
+        "side-channel@1.1.1",
+        "statuses@2.0.2",
+        "toidentifier@1.0.1",
+        "type-is@2.1.0",
+        "unpipe@1.0.0",
+        "vary@1.1.2",
+        "wrappy@1.0.2"
+      ],
+      "notes": "Web-group third-party variant: Express 5.3.0 (npm, MIT; 65 packages with its dependencies; 225M weekly downloads). Routing is case-sensitive and strict, ETag and X-Powered-By are off; Express adds '; charset=utf-8' to text responses and a Date header. The sources import Express without type packages (types are erased at run time; @types/express 5.0.6 would only be needed for deno check). Install: the build step (tp/setup.mjs) copies the task source with package.json and the pinned package-lock.json into the build folder and runs `npm ci` there (npm cache in build/npm-cache), so the artifact is the program plus its node_modules.",
+      "task_status": {
+        "http": {"notes": "Express app.get routes + res.json for /json (JSON.stringify gives the exact bytes); connection handling is node:http's"},
+        "biz-web": {
+          "notes": "Express routes with :id parameters, req.query and express.urlencoded (extended: false, i.e. qs without nesting) for the forms, the standard-library source's template literals and escaper; a first middleware 404s every method other than GET and POST"
+        },
+        "orders-api": {
+          "notes": "Express routes, express.json for every content type with the source-text reviver that rejects 2.0 and 2e0; parse errors become bad_request in an error handler so the 404 checks keep their order; journal appended with fs.writeSync before res.json"
+        }
+      },
+      "tools": {
+        "node": {
+          "windows": ["node", "C:/Program Files/nodejs/node.exe", "~/AppData/Local/Programs/nodejs/node.exe"],
+          "darwin": ["node", "/opt/homebrew/bin/node", "/usr/local/bin/node"],
+          "default": ["node", "~/.local/bin/node", "/usr/local/bin/node", "/usr/bin/node"]
+        },
+        "bun": {
+          "windows": ["bun", "~/.bun/bin/bun.exe", "~/scoop/shims/bun.exe"],
+          "darwin": ["bun", "~/.bun/bin/bun", "/opt/homebrew/bin/bun"],
+          "default": ["bun", "~/.bun/bin/bun"]
+        }
+      },
+      "version": ["{bun}", "--version"],
+      "build": [
+        ["{node}", "{langdir}/tp/setup.mjs", "{root}", "{srcdir}", "{out}", "{task}.ts"]
+      ],
+      "run": ["{bun}", "run", "{out}/{task}.ts"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "data-csv-parse-node",
+      "label": "csv-parse 7.0.3, Node.js",
+      "default": true,
+      "tasks": ["csv", "invoice"],
+      "source": "src-data-csv-parse/{task}.ts",
+      "third_party": ["csv-parse@7.0.3"],
+      "notes": "Data-group third-party variant: csv-parse 7.0.3 (npm, MIT, zero dependencies; 30.8M weekly downloads). JSON stays the built-in JSON object and decimals stay integers (BigInt is built in), so only csv and invoice change; csv-parse ships its own type definitions. Install: the build step (tp/setup.mjs) copies the task source with package.json and the pinned package-lock.json into the build folder and runs `npm ci` there (npm cache in build/npm-cache), so the artifact is the program plus its node_modules.",
+      "task_status": {
+        "csv": {
+          "notes": "csv-parse stream parser (fs.createReadStream piped into parse(), readable + read() loop), default RFC 4180 options; arrays of strings per record"
+        },
+        "invoice": {
+          "notes": "csv-parse/sync for the four small files, the csv-parse stream parser for the 38 MB orders file; same integer money as the standard-library source"
+        }
+      },
+      "tools": {
+        "node": {
+          "windows": ["node", "C:/Program Files/nodejs/node.exe", "~/AppData/Local/Programs/nodejs/node.exe"],
+          "darwin": ["node", "/opt/homebrew/bin/node", "/usr/local/bin/node"],
+          "default": ["node", "~/.local/bin/node", "/usr/local/bin/node", "/usr/bin/node"]
+        }
+      },
+      "version": ["{node}", "--version"],
+      "build": [
+        ["{node}", "{langdir}/tp/setup.mjs", "{root}", "{srcdir}", "{out}", "{task}.ts"]
+      ],
+      "run": ["{node}", "{out}/{task}.ts"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "data-csv-parse-deno",
+      "label": "csv-parse 7.0.3, Deno",
+      "default": true,
+      "tasks": ["csv", "invoice"],
+      "source": "src-data-csv-parse/{task}.ts",
+      "third_party": ["csv-parse@7.0.3"],
+      "notes": "Data-group third-party variant: csv-parse 7.0.3 (npm, MIT, zero dependencies; 30.8M weekly downloads). JSON stays the built-in JSON object and decimals stay integers (BigInt is built in), so only csv and invoice change; csv-parse ships its own type definitions. Install: the build step (tp/setup.mjs) copies the task source with package.json and the pinned package-lock.json into the build folder and runs `npm ci` there (npm cache in build/npm-cache), so the artifact is the program plus its node_modules.",
+      "task_status": {
+        "csv": {
+          "notes": "csv-parse stream parser (fs.createReadStream piped into parse(), readable + read() loop), default RFC 4180 options; arrays of strings per record"
+        },
+        "invoice": {
+          "notes": "csv-parse/sync for the four small files, the csv-parse stream parser for the 38 MB orders file; same integer money as the standard-library source"
+        }
+      },
+      "set_env": {"DENO_NO_UPDATE_CHECK": "1", "NO_COLOR": "1"},
+      "tools": {
+        "node": {
+          "windows": ["node", "C:/Program Files/nodejs/node.exe", "~/AppData/Local/Programs/nodejs/node.exe"],
+          "darwin": ["node", "/opt/homebrew/bin/node", "/usr/local/bin/node"],
+          "default": ["node", "~/.local/bin/node", "/usr/local/bin/node", "/usr/bin/node"]
+        },
+        "deno": {
+          "windows": ["deno", "~/.deno/bin/deno.exe", "~/AppData/Local/Microsoft/WinGet/Links/deno.exe", "~/scoop/shims/deno.exe"],
+          "darwin": ["deno", "~/.deno/bin/deno", "/opt/homebrew/bin/deno", "/usr/local/bin/deno"],
+          "default": ["deno", "~/.deno/bin/deno", "/usr/local/bin/deno"]
+        }
+      },
+      "version": ["{deno}", "--version"],
+      "build": [
+        ["{node}", "{langdir}/tp/setup.mjs", "{root}", "{srcdir}", "{out}", "{task}.ts"]
+      ],
+      "run": ["{deno}", "run", "--no-config", "--no-lock", "--node-modules-dir=manual", "--allow-read", "--allow-write", "--allow-net", "--allow-env", "--allow-sys", "{out}/{task}.ts"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "data-csv-parse-bun",
+      "label": "csv-parse 7.0.3, Bun",
+      "default": true,
+      "tasks": ["csv", "invoice"],
+      "source": "src-data-csv-parse/{task}.ts",
+      "third_party": ["csv-parse@7.0.3"],
+      "notes": "Data-group third-party variant: csv-parse 7.0.3 (npm, MIT, zero dependencies; 30.8M weekly downloads). JSON stays the built-in JSON object and decimals stay integers (BigInt is built in), so only csv and invoice change; csv-parse ships its own type definitions. Install: the build step (tp/setup.mjs) copies the task source with package.json and the pinned package-lock.json into the build folder and runs `npm ci` there (npm cache in build/npm-cache), so the artifact is the program plus its node_modules.",
+      "task_status": {
+        "csv": {
+          "notes": "csv-parse stream parser (fs.createReadStream piped into parse(), readable + read() loop), default RFC 4180 options; arrays of strings per record"
+        },
+        "invoice": {
+          "notes": "csv-parse/sync for the four small files, the csv-parse stream parser for the 38 MB orders file; same integer money as the standard-library source"
+        }
+      },
+      "tools": {
+        "node": {
+          "windows": ["node", "C:/Program Files/nodejs/node.exe", "~/AppData/Local/Programs/nodejs/node.exe"],
+          "darwin": ["node", "/opt/homebrew/bin/node", "/usr/local/bin/node"],
+          "default": ["node", "~/.local/bin/node", "/usr/local/bin/node", "/usr/bin/node"]
+        },
+        "bun": {
+          "windows": ["bun", "~/.bun/bin/bun.exe", "~/scoop/shims/bun.exe"],
+          "darwin": ["bun", "~/.bun/bin/bun", "/opt/homebrew/bin/bun"],
+          "default": ["bun", "~/.bun/bin/bun"]
+        }
+      },
+      "version": ["{bun}", "--version"],
+      "build": [
+        ["{node}", "{langdir}/tp/setup.mjs", "{root}", "{srcdir}", "{out}", "{task}.ts"]
+      ],
+      "run": ["{bun}", "run", "{out}/{task}.ts"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "net-axios-node",
+      "label": "axios 1.22.0, Node.js",
+      "default": true,
+      "tasks": ["biz-desktop"],
+      "source": "src-net-axios/{task}.ts",
+      "third_party": [
+        "agent-base@6.0.2",
+        "asynckit@0.4.0",
+        "axios@1.22.0",
+        "call-bind-apply-helpers@1.0.2",
+        "combined-stream@1.0.8",
+        "debug@4.4.3",
+        "delayed-stream@1.0.0",
+        "dunder-proto@1.0.1",
+        "es-define-property@1.0.1",
+        "es-errors@1.3.0",
+        "es-object-atoms@1.1.2",
+        "es-set-tostringtag@2.1.0",
+        "follow-redirects@1.16.3",
+        "form-data@4.0.7",
+        "function-bind@1.1.2",
+        "get-intrinsic@1.3.0",
+        "get-proto@1.0.1",
+        "gopd@1.2.0",
+        "has-symbols@1.1.0",
+        "has-tostringtag@1.0.2",
+        "hasown@2.0.4",
+        "https-proxy-agent@5.0.1",
+        "math-intrinsics@1.1.0",
+        "mime-db@1.52.0",
+        "mime-types@2.1.35",
+        "ms@2.1.3"
+      ],
+      "notes": "Net-group third-party variant: axios 1.22.0 (npm, MIT; 26 packages with its dependencies; 155.7M weekly downloads) as the HTTP client of biz-desktop's customer A, in place of fetch. The GUI (Win32 / AppKit through the runtime's FFI), the raw-socket customer B and JSON are the standard-library source's. Install: the build step (tp/setup.mjs) copies the task source with package.json and the pinned package-lock.json into the build folder and runs `npm ci` there (npm cache in build/npm-cache), so the artifact is the program plus its node_modules.",
+      "task_status": {
+        "biz-desktop": {
+          "status": "implemented",
+          "platforms": ["windows", "darwin"],
+          "reason": "Linux: Xlib, the only windowing library reachable through FFI without a third-party toolkit, has no list or text-entry controls (as in the standard-library row)",
+          "notes": "axios instance (node:http adapter) for GET /customers and customer A's PUT; the rest as the standard-library source"
+        }
+      },
+      "tools": {
+        "node": {
+          "windows": ["node", "C:/Program Files/nodejs/node.exe", "~/AppData/Local/Programs/nodejs/node.exe"],
+          "darwin": ["node", "/opt/homebrew/bin/node", "/usr/local/bin/node"],
+          "default": ["node", "~/.local/bin/node", "/usr/local/bin/node", "/usr/bin/node"]
+        }
+      },
+      "version": ["{node}", "--version"],
+      "build": [
+        ["{node}", "{langdir}/tp/setup.mjs", "{root}", "{srcdir}", "{out}", "{task}.ts"]
+      ],
+      "run": ["{node}", "--experimental-ffi", "{out}/{task}.ts"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "net-axios-deno",
+      "label": "axios 1.22.0, Deno",
+      "default": true,
+      "tasks": ["biz-desktop"],
+      "source": "src-net-axios/{task}.ts",
+      "third_party": [
+        "agent-base@6.0.2",
+        "asynckit@0.4.0",
+        "axios@1.22.0",
+        "call-bind-apply-helpers@1.0.2",
+        "combined-stream@1.0.8",
+        "debug@4.4.3",
+        "delayed-stream@1.0.0",
+        "dunder-proto@1.0.1",
+        "es-define-property@1.0.1",
+        "es-errors@1.3.0",
+        "es-object-atoms@1.1.2",
+        "es-set-tostringtag@2.1.0",
+        "follow-redirects@1.16.3",
+        "form-data@4.0.7",
+        "function-bind@1.1.2",
+        "get-intrinsic@1.3.0",
+        "get-proto@1.0.1",
+        "gopd@1.2.0",
+        "has-symbols@1.1.0",
+        "has-tostringtag@1.0.2",
+        "hasown@2.0.4",
+        "https-proxy-agent@5.0.1",
+        "math-intrinsics@1.1.0",
+        "mime-db@1.52.0",
+        "mime-types@2.1.35",
+        "ms@2.1.3"
+      ],
+      "notes": "Net-group third-party variant: axios 1.22.0 (npm, MIT; 26 packages with its dependencies; 155.7M weekly downloads) as the HTTP client of biz-desktop's customer A, in place of fetch. The GUI (Win32 / AppKit through the runtime's FFI), the raw-socket customer B and JSON are the standard-library source's. Install: the build step (tp/setup.mjs) copies the task source with package.json and the pinned package-lock.json into the build folder and runs `npm ci` there (npm cache in build/npm-cache), so the artifact is the program plus its node_modules.",
+      "task_status": {
+        "biz-desktop": {
+          "status": "implemented",
+          "platforms": ["windows", "darwin"],
+          "reason": "Linux: Xlib, the only windowing library reachable through FFI without a third-party toolkit, has no list or text-entry controls (as in the standard-library row)",
+          "notes": "axios instance (node:http adapter) for GET /customers and customer A's PUT; the rest as the standard-library source"
+        }
+      },
+      "set_env": {"DENO_NO_UPDATE_CHECK": "1", "NO_COLOR": "1"},
+      "tools": {
+        "node": {
+          "windows": ["node", "C:/Program Files/nodejs/node.exe", "~/AppData/Local/Programs/nodejs/node.exe"],
+          "darwin": ["node", "/opt/homebrew/bin/node", "/usr/local/bin/node"],
+          "default": ["node", "~/.local/bin/node", "/usr/local/bin/node", "/usr/bin/node"]
+        },
+        "deno": {
+          "windows": ["deno", "~/.deno/bin/deno.exe", "~/AppData/Local/Microsoft/WinGet/Links/deno.exe", "~/scoop/shims/deno.exe"],
+          "darwin": ["deno", "~/.deno/bin/deno", "/opt/homebrew/bin/deno", "/usr/local/bin/deno"],
+          "default": ["deno", "~/.deno/bin/deno", "/usr/local/bin/deno"]
+        }
+      },
+      "version": ["{deno}", "--version"],
+      "build": [
+        ["{node}", "{langdir}/tp/setup.mjs", "{root}", "{srcdir}", "{out}", "{task}.ts"]
+      ],
+      "run": ["{deno}", "run", "--no-config", "--no-lock", "--node-modules-dir=manual", "--allow-read", "--allow-write", "--allow-net", "--allow-env", "--allow-sys", "--allow-ffi", "{out}/{task}.ts"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "net-axios-bun",
+      "label": "axios 1.22.0, Bun",
+      "default": true,
+      "tasks": ["biz-desktop"],
+      "source": "src-net-axios/{task}.ts",
+      "third_party": [
+        "agent-base@6.0.2",
+        "asynckit@0.4.0",
+        "axios@1.22.0",
+        "call-bind-apply-helpers@1.0.2",
+        "combined-stream@1.0.8",
+        "debug@4.4.3",
+        "delayed-stream@1.0.0",
+        "dunder-proto@1.0.1",
+        "es-define-property@1.0.1",
+        "es-errors@1.3.0",
+        "es-object-atoms@1.1.2",
+        "es-set-tostringtag@2.1.0",
+        "follow-redirects@1.16.3",
+        "form-data@4.0.7",
+        "function-bind@1.1.2",
+        "get-intrinsic@1.3.0",
+        "get-proto@1.0.1",
+        "gopd@1.2.0",
+        "has-symbols@1.1.0",
+        "has-tostringtag@1.0.2",
+        "hasown@2.0.4",
+        "https-proxy-agent@5.0.1",
+        "math-intrinsics@1.1.0",
+        "mime-db@1.52.0",
+        "mime-types@2.1.35",
+        "ms@2.1.3"
+      ],
+      "notes": "Net-group third-party variant: axios 1.22.0 (npm, MIT; 26 packages with its dependencies; 155.7M weekly downloads) as the HTTP client of biz-desktop's customer A, in place of fetch. The GUI (Win32 / AppKit through the runtime's FFI), the raw-socket customer B and JSON are the standard-library source's. Install: the build step (tp/setup.mjs) copies the task source with package.json and the pinned package-lock.json into the build folder and runs `npm ci` there (npm cache in build/npm-cache), so the artifact is the program plus its node_modules.",
+      "task_status": {
+        "biz-desktop": {
+          "status": "implemented",
+          "platforms": ["windows", "darwin"],
+          "reason": "Linux: Xlib, the only windowing library reachable through FFI without a third-party toolkit, has no list or text-entry controls (as in the standard-library row)",
+          "notes": "axios instance (node:http adapter) for GET /customers and customer A's PUT; the rest as the standard-library source"
+        }
+      },
+      "tools": {
+        "node": {
+          "windows": ["node", "C:/Program Files/nodejs/node.exe", "~/AppData/Local/Programs/nodejs/node.exe"],
+          "darwin": ["node", "/opt/homebrew/bin/node", "/usr/local/bin/node"],
+          "default": ["node", "~/.local/bin/node", "/usr/local/bin/node", "/usr/bin/node"]
+        },
+        "bun": {
+          "windows": ["bun", "~/.bun/bin/bun.exe", "~/scoop/shims/bun.exe"],
+          "darwin": ["bun", "~/.bun/bin/bun", "/opt/homebrew/bin/bun"],
+          "default": ["bun", "~/.bun/bin/bun"]
+        }
+      },
+      "version": ["{bun}", "--version"],
+      "build": [
+        ["{node}", "{langdir}/tp/setup.mjs", "{root}", "{srcdir}", "{out}", "{task}.ts"]
+      ],
+      "run": ["{bun}", "run", "{out}/{task}.ts"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "gui-electron",
+      "drop_leading_blank_lines": true,
+      "label": "Electron 45.7.0, Node.js",
+      "platforms": ["windows"],
+      "default": true,
+      "tasks": ["ui-window", "ui-list", "biz-desktop", "photo-edit"],
+      "source": "src-gui-electron/{task}.ts",
+      "third_party": [
+        "@electron-internal/extract-zip@1.0.11",
+        "@electron/get@5.1.0",
+        "@types/node@24.19.5",
+        "debug@4.4.3",
+        "electron@45.7.0",
+        "env-paths@3.0.0",
+        "graceful-fs@4.2.12",
+        "ms@2.1.3",
+        "progress@2.0.3",
+        "semver@7.8.6",
+        "sumchecker@3.0.1",
+        "undici-types@7.24.6",
+        "undici@7.30.5"
+      ],
+      "notes": "GUI-group third-party variant: Electron 45.7.0 (npm, MIT; 13 npm packages plus the Electron runtime, Chromium 156 + Node.js 24.23; 14.4M weekly downloads). Runs on Electron's own Node.js only (no Deno or Bun row). The window is an inline HTML page with the standard HTML controls, driven and read back from the main process with webContents.executeJavaScript; the page keeps Electron's secure defaults (no Node.js integration). Linux runs with --no-sandbox: the chrome-sandbox helper inside node_modules is not setuid root. Install: the build step runs `npm ci` and then electron's install.js, which fetches the runtime zip for the OS (checked against the package's pinned checksums.json; cache in build/electron-cache) into node_modules/electron/dist.",
+      "task_status": {
+        "ui-window": {
+          "notes": "BrowserWindow with an inline page: <p> label + <button>; shown on ready-to-show, then two requestAnimationFrame callbacks; texts read from the DOM, title from getTitle()"
+        },
+        "ui-list": {
+          "notes": "an HTML <select size> list box (Chromium's standard list control) filled through a DocumentFragment of Option elements; selectedIndex + scrollIntoView for the middle item"
+        },
+        "biz-desktop": {
+          "notes": "<select size> list + <input>/<textarea>/checkbox form in an inline page, values set and read back through executeJavaScript; fetch (Electron's Node.js) for customer A, hand-written HTTP/1.1 over node:net for customer B"
+        },
+        "photo-edit": {
+          "notes": "integer image maths in the main process (as the standard-library source); the crop is shown 1:1 in a <canvas> (putImageData) and the centre pixel is read back with getImageData from that canvas"
+        }
+      },
+      "tools": {
+        "node": {
+          "windows": ["node", "C:/Program Files/nodejs/node.exe", "~/AppData/Local/Programs/nodejs/node.exe"],
+          "darwin": ["node", "/opt/homebrew/bin/node", "/usr/local/bin/node"],
+          "default": ["node", "~/.local/bin/node", "/usr/local/bin/node", "/usr/bin/node"]
+        }
+      },
+      "version": ["{node}", "-e", "console.log('Electron 45.7.0 (pinned in package-lock.json), installed with Node.js ' + process.version)"],
+      "build": [
+        ["{node}", "{langdir}/tp/setup.mjs", "{root}", "{srcdir}", "{out}", "{task}.ts"]
+      ],
+      "run": ["{out}/node_modules/electron/dist/electron.exe", "{out}/{task}.ts"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "gui-electron",
+      "drop_leading_blank_lines": true,
+      "label": "Electron 45.7.0, Node.js",
+      "platforms": ["linux"],
+      "default": true,
+      "tasks": ["ui-window", "ui-list", "biz-desktop", "photo-edit"],
+      "source": "src-gui-electron/{task}.ts",
+      "third_party": [
+        "@electron-internal/extract-zip@1.0.11",
+        "@electron/get@5.1.0",
+        "@types/node@24.19.5",
+        "debug@4.4.3",
+        "electron@45.7.0",
+        "env-paths@3.0.0",
+        "graceful-fs@4.2.12",
+        "ms@2.1.3",
+        "progress@2.0.3",
+        "semver@7.8.6",
+        "sumchecker@3.0.1",
+        "undici-types@7.24.6",
+        "undici@7.30.5"
+      ],
+      "notes": "GUI-group third-party variant: Electron 45.7.0 (npm, MIT; 13 npm packages plus the Electron runtime, Chromium 156 + Node.js 24.23; 14.4M weekly downloads). Runs on Electron's own Node.js only (no Deno or Bun row). The window is an inline HTML page with the standard HTML controls, driven and read back from the main process with webContents.executeJavaScript; the page keeps Electron's secure defaults (no Node.js integration). Linux runs with --no-sandbox: the chrome-sandbox helper inside node_modules is not setuid root. Install: the build step runs `npm ci` and then electron's install.js, which fetches the runtime zip for the OS (checked against the package's pinned checksums.json; cache in build/electron-cache) into node_modules/electron/dist.",
+      "task_status": {
+        "ui-window": {
+          "notes": "BrowserWindow with an inline page: <p> label + <button>; shown on ready-to-show, then two requestAnimationFrame callbacks; texts read from the DOM, title from getTitle()"
+        },
+        "ui-list": {
+          "notes": "an HTML <select size> list box (Chromium's standard list control) filled through a DocumentFragment of Option elements; selectedIndex + scrollIntoView for the middle item"
+        },
+        "biz-desktop": {
+          "notes": "<select size> list + <input>/<textarea>/checkbox form in an inline page, values set and read back through executeJavaScript; fetch (Electron's Node.js) for customer A, hand-written HTTP/1.1 over node:net for customer B"
+        },
+        "photo-edit": {
+          "notes": "integer image maths in the main process (as the standard-library source); the crop is shown 1:1 in a <canvas> (putImageData) and the centre pixel is read back with getImageData from that canvas"
+        }
+      },
+      "tools": {
+        "node": {
+          "windows": ["node", "C:/Program Files/nodejs/node.exe", "~/AppData/Local/Programs/nodejs/node.exe"],
+          "darwin": ["node", "/opt/homebrew/bin/node", "/usr/local/bin/node"],
+          "default": ["node", "~/.local/bin/node", "/usr/local/bin/node", "/usr/bin/node"]
+        }
+      },
+      "version": ["{node}", "-e", "console.log('Electron 45.7.0 (pinned in package-lock.json), installed with Node.js ' + process.version)"],
+      "build": [
+        ["{node}", "{langdir}/tp/setup.mjs", "{root}", "{srcdir}", "{out}", "{task}.ts"]
+      ],
+      "run": ["{out}/node_modules/electron/dist/electron", "--no-sandbox", "{out}/{task}.ts"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "gui-electron",
+      "drop_leading_blank_lines": true,
+      "label": "Electron 45.7.0, Node.js",
+      "platforms": ["darwin"],
+      "default": true,
+      "tasks": ["ui-window", "ui-list", "biz-desktop", "photo-edit"],
+      "source": "src-gui-electron/{task}.ts",
+      "third_party": [
+        "@electron-internal/extract-zip@1.0.11",
+        "@electron/get@5.1.0",
+        "@types/node@24.19.5",
+        "debug@4.4.3",
+        "electron@45.7.0",
+        "env-paths@3.0.0",
+        "graceful-fs@4.2.12",
+        "ms@2.1.3",
+        "progress@2.0.3",
+        "semver@7.8.6",
+        "sumchecker@3.0.1",
+        "undici-types@7.24.6",
+        "undici@7.30.5"
+      ],
+      "notes": "GUI-group third-party variant: Electron 45.7.0 (npm, MIT; 13 npm packages plus the Electron runtime, Chromium 156 + Node.js 24.23; 14.4M weekly downloads). Runs on Electron's own Node.js only (no Deno or Bun row). The window is an inline HTML page with the standard HTML controls, driven and read back from the main process with webContents.executeJavaScript; the page keeps Electron's secure defaults (no Node.js integration). Linux runs with --no-sandbox: the chrome-sandbox helper inside node_modules is not setuid root. Install: the build step runs `npm ci` and then electron's install.js, which fetches the runtime zip for the OS (checked against the package's pinned checksums.json; cache in build/electron-cache) into node_modules/electron/dist.",
+      "task_status": {
+        "ui-window": {
+          "notes": "BrowserWindow with an inline page: <p> label + <button>; shown on ready-to-show, then two requestAnimationFrame callbacks; texts read from the DOM, title from getTitle()"
+        },
+        "ui-list": {
+          "notes": "an HTML <select size> list box (Chromium's standard list control) filled through a DocumentFragment of Option elements; selectedIndex + scrollIntoView for the middle item"
+        },
+        "biz-desktop": {
+          "notes": "<select size> list + <input>/<textarea>/checkbox form in an inline page, values set and read back through executeJavaScript; fetch (Electron's Node.js) for customer A, hand-written HTTP/1.1 over node:net for customer B"
+        },
+        "photo-edit": {
+          "notes": "integer image maths in the main process (as the standard-library source); the crop is shown 1:1 in a <canvas> (putImageData) and the centre pixel is read back with getImageData from that canvas"
+        }
+      },
+      "tools": {
+        "node": {
+          "windows": ["node", "C:/Program Files/nodejs/node.exe", "~/AppData/Local/Programs/nodejs/node.exe"],
+          "darwin": ["node", "/opt/homebrew/bin/node", "/usr/local/bin/node"],
+          "default": ["node", "~/.local/bin/node", "/usr/local/bin/node", "/usr/bin/node"]
+        }
+      },
+      "version": ["{node}", "-e", "console.log('Electron 45.7.0 (pinned in package-lock.json), installed with Node.js ' + process.version)"],
+      "build": [
+        ["{node}", "{langdir}/tp/setup.mjs", "{root}", "{srcdir}", "{out}", "{task}.ts"]
+      ],
+      "run": ["{out}/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron", "{out}/{task}.ts"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "image-sharp-node",
+      "label": "sharp 0.35.6, Node.js",
+      "default": true,
+      "tasks": ["photo-edit"],
+      "source": "src-image-sharp/{task}.ts",
+      "third_party": [
+        "@img/colour@1.1.0",
+        "@img/sharp-darwin-arm64@0.35.6",
+        "@img/sharp-libvips-darwin-arm64@1.3.5",
+        "@img/sharp-libvips-linux-x64@1.3.5",
+        "@img/sharp-linux-x64@0.35.6",
+        "@img/sharp-win32-x64@0.35.6",
+        "detect-libc@2.1.2",
+        "semver@7.8.6",
+        "sharp@0.35.6"
+      ],
+      "notes": "Image-group third-party variant: sharp 0.35.6 (npm, Apache-2.0; prebuilt libvips 8.18.8, LGPL-3.0-or-later, as a Node-API addon; 180.9M weekly downloads). ⚑ thin variant (pick list, owner decision 33): sharp's libvips is built without PPM support, so it claims photo-edit only and does two of its steps on raw RGB buffers, brightness (linear(1, 20)) and the crop (extract); parsing, contrast, the blur (sharp's convolve is floating point), the PPM output and the display stay hand-written as in the standard-library source. image is not claimed: no step of it can be done by sharp with exact bytes (no PNM codec; grayscale and blur are floating point). third_party lists what npm ci installs on Windows x64, Linux x64 and macOS arm64 (4 or 5 packages per OS); the lock file has 31 entries, the rest being optional binaries for other platforms. sharp ships its own type definitions. Install: the build step (tp/setup.mjs) copies the task source with package.json and the pinned package-lock.json into the build folder and runs `npm ci` there (npm cache in build/npm-cache), so the artifact is the program plus its node_modules.",
+      "task_status": {
+        "photo-edit": {
+          "notes": "sharp on raw RGB: linear(1, 20) for brightness and extract() for the crop (both checked byte-exact); hand-written PPM parse/write, contrast table and separable integer blur; display through the runtime's FFI as in the standard-library source"
+        }
+      },
+      "tools": {
+        "node": {
+          "windows": ["node", "C:/Program Files/nodejs/node.exe", "~/AppData/Local/Programs/nodejs/node.exe"],
+          "darwin": ["node", "/opt/homebrew/bin/node", "/usr/local/bin/node"],
+          "default": ["node", "~/.local/bin/node", "/usr/local/bin/node", "/usr/bin/node"]
+        }
+      },
+      "version": ["{node}", "--version"],
+      "build": [
+        ["{node}", "{langdir}/tp/setup.mjs", "{root}", "{srcdir}", "{out}", "{task}.ts"]
+      ],
+      "run": ["{node}", "--experimental-ffi", "{out}/{task}.ts"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "image-sharp-deno",
+      "label": "sharp 0.35.6, Deno",
+      "default": true,
+      "tasks": ["photo-edit"],
+      "source": "src-image-sharp/{task}.ts",
+      "third_party": [
+        "@img/colour@1.1.0",
+        "@img/sharp-darwin-arm64@0.35.6",
+        "@img/sharp-libvips-darwin-arm64@1.3.5",
+        "@img/sharp-libvips-linux-x64@1.3.5",
+        "@img/sharp-linux-x64@0.35.6",
+        "@img/sharp-win32-x64@0.35.6",
+        "detect-libc@2.1.2",
+        "semver@7.8.6",
+        "sharp@0.35.6"
+      ],
+      "notes": "Image-group third-party variant: sharp 0.35.6 (npm, Apache-2.0; prebuilt libvips 8.18.8, LGPL-3.0-or-later, as a Node-API addon; 180.9M weekly downloads). ⚑ thin variant (pick list, owner decision 33): sharp's libvips is built without PPM support, so it claims photo-edit only and does two of its steps on raw RGB buffers, brightness (linear(1, 20)) and the crop (extract); parsing, contrast, the blur (sharp's convolve is floating point), the PPM output and the display stay hand-written as in the standard-library source. image is not claimed: no step of it can be done by sharp with exact bytes (no PNM codec; grayscale and blur are floating point). third_party lists what npm ci installs on Windows x64, Linux x64 and macOS arm64 (4 or 5 packages per OS); the lock file has 31 entries, the rest being optional binaries for other platforms. sharp ships its own type definitions. Install: the build step (tp/setup.mjs) copies the task source with package.json and the pinned package-lock.json into the build folder and runs `npm ci` there (npm cache in build/npm-cache), so the artifact is the program plus its node_modules.",
+      "task_status": {
+        "photo-edit": {
+          "notes": "sharp on raw RGB: linear(1, 20) for brightness and extract() for the crop (both checked byte-exact); hand-written PPM parse/write, contrast table and separable integer blur; display through the runtime's FFI as in the standard-library source"
+        }
+      },
+      "set_env": {"DENO_NO_UPDATE_CHECK": "1", "NO_COLOR": "1"},
+      "tools": {
+        "node": {
+          "windows": ["node", "C:/Program Files/nodejs/node.exe", "~/AppData/Local/Programs/nodejs/node.exe"],
+          "darwin": ["node", "/opt/homebrew/bin/node", "/usr/local/bin/node"],
+          "default": ["node", "~/.local/bin/node", "/usr/local/bin/node", "/usr/bin/node"]
+        },
+        "deno": {
+          "windows": ["deno", "~/.deno/bin/deno.exe", "~/AppData/Local/Microsoft/WinGet/Links/deno.exe", "~/scoop/shims/deno.exe"],
+          "darwin": ["deno", "~/.deno/bin/deno", "/opt/homebrew/bin/deno", "/usr/local/bin/deno"],
+          "default": ["deno", "~/.deno/bin/deno", "/usr/local/bin/deno"]
+        }
+      },
+      "version": ["{deno}", "--version"],
+      "build": [
+        ["{node}", "{langdir}/tp/setup.mjs", "{root}", "{srcdir}", "{out}", "{task}.ts"]
+      ],
+      "run": ["{deno}", "run", "--no-config", "--no-lock", "--node-modules-dir=manual", "--allow-read", "--allow-write", "--allow-net", "--allow-env", "--allow-sys", "--allow-ffi", "{out}/{task}.ts"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "image-sharp-bun",
+      "label": "sharp 0.35.6, Bun",
+      "default": true,
+      "tasks": ["photo-edit"],
+      "source": "src-image-sharp/{task}.ts",
+      "third_party": [
+        "@img/colour@1.1.0",
+        "@img/sharp-darwin-arm64@0.35.6",
+        "@img/sharp-libvips-darwin-arm64@1.3.5",
+        "@img/sharp-libvips-linux-x64@1.3.5",
+        "@img/sharp-linux-x64@0.35.6",
+        "@img/sharp-win32-x64@0.35.6",
+        "detect-libc@2.1.2",
+        "semver@7.8.6",
+        "sharp@0.35.6"
+      ],
+      "notes": "Image-group third-party variant: sharp 0.35.6 (npm, Apache-2.0; prebuilt libvips 8.18.8, LGPL-3.0-or-later, as a Node-API addon; 180.9M weekly downloads). ⚑ thin variant (pick list, owner decision 33): sharp's libvips is built without PPM support, so it claims photo-edit only and does two of its steps on raw RGB buffers, brightness (linear(1, 20)) and the crop (extract); parsing, contrast, the blur (sharp's convolve is floating point), the PPM output and the display stay hand-written as in the standard-library source. image is not claimed: no step of it can be done by sharp with exact bytes (no PNM codec; grayscale and blur are floating point). third_party lists what npm ci installs on Windows x64, Linux x64 and macOS arm64 (4 or 5 packages per OS); the lock file has 31 entries, the rest being optional binaries for other platforms. sharp ships its own type definitions. Install: the build step (tp/setup.mjs) copies the task source with package.json and the pinned package-lock.json into the build folder and runs `npm ci` there (npm cache in build/npm-cache), so the artifact is the program plus its node_modules.",
+      "task_status": {
+        "photo-edit": {
+          "notes": "sharp on raw RGB: linear(1, 20) for brightness and extract() for the crop (both checked byte-exact); hand-written PPM parse/write, contrast table and separable integer blur; display through the runtime's FFI as in the standard-library source"
+        }
+      },
+      "tools": {
+        "node": {
+          "windows": ["node", "C:/Program Files/nodejs/node.exe", "~/AppData/Local/Programs/nodejs/node.exe"],
+          "darwin": ["node", "/opt/homebrew/bin/node", "/usr/local/bin/node"],
+          "default": ["node", "~/.local/bin/node", "/usr/local/bin/node", "/usr/bin/node"]
+        },
+        "bun": {
+          "windows": ["bun", "~/.bun/bin/bun.exe", "~/scoop/shims/bun.exe"],
+          "darwin": ["bun", "~/.bun/bin/bun", "/opt/homebrew/bin/bun"],
+          "default": ["bun", "~/.bun/bin/bun"]
+        }
+      },
+      "version": ["{bun}", "--version"],
+      "build": [
+        ["{node}", "{langdir}/tp/setup.mjs", "{root}", "{srcdir}", "{out}", "{task}.ts"]
+      ],
+      "run": ["{bun}", "run", "{out}/{task}.ts"],
+      "artifact": "{out}"
+    }
+  ],
+  "tasks": {
+    "hello": {}, "primes": {}, "matmul": {}, "sort": {}, "wordfreq": {}, "fileio": {}, "image": {}, "http": {},
+    "json": { "notes": "built-in JSON.parse / JSON.stringify" },
+    "csv": { "notes": "hand-written RFC 4180 parser (no CSV reader in Node.js, Deno or Bun)" },
+    "fswalk": { "notes": "node:fs readdirSync(withFileTypes) + lstatSync" },
+    "gunzip": { "notes": "node:zlib gunzipSync (checks CRC-32 and size); header parsed by hand for FNAME" },
+    "ui-window": { "notes": "GUI tier 3 through the runtime's built-in FFI (node:ffi, Node 26+ experimental, --experimental-ffi; Deno.dlopen, --allow-ffi; bun:ffi): Win32 STATIC + BUTTON on Windows, Xlib windows on Linux, AppKit via objc_msgSend on macOS" },
+    "ui-list": { "status": "implemented", "platforms": ["windows", "darwin"], "reason": "Linux: Xlib, the only windowing library reachable through FFI without a third-party toolkit, has no list control (and the spec rules out a hand-made one)", "notes": "GUI tier 3 through the runtime's built-in FFI: Win32 LISTBOX (LB_INITSTORAGE + LB_ADDSTRING, redraw off) on Windows, AppKit NSTableView bound to an NSArrayController on macOS" },
+    "biz-desktop": { "status": "implemented", "platforms": ["windows", "darwin"], "reason": "Linux: Xlib, the only windowing library reachable through FFI without a third-party toolkit, has no list or text-entry controls (as in ui-list)", "notes": "GUI tier 3 through the runtime's built-in FFI: Win32 LISTBOX + EDIT/BUTTON controls on Windows, AppKit NSTableView (bound to an NSArrayController) + NSTextField/NSTextView/NSButton on macOS; fetch for customer A, hand-written HTTP/1.1 over node:net for customer B; JSON.parse / JSON.stringify" },
+    "biz-web": { "notes": "node:http (no web framework in Node.js, Deno or Bun's built-ins); URLSearchParams for the form and query decoding, HTML built with template strings and a hand-written escaper" },
+    "photo-edit": { "notes": "GUI tier 3 through the runtime's built-in FFI: a DIB section in a Win32 STATIC control (SS_BITMAP) on Windows, an XImage drawn with XPutImage on Linux, an NSBitmapImageRep in an NSImageView on macOS; integer image maths on typed arrays (tone-curve table, separable blur)" },
+    "orders-api": { "notes": "node:http + JSON.parse with a source-text reviver (context.source) to reject non-integer numbers such as 2.0; the journal is appended with fs.writeSync on a file opened once" },
+    "invoice": { "notes": "readFileSync + split on the unquoted CSV files; money as integers in ten-thousandths and cents (every intermediate stays below 2^53), output buffered and written with fs.writeSync" },
+    "log-analyzer": { "notes": "1 MiB readSync chunks decoded as latin1 (byte-preserving), RegExp with the spec's expression" },
+    "spreadsheet": { "notes": "hand-written tokenizer and recursive-descent parser into a discriminated union of node types, Kahn's algorithm for the evaluation order; numbers formatted with toExponential / toFixed" },
+    "chat-server": { "notes": "node:net; messages relayed as raw bytes (one Buffer per MSG, written to every room member)" },
+    "backup-sync": { "notes": "fs.readdirSync(withFileTypes) + crypto.createHash('sha256') + fs.copyFileSync" },
+    "sensor-decode": { "notes": "64 KiB readSync chunks, DataView little-endian fields, table-driven CRC-16 on a Uint16Array; the mean sum is a BigInt (it can exceed 2^53)" }
+  }
+}

@@ -1,0 +1,28 @@
+# Pinned CPAN distributions for the Perl third-party variants, in install order (dependencies
+# first), so cpanm installs exactly these versions and never resolves a newer one.
+# Install from the repo root (Windows: Strawberry's cpanm; Linux/macOS: build/cpanm, see README):
+#   cpanm -L build/perl5 --notest $(grep -v '^#' languages/perl/third-party/dists.txt)
+# -L is self-contained: Strawberry's bundled copies of JSON::XS, Text::CSV_XS and LWP do not
+# satisfy dependencies, so build/perl5 gets its own pinned copies of everything non-core.
+HMBRAND/Text-CSV_XS-1.65.tgz
+SRI/Mojolicious-9.55.tar.gz
+REHSACK/MIME-Base32-1.303.tar.gz
+OALDERS/URI-5.40.tar.gz
+PETDANCE/HTML-Tagset-3.24.tar.gz
+OALDERS/LWP-MediaTypes-6.05.tar.gz
+ATOOMIC/Clone-0.51.tar.gz
+CJM/IO-HTML-1.004.tar.gz
+ATOOMIC/TimeDate-2.36.tar.gz
+OALDERS/HTTP-Date-6.08.tar.gz
+GAAS/Encode-Locale-1.05.tar.gz
+OALDERS/HTTP-Message-7.04.tar.gz
+OALDERS/HTML-Parser-3.87.tar.gz
+PLICEASE/File-Listing-6.16.tar.gz
+OALDERS/Net-HTTP-6.24.tar.gz
+GAAS/HTTP-Negotiate-6.01.tar.gz
+ETHER/Try-Tiny-0.32.tar.gz
+OALDERS/HTTP-Cookies-6.12.tar.gz
+OALDERS/WWW-RobotRules-6.03.tar.gz
+OALDERS/libwww-perl-6.83.tar.gz
+KARASIK/Prima-1.78.tar.gz
+TONYC/Imager-1.041.tar.gz

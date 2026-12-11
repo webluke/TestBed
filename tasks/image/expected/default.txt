@@ -1,0 +1,4 @@
+width=1600
+height=1200
+sum=227241094
+weighted=28631947921

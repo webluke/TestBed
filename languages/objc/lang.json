@@ -1,0 +1,69 @@
+{
+  "id": "objc",
+  "name": "Objective-C",
+  "order": 15,
+  "family": "mobile/apple",
+  "typing": "static (C) + dynamic message dispatch, weak",
+  "execution": "compiled to native code (AOT) + Objective-C runtime",
+  "website": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/",
+  "description": "A strict superset of C that adds Smalltalk-style objects and messaging. Its standard library is Foundation: Apple's on macOS, GNUstep Base on Linux.",
+  "source": "src/{task}.m",
+  "comments": { "line": ["//"], "block": [["/*", "*/"]] },
+  "imports": ["^\\s*#\\s*(?:import|include)\\s*[<\"]([^>\"]+)", "^\\s*@import\\s+([\\w.]+)"],
+  "third_party": [],
+  "variants": [
+    {
+      "id": "clang",
+      "label": "Apple clang -O2 -fobjc-arc",
+      "platforms": ["darwin"],
+      "default": true,
+      "notes": "Apple's Foundation framework (Xcode or Command Line Tools), automatic reference counting. The GUI tasks (ui-*, biz-desktop, photo-edit) also link AppKit; a shell 'case' adds -framework AppKit only for them, so the other tasks build exactly as before.",
+      "tools": { "sh": ["sh"], "cc": ["clang", "/usr/bin/clang"] },
+      "version": ["{cc}", "--version"],
+      "build": [
+        ["{sh}", "-c", "case '{task}' in ui-*|biz-desktop|photo-edit) gui='-framework AppKit' ;; *) gui= ;; esac; exec '{cc}' -O2 -fobjc-arc -framework Foundation $gui -o '{out}/{task}' '{src}'"]
+      ],
+      "run": ["{out}/{task}"],
+      "artifact": "{out}/{task}"
+    },
+    {
+      "id": "gnustep",
+      "label": "clang -O2 + GNUstep Base",
+      "platforms": ["linux"],
+      "default": true,
+      "notes": "GNUstep Base as Foundation, manual reference counting (distribution packages use the GCC Objective-C runtime, which has no ARC). clang is used because GCC does not support @autoreleasepool. The GUI tasks (ui-*, biz-desktop, photo-edit) link GNUstep GUI (--gui-libs, the AppKit implementation) instead of Base only. The compiler and linker flags come from gnustep-config, so a shell is needed for the command substitution. -idirafter adds GCC's include folder last, so clang finds <objc/objc.h> from the GCC runtime when libobjc2 is not installed.",
+      "tools": {
+        "sh": ["sh"],
+        "cc": ["clang"],
+        "gnustep_config": ["gnustep-config", "/usr/GNUstep/System/Tools/gnustep-config", "/usr/local/bin/gnustep-config"]
+      },
+      "version": ["{cc}", "--version"],
+      "build": [
+        ["{sh}", "-c", "case '{task}' in ui-*|biz-desktop|photo-edit) libs=--gui-libs ;; *) libs=--base-libs ;; esac; '{cc}' $('{gnustep_config}' --objc-flags) -O2 -g0 -idirafter \"$(gcc -print-file-name=include 2>/dev/null || echo /usr/include)\" -o '{out}/{task}' '{src}' $('{gnustep_config}' $libs)"]
+      ],
+      "run": ["{out}/{task}"],
+      "artifact": "{out}/{task}"
+    }
+  ],
+  "tasks": {
+    "hello": {}, "primes": {}, "matmul": {}, "sort": {}, "wordfreq": {}, "fileio": {}, "image": {}, "http": {},
+    "json": { "status": "implemented", "platforms": ["darwin"],
+              "reason": "Linux: GNUstep Base 1.29's NSJSONSerialization rejects valid JSON (returns nil with no error) when a surrogate pair - a raw 4-byte UTF-8 character or an escaped \\uD83D\\uDE00 - lands on its 64-character internal boundary inside a string, e.g. a string of 63 ASCII characters followed by U+1F600; records-default.json contains such strings. The same source passes the small input there.",
+              "notes": "Foundation NSJSONSerialization" },
+    "csv": { "notes": "hand-written RFC 4180 parser in C over NSData: Foundation has no CSV reader" },
+    "fswalk": { "notes": "Foundation NSDirectoryEnumerator (-[NSFileManager enumeratorAtPath:], -fileAttributes)" },
+    "gunzip": { "notes": "hand-written inflate (RFC 1951) and CRC-32 in C: Foundation has no gzip API (system libz is not part of Foundation)" },
+    "ui-window": { "notes": "AppKit (tier 2): Apple AppKit on macOS, GNUstep GUI on Linux" },
+    "ui-list": { "notes": "AppKit view-based NSTableView with a data source (tier 2): Apple AppKit on macOS, GNUstep GUI on Linux" },
+    "invoice": { "notes": "NSData files split in C, NSMutableDictionary lookups, money in long long; accepted lines as C structs in an NSMutableData per customer" },
+    "sensor-decode": { "notes": "NSFileHandle 64 KiB chunks into a C window buffer, hand-written CRC-16/CCITT-FALSE table" },
+    "log-analyzer": { "notes": "Foundation NSRegularExpression (ICU) with the spec's expression, must cover the whole line; NSMutableSet / NSCountedSet / NSMutableDictionary aggregates" },
+    "spreadsheet": { "notes": "hand-written tokenizer and recursive-descent parser in C (Foundation has no expression parser with these rules; NSExpression differs), Kahn's algorithm, printf %.10g" },
+    "backup-sync": { "notes": "NSFileManager contentsOfDirectoryAtPath + attributesOfItemAtPath with an explicit stack; hand-written SHA-256 in C (Foundation has none); copies written with POSIX open/write so names keep their bytes (Apple Foundation's fileSystemRepresentation decomposes them)" },
+    "orders-api": { "notes": "POSIX sockets (as in http) with hand-written HTTP/1.1, an NSThread per connection, a hand-written JSON parser into Foundation objects (integers checked on the number text; NSJSONSerialization cannot tell 2 from 2.0), one NSLock for ids, state and the NSFileHandle journal append" },
+    "biz-web": { "notes": "POSIX sockets with hand-written HTTP/1.1 (as orders-api), an NSThread per connection, customers via the hand-written JSON parser (GNUstep's NSJSONSerialization surrogate-pair bug, see json), pages built as UTF-8 in an NSMutableData; one NSLock over the records" },
+    "chat-server": { "notes": "POSIX sockets (as in http), an NSThread per connection with its own C line buffer, an NSLock per room (held while broadcasting) and per client (writes); lines handled as bytes, TCP_NODELAY" },
+    "photo-edit": { "notes": "lookup table + separable exact-sum blur in C; shown with AppKit (tier 2: Apple AppKit on macOS, GNUstep GUI on Linux) as an NSBitmapImageRep in an NSImageView; the centre pixel is read back with -getPixel:atX:y: from that rep" },
+    "biz-desktop": { "notes": "NSURLConnection sendSynchronousRequest (the HTTP client API both Foundations share; NSURLSession needs blocks, which GNUstep's GCC runtime lacks) for the list and customer A, POSIX sockets for customer B; hand-written JSON parser (GNUstep NSJSONSerialization bug) and PUT body; AppKit NSTableView + NSTextField/NSTextView (tier 2: Apple AppKit on macOS, GNUstep GUI on Linux)" }
+  }
+}

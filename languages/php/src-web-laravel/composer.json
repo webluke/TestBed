@@ -1,0 +1,14 @@
+{
+    "name": "bench/php-web-laravel",
+    "description": "Third-party variant of the PHP benchmark sources (see languages/php/README.md).",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.3",
+        "laravel/framework": "13.46.0"
+    },
+    "config": {
+        "platform": { "php": "8.3.6" },
+        "sort-packages": true
+    }
+}

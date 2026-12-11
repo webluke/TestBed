@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "run_id": "20261211-123017",
+  "label": "linux-wsl2-x86-64-intel-core-i9-14900kf",
+  "started": "2026-12-11T12:30:17.0116154-07:00",
+  "finished": "2026-12-11T12:31:17.6717027-07:00",
+  "host": {
+    "label": "linux-wsl2-x86-64-intel-core-i9-14900kf",
+    "os": "linux",
+    "os_version": "Ubuntu 24.04.2 LTS",
+    "arch": "x86_64",
+    "cpu": "Intel(R) Core(TM) i9-14900KF",
+    "cores": 4,
+    "memory_gb": 37.2,
+    "dotnet": ".NET 11.0.1"
+  },
+  "settings": {
+    "size": "default",
+    "runs": 5,
+    "warmup": 1,
+    "timeout_sec": 300,
+    "excluded_cpus": [],
+    "private_desktop_tasks": []
+  },
+  "toolchains": [
+    {
+      "lang": "perl",
+      "variant": "perl",
+      "label": "perl",
+      "version": "perl v5.38.2 (linux)",
+      "tools": {
+        "perl": "/usr/bin/perl"
+      },
+      "missing": []
+    }
+  ],
+  "results": [
+    {
+      "lang": "perl",
+      "variant": "perl",
+      "task": "matmul",
+      "status": "ok",
+      "at": "2026-12-11T12:30:20.5445128-07:00",
+      "artifact_bytes": 1273,
+      "samples": [
+        {
+          "wall_ms": 578.147,
+          "cpu_ms": 578.049,
+          "user_ms": 570.076,
+          "sys_ms": 7.973,
+          "cpu_util": 1,
+          "peak_rss_kb": 14808
+        },
+        {
+          "wall_ms": 582.661,
+          "cpu_ms": 582.578,
+          "user_ms": 578.588,
+          "sys_ms": 3.99,
+          "cpu_util": 1,
+          "peak_rss_kb": 14856
+        },
+        {
+          "wall_ms": 582.781,
+          "cpu_ms": 582.719,
+          "user_ms": 578.728,
+          "sys_ms": 3.991,
+          "cpu_util": 1,
+          "peak_rss_kb": 14956
+        },
+        {
+          "wall_ms": 576.996,
+          "cpu_ms": 576.932,
+          "user_ms": 576.932,
+          "sys_ms": 0,
+          "cpu_util": 1,
+          "peak_rss_kb": 14936
+        },
+        {
+          "wall_ms": 577.199,
+          "cpu_ms": 577.114,
+          "user_ms": 573.107,
+          "sys_ms": 4.007,
+          "cpu_util": 1,
+          "peak_rss_kb": 14860
+        }
+      ],
+      "summary": {
+        "wall_ms": {
+          "median": 578.147,
+          "min": 576.996,
+          "max": 582.781,
+          "mean": 579.557,
+          "stdev": 2.921
+        },
+        "cpu_ms": {
+          "median": 578.049,
+          "min": 576.932,
+          "max": 582.719,
+          "mean": 579.478,
+          "stdev": 2.925
+        },
+        "user_ms": {
+          "median": 576.932,
+          "min": 570.076,
+          "max": 578.728,
+          "mean": 575.486,
+          "stdev": 3.78
+        },
+        "sys_ms": {
+          "median": 3.991,
+          "min": 0,
+          "max": 7.973,
+          "mean": 3.992,
+          "stdev": 2.819
+        },
+        "cpu_util": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "mean": 1,
+          "stdev": 0
+        },
+        "peak_rss_kb": {
+          "median": 14860,
+          "min": 14808,
+          "max": 14956,
+          "mean": 14883.2,
+          "stdev": 61.28
+        }
+      }
+    },
+    {
+      "lang": "perl",
+      "variant": "perl",
+      "task": "spreadsheet",
+      "status": "ok",
+      "at": "2026-12-11T12:30:53.6994424-07:00",
+      "artifact_bytes": 10166,
+      "samples": [
+        {
+          "wall_ms": 5478.878,
+          "cpu_ms": 5474.674,
+          "user_ms": 5330.709,
+          "sys_ms": 143.965,
+          "cpu_util": 0.999,
+          "peak_rss_kb": 650436
+        },
+        {
+          "wall_ms": 5553.745,
+          "cpu_ms": 5548.742,
+          "user_ms": 5380.72,
+          "sys_ms": 168.022,
+          "cpu_util": 0.999,
+          "peak_rss_kb": 650404
+        },
+        {
+          "wall_ms": 5484.919,
+          "cpu_ms": 5484.15,
+          "user_ms": 5288.145,
+          "sys_ms": 196.005,
+          "cpu_util": 1,
+          "peak_rss_kb": 650364
+        },
+        {
+          "wall_ms": 5568.718,
+          "cpu_ms": 5568.087,
+          "user_ms": 5340.084,
+          "sys_ms": 228.003,
+          "cpu_util": 1,
+          "peak_rss_kb": 650360
+        },
+        {
+          "wall_ms": 5458.663,
+          "cpu_ms": 5448.27,
+          "user_ms": 5272.391,
+          "sys_ms": 175.879,
+          "cpu_util": 0.998,
+          "peak_rss_kb": 650292
+        }
+      ],
+      "summary": {
+        "wall_ms": {
+          "median": 5484.919,
+          "min": 5458.663,
+          "max": 5568.718,
+          "mean": 5508.985,
+          "stdev": 48.963
+        },
+        "cpu_ms": {
+          "median": 5484.15,
+          "min": 5448.27,
+          "max": 5568.087,
+          "mean": 5504.785,
+          "stdev": 51.151
+        },
+        "user_ms": {
+          "median": 5330.709,
+          "min": 5272.391,
+          "max": 5380.72,
+          "mean": 5322.41,
+          "stdev": 43.178
+        },
+        "sys_ms": {
+          "median": 175.879,
+          "min": 143.965,
+          "max": 228.003,
+          "mean": 182.375,
+          "stdev": 31.588
+        },
+        "cpu_util": {
+          "median": 0.999,
+          "min": 0.998,
+          "max": 1,
+          "mean": 0.999,
+          "stdev": 0.001
+        },
+        "peak_rss_kb": {
+          "median": 650364,
+          "min": 650292,
+          "max": 650436,
+          "mean": 650371.2,
+          "stdev": 54.141
+        }
+      }
+    },
+    {
+      "lang": "perl",
+      "variant": "perl",
+      "task": "sensor-decode",
+      "status": "runtime-error",
+      "message": "exit code 139: ",
+      "at": "2026-12-11T12:31:17.6713672-07:00",
+      "artifact_bytes": 5625,
+      "samples": [],
+      "summary": {}
+    }
+  ]
+}

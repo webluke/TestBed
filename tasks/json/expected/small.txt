@@ -1,0 +1,10 @@
+records=300
+active=188
+score_sum=15201.66
+unique_tags=30
+note_codepoints=7466
+city=Cairo 18
+city=Nairobi 16
+city=Kyiv 15
+city=Lagos 15
+city=Reykjavík 13

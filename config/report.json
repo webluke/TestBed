@@ -1,0 +1,41 @@
+{
+  "//": "Presentation settings for `bench report` (docs/index.html and RESULTS.md). Nothing here changes a measurement or a score.",
+
+  "runtime_kinds": {
+    "//": "How each language runs. One colour per kind, used the same way in every chart of the page. The four colours are steps of the dataviz reference palette (blue, orange, aqua, violet) and pass its validator with --pairs all in light mode (surface #ffffff) and dark mode (surface #191919): node validate_palette.js \"#338ced,#e76624,#00a888,#6a4ce2\" --pairs all --mode light|dark. Re-run it if you change a colour or add a kind; with five or more kinds the colours stop being distinguishable, so fold the extra kind into one of these instead.",
+    "kinds": [
+      { "id": "native", "label": "Native code",      "color": "#338ced", "description": "Compiled ahead of time to machine code (with or without a garbage collector)." },
+      { "id": "vm",     "label": "Managed VM / JIT", "color": "#e76624", "description": "Bytecode on a managed runtime with a JIT compiler (.NET CoreCLR, the JVM)." },
+      { "id": "js",     "label": "JS engine",        "color": "#00a888", "description": "JavaScript engines with a JIT (V8, JavaScriptCore)." },
+      { "id": "interp", "label": "Interpreted",      "color": "#6a4ce2", "description": "An interpreter or bytecode VM without a default JIT." }
+    ],
+    "languages": {
+      "asm": "native", "c": "native", "cpp": "native", "rust": "native", "go": "native", "swift": "native",
+      "objc": "native", "fortran": "native", "haskell": "native", "lisp": "native",
+      "csharp": "vm", "vb": "vm", "java": "vm", "kotlin": "vm",
+      "javascript": "js", "typescript": "js",
+      "python": "interp", "php": "interp", "perl": "interp", "lua": "interp", "r": "interp"
+    }
+  },
+
+  "profile_labels": {
+    "//": "Short column labels for the use-case profiles (config/profiles.json ids). A profile missing here uses the first part of its name.",
+    "business": "Business", "saas": "SaaS", "data": "Data / ETL", "creative": "Creative",
+    "devtools": "Dev tools", "science": "Science", "realtime": "Real-time", "embedded": "Embedded"
+  },
+
+  "gallery_tabs": {
+    "//": "Tab names of the UI gallery, per GUI task id. A GUI task missing here uses its title.",
+    "ui-window": "Hello window", "ui-list": "100k-item list", "biz-desktop": "Customer records app", "photo-edit": "Photo edit"
+  },
+
+  "gui_tiers": {
+    "//": "GUI tier of a screenshot: the 'GUI tier N' the program's toolkit note states, otherwise the first tier whose keywords appear in it (checked 1, 3, 2).",
+    "labels": { "1": "standard library", "2": "platform toolkit", "3": "raw OS API" },
+    "keywords": {
+      "1": ["tkinter", "Tcl/Tk", "tcltk", "AWT", "Swing"],
+      "3": ["ctypes", "syscall", "Win32", "user32", "Xlib", "libX11", "FFI", "sb-alien", "bind(C)", "ISO_C_BINDING"],
+      "2": ["Windows Forms", "WinForms", "WPF", "WinUI", "AppKit", "Cocoa", "SwiftUI", "MFC", "GNUstep"]
+    }
+  }
+}

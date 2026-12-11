@@ -1,0 +1,14 @@
+# Third-party variant "net-reqwest": reqwest's blocking client (no TLS: the records server is
+# plain HTTP on 127.0.0.1). Exact version (=) and the committed Cargo.lock pin the whole tree.
+[package]
+name = "bench-net-reqwest"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+reqwest = { version = "=0.13.5", default-features = false, features = ["blocking"] }
+
+[[bin]]
+name = "biz-desktop"
+path = "biz-desktop.rs"

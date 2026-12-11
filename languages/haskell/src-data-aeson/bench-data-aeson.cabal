@@ -1,0 +1,31 @@
+cabal-version: 3.0
+name:          bench-data-aeson
+version:       0.1
+synopsis:      Haskell third-party variant data-aeson: aeson, cassava and regex-tdfa
+build-type:    Simple
+
+common shared
+  default-language: Haskell2010
+  ghc-options:      -O2
+  hs-source-dirs:   .
+  build-depends:    base, bytestring, containers, text
+
+executable json
+  import:        shared
+  main-is:       json.hs
+  build-depends: aeson ==2.3.3.0
+
+executable csv
+  import:        shared
+  main-is:       csv.hs
+  build-depends: cassava ==0.5.4.1, vector
+
+executable invoice
+  import:        shared
+  main-is:       invoice.hs
+  build-depends: cassava ==0.5.4.1, vector
+
+executable log-analyzer
+  import:        shared
+  main-is:       log-analyzer.hs
+  build-depends: regex-tdfa ==1.3.2.7, array

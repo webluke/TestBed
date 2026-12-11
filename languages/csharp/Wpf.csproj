@@ -1,0 +1,30 @@
+<!--
+  The `wpf` variant: the two GUI tasks (ui-window, ui-list) written with WPF instead of WinForms.
+  Same scheme as Bench.csproj: -p:BenchTask=<task> compiles only src-wpf/<task>.cs into an
+  assembly named <task>. Code-only WPF (no XAML, no App.xaml), so there is one source file per task.
+  WPF is part of the Microsoft.WindowsDesktop.App shared framework that ships with the Windows .NET
+  runtime (not a NuGet package): standard library only, no PackageReference items. Windows only.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Exe (console subsystem), not WinExe, so stdout reaches the harness. -->
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RollForward>Major</RollForward>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>$(BenchTask)</AssemblyName>
+    <RootNamespace>Bench</RootNamespace>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- No .pdb next to the program, so the artifact size is the program only. -->
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src-wpf/$(BenchTask).cs" />
+  </ItemGroup>
+</Project>

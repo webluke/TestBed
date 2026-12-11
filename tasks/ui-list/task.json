@@ -1,0 +1,16 @@
+{
+  "id": "ui-list",
+  "order": 14,
+  "title": "GUI list with 100,000 items",
+  "group": "ui",
+  "category": "gui",
+  "kind": "gui",
+  "window_title": "Bench List",
+  "windows_desktop": "private",
+  "summary": "Fill the toolkit's standard list control with 100,000 lines from a file, select and scroll to the middle item, wait for the paint, read it back and exit.",
+  "sizes": {
+    "small":   { "args": ["{data}/list-small.txt"] },
+    "default": { "args": ["{data}/list-default.txt"] }
+  },
+  "compare": "exact"
+}

@@ -1,0 +1,4 @@
+-- Third-party variant net-http-client, macOS. The pins are in cabal.project.darwin.freeze; each OS
+-- has its own project file and freeze file because each test machine has a different GHC.
+index-state: hackage.haskell.org 2026-12-10T00:00:00Z
+packages: .

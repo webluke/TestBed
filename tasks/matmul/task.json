@@ -1,0 +1,15 @@
+{
+  "id": "matmul",
+  "order": 3,
+  "title": "Matrix multiply",
+  "group": "core",
+  "category": "cpu-float",
+  "kind": "batch",
+  "summary": "Naive O(n^3) multiply of two LCG-filled n x n double matrices; trace and sum.",
+  "sizes": {
+    "small":   { "args": ["40"] },
+    "default": { "args": ["300"] }
+  },
+  "compare": "numeric",
+  "tolerance": 1e-9
+}

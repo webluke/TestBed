@@ -1,0 +1,2 @@
+# image-pillow: Pillow alone (no dependencies).
+Pillow==13.0.0

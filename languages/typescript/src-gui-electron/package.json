@@ -1,0 +1,6 @@
+{
+  "name": "bench-gui-electron",
+  "private": true,
+  "type": "module",
+  "dependencies": { "electron": "45.7.0" }
+}

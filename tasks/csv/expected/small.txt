@@ -1,0 +1,15 @@
+rows=400
+multiline=24
+Automotive|32|766|417784.46
+Books|36|1056|548343.58
+Clothing|31|766|295546.19
+Electronics|41|1160|624669.12
+Garden|42|1046|477473.19
+Health|45|1036|517938.94
+Home & Kitchen|25|674|377106.57
+Music|35|968|558510.55
+Office|25|708|322697.74
+Pets|31|790|333420.16
+Sports|25|598|274280.22
+Toys, Games|32|751|350634.81
+top_customer=Ana Müller|59379.75

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "run_id": "20261211-122926",
+  "label": "linux-wsl2-x86-64-intel-core-i9-14900kf",
+  "started": "2026-12-11T12:29:26.8961584-07:00",
+  "finished": "2026-12-11T12:29:27.8014237-07:00",
+  "host": {
+    "label": "linux-wsl2-x86-64-intel-core-i9-14900kf",
+    "os": "linux",
+    "os_version": "Ubuntu 24.04.2 LTS",
+    "arch": "x86_64",
+    "cpu": "Intel(R) Core(TM) i9-14900KF",
+    "cores": 4,
+    "memory_gb": 37.2,
+    "dotnet": ".NET 11.0.1"
+  },
+  "settings": {
+    "size": "default",
+    "runs": 5,
+    "warmup": 1,
+    "timeout_sec": 300,
+    "excluded_cpus": [],
+    "private_desktop_tasks": []
+  },
+  "toolchains": [
+    {
+      "lang": "php",
+      "variant": "image-imagick",
+      "label": "Imagick 3.8.1 \u26A0 (Ubuntu: 3.7.0), PHP (Zend VM, no JIT)",
+      "version": "PHP 8.3.6 (cli) (built: Nov 18 2026 23:42:07) (NTS)",
+      "tools": {
+        "php": "/usr/bin/php"
+      },
+      "missing": []
+    }
+  ],
+  "results": [
+    {
+      "lang": "php",
+      "variant": "image-imagick",
+      "task": "photo-edit",
+      "status": "runtime-error",
+      "message": "exit code 139: ",
+      "at": "2026-12-11T12:29:27.7819131-07:00",
+      "samples": [],
+      "summary": {}
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<!--
+  The `data-csvhelper` third-party variant: csv and invoice read with CsvHelper (NuGet). Same scheme
+  as Bench.csproj: -p:BenchTask=<task> compiles only src-data-csvhelper/<task>.cs into an assembly
+  named <task>. Packages restore into the project-local build/nuget folder, pinned by the lock file
+  deps/data-csvhelper.packages.lock.json (RestoreLockedMode: a version drift fails the build).
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>$(BenchTask)</AssemblyName>
+    <RootNamespace>Bench</RootNamespace>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <RestorePackagesPath>$(MSBuildThisFileDirectory)../../build/nuget</RestorePackagesPath>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode Condition="Exists('$(MSBuildThisFileDirectory)deps/data-csvhelper.packages.lock.json')">true</RestoreLockedMode>
+    <NuGetLockFilePath>$(MSBuildThisFileDirectory)deps/data-csvhelper.packages.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CsvHelper" Version="34.1.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="src-data-csvhelper/$(BenchTask).cs" />
+  </ItemGroup>
+</Project>

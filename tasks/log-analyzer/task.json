@@ -1,0 +1,15 @@
+{
+  "id": "log-analyzer",
+  "order": 20,
+  "title": "Web log analysis",
+  "group": "apps",
+  "category": "batch",
+  "kind": "batch",
+  "profiles": ["data", "devtools"],
+  "summary": "Stream a 1,000,000-line access log (combined format + response time), match every line with the standard regex engine, count malformed lines, and report requests per hour, status classes, top URLs by count and by p95 response time, unique clients.",
+  "sizes": {
+    "small":   { "args": ["{data}/access-small.log"] },
+    "default": { "args": ["{data}/access-default.log"] }
+  },
+  "compare": "exact"
+}

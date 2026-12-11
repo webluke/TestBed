@@ -1,0 +1,46 @@
+{
+  "//": "How many people know each language and how much documentation, training material and public code exists for it. Survey and index numbers are copied from the sources below; docs/learning/tooling are editorial 1-5 ratings (see 'rubric'). Refresh these once a year.",
+  "as_of": "2026-12",
+  "world_developers_millions": 48.4,
+  "weights": { "popularity": 30, "knowledge": 30, "docs": 25, "sentiment": 15 },
+  "rubric": {
+    "docs": "official reference and guides: 5 = complete, searchable, with examples (MDN, Microsoft Learn, docs.python.org, doc.rust-lang.org); 3 = complete reference, few guides; 1 = sparse or out of date",
+    "learning": "books, courses, tutorials, university use: 5 = abundant at every level; 3 = a handful of good books and courses; 1 = very little current material",
+    "tooling": "IDE/language server, debugger, formatter, package manager: 5 = first-class everywhere; 3 = usable but rough; 1 = minimal"
+  },
+  "sources": [
+    { "name": "Stack Overflow Developer Survey 2026 (used / admired, n = 14,099)", "url": "https://survey.stackoverflow.co/2026/technology/data/languages" },
+    { "name": "TIOBE Index, December 2026", "url": "https://www.tiobe.com/tiobe-index/" },
+    { "name": "SlashData developer population (48.4 M, Q3 2025)", "url": "https://www.slashdata.co/" },
+    { "name": "Stack Exchange API: tag question counts, 2026-12-10", "url": "https://api.stackexchange.com/docs/info-by-tags" },
+    { "name": "GitHub search: repositories with ≥10 stars by primary language, 2026-12-10", "url": "https://docs.github.com/en/rest/search/search" }
+  ],
+  "notes": {
+    "so_questions": "Stack Overflow questions with the language's main tag (vb.net for Visual Basic; lisp + common-lisp for Lisp).",
+    "github_repos": "Repositories with at least 10 stars whose primary language is the language (Common Lisp for Lisp, Visual Basic .NET for VB). Filters out empty and throw-away repositories.",
+    "tiobe": "Lisp, Kotlin, Lua, Objective-C, Haskell and TypeScript ranks 21-50 come from TIOBE's 'other languages' table. TIOBE counts search-engine hits, so it lags for TypeScript (most queries say JavaScript)."
+  },
+  "languages": {
+    "javascript": { "so_used_pct": 62.0, "so_admired_pct": 42.0, "tiobe_rank": 6,  "tiobe_pct": 2.72,  "so_questions": 2521469, "github_repos": 357205, "docs": 5, "learning": 5, "tooling": 5 },
+    "typescript": { "so_used_pct": 43.8, "so_admired_pct": 53.0, "tiobe_rank": 42, "tiobe_pct": 0.23,  "so_questions": 234084,  "github_repos": 200552, "docs": 5, "learning": 5, "tooling": 5 },
+    "python":     { "so_used_pct": 58.0, "so_admired_pct": 50.6, "tiobe_rank": 1,  "tiobe_pct": 22.49, "so_questions": 2204378, "github_repos": 595984, "docs": 5, "learning": 5, "tooling": 5 },
+    "java":       { "so_used_pct": 27.6, "so_admired_pct": 38.5, "tiobe_rank": 3,  "tiobe_pct": 9.39,  "so_questions": 1914170, "github_repos": 154125, "docs": 5, "learning": 5, "tooling": 5 },
+    "csharp":     { "so_used_pct": 27.1, "so_admired_pct": 50.0, "tiobe_rank": 5,  "tiobe_pct": 2.99,  "so_questions": 1621661, "github_repos": 99971,  "docs": 5, "learning": 5, "tooling": 5 },
+    "c":          { "so_used_pct": 21.8, "so_admired_pct": 45.9, "tiobe_rank": 2,  "tiobe_pct": 12.13, "so_questions": 407999,  "github_repos": 110952, "docs": 3, "learning": 5, "tooling": 3 },
+    "cpp":        { "so_used_pct": 24.3, "so_admired_pct": 45.8, "tiobe_rank": 4,  "tiobe_pct": 8.04,  "so_questions": 814035,  "github_repos": 154745, "docs": 4, "learning": 5, "tooling": 4 },
+    "go":         { "so_used_pct": 16.5, "so_admired_pct": 49.5, "tiobe_rank": 13, "tiobe_pct": 1.40,  "so_questions": 74448,   "github_repos": 100232, "docs": 5, "learning": 4, "tooling": 5 },
+    "rust":       { "so_used_pct": 18.0, "so_admired_pct": 67.4, "tiobe_rank": 9,  "tiobe_pct": 1.69,  "so_questions": 43986,   "github_repos": 75480,  "docs": 5, "learning": 5, "tooling": 5 },
+    "php":        { "so_used_pct": 17.7, "so_admired_pct": 35.7, "tiobe_rank": 10, "tiobe_pct": 1.65,  "so_questions": 1460648, "github_repos": 81261,  "docs": 4, "learning": 5, "tooling": 4 },
+    "swift":      { "so_used_pct": 5.9,  "so_admired_pct": 48.5, "tiobe_rank": 16, "tiobe_pct": 0.97,  "so_questions": 336086,  "github_repos": 41479,  "docs": 4, "learning": 4, "tooling": 4 },
+    "kotlin":     { "so_used_pct": 10.8, "so_admired_pct": 43.1, "tiobe_rank": 35, "tiobe_pct": 0.35,  "so_questions": 97578,   "github_repos": 37166,  "docs": 4, "learning": 4, "tooling": 5 },
+    "vb":         { "so_used_pct": 4.0,  "so_admired_pct": 25.5, "tiobe_rank": 11, "tiobe_pct": 1.57,  "so_questions": 139862,  "github_repos": 1218,   "docs": 4, "learning": 3, "tooling": 4 },
+    "fortran":    { "so_used_pct": 1.7,  "so_admired_pct": 33.1, "tiobe_rank": 17, "tiobe_pct": 0.95,  "so_questions": 13196,   "github_repos": 2448,   "docs": 2, "learning": 2, "tooling": 2 },
+    "perl":       { "so_used_pct": 3.8,  "so_admired_pct": 30.7, "tiobe_rank": 15, "tiobe_pct": 1.14,  "so_questions": 68290,   "github_repos": 6263,   "docs": 4, "learning": 3, "tooling": 3 },
+    "asm":        { "so_used_pct": 7.2,  "so_admired_pct": 48.3, "tiobe_rank": 19, "tiobe_pct": 0.89,  "so_questions": 45069,   "github_repos": 5882,   "docs": 2, "learning": 2, "tooling": 2 },
+    "r":          { "so_used_pct": 4.5,  "so_admired_pct": 40.7, "tiobe_rank": 7,  "tiobe_pct": 2.08,  "so_questions": 510360,  "github_repos": 19556,  "docs": 4, "learning": 5, "tooling": 4 },
+    "lua":        { "so_used_pct": 9.4,  "so_admired_pct": 40.8, "tiobe_rank": 23, "tiobe_pct": 0.68,  "so_questions": 22931,   "github_repos": 23320,  "docs": 4, "learning": 3, "tooling": 2 },
+    "lisp":       { "so_used_pct": 2.6,  "so_admired_pct": 55.4, "tiobe_rank": 34, "tiobe_pct": 0.36,  "so_questions": 13489,   "github_repos": 2535,   "docs": 3, "learning": 3, "tooling": 3 },
+    "objc":       { "so_used_pct": 2.5,  "so_admired_pct": 21.3, "tiobe_rank": 29, "tiobe_pct": 0.55,  "so_questions": 291669,  "github_repos": 29684,  "docs": 3, "learning": 2, "tooling": 3 },
+    "haskell":    { "so_used_pct": 2.3,  "so_admired_pct": 47.8, "tiobe_rank": 41, "tiobe_pct": 0.24,  "so_questions": 51841,   "github_repos": 7675,   "docs": 4, "learning": 3, "tooling": 3 }
+  }
+}

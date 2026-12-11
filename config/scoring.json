@@ -1,0 +1,27 @@
+{
+  "//": "Weights for the composite score (0-100). Each metric score is 100 * (best / value), geometric-mean across tasks, so 100 = best in class on every task. Weights are normalised; edit them here or with the sliders on the page.",
+  "weights": {
+    "speed": 25,
+    "cpu": 5,
+    "memory": 10,
+    "startup": 5,
+    "artifact": 5,
+    "code_size": 10,
+    "stdlib_coverage": 10,
+    "dependencies": 5,
+    "capabilities": 15,
+    "ecosystem": 10
+  },
+  "notes": {
+    "speed": "median wall time per task",
+    "cpu": "median CPU time (user+system) per task",
+    "memory": "median peak resident memory per task",
+    "startup": "wall time of the hello task",
+    "artifact": "size of what must be shipped (binary / jar / folder / script)",
+    "code_size": "non-blank, non-comment lines per task",
+    "stdlib_coverage": "share of tasks the standard library could do",
+    "dependencies": "third-party packages used (100 = none)",
+    "capabilities": "what the language is practical for in the areas your project needs, plus standard-library features (config/capabilities.json)",
+    "ecosystem": "developer population, documentation, training material, public code (config/ecosystem.json)"
+  }
+}

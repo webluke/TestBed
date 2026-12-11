@@ -1,0 +1,14 @@
+{
+  "id": "primes",
+  "order": 2,
+  "title": "Prime sieve",
+  "group": "core",
+  "category": "cpu",
+  "kind": "batch",
+  "summary": "Sieve of Eratosthenes up to N; count, sum and largest prime.",
+  "sizes": {
+    "small":   { "args": ["100000"] },
+    "default": { "args": ["20000000"] }
+  },
+  "compare": "exact"
+}

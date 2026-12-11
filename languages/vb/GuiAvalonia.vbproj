@@ -1,0 +1,46 @@
+<!--
+  The `gui-avalonia` third-party variant: the GUI tasks (ui-window, ui-list, photo-edit,
+  biz-desktop) on Avalonia (NuGet), code-only: Avalonia has no VB templates and its XAML compiler
+  does not generate VB, so windows and controls are built in code. Same scheme as Bench.vbproj:
+  -p:BenchTask=<task> compiles only src-gui-avalonia/<task>.vb into an assembly named <task>.
+  Plain net11.0 (not -windows): Avalonia runs on Windows, Linux (X11) and macOS. Packages restore
+  into the project-local build/nuget folder, pinned by the lock file
+  deps/gui-avalonia.packages.lock.json (RestoreLockedMode: a version drift fails the build).
+  OutputType Exe (console subsystem), so stdout reaches the harness.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- net11.0 = the current .NET release and the one every test machine (and the harness) has;
+         builds with SDK 11 or newer. -->
+    <TargetFramework>net11.0</TargetFramework>
+    <!-- Framework-dependent builds may also run on a newer major runtime. No effect on Native AOT. -->
+    <RollForward>Major</RollForward>
+    <LangVersion>latest</LangVersion>
+    <OptionStrict>On</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <AssemblyName>$(BenchTask)</AssemblyName>
+    <RootNamespace>Bench</RootNamespace>
+    <StartupObject>Bench.Program</StartupObject>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <!-- Output formatting is culture-invariant anyway; skipping ICU makes start-up cheaper. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- No .pdb next to the program, so the artifact size is the program only. -->
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <RestorePackagesPath>$(MSBuildThisFileDirectory)../../build/nuget</RestorePackagesPath>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode Condition="Exists('$(MSBuildThisFileDirectory)deps/gui-avalonia.packages.lock.json')">true</RestoreLockedMode>
+    <NuGetLockFilePath>$(MSBuildThisFileDirectory)deps/gui-avalonia.packages.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="src-gui-avalonia/$(BenchTask).vb" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,756 @@
+{
+  "id": "php",
+  "name": "PHP",
+  "order": 61,
+  "family": "scripting",
+  "typing": "dynamic, weak (strict_types for scalar parameters)",
+  "execution": "interpreted (Zend Engine bytecode VM); optional OPcache tracing JIT",
+  "website": "https://www.php.net",
+  "description": "Server-side scripting language best known for web pages, run here as command-line scripts. Measured both on the plain Zend VM and with the OPcache tracing JIT enabled.",
+  "source": "src/{task}.php",
+  "comments": { "line": ["//", "#"], "block": [["/*", "*/"]] },
+  "imports": [
+    "^\\s*(?:require|include)(?:_once)?\\s*\\(?\\s*['\"]([^'\"]+)['\"]",
+    "^\\s*use\\s+([\\w\\\\]+)"
+  ],
+  "third_party": [],
+  "variants": [
+    {
+      "id": "php",
+      "label": "PHP (Zend VM, no JIT)",
+      "platforms": ["windows"],
+      "default": true,
+      "notes": "The Windows zip ships FFI as ext/php_ffi.dll but loads it only from php.ini; it is loaded here by absolute path (like OPcache in php-jit) so the GUI tasks can call user32/gdi32.",
+      "tools": {
+        "php": [
+          "php",
+          "C:/Program Files/PHP/php*/php.exe",
+          "C:/php*/php.exe",
+          "C:/tools/php*/php.exe",
+          "~/scoop/apps/php/current/php.exe",
+          "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/php.exe"
+        ],
+        "ffi": [
+          "C:/Program Files/PHP/php*/ext/php_ffi.dll",
+          "C:/php*/ext/php_ffi.dll",
+          "C:/tools/php*/ext/php_ffi.dll",
+          "~/scoop/apps/php/current/ext/php_ffi.dll",
+          "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_ffi.dll"
+        ]
+      },
+      "version": ["{php}", "-v"],
+      "build": [],
+      "run": ["{php}", "-d", "memory_limit=-1", "-d", "extension={ffi}", "-d", "opcache.enable_cli=0", "{src}"],
+      "artifact": "{src}"
+    },
+    {
+      "id": "php",
+      "label": "PHP (Zend VM, no JIT)",
+      "platforms": ["linux", "darwin"],
+      "default": true,
+      "tools": {
+        "php": {
+          "darwin": ["php", "/opt/homebrew/bin/php", "/usr/local/bin/php"],
+          "default": ["php", "/usr/bin/php", "/usr/local/bin/php"]
+        }
+      },
+      "version": ["{php}", "-v"],
+      "build": [],
+      "run": ["{php}", "-d", "memory_limit=-1", "-d", "opcache.enable_cli=0", "{src}"],
+      "artifact": "{src}"
+    },
+    {
+      "id": "php-jit",
+      "label": "PHP + OPcache tracing JIT",
+      "platforms": ["windows"],
+      "default": true,
+      "notes": "Windows PHP builds ship OPcache as ext/php_opcache.dll and FFI as ext/php_ffi.dll but load them only from php.ini; both are loaded here by absolute path so no php.ini is needed.",
+      "tools": {
+        "php": [
+          "php",
+          "C:/Program Files/PHP/php*/php.exe",
+          "C:/php*/php.exe",
+          "C:/tools/php*/php.exe",
+          "~/scoop/apps/php/current/php.exe",
+          "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/php.exe"
+        ],
+        "opcache": [
+          "C:/Program Files/PHP/php*/ext/php_opcache.dll",
+          "C:/php*/ext/php_opcache.dll",
+          "C:/tools/php*/ext/php_opcache.dll",
+          "~/scoop/apps/php/current/ext/php_opcache.dll",
+          "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_opcache.dll"
+        ],
+        "ffi": [
+          "C:/Program Files/PHP/php*/ext/php_ffi.dll",
+          "C:/php*/ext/php_ffi.dll",
+          "C:/tools/php*/ext/php_ffi.dll",
+          "~/scoop/apps/php/current/ext/php_ffi.dll",
+          "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_ffi.dll"
+        ]
+      },
+      "version": ["{php}", "-v"],
+      "build": [],
+      "run": [
+        "{php}", "-d", "memory_limit=-1",
+        "-d", "zend_extension={opcache}", "-d", "extension={ffi}",
+        "-d", "opcache.enable_cli=1", "-d", "opcache.jit=tracing", "-d", "opcache.jit_buffer_size=64M",
+        "{src}"
+      ],
+      "artifact": "{src}"
+    },
+    {
+      "id": "php-jit",
+      "label": "PHP + OPcache tracing JIT",
+      "platforms": ["linux", "darwin"],
+      "default": true,
+      "notes": "Relies on the distribution loading OPcache (Debian/Ubuntu php-cli and Homebrew php do); if it is not loaded these settings are ignored and the run is plain Zend VM.",
+      "tools": {
+        "php": {
+          "darwin": ["php", "/opt/homebrew/bin/php", "/usr/local/bin/php"],
+          "default": ["php", "/usr/bin/php", "/usr/local/bin/php"]
+        }
+      },
+      "version": ["{php}", "-v"],
+      "build": [],
+      "run": [
+        "{php}", "-d", "memory_limit=-1",
+        "-d", "opcache.enable_cli=1", "-d", "opcache.jit=tracing", "-d", "opcache.jit_buffer_size=64M",
+        "{src}"
+      ],
+      "artifact": "{src}"
+    },
+    {
+      "id": "web-laravel",
+      "label": "Laravel 13.46.0 (php -S, OPcache, no JIT), PHP",
+      "platforms": ["windows"],
+      "default": true,
+      "tasks": ["http", "biz-web", "orders-api"],
+      "source": "src-web-laravel/{task}.php",
+      "third_party": [
+        "brick/math@1.0.0",
+        "carbonphp/carbon-doctrine-types@3.2.1",
+        "dflydev/dot-access-data@3.0.3",
+        "doctrine/inflector@2.1.1",
+        "doctrine/lexer@3.0.3",
+        "dragonmantank/cron-expression@3.6.1",
+        "egulias/email-validator@4.0.5",
+        "fruitcake/php-cors@1.4.0",
+        "graham-campbell/result-type@1.2.0",
+        "guzzlehttp/guzzle@8.7.0",
+        "guzzlehttp/promises@3.2.0",
+        "guzzlehttp/psr7@3.6.1",
+        "guzzlehttp/uri-template@2.0.1",
+        "laravel/framework@13.46.0",
+        "laravel/prompts@0.3.29",
+        "laravel/serializable-closure@2.2.0",
+        "league/commonmark@2.10.12",
+        "league/config@1.2.0",
+        "league/flysystem-local@3.35.3",
+        "league/flysystem@3.36.0",
+        "league/mime-type-detection@1.17.0",
+        "league/uri-interfaces@7.10.1",
+        "league/uri@7.10.1",
+        "monolog/monolog@3.13.0",
+        "nesbot/carbon@3.15.2",
+        "nette/schema@1.4.0",
+        "nette/utils@4.1.6",
+        "nunomaduro/termwind@2.4.1",
+        "phpoption/phpoption@1.10.0",
+        "psr/clock@1.0.0",
+        "psr/container@2.0.2",
+        "psr/event-dispatcher@1.0.0",
+        "psr/http-client@1.0.3",
+        "psr/http-factory@1.1.0",
+        "psr/http-message@2.0",
+        "psr/log@3.0.2",
+        "psr/simple-cache@3.0.0",
+        "ramsey/collection@2.1.1",
+        "ramsey/uuid@4.10.0",
+        "symfony/clock@7.4.21",
+        "symfony/console@7.4.26",
+        "symfony/css-selector@7.4.26",
+        "symfony/deprecation-contracts@3.8.1",
+        "symfony/error-handler@7.4.26",
+        "symfony/event-dispatcher-contracts@3.8.1",
+        "symfony/event-dispatcher@7.4.17",
+        "symfony/finder@7.4.26",
+        "symfony/http-foundation@7.4.26",
+        "symfony/http-kernel@7.4.26",
+        "symfony/mailer@7.4.26",
+        "symfony/mime@7.4.26",
+        "symfony/polyfill-ctype@1.37.0",
+        "symfony/polyfill-intl-grapheme@1.44.1",
+        "symfony/polyfill-intl-idn@1.43.0",
+        "symfony/polyfill-intl-normalizer@1.43.0",
+        "symfony/polyfill-mbstring@1.44.1",
+        "symfony/polyfill-php80@1.43.0",
+        "symfony/polyfill-php82@1.43.0",
+        "symfony/polyfill-php83@1.44.1",
+        "symfony/polyfill-php84@1.43.0",
+        "symfony/polyfill-php85@1.44.0",
+        "symfony/polyfill-php86@1.44.1",
+        "symfony/polyfill-time@1.42.0",
+        "symfony/polyfill-uuid@1.43.0",
+        "symfony/process@7.4.26",
+        "symfony/routing@7.4.26",
+        "symfony/service-contracts@3.8.1",
+        "symfony/string@7.4.26",
+        "symfony/translation-contracts@3.8.1",
+        "symfony/translation@7.4.26",
+        "symfony/uid@7.4.26",
+        "symfony/var-dumper@7.4.26",
+        "tijsverkoyen/css-to-inline-styles@2.4.0",
+        "vlucas/phpdotenv@5.8.1",
+        "voku/portable-ascii@2.1.1"
+      ],
+      "notes": "Web-group third-party variant: Laravel 13.46.0 (laravel/framework, Composer, MIT; 75 packages with its dependencies; 32.0M monthly installs). The build copies a minimal Laravel application skeleton (src-web-laravel/app: artisan, bootstrap/app.php, public/index.php, .env, the bench:serve command) next to the task's route file. `php artisan bench:serve <task> <args>` does what `php artisan serve` does (PHP's built-in web server with Laravel's server.php router, one process, one request at a time) plus the task's start-up step, the PHP settings for the server process and a clean exit after /shutdown. Every request runs Laravel's HTTP kernel in a fresh PHP request, so biz-web and orders-api keep their state in Laravel's file cache. OPcache is on for the server (as in a usual PHP web deployment), JIT is off. Ubuntu: Laravel needs ext-mbstring and ext-dom; php8.3-mbstring and php8.3-xml are installed but disabled globally (phpdismod), so the build and run lines load them by name with -d extension=..., and the standard-library rows never see them. Install: the build step (tp/setup.php) copies the task source with composer.json and the pinned composer.lock into the build folder and runs `composer install --no-dev --classmap-authoritative` there with composer.phar 2.11.4 (downloaded once into build/composer and checked against its SHA-256; cache in build/composer/cache), so the artifact is the program plus its vendor folder. composer.json pins the platform to PHP 8.3.6 so one lock file serves PHP 8.3 (WSL), 8.4 (Windows) and 8.6 (macOS).",
+      "task_status": {
+        "http": {"notes": "Laravel routes (closures) with Content-Length set on each response; /shutdown stops php -S from a terminating callback"},
+        "biz-web": {
+          "notes": "Laravel routes, PHP's query/form decoding via the Request, heredoc templates with e(); customers in the file cache, one entry each"
+        },
+        "orders-api": {
+          "notes": "Laravel routes, raw body + json_decode as in the standard-library source; orders in the file cache; journal line written and flushed (no fsync) before the response"
+        }
+      },
+      "tools": {
+        "php": ["php", "C:/Program Files/PHP/php*/php.exe", "C:/php*/php.exe", "C:/tools/php*/php.exe", "~/scoop/apps/php/current/php.exe", "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/php.exe"],
+        "openssl": [
+          "C:/Program Files/PHP/php*/ext/php_openssl.dll",
+          "C:/php*/ext/php_openssl.dll",
+          "C:/tools/php*/ext/php_openssl.dll",
+          "~/scoop/apps/php/current/ext/php_openssl.dll",
+          "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_openssl.dll"
+        ],
+        "zip": ["C:/Program Files/PHP/php*/ext/php_zip.dll", "C:/php*/ext/php_zip.dll", "C:/tools/php*/ext/php_zip.dll", "~/scoop/apps/php/current/ext/php_zip.dll", "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_zip.dll"],
+        "mbstring": [
+          "C:/Program Files/PHP/php*/ext/php_mbstring.dll",
+          "C:/php*/ext/php_mbstring.dll",
+          "C:/tools/php*/ext/php_mbstring.dll",
+          "~/scoop/apps/php/current/ext/php_mbstring.dll",
+          "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_mbstring.dll"
+        ],
+        "fileinfo": [
+          "C:/Program Files/PHP/php*/ext/php_fileinfo.dll",
+          "C:/php*/ext/php_fileinfo.dll",
+          "C:/tools/php*/ext/php_fileinfo.dll",
+          "~/scoop/apps/php/current/ext/php_fileinfo.dll",
+          "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_fileinfo.dll"
+        ],
+        "opcache": [
+          "C:/Program Files/PHP/php*/ext/php_opcache.dll",
+          "C:/php*/ext/php_opcache.dll",
+          "C:/tools/php*/ext/php_opcache.dll",
+          "~/scoop/apps/php/current/ext/php_opcache.dll",
+          "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_opcache.dll"
+        ]
+      },
+      "version": ["{php}", "-v"],
+      "build": [
+        ["{php}", "-d", "extension={openssl}", "-d", "extension={zip}", "-d", "extension={mbstring}", "-d", "extension={fileinfo}", "{langdir}/tp/setup.php", "{root}", "{srcdir}", "{out}", "{task}.php", "app/*"]
+      ],
+      "run": [
+        "{php}",
+        "-d",
+        "memory_limit=-1",
+        "-d",
+        "extension={mbstring}",
+        "-d",
+        "extension={openssl}",
+        "-d",
+        "extension={fileinfo}",
+        "-d",
+        "zend_extension={opcache}",
+        "{out}/artisan",
+        "bench:serve",
+        "--ini=memory_limit=-1",
+        "--ini=extension={mbstring}",
+        "--ini=extension={openssl}",
+        "--ini=extension={fileinfo}",
+        "--ini=zend_extension={opcache}",
+        "--ini=opcache.jit_buffer_size=0",
+        "{task}"
+      ],
+      "artifact": "{out}"
+    },
+    {
+      "id": "web-laravel",
+      "label": "Laravel 13.46.0 (php -S, OPcache, no JIT), PHP",
+      "platforms": ["linux"],
+      "default": true,
+      "tasks": ["http", "biz-web", "orders-api"],
+      "source": "src-web-laravel/{task}.php",
+      "third_party": [
+        "brick/math@1.0.0",
+        "carbonphp/carbon-doctrine-types@3.2.1",
+        "dflydev/dot-access-data@3.0.3",
+        "doctrine/inflector@2.1.1",
+        "doctrine/lexer@3.0.3",
+        "dragonmantank/cron-expression@3.6.1",
+        "egulias/email-validator@4.0.5",
+        "fruitcake/php-cors@1.4.0",
+        "graham-campbell/result-type@1.2.0",
+        "guzzlehttp/guzzle@8.7.0",
+        "guzzlehttp/promises@3.2.0",
+        "guzzlehttp/psr7@3.6.1",
+        "guzzlehttp/uri-template@2.0.1",
+        "laravel/framework@13.46.0",
+        "laravel/prompts@0.3.29",
+        "laravel/serializable-closure@2.2.0",
+        "league/commonmark@2.10.12",
+        "league/config@1.2.0",
+        "league/flysystem-local@3.35.3",
+        "league/flysystem@3.36.0",
+        "league/mime-type-detection@1.17.0",
+        "league/uri-interfaces@7.10.1",
+        "league/uri@7.10.1",
+        "monolog/monolog@3.13.0",
+        "nesbot/carbon@3.15.2",
+        "nette/schema@1.4.0",
+        "nette/utils@4.1.6",
+        "nunomaduro/termwind@2.4.1",
+        "phpoption/phpoption@1.10.0",
+        "psr/clock@1.0.0",
+        "psr/container@2.0.2",
+        "psr/event-dispatcher@1.0.0",
+        "psr/http-client@1.0.3",
+        "psr/http-factory@1.1.0",
+        "psr/http-message@2.0",
+        "psr/log@3.0.2",
+        "psr/simple-cache@3.0.0",
+        "ramsey/collection@2.1.1",
+        "ramsey/uuid@4.10.0",
+        "symfony/clock@7.4.21",
+        "symfony/console@7.4.26",
+        "symfony/css-selector@7.4.26",
+        "symfony/deprecation-contracts@3.8.1",
+        "symfony/error-handler@7.4.26",
+        "symfony/event-dispatcher-contracts@3.8.1",
+        "symfony/event-dispatcher@7.4.17",
+        "symfony/finder@7.4.26",
+        "symfony/http-foundation@7.4.26",
+        "symfony/http-kernel@7.4.26",
+        "symfony/mailer@7.4.26",
+        "symfony/mime@7.4.26",
+        "symfony/polyfill-ctype@1.37.0",
+        "symfony/polyfill-intl-grapheme@1.44.1",
+        "symfony/polyfill-intl-idn@1.43.0",
+        "symfony/polyfill-intl-normalizer@1.43.0",
+        "symfony/polyfill-mbstring@1.44.1",
+        "symfony/polyfill-php80@1.43.0",
+        "symfony/polyfill-php82@1.43.0",
+        "symfony/polyfill-php83@1.44.1",
+        "symfony/polyfill-php84@1.43.0",
+        "symfony/polyfill-php85@1.44.0",
+        "symfony/polyfill-php86@1.44.1",
+        "symfony/polyfill-time@1.42.0",
+        "symfony/polyfill-uuid@1.43.0",
+        "symfony/process@7.4.26",
+        "symfony/routing@7.4.26",
+        "symfony/service-contracts@3.8.1",
+        "symfony/string@7.4.26",
+        "symfony/translation-contracts@3.8.1",
+        "symfony/translation@7.4.26",
+        "symfony/uid@7.4.26",
+        "symfony/var-dumper@7.4.26",
+        "tijsverkoyen/css-to-inline-styles@2.4.0",
+        "vlucas/phpdotenv@5.8.1",
+        "voku/portable-ascii@2.1.1"
+      ],
+      "notes": "Web-group third-party variant: Laravel 13.46.0 (laravel/framework, Composer, MIT; 75 packages with its dependencies; 32.0M monthly installs). The build copies a minimal Laravel application skeleton (src-web-laravel/app: artisan, bootstrap/app.php, public/index.php, .env, the bench:serve command) next to the task's route file. `php artisan bench:serve <task> <args>` does what `php artisan serve` does (PHP's built-in web server with Laravel's server.php router, one process, one request at a time) plus the task's start-up step, the PHP settings for the server process and a clean exit after /shutdown. Every request runs Laravel's HTTP kernel in a fresh PHP request, so biz-web and orders-api keep their state in Laravel's file cache. OPcache is on for the server (as in a usual PHP web deployment), JIT is off. Ubuntu: Laravel needs ext-mbstring and ext-dom; php8.3-mbstring and php8.3-xml are installed but disabled globally (phpdismod), so the build and run lines load them by name with -d extension=..., and the standard-library rows never see them. Install: the build step (tp/setup.php) copies the task source with composer.json and the pinned composer.lock into the build folder and runs `composer install --no-dev --classmap-authoritative` there with composer.phar 2.11.4 (downloaded once into build/composer and checked against its SHA-256; cache in build/composer/cache), so the artifact is the program plus its vendor folder. composer.json pins the platform to PHP 8.3.6 so one lock file serves PHP 8.3 (WSL), 8.4 (Windows) and 8.6 (macOS).",
+      "task_status": {
+        "http": {"notes": "Laravel routes (closures) with Content-Length set on each response; /shutdown stops php -S from a terminating callback"},
+        "biz-web": {
+          "notes": "Laravel routes, PHP's query/form decoding via the Request, heredoc templates with e(); customers in the file cache, one entry each"
+        },
+        "orders-api": {
+          "notes": "Laravel routes, raw body + json_decode as in the standard-library source; orders in the file cache; journal line written and flushed (no fsync) before the response"
+        }
+      },
+      "tools": {
+        "php": {"darwin": ["php", "/opt/homebrew/bin/php", "/usr/local/bin/php"], "default": ["php", "/usr/bin/php", "/usr/local/bin/php"]}
+      },
+      "version": ["{php}", "-v"],
+      "build": [
+        ["{php}", "-d", "extension=mbstring", "-d", "extension=dom", "{langdir}/tp/setup.php", "{root}", "{srcdir}", "{out}", "{task}.php", "app/*"]
+      ],
+      "run": [
+        "{php}",
+        "-d",
+        "memory_limit=-1",
+        "-d",
+        "extension=mbstring",
+        "-d",
+        "extension=dom",
+        "{out}/artisan",
+        "bench:serve",
+        "--ini=memory_limit=-1",
+        "--ini=extension=mbstring",
+        "--ini=extension=dom",
+        "--ini=opcache.jit_buffer_size=0",
+        "{task}"
+      ],
+      "artifact": "{out}"
+    },
+    {
+      "id": "web-laravel",
+      "label": "Laravel 13.46.0 (php -S, OPcache, no JIT), PHP",
+      "platforms": ["darwin"],
+      "default": true,
+      "tasks": ["http", "biz-web", "orders-api"],
+      "source": "src-web-laravel/{task}.php",
+      "third_party": [
+        "brick/math@1.0.0",
+        "carbonphp/carbon-doctrine-types@3.2.1",
+        "dflydev/dot-access-data@3.0.3",
+        "doctrine/inflector@2.1.1",
+        "doctrine/lexer@3.0.3",
+        "dragonmantank/cron-expression@3.6.1",
+        "egulias/email-validator@4.0.5",
+        "fruitcake/php-cors@1.4.0",
+        "graham-campbell/result-type@1.2.0",
+        "guzzlehttp/guzzle@8.7.0",
+        "guzzlehttp/promises@3.2.0",
+        "guzzlehttp/psr7@3.6.1",
+        "guzzlehttp/uri-template@2.0.1",
+        "laravel/framework@13.46.0",
+        "laravel/prompts@0.3.29",
+        "laravel/serializable-closure@2.2.0",
+        "league/commonmark@2.10.12",
+        "league/config@1.2.0",
+        "league/flysystem-local@3.35.3",
+        "league/flysystem@3.36.0",
+        "league/mime-type-detection@1.17.0",
+        "league/uri-interfaces@7.10.1",
+        "league/uri@7.10.1",
+        "monolog/monolog@3.13.0",
+        "nesbot/carbon@3.15.2",
+        "nette/schema@1.4.0",
+        "nette/utils@4.1.6",
+        "nunomaduro/termwind@2.4.1",
+        "phpoption/phpoption@1.10.0",
+        "psr/clock@1.0.0",
+        "psr/container@2.0.2",
+        "psr/event-dispatcher@1.0.0",
+        "psr/http-client@1.0.3",
+        "psr/http-factory@1.1.0",
+        "psr/http-message@2.0",
+        "psr/log@3.0.2",
+        "psr/simple-cache@3.0.0",
+        "ramsey/collection@2.1.1",
+        "ramsey/uuid@4.10.0",
+        "symfony/clock@7.4.21",
+        "symfony/console@7.4.26",
+        "symfony/css-selector@7.4.26",
+        "symfony/deprecation-contracts@3.8.1",
+        "symfony/error-handler@7.4.26",
+        "symfony/event-dispatcher-contracts@3.8.1",
+        "symfony/event-dispatcher@7.4.17",
+        "symfony/finder@7.4.26",
+        "symfony/http-foundation@7.4.26",
+        "symfony/http-kernel@7.4.26",
+        "symfony/mailer@7.4.26",
+        "symfony/mime@7.4.26",
+        "symfony/polyfill-ctype@1.37.0",
+        "symfony/polyfill-intl-grapheme@1.44.1",
+        "symfony/polyfill-intl-idn@1.43.0",
+        "symfony/polyfill-intl-normalizer@1.43.0",
+        "symfony/polyfill-mbstring@1.44.1",
+        "symfony/polyfill-php80@1.43.0",
+        "symfony/polyfill-php82@1.43.0",
+        "symfony/polyfill-php83@1.44.1",
+        "symfony/polyfill-php84@1.43.0",
+        "symfony/polyfill-php85@1.44.0",
+        "symfony/polyfill-php86@1.44.1",
+        "symfony/polyfill-time@1.42.0",
+        "symfony/polyfill-uuid@1.43.0",
+        "symfony/process@7.4.26",
+        "symfony/routing@7.4.26",
+        "symfony/service-contracts@3.8.1",
+        "symfony/string@7.4.26",
+        "symfony/translation-contracts@3.8.1",
+        "symfony/translation@7.4.26",
+        "symfony/uid@7.4.26",
+        "symfony/var-dumper@7.4.26",
+        "tijsverkoyen/css-to-inline-styles@2.4.0",
+        "vlucas/phpdotenv@5.8.1",
+        "voku/portable-ascii@2.1.1"
+      ],
+      "notes": "Web-group third-party variant: Laravel 13.46.0 (laravel/framework, Composer, MIT; 75 packages with its dependencies; 32.0M monthly installs). The build copies a minimal Laravel application skeleton (src-web-laravel/app: artisan, bootstrap/app.php, public/index.php, .env, the bench:serve command) next to the task's route file. `php artisan bench:serve <task> <args>` does what `php artisan serve` does (PHP's built-in web server with Laravel's server.php router, one process, one request at a time) plus the task's start-up step, the PHP settings for the server process and a clean exit after /shutdown. Every request runs Laravel's HTTP kernel in a fresh PHP request, so biz-web and orders-api keep their state in Laravel's file cache. OPcache is on for the server (as in a usual PHP web deployment), JIT is off. Ubuntu: Laravel needs ext-mbstring and ext-dom; php8.3-mbstring and php8.3-xml are installed but disabled globally (phpdismod), so the build and run lines load them by name with -d extension=..., and the standard-library rows never see them. Install: the build step (tp/setup.php) copies the task source with composer.json and the pinned composer.lock into the build folder and runs `composer install --no-dev --classmap-authoritative` there with composer.phar 2.11.4 (downloaded once into build/composer and checked against its SHA-256; cache in build/composer/cache), so the artifact is the program plus its vendor folder. composer.json pins the platform to PHP 8.3.6 so one lock file serves PHP 8.3 (WSL), 8.4 (Windows) and 8.6 (macOS).",
+      "task_status": {
+        "http": {"notes": "Laravel routes (closures) with Content-Length set on each response; /shutdown stops php -S from a terminating callback"},
+        "biz-web": {
+          "notes": "Laravel routes, PHP's query/form decoding via the Request, heredoc templates with e(); customers in the file cache, one entry each"
+        },
+        "orders-api": {
+          "notes": "Laravel routes, raw body + json_decode as in the standard-library source; orders in the file cache; journal line written and flushed (no fsync) before the response"
+        }
+      },
+      "tools": {
+        "php": {"darwin": ["php", "/opt/homebrew/bin/php", "/usr/local/bin/php"], "default": ["php", "/usr/bin/php", "/usr/local/bin/php"]}
+      },
+      "version": ["{php}", "-v"],
+      "build": [
+        ["{php}", "{langdir}/tp/setup.php", "{root}", "{srcdir}", "{out}", "{task}.php", "app/*"]
+      ],
+      "run": ["{php}", "-d", "memory_limit=-1", "{out}/artisan", "bench:serve", "--ini=memory_limit=-1", "--ini=opcache.jit_buffer_size=0", "{task}"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "net-guzzle",
+      "label": "Guzzle 8.7.0, PHP (Zend VM, no JIT)",
+      "platforms": ["windows"],
+      "default": true,
+      "tasks": ["biz-desktop"],
+      "source": "src-net-guzzle/{task}.php",
+      "third_party": [
+        "guzzlehttp/guzzle@8.7.0",
+        "guzzlehttp/promises@3.2.0",
+        "guzzlehttp/psr7@3.6.1",
+        "psr/http-client@1.0.3",
+        "psr/http-factory@1.1.0",
+        "psr/http-message@2.0",
+        "symfony/deprecation-contracts@3.8.1",
+        "symfony/polyfill-php80@1.43.0",
+        "symfony/polyfill-php82@1.43.0"
+      ],
+      "notes": "Net-group third-party variant: Guzzle 8.7.0 (Composer, MIT; 9 packages with its dependencies; 43.3M monthly installs) as the HTTP client of biz-desktop's customer A, in place of the http:// stream wrapper. The GUI (Win32 / AppKit through FFI), the raw-socket customer B and ext/json are the standard-library source's. ext/curl is loaded (on Windows by path on the run line, like FFI), so Guzzle uses its cURL handler, as in a usual install. Install: the build step (tp/setup.php) copies the task source with composer.json and the pinned composer.lock into the build folder and runs `composer install --no-dev --classmap-authoritative` there with composer.phar 2.11.4 (downloaded once into build/composer and checked against its SHA-256; cache in build/composer/cache), so the artifact is the program plus its vendor folder. composer.json pins the platform to PHP 8.3.6 so one lock file serves PHP 8.3 (WSL), 8.4 (Windows) and 8.6 (macOS).",
+      "task_status": {
+        "biz-desktop": {
+          "status": "implemented",
+          "platforms": ["windows", "darwin"],
+          "reason": "Linux: Xlib, the only windowing API reachable through FFI without a toolkit, has no list or text-entry controls (as in the standard-library row)",
+          "notes": "a Guzzle Client (base_uri = the records server) for GET /customers and customer A's PUT (json request option); the rest as the standard-library source"
+        }
+      },
+      "tools": {
+        "php": ["php", "C:/Program Files/PHP/php*/php.exe", "C:/php*/php.exe", "C:/tools/php*/php.exe", "~/scoop/apps/php/current/php.exe", "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/php.exe"],
+        "openssl": [
+          "C:/Program Files/PHP/php*/ext/php_openssl.dll",
+          "C:/php*/ext/php_openssl.dll",
+          "C:/tools/php*/ext/php_openssl.dll",
+          "~/scoop/apps/php/current/ext/php_openssl.dll",
+          "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_openssl.dll"
+        ],
+        "zip": ["C:/Program Files/PHP/php*/ext/php_zip.dll", "C:/php*/ext/php_zip.dll", "C:/tools/php*/ext/php_zip.dll", "~/scoop/apps/php/current/ext/php_zip.dll", "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_zip.dll"],
+        "ffi": ["C:/Program Files/PHP/php*/ext/php_ffi.dll", "C:/php*/ext/php_ffi.dll", "C:/tools/php*/ext/php_ffi.dll", "~/scoop/apps/php/current/ext/php_ffi.dll", "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_ffi.dll"],
+        "curl": [
+          "C:/Program Files/PHP/php*/ext/php_curl.dll",
+          "C:/php*/ext/php_curl.dll",
+          "C:/tools/php*/ext/php_curl.dll",
+          "~/scoop/apps/php/current/ext/php_curl.dll",
+          "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_curl.dll"
+        ]
+      },
+      "version": ["{php}", "-v"],
+      "build": [
+        ["{php}", "-d", "extension={openssl}", "-d", "extension={zip}", "{langdir}/tp/setup.php", "{root}", "{srcdir}", "{out}", "{task}.php"]
+      ],
+      "run": ["{php}", "-d", "memory_limit=-1", "-d", "extension={ffi}", "-d", "extension={curl}", "-d", "opcache.enable_cli=0", "{out}/{task}.php"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "net-guzzle",
+      "label": "Guzzle 8.7.0, PHP (Zend VM, no JIT)",
+      "platforms": ["linux", "darwin"],
+      "default": true,
+      "tasks": ["biz-desktop"],
+      "source": "src-net-guzzle/{task}.php",
+      "third_party": [
+        "guzzlehttp/guzzle@8.7.0",
+        "guzzlehttp/promises@3.2.0",
+        "guzzlehttp/psr7@3.6.1",
+        "psr/http-client@1.0.3",
+        "psr/http-factory@1.1.0",
+        "psr/http-message@2.0",
+        "symfony/deprecation-contracts@3.8.1",
+        "symfony/polyfill-php80@1.43.0",
+        "symfony/polyfill-php82@1.43.0"
+      ],
+      "notes": "Net-group third-party variant: Guzzle 8.7.0 (Composer, MIT; 9 packages with its dependencies; 43.3M monthly installs) as the HTTP client of biz-desktop's customer A, in place of the http:// stream wrapper. The GUI (Win32 / AppKit through FFI), the raw-socket customer B and ext/json are the standard-library source's. ext/curl is loaded (on Windows by path on the run line, like FFI), so Guzzle uses its cURL handler, as in a usual install. Install: the build step (tp/setup.php) copies the task source with composer.json and the pinned composer.lock into the build folder and runs `composer install --no-dev --classmap-authoritative` there with composer.phar 2.11.4 (downloaded once into build/composer and checked against its SHA-256; cache in build/composer/cache), so the artifact is the program plus its vendor folder. composer.json pins the platform to PHP 8.3.6 so one lock file serves PHP 8.3 (WSL), 8.4 (Windows) and 8.6 (macOS).",
+      "task_status": {
+        "biz-desktop": {
+          "status": "implemented",
+          "platforms": ["windows", "darwin"],
+          "reason": "Linux: Xlib, the only windowing API reachable through FFI without a toolkit, has no list or text-entry controls (as in the standard-library row)",
+          "notes": "a Guzzle Client (base_uri = the records server) for GET /customers and customer A's PUT (json request option); the rest as the standard-library source"
+        }
+      },
+      "tools": {
+        "php": {"darwin": ["php", "/opt/homebrew/bin/php", "/usr/local/bin/php"], "default": ["php", "/usr/bin/php", "/usr/local/bin/php"]}
+      },
+      "version": ["{php}", "-v"],
+      "build": [
+        ["{php}", "{langdir}/tp/setup.php", "{root}", "{srcdir}", "{out}", "{task}.php"]
+      ],
+      "run": ["{php}", "-d", "memory_limit=-1", "-d", "opcache.enable_cli=0", "{out}/{task}.php"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "data-league-csv",
+      "label": "league/csv 9.31.1, PHP (Zend VM, no JIT)",
+      "platforms": ["windows"],
+      "default": true,
+      "tasks": ["csv", "invoice"],
+      "source": "src-data-league-csv/{task}.php",
+      "third_party": ["league/csv@9.31.1"],
+      "notes": "Data-group third-party variant: league/csv 9.31.1 (Composer, MIT, no dependencies; 13.2M monthly installs on Packagist). JSON, PCRE and 64-bit ints are built into PHP, so only csv and invoice change. Runs on the plain Zend VM like the default php row. Install: the build step (tp/setup.php) copies the task source with composer.json and the pinned composer.lock into the build folder and runs `composer install --no-dev --classmap-authoritative` there with composer.phar 2.11.4 (downloaded once into build/composer and checked against its SHA-256; cache in build/composer/cache), so the artifact is the program plus its vendor folder. composer.json pins the platform to PHP 8.3.6 so one lock file serves PHP 8.3 (WSL), 8.4 (Windows) and 8.6 (macOS).",
+      "task_status": {
+        "csv": {
+          "notes": "league/csv Reader::from + setHeaderOffset(0) + getRecords() (records keyed by column name, streamed), escape switched off for strict RFC 4180"
+        },
+        "invoice": {
+          "notes": "league/csv Reader for all five files (getRecords() generators; the orders file is streamed); same integer money as the standard-library source"
+        }
+      },
+      "tools": {
+        "php": ["php", "C:/Program Files/PHP/php*/php.exe", "C:/php*/php.exe", "C:/tools/php*/php.exe", "~/scoop/apps/php/current/php.exe", "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/php.exe"],
+        "openssl": [
+          "C:/Program Files/PHP/php*/ext/php_openssl.dll",
+          "C:/php*/ext/php_openssl.dll",
+          "C:/tools/php*/ext/php_openssl.dll",
+          "~/scoop/apps/php/current/ext/php_openssl.dll",
+          "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_openssl.dll"
+        ],
+        "zip": ["C:/Program Files/PHP/php*/ext/php_zip.dll", "C:/php*/ext/php_zip.dll", "C:/tools/php*/ext/php_zip.dll", "~/scoop/apps/php/current/ext/php_zip.dll", "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_zip.dll"]
+      },
+      "version": ["{php}", "-v"],
+      "build": [
+        ["{php}", "-d", "extension={openssl}", "-d", "extension={zip}", "{langdir}/tp/setup.php", "{root}", "{srcdir}", "{out}", "{task}.php"]
+      ],
+      "run": ["{php}", "-d", "memory_limit=-1", "-d", "opcache.enable_cli=0", "{out}/{task}.php"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "data-league-csv",
+      "label": "league/csv 9.31.1, PHP (Zend VM, no JIT)",
+      "platforms": ["linux", "darwin"],
+      "default": true,
+      "tasks": ["csv", "invoice"],
+      "source": "src-data-league-csv/{task}.php",
+      "third_party": ["league/csv@9.31.1"],
+      "notes": "Data-group third-party variant: league/csv 9.31.1 (Composer, MIT, no dependencies; 13.2M monthly installs on Packagist). JSON, PCRE and 64-bit ints are built into PHP, so only csv and invoice change. Runs on the plain Zend VM like the default php row. Install: the build step (tp/setup.php) copies the task source with composer.json and the pinned composer.lock into the build folder and runs `composer install --no-dev --classmap-authoritative` there with composer.phar 2.11.4 (downloaded once into build/composer and checked against its SHA-256; cache in build/composer/cache), so the artifact is the program plus its vendor folder. composer.json pins the platform to PHP 8.3.6 so one lock file serves PHP 8.3 (WSL), 8.4 (Windows) and 8.6 (macOS).",
+      "task_status": {
+        "csv": {
+          "notes": "league/csv Reader::from + setHeaderOffset(0) + getRecords() (records keyed by column name, streamed), escape switched off for strict RFC 4180"
+        },
+        "invoice": {
+          "notes": "league/csv Reader for all five files (getRecords() generators; the orders file is streamed); same integer money as the standard-library source"
+        }
+      },
+      "tools": {
+        "php": {"darwin": ["php", "/opt/homebrew/bin/php", "/usr/local/bin/php"], "default": ["php", "/usr/bin/php", "/usr/local/bin/php"]}
+      },
+      "version": ["{php}", "-v"],
+      "build": [
+        ["{php}", "{langdir}/tp/setup.php", "{root}", "{srcdir}", "{out}", "{task}.php"]
+      ],
+      "run": ["{php}", "-d", "memory_limit=-1", "-d", "opcache.enable_cli=0", "{out}/{task}.php"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "image-imagick",
+      "label": "Imagick 3.8.1 ⚠ (Ubuntu: 3.7.0), PHP (Zend VM, no JIT)",
+      "platforms": ["windows"],
+      "default": true,
+      "tasks": ["image", "photo-edit"],
+      "source": "src-image-imagick/{task}.php",
+      "third_party": ["Imagick 3.8.1 (PECL Windows build php_imagick-3.8.1-8.4-ts-vs17-x64.zip)", "ImageMagick 7.1.1-46 Q16 (DLLs in the same zip, with its bundled delegate libraries)"],
+      "notes": "Image-group third-party variant: Imagick (PECL, PHP-3.01), the PHP binding of ImageMagick. ⚠ last release 3.8.1 on 2025-11-26 (pick list, owner decision 34). ImageMagick does the PNM decode and encode (and the crop in photo-edit); the pixel maths stays hand-written because ImageMagick's grayscale, convolution and level are floating point. Imagick is not enabled in any php.ini: the run line loads it with -d extension=..., so the standard-library PHP rows never load it. Windows: Imagick 3.8.1 with ImageMagick 7.1.1-46 Q16 from the PECL DLL zip php_imagick-3.8.1-8.4-ts-vs17-x64.zip (for the installed PHP 8.4 TS); the build step (tp/imagick.php) downloads it once into build/deps/dl (SHA-256 checked), unpacks it into build/deps/php/windows/imagick and copies the DLLs into the build folder, where Windows finds them (the run's working directory), so the artifact counts ImageMagick. Linux (Ubuntu 24.04): the system package php-imagick 3.7.0 on ImageMagick 6.9.12 Q16 (approved in the pick list), disabled with phpdismod and loaded by name on the run line. macOS: not available (pecl build failure, see task_status). 0 PHP packages.",
+      "task_status": {
+        "image": {
+          "status": "implemented",
+          "platforms": ["windows", "linux"],
+          "reason": "macOS: `pecl install imagick-3.8.1` does not compile against Homebrew PHP 8.6 (\"use of undeclared identifier 'zo'\" in php_imagick_defs.h), so there is no Imagick extension to load",
+          "notes": "ImageMagick decodes the PPM and writes the PGM (PGM coder); raw 8-bit samples cross as strings (getImageBlob / readImageBlob); grayscale and the separable box blur hand-written as in the standard-library source"
+        },
+        "photo-edit": {
+          "status": "implemented",
+          "platforms": ["windows", "linux"],
+          "reason": "macOS: `pecl install imagick-3.8.1` does not compile against Homebrew PHP 8.6 (\"use of undeclared identifier 'zo'\" in php_imagick_defs.h), so there is no Imagick extension to load",
+          "notes": "ImageMagick decodes the PPM, crops (cropImage + setImagePage) and writes the output PPM; tone table and separable Gaussian hand-written; display through FFI (Win32 / Xlib) as in the standard-library source"
+        }
+      },
+      "tools": {
+        "php": ["php", "C:/Program Files/PHP/php*/php.exe", "C:/php*/php.exe", "C:/tools/php*/php.exe", "~/scoop/apps/php/current/php.exe", "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/php.exe"],
+        "openssl": [
+          "C:/Program Files/PHP/php*/ext/php_openssl.dll",
+          "C:/php*/ext/php_openssl.dll",
+          "C:/tools/php*/ext/php_openssl.dll",
+          "~/scoop/apps/php/current/ext/php_openssl.dll",
+          "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_openssl.dll"
+        ],
+        "zip": ["C:/Program Files/PHP/php*/ext/php_zip.dll", "C:/php*/ext/php_zip.dll", "C:/tools/php*/ext/php_zip.dll", "~/scoop/apps/php/current/ext/php_zip.dll", "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_zip.dll"],
+        "ffi": ["C:/Program Files/PHP/php*/ext/php_ffi.dll", "C:/php*/ext/php_ffi.dll", "C:/tools/php*/ext/php_ffi.dll", "~/scoop/apps/php/current/ext/php_ffi.dll", "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_ffi.dll"]
+      },
+      "version": ["{php}", "-v"],
+      "build": [
+        ["{php}", "-d", "extension={openssl}", "-d", "extension={zip}", "{langdir}/tp/imagick.php", "{root}", "{srcdir}", "{out}", "{task}.php"]
+      ],
+      "run": ["{php}", "-d", "memory_limit=-1", "-d", "extension={ffi}", "-d", "extension={out}/php_imagick.dll", "-d", "opcache.enable_cli=0", "{out}/{task}.php"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "image-imagick",
+      "label": "Imagick 3.8.1 ⚠ (Ubuntu: 3.7.0), PHP (Zend VM, no JIT)",
+      "platforms": ["linux", "darwin"],
+      "default": true,
+      "tasks": ["image", "photo-edit"],
+      "source": "src-image-imagick/{task}.php",
+      "third_party": ["Imagick 3.7.0 (system package: Ubuntu php-imagick)", "ImageMagick 6.9.12 Q16 (system package: Ubuntu libmagickwand-6.q16, with its delegate libraries)"],
+      "notes": "Image-group third-party variant: Imagick (PECL, PHP-3.01), the PHP binding of ImageMagick. ⚠ last release 3.8.1 on 2025-11-26 (pick list, owner decision 34). ImageMagick does the PNM decode and encode (and the crop in photo-edit); the pixel maths stays hand-written because ImageMagick's grayscale, convolution and level are floating point. Imagick is not enabled in any php.ini: the run line loads it with -d extension=..., so the standard-library PHP rows never load it. Windows: Imagick 3.8.1 with ImageMagick 7.1.1-46 Q16 from the PECL DLL zip php_imagick-3.8.1-8.4-ts-vs17-x64.zip (for the installed PHP 8.4 TS); the build step (tp/imagick.php) downloads it once into build/deps/dl (SHA-256 checked), unpacks it into build/deps/php/windows/imagick and copies the DLLs into the build folder, where Windows finds them (the run's working directory), so the artifact counts ImageMagick. Linux (Ubuntu 24.04): the system package php-imagick 3.7.0 on ImageMagick 6.9.12 Q16 (approved in the pick list), disabled with phpdismod and loaded by name on the run line. macOS: not available (pecl build failure, see task_status). 0 PHP packages.",
+      "task_status": {
+        "image": {
+          "status": "implemented",
+          "platforms": ["windows", "linux"],
+          "reason": "macOS: `pecl install imagick-3.8.1` does not compile against Homebrew PHP 8.6 (\"use of undeclared identifier 'zo'\" in php_imagick_defs.h), so there is no Imagick extension to load",
+          "notes": "ImageMagick decodes the PPM and writes the PGM (PGM coder); raw 8-bit samples cross as strings (getImageBlob / readImageBlob); grayscale and the separable box blur hand-written as in the standard-library source"
+        },
+        "photo-edit": {
+          "status": "implemented",
+          "platforms": ["windows", "linux"],
+          "reason": "macOS: `pecl install imagick-3.8.1` does not compile against Homebrew PHP 8.6 (\"use of undeclared identifier 'zo'\" in php_imagick_defs.h), so there is no Imagick extension to load",
+          "notes": "ImageMagick decodes the PPM, crops (cropImage + setImagePage) and writes the output PPM; tone table and separable Gaussian hand-written; display through FFI (Win32 / Xlib) as in the standard-library source"
+        }
+      },
+      "tools": {
+        "php": {"darwin": ["php", "/opt/homebrew/bin/php", "/usr/local/bin/php"], "default": ["php", "/usr/bin/php", "/usr/local/bin/php"]}
+      },
+      "version": ["{php}", "-v"],
+      "build": [],
+      "run": ["{php}", "-d", "memory_limit=-1", "-d", "extension=imagick", "-d", "opcache.enable_cli=0", "{src}"]
+    }
+  ],
+  "tasks": {
+    "hello": {}, "primes": {}, "matmul": {}, "sort": {}, "wordfreq": {}, "fileio": {}, "image": {}, "http": {},
+    "json": { "notes": "ext/json: json_decode / json_encode" },
+    "csv": { "notes": "fgetcsv() with escape disabled (strict RFC 4180)" },
+    "fswalk": { "notes": "SPL FilesystemIterator (wide-char APIs on Windows)" },
+    "gunzip": { "notes": "ext/zlib inflate_init(ZLIB_ENCODING_RAW) / inflate_add; header parsed by hand, trailer checked with hash('crc32b')" },
+    "ui-window": {
+      "notes": "tier 3 via FFI (raw OS API): Win32 STATIC + BUTTON on Windows (php_ffi.dll loaded by the run command), Xlib on Linux, AppKit through the Objective-C runtime on macOS"
+    },
+    "ui-list": {
+      "status": "implemented", "platforms": ["windows", "darwin"],
+      "reason": "Linux: Xlib, the only windowing API reachable through FFI without a toolkit, has no list control (and the spec rules out a hand-made one)",
+      "notes": "tier 3 via FFI (raw OS API): Win32 LISTBOX (LB_INITSTORAGE + LB_ADDSTRING with WM_SETREDRAW off) on Windows, AppKit NSTableView with a data source class built at run time (PHP closures as method IMPs) on macOS"
+    },
+    "biz-desktop": {
+      "status": "implemented", "platforms": ["windows", "darwin"],
+      "reason": "Linux: Xlib, the only windowing API reachable through FFI without a toolkit, has no list or text-entry controls",
+      "notes": "tier 3 via FFI (raw OS API): Win32 LISTBOX + EDIT/BUTTON controls on Windows, AppKit NSTableView bound to an NSArrayController + NSTextField/NSTextView/NSButton on macOS; the http:// stream wrapper (fopen + stream_context_create) is the HTTP client API for customer A, stream_socket_client + a hand-written HTTP/1.1 request for customer B; ext/json"
+    },
+    "biz-web": { "notes": "hand-written HTTP/1.1 server on stream_socket_server, one connection at a time (php -S runs a fresh copy of the script per request, so the in-memory edits would not survive); heredoc templates + htmlspecialchars(ENT_QUOTES)" },
+    "photo-edit": {
+      "notes": "tier 3 via FFI (raw OS API): a DIB section in a Win32 STATIC control (SS_BITMAP) on Windows, an XImage drawn with XPutImage on Linux, an NSBitmapImageRep in an NSImageView on macOS; tone curve with strtr(), separable integer blur on unpacked rows"
+    },
+    "orders-api": { "notes": "hand-written HTTP/1.1 server on stream_socket_server, one connection at a time (which also makes every change atomic); json_decode without assoc keeps objects and arrays apart, and a number written with a fraction or exponent decodes to float and is rejected; journal appended with fwrite + fflush" },
+    "invoice": { "notes": "64-bit ints: money in ten-thousandths and cents, intdiv for the half-up steps; orders streamed with fgets, one fwrite per invoice" },
+    "log-analyzer": { "notes": "fgets + preg_match (PCRE2) with the spec's expression anchored by \\A...\\z; URLs sorted with strcmp (numeric-string array keys become ints)" },
+    "spreadsheet": { "notes": "one PCRE tokenizer expression, recursive-descent parser into nested arrays, Kahn's algorithm for the evaluation order; output via sprintf('%.9e') / '%.NF'" },
+    "chat-server": { "notes": "one stream_select loop over non-blocking streams with per-client output buffers; sockets are polled in groups of 250 because the Windows build's select() has FD_SETSIZE 256 and silently ignores sockets beyond it" },
+    "backup-sync": { "notes": "FilesystemIterator with an explicit stack + hash_file('sha256') + copy()" },
+    "sensor-decode": { "notes": "fread in 64 KiB chunks, strpos to skip to the next sync byte, table-driven CRC-16 on ord() bytes" }
+  }
+}

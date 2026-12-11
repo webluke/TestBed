@@ -1,0 +1,16 @@
+window=Customers
+customers=120
+a.id=17
+a.errors=name,email,credit_limit
+a.status=200
+b.id=117
+b.status=200
+list.a=17 Zoë "Z" <b>&amp;</b> 😀 O'Neil
+list.b=117 Łukasz Ö'Brien-Søndergaard 李
+form.id=117
+form.name=Łukasz Ö'Brien-Søndergaard 李
+form.email=lukasz.obrien@example.pl
+form.phone=+48 12 345 67 89
+form.credit_limit=1000000
+form.active=true
+form.notes=Paid by card, ref C:\\billing\\42\n\tindented line 😀\nlast <line> & "end"

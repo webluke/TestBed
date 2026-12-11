@@ -1,0 +1,46 @@
+<!--
+  The `winui3` variant: the two GUI tasks (ui-window, ui-list) written with WinUI 3, the UI framework
+  of the Windows App SDK. Same scheme as Bench.csproj: -p:BenchTask=<task> compiles only
+  src-winui3/<task>.cs into an assembly named <task>. Code-only WinUI (no XAML files).
+
+  This is the one THIRD-PARTY dependency of the C# entry: the Microsoft.WindowsAppSDK NuGet package
+  (Microsoft-made, but not part of .NET or the Windows SDK). It is used as an *unpackaged*,
+  *framework-dependent* app: WindowsPackageType=None (no MSIX), and the WinUI binaries come from the
+  Windows App Runtime framework package installed on the machine (winget install
+  Microsoft.WindowsAppRuntime.2.4). The package version is pinned to 2.4.0 so it matches that
+  runtime; the auto-generated bootstrapper (Microsoft.WindowsAppRuntime.Bootstrap.dll) finds and
+  loads it at start-up. Windows only.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Exe (console subsystem), not WinExe, so stdout reaches the harness. -->
+    <OutputType>Exe</OutputType>
+    <!-- The Windows App SDK needs a Windows-versioned TFM (it brings the C#/WinRT projection). -->
+    <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <!-- WinUI needs a concrete architecture; build for the machine's own (win-x64 / win-arm64). -->
+    <RuntimeIdentifier>$(NETCoreSdkRuntimeIdentifier)</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <!-- Code-only app: our own [STAThread] Main instead of the one generated from App.xaml. -->
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    <RollForward>Major</RollForward>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>$(BenchTask)</AssemblyName>
+    <RootNamespace>Bench</RootNamespace>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <!-- No .pdb next to the program, so the artifact size is the program only. -->
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.4.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="src-winui3/$(BenchTask).cs" />
+  </ItemGroup>
+</Project>

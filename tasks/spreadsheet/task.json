@@ -1,0 +1,16 @@
+{
+  "id": "spreadsheet",
+  "order": 21,
+  "title": "Spreadsheet formula engine",
+  "group": "apps",
+  "category": "batch",
+  "kind": "batch",
+  "profiles": ["business", "science"],
+  "summary": "Parse 210,000 cells of numbers and formulas (operators, ranges, SUM AVG MIN MAX IF ROUND ABS), evaluate them in dependency order without recursion limits (a 10,000-cell chain), detect cycles, propagate #DIV/0 and #NUM errors.",
+  "sizes": {
+    "small":   { "args": ["{data}/sheet-small.txt"] },
+    "default": { "args": ["{data}/sheet-default.txt"] }
+  },
+  "compare": "numeric",
+  "tolerance": 1e-9
+}

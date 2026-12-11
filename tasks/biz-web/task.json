@@ -1,0 +1,16 @@
+{
+  "id": "biz-web",
+  "order": 16,
+  "title": "Customer records web app",
+  "group": "apps",
+  "category": "web",
+  "kind": "server",
+  "profiles": ["business", "saas"],
+  "driver": "browser",
+  "summary": "Server-rendered CRUD web app over 2,000 customers: paged HTML table, edit form, urlencoded posts with validation, 303 after a save, 422 with errors; concurrent scripted browser sessions check every page.",
+  "sizes": {
+    "small":   { "args": ["{port}", "{data}/customers-small.json"],   "driver_args": { "clients": 4, "sessions": 40,   "customers": "customers-small.json" } },
+    "default": { "args": ["{port}", "{data}/customers-default.json"], "driver_args": { "clients": 8, "sessions": 2000, "customers": "customers-default.json" } }
+  },
+  "compare": "driver"
+}

@@ -1,0 +1,369 @@
+{
+  "id": "vb",
+  "name": "Visual Basic .NET",
+  "order": 21,
+  "family": "managed",
+  "typing": "static, strong (Option Strict On)",
+  "execution": "JIT-compiled CIL on the CoreCLR runtime (tiered JIT + PGO)",
+  "website": "https://learn.microsoft.com/dotnet/visual-basic/",
+  "description": "Microsoft's BASIC-family language on .NET, sharing C#'s runtime and class library but with its own syntax and defaults (for example, integer overflow checking is on).",
+  "source": "src/{task}.vb",
+  "comments": { "line": ["'", "REM "], "block": [] },
+  "imports": ["^\\s*Imports\\s+(?:\\w+\\s*=\\s*)?([\\w.]+)"],
+  "third_party": [],
+  "variants": [
+    {
+      "id": "jit",
+      "label": ".NET 11 (CoreCLR JIT), dotnet build -c Release",
+      "default": true,
+      "set_env": { "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1", "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1" },
+      "tools": {
+        "dotnet": {
+          "windows": ["dotnet", "C:/Program Files/dotnet/dotnet.exe", "~/.dotnet/dotnet.exe"],
+          "darwin": ["dotnet", "/usr/local/share/dotnet/dotnet", "/opt/homebrew/bin/dotnet", "~/.dotnet/dotnet"],
+          "default": ["dotnet", "/usr/share/dotnet/dotnet", "/usr/lib/dotnet/dotnet", "~/.dotnet/dotnet"]
+        }
+      },
+      "version": ["{dotnet}", "--version"],
+      "build": [["{dotnet}", "build", "{langdir}/Bench.vbproj", "-c", "Release", "-p:BenchTask={task}",
+                 "--artifacts-path", "{out}/work", "-o", "{out}/bin", "--nologo"]],
+      "run": ["{out}/bin/{task}{exe}"],
+      "artifact": "{out}/bin"
+    },
+    {
+      "//": "Windows: link with MSVC from the Visual Studio developer environment the harness loads (env: msvc). IlcUseEnvironmentalTools makes the ILCompiler use that link.exe instead of running its own vcvarsall probe.",
+      "id": "aot",
+      "label": ".NET 11 Native AOT, dotnet publish -p:PublishAot=true",
+      "platforms": ["windows"],
+      "default": false,
+      "env": "msvc",
+      "set_env": { "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1", "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1" },
+      "tools": {
+        "dotnet": {
+          "windows": ["dotnet", "C:/Program Files/dotnet/dotnet.exe", "~/.dotnet/dotnet.exe"],
+          "darwin": ["dotnet", "/usr/local/share/dotnet/dotnet", "/opt/homebrew/bin/dotnet", "~/.dotnet/dotnet"],
+          "default": ["dotnet", "/usr/share/dotnet/dotnet", "/usr/lib/dotnet/dotnet", "~/.dotnet/dotnet"]
+        }
+      },
+      "version": ["{dotnet}", "--version"],
+      "build": [["{dotnet}", "publish", "{langdir}/Bench.vbproj", "-c", "Release", "-p:BenchTask={task}",
+                 "-p:PublishAot=true", "-p:IlcUseEnvironmentalTools=true",
+                 "--artifacts-path", "{out}/work", "-o", "{out}/bin", "--nologo"]],
+      "run": ["{out}/bin/{task}{exe}"],
+      "artifact": "{out}/bin/{task}{exe}"
+    },
+    {
+      "//": "Linux/macOS: the ILCompiler finds clang (or gcc) and the system linker itself.",
+      "id": "aot",
+      "label": ".NET 11 Native AOT, dotnet publish -p:PublishAot=true",
+      "platforms": ["linux", "darwin"],
+      "default": false,
+      "set_env": { "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1", "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1" },
+      "tools": {
+        "dotnet": {
+          "windows": ["dotnet", "C:/Program Files/dotnet/dotnet.exe", "~/.dotnet/dotnet.exe"],
+          "darwin": ["dotnet", "/usr/local/share/dotnet/dotnet", "/opt/homebrew/bin/dotnet", "~/.dotnet/dotnet"],
+          "default": ["dotnet", "/usr/share/dotnet/dotnet", "/usr/lib/dotnet/dotnet", "~/.dotnet/dotnet"]
+        }
+      },
+      "version": ["{dotnet}", "--version"],
+      "build": [["{dotnet}", "publish", "{langdir}/Bench.vbproj", "-c", "Release", "-p:BenchTask={task}",
+                 "-p:PublishAot=true", "--artifacts-path", "{out}/work", "-o", "{out}/bin", "--nologo"]],
+      "run": ["{out}/bin/{task}{exe}"],
+      "artifact": "{out}/bin/{task}{exe}"
+    },
+    {
+      "//": "Second GUI toolkit: WPF (Microsoft.WindowsDesktop.App shared framework, no NuGet), code-only, own project Wpf.vbproj. Built like the jit variant. No winui3 variant: WinUI 3 does not support Visual Basic.",
+      "id": "wpf",
+      "label": "WPF, .NET 11 (CoreCLR JIT)",
+      "platforms": ["windows"],
+      "default": true,
+      "tasks": ["ui-window", "ui-list"],
+      "source": "src-wpf/{task}.vb",
+      "third_party": [],
+      "notes": "GUI tier 2: WPF, code-only (no XAML). ui-list: ListBox with ItemsSource, UI-virtualized by default (VirtualizingStackPanel). WinUI 3 has no VB support, so there is no winui3 variant",
+      "set_env": { "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1", "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1" },
+      "tools": {
+        "dotnet": { "windows": ["dotnet", "C:/Program Files/dotnet/dotnet.exe", "~/.dotnet/dotnet.exe"] }
+      },
+      "version": ["{dotnet}", "--version"],
+      "build": [["{dotnet}", "build", "{langdir}/Wpf.vbproj", "-c", "Release", "-p:BenchTask={task}",
+                 "--artifacts-path", "{out}/work", "-o", "{out}/bin", "--nologo"]],
+      "run": ["{out}/bin/{task}{exe}"],
+      "artifact": "{out}/bin"
+    },
+    {
+      "//": "Third-party variant (data group): CsvHelper from NuGet, own project DataCsvHelper.vbproj, packages restored into build/nuget and pinned by deps/data-csvhelper.packages.lock.json. Built like the jit variant.",
+      "id": "data-csvhelper",
+      "label": "CsvHelper 34.1, .NET 11 (CoreCLR JIT)",
+      "default": true,
+      "tasks": [
+        "csv",
+        "invoice"
+      ],
+      "source": "src-data-csvhelper/{task}.vb",
+      "third_party": [
+        "CsvHelper 34.1.0"
+      ],
+      "notes": "CsvHelper 34 CsvReader.FromFile + CsvReaderOptions (RFC 4180, header row): ReadHeader + GetFieldIndex + GetString for csv and the five invoice inputs (CsvRow is a ref struct, which VB cannot use); no transitive packages on net11.0. json stays on System.Text.Json (first-party), so this variant does not run it",
+      "set_env": {
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1"
+      },
+      "tools": {
+        "dotnet": {
+          "windows": [
+            "dotnet",
+            "C:/Program Files/dotnet/dotnet.exe",
+            "~/.dotnet/dotnet.exe"
+          ],
+          "darwin": [
+            "dotnet",
+            "/usr/local/share/dotnet/dotnet",
+            "/opt/homebrew/bin/dotnet",
+            "~/.dotnet/dotnet"
+          ],
+          "default": [
+            "dotnet",
+            "/usr/share/dotnet/dotnet",
+            "/usr/lib/dotnet/dotnet",
+            "~/.dotnet/dotnet"
+          ]
+        }
+      },
+      "version": [
+        "{dotnet}",
+        "--version"
+      ],
+      "build": [
+        [
+          "{dotnet}",
+          "build",
+          "{langdir}/DataCsvHelper.vbproj",
+          "-c",
+          "Release",
+          "-p:BenchTask={task}",
+          "--artifacts-path",
+          "{out}/work",
+          "-o",
+          "{out}/bin",
+          "--nologo"
+        ]
+      ],
+      "run": [
+        "{out}/bin/{task}{exe}"
+      ],
+      "artifact": "{out}/bin"
+    },
+    {
+      "//": "Third-party variant (gui group): Avalonia from NuGet, code-only (no XAML), own project GuiAvalonia.vbproj (plain net11.0, so it builds and runs on Windows, Linux and macOS), packages restored into build/nuget and pinned by deps/gui-avalonia.packages.lock.json. Built like the jit variant.",
+      "id": "gui-avalonia",
+      "label": "Avalonia 12.2 (code-only), .NET 11 (CoreCLR JIT)",
+      "default": true,
+      "tasks": [
+        "ui-window",
+        "ui-list",
+        "photo-edit",
+        "biz-desktop"
+      ],
+      "source": "src-gui-avalonia/{task}.vb",
+      "third_party": [
+        "Avalonia 12.2.1",
+        "Avalonia.Angle.Windows.Natives 2.1.27548.20260419",
+        "Avalonia.BuildServices 12.0.0",
+        "Avalonia.Desktop 12.2.1",
+        "Avalonia.FreeDesktop 12.2.1",
+        "Avalonia.FreeDesktop.AtSpi 12.2.1",
+        "Avalonia.HarfBuzz 12.2.1",
+        "Avalonia.Native 12.2.1",
+        "Avalonia.Remote.Protocol 12.2.1",
+        "Avalonia.Skia 12.2.1",
+        "Avalonia.Themes.Fluent 12.2.1",
+        "Avalonia.Win32 12.2.1",
+        "Avalonia.X11 12.2.1",
+        "HarfBuzzSharp 8.3.1.3",
+        "HarfBuzzSharp.NativeAssets.Linux 8.3.1.3",
+        "HarfBuzzSharp.NativeAssets.WebAssembly 8.3.1.3",
+        "HarfBuzzSharp.NativeAssets.Win32 8.3.1.3",
+        "HarfBuzzSharp.NativeAssets.macOS 8.3.1.3",
+        "MicroCom.Runtime 0.11.7",
+        "SkiaSharp 3.119.4",
+        "SkiaSharp.NativeAssets.Linux 3.119.4",
+        "SkiaSharp.NativeAssets.WebAssembly 3.119.4",
+        "SkiaSharp.NativeAssets.Win32 3.119.4",
+        "SkiaSharp.NativeAssets.macOS 3.119.4",
+        "Tmds.DBus.Protocol 0.94.1"
+      ],
+      "notes": "Avalonia.Desktop + Avalonia.Themes.Fluent (25 packages with SkiaSharp, HarfBuzzSharp and the per-OS back ends). Code-only from VB: Avalonia has no VB templates and its XAML compiler does not generate VB, so App Inherits Application and every window is built in code. Classic desktop lifetime, Fluent theme; ListBox (VirtualizingStackPanel) for the lists, WriteableBitmap in an Image for photo-edit, TextBox/CheckBox form for biz-desktop. First paint = the second TopLevel.RequestAnimationFrame callback after Opened. HTTP and JSON in biz-desktop are the stdlib row's. Runs where the WinForms stdlib row cannot: Linux (X11/XWayland) and macOS",
+      "task_status": {
+        "ui-window": {
+          "status": "implemented",
+          "notes": "Avalonia runs on Windows, Linux and macOS, so this variant lifts the stdlib row's Windows-only limit (Windows Forms)"
+        },
+        "ui-list": {
+          "status": "implemented",
+          "notes": "Avalonia runs on Windows, Linux and macOS, so this variant lifts the stdlib row's Windows-only limit (Windows Forms)"
+        },
+        "photo-edit": {
+          "status": "implemented",
+          "notes": "Avalonia runs on Windows, Linux and macOS, so this variant lifts the stdlib row's Windows-only limit (Windows Forms)"
+        },
+        "biz-desktop": {
+          "status": "implemented",
+          "notes": "Avalonia runs on Windows, Linux and macOS, so this variant lifts the stdlib row's Windows-only limit (Windows Forms)"
+        }
+      },
+      "set_env": {
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1"
+      },
+      "tools": {
+        "dotnet": {
+          "windows": [
+            "dotnet",
+            "C:/Program Files/dotnet/dotnet.exe",
+            "~/.dotnet/dotnet.exe"
+          ],
+          "darwin": [
+            "dotnet",
+            "/usr/local/share/dotnet/dotnet",
+            "/opt/homebrew/bin/dotnet",
+            "~/.dotnet/dotnet"
+          ],
+          "default": [
+            "dotnet",
+            "/usr/share/dotnet/dotnet",
+            "/usr/lib/dotnet/dotnet",
+            "~/.dotnet/dotnet"
+          ]
+        }
+      },
+      "version": [
+        "{dotnet}",
+        "--version"
+      ],
+      "build": [
+        [
+          "{dotnet}",
+          "build",
+          "{langdir}/GuiAvalonia.vbproj",
+          "-c",
+          "Release",
+          "-p:BenchTask={task}",
+          "--artifacts-path",
+          "{out}/work",
+          "-o",
+          "{out}/bin",
+          "--nologo"
+        ]
+      ],
+      "run": [
+        "{out}/bin/{task}{exe}"
+      ],
+      "artifact": "{out}/bin"
+    },
+    {
+      "//": "Third-party variant (image group): Magick.NET from NuGet (the native ImageMagick ships inside the package), own project ImageMagickNet.vbproj, packages restored into build/nuget and pinned by deps/image-magicknet*.packages.lock.json (one per target framework). Built like the jit variant.",
+      "id": "image-magicknet",
+      "label": "Magick.NET-Q8 15.1, .NET 11 (CoreCLR JIT)",
+      "default": true,
+      "tasks": [
+        "image",
+        "photo-edit"
+      ],
+      "source": "src-image-magicknet/{task}.vb",
+      "third_party": [
+        "Magick.NET-Q8-AnyCPU 15.1.2",
+        "Magick.NET.Core 15.1.2"
+      ],
+      "notes": "Magick.NET decodes the PPM (new MagickImage + GetPixels().ToByteArray), and writes the output PGM/PPM (raw bytes in through MagickReadSettings, Write with MagickFormat.Pgm/Ppm, which gives the exact header); photo-edit also crops with Crop + ResetPage. Grayscale, box blur, tone curve and Gaussian blur stay hand-written (ImageMagick's Grayscale, Convolve and Level are floating point). photo-edit shows its result with Windows Forms, as the stdlib row does",
+      "task_status": {
+        "photo-edit": {
+          "status": "implemented",
+          "platforms": [
+            "windows"
+          ],
+          "reason": "the display stays on the stdlib row's toolkit, Windows Forms, which exists on Windows only"
+        }
+      },
+      "set_env": {
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1"
+      },
+      "tools": {
+        "dotnet": {
+          "windows": [
+            "dotnet",
+            "C:/Program Files/dotnet/dotnet.exe",
+            "~/.dotnet/dotnet.exe"
+          ],
+          "darwin": [
+            "dotnet",
+            "/usr/local/share/dotnet/dotnet",
+            "/opt/homebrew/bin/dotnet",
+            "~/.dotnet/dotnet"
+          ],
+          "default": [
+            "dotnet",
+            "/usr/share/dotnet/dotnet",
+            "/usr/lib/dotnet/dotnet",
+            "~/.dotnet/dotnet"
+          ]
+        }
+      },
+      "version": [
+        "{dotnet}",
+        "--version"
+      ],
+      "build": [
+        [
+          "{dotnet}",
+          "build",
+          "{langdir}/ImageMagickNet.vbproj",
+          "-c",
+          "Release",
+          "-p:BenchTask={task}",
+          "--artifacts-path",
+          "{out}/work",
+          "-o",
+          "{out}/bin",
+          "--nologo"
+        ]
+      ],
+      "run": [
+        "{out}/bin/{task}{exe}"
+      ],
+      "artifact": "{out}/bin"
+    }
+  ],
+  "tasks": {
+    "hello": {}, "primes": {}, "matmul": {}, "sort": {}, "wordfreq": {}, "fileio": {}, "image": {}, "http": {},
+    "json": { "notes": "System.Text.Json: JsonDocument (DOM) + Utf8JsonWriter" },
+    "csv": { "notes": "Microsoft.VisualBasic.FileIO.TextFieldParser from VB's runtime library (HasFieldsEnclosedInQuotes, TrimWhiteSpace off)" },
+    "fswalk": { "notes": "DirectoryInfo.EnumerateFileSystemInfos with EnumerationOptions (AttributesToSkip = 0)" },
+    "gunzip": { "notes": "System.IO.Compression.GZipStream (zlib); header parsed by hand for FNAME; zlib verifies the trailer CRC-32" },
+    "ui-window": { "status": "implemented", "platforms": ["windows"],
+                   "reason": "Windows Forms (tier 2) is Windows-only; .NET has no GUI toolkit for Linux or macOS",
+                   "notes": "GUI tier 2: Windows Forms (net11.0-windows, UseWindowsForms)" },
+    "ui-list": { "status": "implemented", "platforms": ["windows"],
+                 "reason": "Windows Forms (tier 2) is Windows-only; .NET has no GUI toolkit for Linux or macOS",
+                 "notes": "GUI tier 2: Windows Forms ListBox, Items.AddRange inside BeginUpdate/EndUpdate" },
+    "biz-desktop": { "status": "implemented", "platforms": ["windows"],
+                     "reason": "Windows Forms (tier 2) is Windows-only; .NET has no GUI toolkit for Linux or macOS",
+                     "notes": "GUI tier 2: Windows Forms ListBox + TextBox/CheckBox form; HttpClient for A, Socket + hand-written HTTP/1.1 for B; JsonDocument to read, Utf8JsonWriter to write (no source-generated serializer in VB)" },
+    "biz-web": { "notes": "ASP.NET Core minimal APIs (Kestrel, CreateSlimBuilder) from the Microsoft.AspNetCore.App shared framework, handlers as plain RequestDelegates (the C# request delegate generator does not run on VB); HTML built with StringBuilder + WebUtility.HtmlEncode; HttpRequest.ReadFormAsync for the posts" },
+    "photo-edit": { "status": "implemented", "platforms": ["windows"],
+                    "reason": "Windows Forms (tier 2) is Windows-only; .NET has no GUI toolkit for Linux or macOS",
+                    "notes": "GUI tier 2: System.Drawing.Bitmap (24bpp, filled via LockBits) in a WinForms PictureBox; centre pixel read back with Bitmap.GetPixel; tone-curve table for brightness + contrast, separable integer blur" },
+    "orders-api": { "notes": "ASP.NET Core minimal APIs (Kestrel, CreateSlimBuilder) from the Microsoft.AspNetCore.App shared framework, handlers as plain RequestDelegates; JsonDocument for strict request checks, Utf8JsonWriter for responses and the journal; one lock for state + journal" },
+    "invoice": { "notes": "String.Split on the unquoted CSV files; money in Decimal (exact base 10), Math.Round(..., MidpointRounding.AwayFromZero) for the half-up steps" },
+    "log-analyzer": { "notes": "System.Text.RegularExpressions with RegexOptions.Compiled (C#'s [GeneratedRegex] source generator is C#-only); per-URL List(Of Integer) for the nearest-rank p95" },
+    "spreadsheet": { "notes": "hand-written recursive-descent parser into a MustInherit Node class hierarchy (each node evaluates itself); Kahn's algorithm (Queue(Of Integer)); \"g10\" formatting = C's %.10g" },
+    "chat-server": { "notes": "TcpListener + an async read loop (StreamReader.ReadLineAsync) per connection, an unbounded Channel(Of String) and async write loop per client, a lock per room; no thread per connection" },
+    "backup-sync": { "notes": "Directory.EnumerateFiles (recursive, AttributesToSkip = 0), SHA256.HashData(Stream) (OS crypto library), File.Copy" },
+    "sensor-decode": { "notes": "FileStream.Read in 64 KiB chunks with a carry-over; Array.IndexOf to skip to the next sync byte; table-driven CRC-16; payload fields assembled from bytes (no Span in VB)" }
+  }
+}

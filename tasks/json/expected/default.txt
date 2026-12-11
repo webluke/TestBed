@@ -1,0 +1,10 @@
+records=100000
+active=70110
+score_sum=5001883.02
+unique_tags=30
+note_codepoints=2465799
+city=Málaga 3436
+city=Seoul 3428
+city=São Paulo 3398
+city=Cairo 3397
+city=Lagos 3397

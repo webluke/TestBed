@@ -1,0 +1,256 @@
+{
+  "id": "lisp",
+  "name": "Common Lisp",
+  "order": 40,
+  "family": "functional",
+  "typing": "dynamic, strong (optional type declarations)",
+  "execution": "native code compiled incrementally (SBCL); script or saved executable image",
+  "website": "https://www.sbcl.org",
+  "description": "ANSI-standard multi-paradigm Lisp, run on SBCL, a native-code compiler that compiles every form as it is loaded. Measured both as a script and as a saved executable image (runtime + whole Lisp heap in one file).",
+  "source": "src/{task}.lisp",
+  "comments": { "line": [";"], "block": [["#|", "|#"]] },
+  "imports": ["^\\s*\\(require\\s+[:'\"]?([\\w-]+)"],
+  "third_party": [],
+  "variants": [
+    {
+      "id": "sbcl-script",
+      "label": "SBCL --script",
+      "default": true,
+      "tools": {
+        "sbcl": {
+          "windows": [
+            "~/scoop/apps/sbcl/current/sbcl.exe",
+            "C:/Program Files/Steel Bank Common Lisp/sbcl.exe",
+            "C:/Program Files/Steel Bank Common Lisp/*/sbcl.exe",
+            "sbcl"
+          ],
+          "default": ["sbcl", "/opt/homebrew/bin/sbcl", "/usr/local/bin/sbcl", "/usr/bin/sbcl"]
+        }
+      },
+      "version": ["{sbcl}", "--version"],
+      "build": [],
+      "run": ["{sbcl}", "--script", "{src}"],
+      "artifact": "{src}"
+    },
+    {
+      "id": "sbcl-image",
+      "label": "SBCL executable image",
+      "default": true,
+      "tools": {
+        "sbcl": {
+          "windows": [
+            "~/scoop/apps/sbcl/current/sbcl.exe",
+            "C:/Program Files/Steel Bank Common Lisp/sbcl.exe",
+            "C:/Program Files/Steel Bank Common Lisp/*/sbcl.exe",
+            "sbcl"
+          ],
+          "default": ["sbcl", "/opt/homebrew/bin/sbcl", "/usr/local/bin/sbcl", "/usr/bin/sbcl"]
+        }
+      },
+      "version": ["{sbcl}", "--version"],
+      "build": [
+        ["{sbcl}", "--non-interactive", "--no-sysinit", "--no-userinit",
+         "--eval", "(push :bench-image *features*)",
+         "--load", "{src}",
+         "--eval", "(sb-ext:save-lisp-and-die \"{task}{exe}\" :executable t :toplevel #'main :save-runtime-options t)"]
+      ],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party data variant, built like sbcl-image: env.lisp loads the project-local Quicklisp (build/quicklisp, dist 2026-11-29, see third-party/install.lisp), the task file QUICKLOADs its libraries, and the image is saved with everything loaded.",
+      "id": "data-yason-clcsv-ppcre",
+      "label": "yason + cl-csv + cl-ppcre 2.1.2 ⚠ (Quicklisp 2026-11-29), SBCL image",
+      "default": true,
+      "tasks": ["json", "csv", "invoice", "log-analyzer"],
+      "source": "src-data-yason-clcsv-ppcre/{task}.lisp",
+      "third_party": ["yason 20261129-git", "cl-csv 20261129-git", "cl-ppcre 2.1.2 (20250622-git)",
+                      "alexandria 20261129-git", "trivial-gray-streams 20261129-git",
+                      "cl-interpol 20221106-git", "cl-unicode 20241012-git", "iterate release-d27d7ff4-git",
+                      "named-readtables 20261129-git", "mgl-pax 20261129-git"],
+      "notes": "Quicklisp releases from build/quicklisp, dist pinned to 2026-11-29 (versions are Quicklisp release names). ⚠ cl-ppcre's last release was 2024-04-27, over a year ago. json uses yason, csv and invoice cl-csv, log-analyzer cl-ppcre with the spec's expression. Each task image loads only its own library; the list is the union.",
+      "tools": {
+        "sbcl": {
+          "windows": ["~/scoop/apps/sbcl/current/sbcl.exe", "C:/Program Files/Steel Bank Common Lisp/sbcl.exe", "C:/Program Files/Steel Bank Common Lisp/*/sbcl.exe", "sbcl"],
+          "default": ["sbcl", "/opt/homebrew/bin/sbcl", "/usr/local/bin/sbcl", "/usr/bin/sbcl"]
+        }
+      },
+      "version": ["{sbcl}", "--version"],
+      "build": [
+        ["{sbcl}", "--non-interactive", "--no-sysinit", "--no-userinit",
+         "--load", "{langdir}/third-party/env.lisp",
+         "--eval", "(push :bench-image *features*)",
+         "--load", "{src}",
+         "--eval", "(sb-ext:save-lisp-and-die \"{task}{exe}\" :executable t :toplevel #'main :save-runtime-options t)"]
+      ],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party web variant, built like data-yason-clcsv-ppcre (env.lisp, then the task file QUICKLOADs Hunchentoot, then save-lisp-and-die). env.lisp pushes :hunchentoot-no-ssl, so cl+ssl/OpenSSL is not loaded.",
+      "id": "web-hunchentoot",
+      "label": "Hunchentoot 1.3.1 ⚠ (Quicklisp 2026-11-29), SBCL image",
+      "default": true,
+      "tasks": ["biz-web", "orders-api", "http"],
+      "source": "src-web-hunchentoot/{task}.lisp",
+      "third_party": ["hunchentoot 1.3.1", "alexandria 20261129-git", "babel 20260101-git",
+                      "bordeaux-threads 0.9.4", "chunga 20260101-git", "cl-base64 20201016-git",
+                      "cl-fad 20261129-git", "cl-ppcre 2.1.2 (20250622-git)", "flexi-streams 20241012-git",
+                      "global-vars 20261129-git", "md5 20210630-git", "rfc2388 20180831-git",
+                      "split-sequence 2.0.1", "trivial-backtrace 20261129-git",
+                      "trivial-features 20261129-git", "trivial-garbage 20261129-git",
+                      "trivial-gray-streams 20261129-git", "usocket 0.9.0"],
+      "notes": "Quicklisp releases from build/quicklisp, dist pinned to 2026-11-29. ⚠ Hunchentoot's last release was 2024-04-27, over a year ago. Built with :hunchentoot-no-ssl (no OpenSSL). Hunchentoot's one-thread-per-connection taskmaster, bound to 127.0.0.1; an acceptor subclass routes on the raw request target in acceptor-dispatch-request. Bodies are returned as octets so text/plain gets no charset suffix. orders-api keeps the stdlib row's strict JSON parser; biz-web decodes forms with Hunchentoot (UTF-8, last value of a repeated key wins). /shutdown stops the acceptor softly, after the response has been written. Also loads SBCL's sb-rotate-byte contrib (for md5).",
+      "tools": {
+        "sbcl": {
+          "windows": ["~/scoop/apps/sbcl/current/sbcl.exe", "C:/Program Files/Steel Bank Common Lisp/sbcl.exe", "C:/Program Files/Steel Bank Common Lisp/*/sbcl.exe", "sbcl"],
+          "default": ["sbcl", "/opt/homebrew/bin/sbcl", "/usr/local/bin/sbcl", "/usr/bin/sbcl"]
+        }
+      },
+      "version": ["{sbcl}", "--version"],
+      "build": [
+        ["{sbcl}", "--non-interactive", "--no-sysinit", "--no-userinit",
+         "--load", "{langdir}/third-party/env.lisp",
+         "--eval", "(push :bench-image *features*)",
+         "--load", "{src}",
+         "--eval", "(sb-ext:save-lisp-and-die \"{task}{exe}\" :executable t :toplevel #'main :save-runtime-options t)"]
+      ],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party net variant, built like data-yason-clcsv-ppcre (env.lisp, QUICKLOAD of Dexador in the task file, save-lisp-and-die). The GUI is the stdlib row's SB-ALIEN code, so the platforms are the stdlib biz-desktop's.",
+      "id": "net-dexador",
+      "label": "Dexador (Quicklisp 2026-11-29) + SB-ALIEN GUI, SBCL image",
+      "default": true,
+      "tasks": ["biz-desktop"],
+      "source": "src-net-dexador/{task}.lisp",
+      "third_party": ["dexador 20261129-git", "alexandria 20261129-git", "babel 20260101-git",
+                      "bordeaux-threads 0.9.4", "cffi 20261129-git", "chipz 20261129-git",
+                      "chunga 20260101-git", "cl-base64 20201016-git", "cl-cookie 20261129-git",
+                      "cl-ppcre 2.1.2 (20250622-git)", "cl-utilities 1.2.4", "fast-http 20261129-git",
+                      "fast-io 20221106-git", "flexi-streams 20241012-git", "global-vars 20261129-git",
+                      "idna 20261129-git", "local-time 20261129-git", "proc-parse 20190813-git",
+                      "quri 20260101-git", "smart-buffer 20211020-git", "split-sequence 2.0.1",
+                      "static-vectors 1.9.3", "trivial-features 20261129-git", "trivial-garbage 20261129-git",
+                      "trivial-gray-streams 20261129-git", "trivial-mimes 20260101-git", "usocket 0.9.0",
+                      "xsubseq 20170830-git", "winhttp 20241012-git (Windows only)",
+                      "cl+ssl 20261129-git (macOS only)"],
+      "notes": "Quicklisp releases from build/quicklisp, dist pinned to 2026-11-29. Dexador loads the customer list and sends customer A's PUT (WinHTTP backend on Windows, usocket + cl+ssl on macOS, where cl+ssl loads the system's OpenSSL but plain http:// never uses it); customer B stays hand-written HTTP/1.1 on SB-BSD-SOCKETS. Window and JSON are the stdlib row's SB-ALIEN and hand-written code; Linux is unsupported like the stdlib biz-desktop (no widgets in Xlib).",
+      "tools": {
+        "sbcl": {
+          "windows": ["~/scoop/apps/sbcl/current/sbcl.exe", "C:/Program Files/Steel Bank Common Lisp/sbcl.exe", "C:/Program Files/Steel Bank Common Lisp/*/sbcl.exe", "sbcl"],
+          "default": ["sbcl", "/opt/homebrew/bin/sbcl", "/usr/local/bin/sbcl", "/usr/bin/sbcl"]
+        }
+      },
+      "version": ["{sbcl}", "--version"],
+      "build": [
+        ["{sbcl}", "--non-interactive", "--no-sysinit", "--no-userinit",
+         "--load", "{langdir}/third-party/env.lisp",
+         "--eval", "(push :bench-image *features*)",
+         "--load", "{src}",
+         "--eval", "(sb-ext:save-lisp-and-die \"{task}{exe}\" :executable t :toplevel #'main :save-runtime-options t)"]
+      ],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party GUI variant, built like data-yason-clcsv-ppcre (env.lisp, QUICKLOAD of McCLIM in the task file, save-lisp-and-die). McCLIM's CLX backend speaks X11 itself: Linux (WSLg) and macOS through XQuartz; there is no Windows backend. Over SSH on the Mac, DISPLAY must name the XQuartz socket (/private/tmp/com.apple.launchd.*/org.xquartz:0); the harness does not set it.",
+      "id": "gui-mcclim",
+      "label": "McCLIM (Quicklisp 2026-11-29, CLX backend), SBCL image",
+      "default": true,
+      "tasks": ["biz-desktop", "photo-edit", "ui-window", "ui-list"],
+      "source": "src-gui-mcclim/{task}.lisp",
+      "set_env": { "DISPLAY": { "darwin": ":0" } },
+      "third_party": ["mcclim 20261129-git", "clx 20261129-git", "3bz 20261129-git",
+                      "acclimation 20241012-git", "alexandria 20261129-git", "babel 20260101-git",
+                      "bordeaux-threads 0.9.4", "cffi 20261129-git", "cl-dejavu 20210124-git",
+                      "cl-jpeg 20261129-git", "cl-pdf 20231021-git", "cl-ppcre 2.1.2 (20250622-git)",
+                      "cl-tga 20160318-git", "cl-unicode 20241012-git", "cl-vectors 20241012-git",
+                      "closer-mop 20261129-git", "cluffer 20241012-git", "clump 20160825-git",
+                      "deflate 20241012-git", "documentation-utils 20260101-git", "flexi-streams 20241012-git",
+                      "global-vars 20261129-git", "ieee-floats 20220220-git", "iterate release-d27d7ff4-git",
+                      "mmap 20261129-git", "monkeylib-binary-data 20111203-git", "nibbles 20261129-git",
+                      "opticl 20220220-git", "opticl-core 20171019-git", "parse-float 20260101-git",
+                      "pathname-utils 20261129-git", "pngload 20241012-git", "retrospectiff 20211209-git",
+                      "salza2 2.1", "skippy 1.3.12", "spatial-trees 20140826-git", "static-vectors 1.9.3",
+                      "swap-bytes 1.2", "trivial-features 20261129-git", "trivial-garbage 20261129-git",
+                      "trivial-gray-streams 20261129-git", "trivial-indent 20261129-git",
+                      "zpb-exif release-1.2.5", "zpb-ttf 20261129-git", "zpng 1.2.2"],
+      "task_status": {
+        "ui-window": { "platforms": ["linux", "darwin"], "reason": "McCLIM has no Windows backend (CLX needs an X server)", "notes": "application frame with a LABEL-PANE and a PUSH-BUTTON; the frame's own top-level function dispatches events until the label's first HANDLE-REPAINT" },
+        "ui-list": { "platforms": ["linux", "darwin"], "reason": "McCLIM has no Windows backend (CLX needs an X server)", "notes": "LIST-PANE gadget given all items at once (measures every item's width, draws only the visible rows); value set to the middle item, SCROLL-EXTENT scrolls it into view" },
+        "biz-desktop": { "platforms": ["linux", "darwin"], "reason": "McCLIM has no Windows backend (CLX needs an X server)", "notes": "LIST-PANE, TEXT-FIELDs, TOGGLE-BUTTON, TEXT-EDITOR, PUSH-BUTTON; SBCL has no HTTP client, so both customers use the stdlib row's hand-written HTTP/1.1 over SB-BSD-SOCKETS; hand-written JSON" },
+        "photo-edit": { "platforms": ["linux", "darwin"], "reason": "McCLIM has no Windows backend (CLX needs an X server)", "notes": "stdlib integer maths; the crop as a CLIME:IMAGE-PATTERN (ARGB array) drawn 1:1 with DRAW-PATTERN*, centre pixel read back from its PATTERN-ARRAY" }
+      },
+      "platforms": ["linux", "darwin"],
+      "notes": "Quicklisp releases from build/quicklisp, dist pinned to 2026-11-29 (the list is what (ql:quickload :mcclim) loads, plus SBCL's sb-cltl2 and sb-introspect contribs). Unsupported on Windows: McCLIM has no Windows backend. McCLIM draws its own gadgets (no native widgets) with TrueType fonts (bundled DejaVu) through CLX. On macOS it needs XQuartz; its launchd DISPLAY socket path is passed to McCLIM as the host, because CLX's display-name parser cannot read it.",
+      "tools": {
+        "sbcl": {
+          "windows": ["~/scoop/apps/sbcl/current/sbcl.exe", "C:/Program Files/Steel Bank Common Lisp/sbcl.exe", "C:/Program Files/Steel Bank Common Lisp/*/sbcl.exe", "sbcl"],
+          "default": ["sbcl", "/opt/homebrew/bin/sbcl", "/usr/local/bin/sbcl", "/usr/bin/sbcl"]
+        }
+      },
+      "version": ["{sbcl}", "--version"],
+      "build": [
+        ["{sbcl}", "--non-interactive", "--no-sysinit", "--no-userinit",
+         "--load", "{langdir}/third-party/env.lisp",
+         "--eval", "(push :bench-image *features*)",
+         "--load", "{src}",
+         "--eval", "(sb-ext:save-lisp-and-die \"{task}{exe}\" :executable t :toplevel #'main :save-runtime-options t)"]
+      ],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party image variant, built like data-yason-clcsv-ppcre (env.lisp, then the task file QUICKLOADs opticl, then save-lisp-and-die).",
+      "id": "image-opticl",
+      "label": "opticl 20220220-git ⚠ (Quicklisp 2026-11-29), SBCL image",
+      "default": true,
+      "tasks": ["image", "photo-edit"],
+      "source": "src-image-opticl/{task}.lisp",
+      "third_party": ["opticl 20220220-git", "opticl-core 20171019-git", "alexandria 20261129-git",
+                      "babel 20260101-git", "cffi 20261129-git", "trivial-features 20261129-git",
+                      "cl-jpeg 20261129-git", "cl-tga 20160318-git", "pngload 20241012-git",
+                      "3bz 20261129-git", "nibbles 20261129-git", "mmap 20261129-git", "static-vectors v1.9.3",
+                      "swap-bytes v1.2", "documentation-utils 20260101-git", "trivial-indent 20261129-git",
+                      "zpng 1.2.2", "salza2 2.1", "retrospectiff 20211209-git", "deflate 20241012-git",
+                      "flexi-streams 20241012-git", "trivial-gray-streams 20261129-git",
+                      "ieee-floats 20220220-git", "monkeylib-binary-data 20111203-git",
+                      "parse-float 20260101-git", "pathname-utils 20261129-git", "skippy 1.3.12",
+                      "zpb-exif release-1.2.5"],
+      "task_status": {
+        "image": { "notes": "opticl decodes the PPM (READ-PNM-FILE); grayscale, blur and the PGM header are hand-written (opticl's PNM writer puts width and height on separate lines)" },
+        "photo-edit": { "notes": "opticl decodes (READ-PNM-FILE) and crops (CROP-IMAGE); stdlib integer maths on the image's storage vector; hand-written PPM; display is the stdlib row's SB-ALIEN code (Win32, Xlib, AppKit)" }
+      },
+      "notes": "Quicklisp releases from build/quicklisp, dist pinned to 2026-11-29 (versions are Quicklisp release names). ⚠ opticl's last release is 20220220-git (upstream's last commit is from 2022). opticl does the PPM decode and the crop; the pixel maths is the spec's integer code and both output headers are written by hand. The list is every release opticl loads.",
+      "tools": {
+        "sbcl": {
+          "windows": ["~/scoop/apps/sbcl/current/sbcl.exe", "C:/Program Files/Steel Bank Common Lisp/sbcl.exe", "C:/Program Files/Steel Bank Common Lisp/*/sbcl.exe", "sbcl"],
+          "default": ["sbcl", "/opt/homebrew/bin/sbcl", "/usr/local/bin/sbcl", "/usr/bin/sbcl"]
+        }
+      },
+      "version": ["{sbcl}", "--version"],
+      "build": [
+        ["{sbcl}", "--non-interactive", "--no-sysinit", "--no-userinit",
+         "--load", "{langdir}/third-party/env.lisp",
+         "--eval", "(push :bench-image *features*)",
+         "--load", "{src}",
+         "--eval", "(sb-ext:save-lisp-and-die \"{task}{exe}\" :executable t :toplevel #'main :save-runtime-options t)"]
+      ],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    }
+  ],
+  "tasks": {
+    "hello": {}, "primes": {}, "matmul": {}, "sort": {}, "wordfreq": {}, "fileio": {}, "image": {}, "http": {},
+    "json": {}, "csv": {}, "fswalk": {}, "gunzip": {},
+    "ui-window": { "notes": "tier 3 through SBCL's SB-ALIEN FFI: Win32 user32/gdi32 on Windows, Xlib on Linux, AppKit via the Objective-C runtime on macOS" },
+    "ui-list": { "status": "implemented", "platforms": ["windows", "darwin"], "reason": "no list control on Linux: SBCL has no GUI toolkit and Xlib (the tier-3 option) has no widgets", "notes": "tier 3 through SB-ALIEN: Win32 LISTBOX on Windows, NSTableView with Cocoa bindings via the Objective-C runtime on macOS" },
+    "biz-desktop": { "status": "implemented", "platforms": ["windows", "darwin"], "reason": "no list, edit or check-box controls on Linux: SBCL has no GUI toolkit and Xlib (the tier-3 option) has no widgets", "notes": "tier 3 through SB-ALIEN: Win32 LISTBOX, EDIT and BUTTON controls; AppKit NSTableView (Cocoa bindings), NSTextField, NSButton and NSTextView via the Objective-C runtime on macOS; SBCL has no HTTP client, so both customers use hand-written HTTP/1.1 over SB-BSD-SOCKETS; hand-written JSON" },
+    "biz-web": { "notes": "raw-socket HTTP/1.1 server on SB-BSD-SOCKETS (bundled contrib), a thread per connection (sb-thread); hand-written JSON, form decoding and HTML escaping" }, "photo-edit": { "notes": "tier 3 through SB-ALIEN: Win32 DIB section shown by a SS_BITMAP STATIC control, Xlib XImage + XPutImage on Linux, NSBitmapImageRep in an NSImageView via the Objective-C runtime on macOS" },
+    "orders-api": { "notes": "raw-socket HTTP/1.1 server on SB-BSD-SOCKETS, a thread per connection; strict hand-written JSON parser (integers only without fraction/exponent); one mutex over state and journal" }, "invoice": { "notes": "EQUAL hash tables, integer money" }, "log-analyzer": { "notes": "hand-written scanner for the spec regex (no regex in SBCL)" },
+    "spreadsheet": { "notes": "tokenizer + recursive descent, Kahn order; exact %.10g via RATIONAL" }, "chat-server": { "notes": "SB-BSD-SOCKETS, a thread per client; room mutex held during broadcast and JOIN+OK. The high peak memory on macOS is SBCL's darwin runtime leaving each exiting thread's 2 MB control stack dirty (500 clients QUIT at the end); see README" }, "backup-sync": { "notes": "hand-written SHA-256 (no hashing in SBCL), SB-EXT:MAP-DIRECTORY walk" },
+    "sensor-decode": { "notes": "64 KiB READ-SEQUENCE blocks with carry, CRC table" }
+  }
+}

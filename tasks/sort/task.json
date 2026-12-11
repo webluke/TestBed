@@ -1,0 +1,14 @@
+{
+  "id": "sort",
+  "order": 4,
+  "title": "Sort integers",
+  "group": "core",
+  "category": "collections",
+  "kind": "batch",
+  "summary": "Generate N LCG integers into a growable list, sort with the standard library, print statistics.",
+  "sizes": {
+    "small":   { "args": ["1000"] },
+    "default": { "args": ["2000000"] }
+  },
+  "compare": "exact"
+}

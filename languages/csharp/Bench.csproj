@@ -1,0 +1,60 @@
+<!--
+  One tiny project shared by all C# tasks. The harness picks the task with -p:BenchTask=<task>,
+  so exactly one source file (src/<task>.cs) is compiled into an assembly named <task>.
+  Intermediate files go to -p:BaseIntermediateOutputPath (set per task by lang.json) so builds of
+  different tasks never share an obj/ folder and nothing is written next to the sources.
+  Standard library only: no PackageReference items. (The Native AOT variant restores the ILCompiler
+  toolchain pack that the .NET SDK itself requests; that is a compiler, not a library.)
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- net11.0 = the current .NET release and the one every test machine (and the harness) has;
+         builds with SDK 11 or newer. -->
+    <TargetFramework>net11.0</TargetFramework>
+    <!-- Framework-dependent builds may also run on a newer major runtime. No effect on Native AOT. -->
+    <RollForward>Major</RollForward>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>$(BenchTask)</AssemblyName>
+    <RootNamespace>Bench</RootNamespace>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <!-- Output formatting is culture-invariant anyway; skipping ICU makes start-up cheaper.
+         (The Native AOT console template sets this too.) -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- No .pdb next to the program, so the artifact size is the program only. -->
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- Surface trimming/AOT problems as build errors. -->
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <!-- GUI tasks (ui-*, and the GUI apps biz-desktop and photo-edit) only: Windows Forms from the
+       Microsoft.WindowsDesktop.App shared framework (part of the Windows .NET runtime, not a NuGet
+       package). Windows-only, so lang.json lists these tasks for "windows" and this group never
+       applies to the other tasks or other OSes. _SuppressWinFormsTrimError lets the Native AOT
+       variant compile WinForms at all: Microsoft does not support trimming/AOT for WinForms yet,
+       but these simple forms work under it. -->
+  <PropertyGroup Condition="$(BenchTask.StartsWith('ui-')) Or '$(BenchTask)' == 'biz-desktop' Or '$(BenchTask)' == 'photo-edit'">
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <_SuppressWinFormsTrimError>true</_SuppressWinFormsTrimError>
+  </PropertyGroup>
+  <!-- Web apps (biz-web, orders-api) only: ASP.NET Core from the Microsoft.AspNetCore.App shared
+       framework, which ships with the .NET SDK and runtime installers (not a NuGet package; the
+       Native AOT publish restores its runtime pack like the ILCompiler pack). The apps group allows
+       first-party frameworks; the older http task stays on HttpListener. -->
+  <ItemGroup Condition="'$(BenchTask)' == 'biz-web' Or '$(BenchTask)' == 'orders-api'">
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <!-- The minimal-API request delegate source generator (the SDK turns it on only for PublishAot):
+       on for both variants, so the JIT and Native AOT builds run the same generated endpoint code
+       and the trim/AOT analyzers stay quiet. -->
+  <PropertyGroup Condition="'$(BenchTask)' == 'biz-web' Or '$(BenchTask)' == 'orders-api'">
+    <EnableRequestDelegateGenerator>true</EnableRequestDelegateGenerator>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src/$(BenchTask).cs" />
+  </ItemGroup>
+</Project>

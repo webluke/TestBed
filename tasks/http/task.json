@@ -1,0 +1,14 @@
+{
+  "id": "http",
+  "order": 8,
+  "title": "HTTP server",
+  "group": "server",
+  "category": "network",
+  "kind": "server",
+  "summary": "Minimal HTTP/1.1 server on raw stdlib networking; the harness drives load and counts bytes, latency and CPU per request.",
+  "sizes": {
+    "small":   { "args": ["{port}"], "requests": 200,  "concurrency": 4 },
+    "default": { "args": ["{port}"], "requests": 4000, "concurrency": 8 }
+  },
+  "compare": "http"
+}

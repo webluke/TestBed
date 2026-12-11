@@ -1,0 +1,693 @@
+{
+  "id": "kotlin",
+  "name": "Kotlin",
+  "order": 23,
+  "family": "managed",
+  "typing": "static, strong",
+  "execution": "compiled to JVM bytecode, JIT-compiled by HotSpot",
+  "website": "https://kotlinlang.org",
+  "description": "Concise, null-safe JVM language from JetBrains. Kotlin/JVM's standard library is kotlin-stdlib plus the whole JDK; programs ship as a jar that bundles the Kotlin runtime.",
+  "source": "src/{task}.kt",
+  "comments": { "line": ["//"], "block": [["/*", "*/"]] },
+  "imports": ["^\\s*import\\s+([\\w.]+)"],
+  "third_party": [],
+  "variants": [
+    {
+      "id": "jvm",
+      "label": "Kotlin/JVM (HotSpot)",
+      "set_env": { "AWT_FORCE_HEADFUL": "true" },
+      "tools": {
+        "kotlinc": {
+          "windows": [
+            "kotlinc",
+            "~/scoop/apps/kotlin/current/bin/kotlinc.bat",
+            "C:/Program Files/Kotlin/kotlinc/bin/kotlinc.bat"
+          ],
+          "darwin": [
+            "kotlinc",
+            "/opt/homebrew/bin/kotlinc",
+            "/usr/local/bin/kotlinc",
+            "~/.sdkman/candidates/kotlin/current/bin/kotlinc"
+          ],
+          "default": [
+            "kotlinc",
+            "~/.sdkman/candidates/kotlin/current/bin/kotlinc",
+            "/snap/bin/kotlinc"
+          ]
+        },
+        "java": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/java.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe",
+            "C:/Program Files/Java/jdk-2*/bin/java.exe",
+            "$JAVA_HOME/bin/java.exe",
+            "java"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/java",
+            "/opt/homebrew/opt/openjdk/bin/java",
+            "/usr/local/opt/openjdk/bin/java",
+            "java"
+          ],
+          "default": ["$JAVA_HOME/bin/java", "java"]
+        }
+      },
+      "version": ["{kotlinc}", "-version"],
+      "build": [
+        ["{kotlinc}", "{src}", "-include-runtime", "-d", "{out}/{task}.jar"]
+      ],
+      "run": ["{java}", "-jar", "{out}/{task}.jar"],
+      "artifact": "{out}/{task}.jar"
+    },
+    {
+      "id": "awt",
+      "label": "AWT, Kotlin/JVM (HotSpot)",
+      "default": true,
+      "tasks": ["ui-window", "ui-list"],
+      "source": "src-awt/{task}.kt",
+      "third_party": [],
+      "set_env": { "AWT_FORCE_HEADFUL": "true" },
+      "tools": {
+        "kotlinc": {
+          "windows": [
+            "kotlinc",
+            "~/scoop/apps/kotlin/current/bin/kotlinc.bat",
+            "C:/Program Files/Kotlin/kotlinc/bin/kotlinc.bat"
+          ],
+          "darwin": [
+            "kotlinc",
+            "/opt/homebrew/bin/kotlinc",
+            "/usr/local/bin/kotlinc",
+            "~/.sdkman/candidates/kotlin/current/bin/kotlinc"
+          ],
+          "default": [
+            "kotlinc",
+            "~/.sdkman/candidates/kotlin/current/bin/kotlinc",
+            "/snap/bin/kotlinc"
+          ]
+        },
+        "java": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/java.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe",
+            "C:/Program Files/Java/jdk-2*/bin/java.exe",
+            "$JAVA_HOME/bin/java.exe",
+            "java"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/java",
+            "/opt/homebrew/opt/openjdk/bin/java",
+            "/usr/local/opt/openjdk/bin/java",
+            "java"
+          ],
+          "default": ["$JAVA_HOME/bin/java", "java"]
+        }
+      },
+      "version": ["{kotlinc}", "-version"],
+      "build": [
+        ["{kotlinc}", "{src}", "-include-runtime", "-d", "{out}/{task}.jar"]
+      ],
+      "run": ["{java}", "-jar", "{out}/{task}.jar"],
+      "artifact": "{out}/{task}.jar"
+    },
+    {
+      "//": "Third-party variant (data group): kotlinx.serialization-json + kotlin-csv. Build step 1 copies the pinned jars of deps/data-kotlinx.lock (SHA-256 checked, cached in build/maven) into {out}/lib with the shared fetcher in languages/java/deps/Fetch.java.",
+      "id": "data-kotlinx",
+      "label": "kotlinx.serialization-json 1.13 + kotlin-csv 2.1, Kotlin/JVM (HotSpot)",
+      "default": true,
+      "tasks": [
+        "json",
+        "csv",
+        "invoice"
+      ],
+      "source": "src-data-kotlinx/{task}.kt",
+      "third_party": [
+        "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0",
+        "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0",
+        "com.jsoizo:kotlin-csv-jvm:2.1.0",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2",
+        "org.jetbrains.kotlinx:kotlinx-io-core-jvm:0.9.0",
+        "org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:0.9.0",
+        "org.jetbrains:annotations:23.0.0"
+      ],
+      "notes": "kotlinx.serialization JSON tree (Json.parseToJsonElement / buildJsonArray; no @Serializable classes, so no compiler plugin) for json; kotlin-csv (csvReader().readFromFile, a lazy Sequence of records) for csv and invoice. The program jar carries kotlinc's own kotlin-stdlib, as in the stdlib row",
+      "set_env": {
+        "AWT_FORCE_HEADFUL": "true"
+      },
+      "tools": {
+        "kotlinc": {
+          "windows": [
+            "kotlinc",
+            "~/scoop/apps/kotlin/current/bin/kotlinc.bat",
+            "C:/Program Files/Kotlin/kotlinc/bin/kotlinc.bat"
+          ],
+          "darwin": [
+            "kotlinc",
+            "/opt/homebrew/bin/kotlinc",
+            "/usr/local/bin/kotlinc",
+            "~/.sdkman/candidates/kotlin/current/bin/kotlinc"
+          ],
+          "default": [
+            "kotlinc",
+            "~/.sdkman/candidates/kotlin/current/bin/kotlinc",
+            "/snap/bin/kotlinc"
+          ]
+        },
+        "java": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/java.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe",
+            "C:/Program Files/Java/jdk-2*/bin/java.exe",
+            "$JAVA_HOME/bin/java.exe",
+            "java"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/java",
+            "/opt/homebrew/opt/openjdk/bin/java",
+            "/usr/local/opt/openjdk/bin/java",
+            "java"
+          ],
+          "default": [
+            "$JAVA_HOME/bin/java",
+            "java"
+          ]
+        }
+      },
+      "version": [
+        "{kotlinc}",
+        "-version"
+      ],
+      "build": [
+        [
+          "{java}",
+          "{root}/languages/java/deps/Fetch.java",
+          "fetch",
+          "{langdir}/deps/data-kotlinx.lock",
+          "{root}/build/maven",
+          "{out}/lib",
+          "{os}",
+          "{arch}"
+        ],
+        [
+          "{kotlinc}",
+          "@{out}/lib.args",
+          "{src}",
+          "-include-runtime",
+          "-d",
+          "{out}/{task}.jar"
+        ]
+      ],
+      "run": [
+        "{java}",
+        "-cp",
+        "{out}/{task}.jar{pathsep}{out}/lib/*",
+        "Main"
+      ],
+      "artifact": "{out}"
+    },
+    {
+      "//": "Third-party variant (net group): OkHttp as the HTTP client of biz-desktop (the load and customer A); customer B stays a raw socket. Build step 1 copies the pinned jars of deps/net-okhttp.lock into {out}/lib with the shared fetcher in languages/java/deps/Fetch.java.",
+      "id": "net-okhttp",
+      "label": "OkHttp 5.5, Swing, Kotlin/JVM (HotSpot)",
+      "default": true,
+      "tasks": [
+        "biz-desktop"
+      ],
+      "source": "src-net-okhttp/{task}.kt",
+      "third_party": [
+        "com.squareup.okhttp3:okhttp-jvm:5.5.1",
+        "com.squareup.okio:okio-jvm:3.18.1",
+        "org.jetbrains:annotations:13.0"
+      ],
+      "notes": "OkHttpClient + Call.execute (synchronous) for GET /customers and customer A's PUT; java.net.Socket with a hand-written HTTP/1.1 request for customer B; Swing window as in the stdlib row. The program jar carries kotlinc's own kotlin-stdlib, which OkHttp uses too",
+      "set_env": {
+        "AWT_FORCE_HEADFUL": "true"
+      },
+      "tools": {
+        "kotlinc": {
+          "windows": [
+            "kotlinc",
+            "~/scoop/apps/kotlin/current/bin/kotlinc.bat",
+            "C:/Program Files/Kotlin/kotlinc/bin/kotlinc.bat"
+          ],
+          "darwin": [
+            "kotlinc",
+            "/opt/homebrew/bin/kotlinc",
+            "/usr/local/bin/kotlinc",
+            "~/.sdkman/candidates/kotlin/current/bin/kotlinc"
+          ],
+          "default": [
+            "kotlinc",
+            "~/.sdkman/candidates/kotlin/current/bin/kotlinc",
+            "/snap/bin/kotlinc"
+          ]
+        },
+        "java": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/java.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe",
+            "C:/Program Files/Java/jdk-2*/bin/java.exe",
+            "$JAVA_HOME/bin/java.exe",
+            "java"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/java",
+            "/opt/homebrew/opt/openjdk/bin/java",
+            "/usr/local/opt/openjdk/bin/java",
+            "java"
+          ],
+          "default": [
+            "$JAVA_HOME/bin/java",
+            "java"
+          ]
+        }
+      },
+      "version": [
+        "{kotlinc}",
+        "-version"
+      ],
+      "build": [
+        [
+          "{java}",
+          "{root}/languages/java/deps/Fetch.java",
+          "fetch",
+          "{langdir}/deps/net-okhttp.lock",
+          "{root}/build/maven",
+          "{out}/lib",
+          "{os}",
+          "{arch}"
+        ],
+        [
+          "{kotlinc}",
+          "@{out}/lib.args",
+          "{src}",
+          "-include-runtime",
+          "-d",
+          "{out}/{task}.jar"
+        ]
+      ],
+      "run": [
+        "{java}",
+        "-cp",
+        "{out}/{task}.jar{pathsep}{out}/lib/*",
+        "Main"
+      ],
+      "artifact": "{out}"
+    },
+    {
+      "//": "Third-party variant (web group): Spring Boot (Spring MVC on embedded Tomcat) + kotlin-reflect. Build step 1 copies the pinned jars of deps/web-spring.lock (40 jars) into {out}/lib with the shared fetcher in languages/java/deps/Fetch.java. Classes are in package bench.",
+      "id": "web-spring",
+      "label": "Spring Boot 4.2 (Spring MVC, embedded Tomcat 11), Kotlin/JVM (HotSpot)",
+      "default": true,
+      "tasks": [
+        "biz-web",
+        "orders-api",
+        "http"
+      ],
+      "source": "src-web-spring/{task}.kt",
+      "third_party": [
+        "ch.qos.logback:logback-classic:1.6.6",
+        "ch.qos.logback:logback-core:1.6.6",
+        "com.fasterxml.jackson.core:jackson-annotations:2.21",
+        "commons-logging:commons-logging:1.3.5",
+        "io.micrometer:micrometer-commons:1.18.0",
+        "io.micrometer:micrometer-observation:1.18.0",
+        "jakarta.annotation:jakarta.annotation-api:3.0.0",
+        "org.apache.logging.log4j:log4j-api:2.26.1",
+        "org.apache.logging.log4j:log4j-to-slf4j:2.26.1",
+        "org.apache.tomcat.embed:tomcat-embed-core:11.0.27",
+        "org.apache.tomcat.embed:tomcat-embed-el:11.0.27",
+        "org.apache.tomcat.embed:tomcat-embed-websocket:11.0.27",
+        "org.jspecify:jspecify:1.0.1",
+        "org.slf4j:jul-to-slf4j:2.0.20",
+        "org.slf4j:slf4j-api:2.0.20",
+        "org.springframework:spring-aop:7.1.0",
+        "org.springframework:spring-beans:7.1.0",
+        "org.springframework:spring-context:7.1.0",
+        "org.springframework:spring-core:7.1.0",
+        "org.springframework:spring-expression:7.1.0",
+        "org.springframework:spring-web:7.1.0",
+        "org.springframework:spring-webmvc:7.1.0",
+        "org.springframework.boot:spring-boot:4.2.0",
+        "org.springframework.boot:spring-boot-autoconfigure:4.2.0",
+        "org.springframework.boot:spring-boot-http-converter:4.2.0",
+        "org.springframework.boot:spring-boot-jackson:4.2.0",
+        "org.springframework.boot:spring-boot-servlet:4.2.0",
+        "org.springframework.boot:spring-boot-starter:4.2.0",
+        "org.springframework.boot:spring-boot-starter-jackson:4.2.0",
+        "org.springframework.boot:spring-boot-starter-logging:4.2.0",
+        "org.springframework.boot:spring-boot-starter-tomcat:4.2.0",
+        "org.springframework.boot:spring-boot-starter-tomcat-runtime:4.2.0",
+        "org.springframework.boot:spring-boot-starter-web:4.2.0",
+        "org.springframework.boot:spring-boot-tomcat:4.2.0",
+        "org.springframework.boot:spring-boot-web-server:4.2.0",
+        "org.springframework.boot:spring-boot-webmvc:4.2.0",
+        "org.yaml:snakeyaml:2.7",
+        "tools.jackson.core:jackson-core:3.1.8",
+        "tools.jackson.core:jackson-databind:3.1.8",
+        "org.jetbrains.kotlin:kotlin-reflect:2.5.0"
+      ],
+      "notes": "Spring Boot 4.2 with spring-boot-starter-web: @RestController classes on embedded Tomcat 11 (default platform thread pool), Jackson 3 (the starter's JSON library) for bodies, journal and the customers file, Spring's HtmlUtils for HTML escaping; kotlin-reflect 2.5.0 for Spring's Kotlin support and @SpringBootApplication(proxyBeanMethods = false), so Spring needs no CGLIB subclass and the classes stay final (no all-open plugin: kotlinc.cmd on Windows mangles its '=' options). Configured in code; unknown paths and wrong methods are mapped to the spec's 404 by a @RestControllerAdvice",
+      "tools": {
+        "kotlinc": {
+          "windows": [
+            "kotlinc",
+            "~/scoop/apps/kotlin/current/bin/kotlinc.bat",
+            "C:/Program Files/Kotlin/kotlinc/bin/kotlinc.bat"
+          ],
+          "darwin": [
+            "kotlinc",
+            "/opt/homebrew/bin/kotlinc",
+            "/usr/local/bin/kotlinc",
+            "~/.sdkman/candidates/kotlin/current/bin/kotlinc"
+          ],
+          "default": [
+            "kotlinc",
+            "~/.sdkman/candidates/kotlin/current/bin/kotlinc",
+            "/snap/bin/kotlinc"
+          ]
+        },
+        "java": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/java.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe",
+            "C:/Program Files/Java/jdk-2*/bin/java.exe",
+            "$JAVA_HOME/bin/java.exe",
+            "java"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/java",
+            "/opt/homebrew/opt/openjdk/bin/java",
+            "/usr/local/opt/openjdk/bin/java",
+            "java"
+          ],
+          "default": [
+            "$JAVA_HOME/bin/java",
+            "java"
+          ]
+        }
+      },
+      "version": [
+        "{kotlinc}",
+        "-version"
+      ],
+      "build": [
+        [
+          "{java}",
+          "{root}/languages/java/deps/Fetch.java",
+          "fetch",
+          "{langdir}/deps/web-spring.lock",
+          "{root}/build/maven",
+          "{out}/lib",
+          "{os}",
+          "{arch}"
+        ],
+        [
+          "{kotlinc}",
+          "@{out}/lib.args",
+          "-jvm-target",
+          "21",
+          "-java-parameters",
+          "{src}",
+          "-include-runtime",
+          "-d",
+          "{out}/{task}.jar"
+        ]
+      ],
+      "run": [
+        "{java}",
+        "-cp",
+        "{out}/{task}.jar{pathsep}{out}/lib/*",
+        "bench.Main"
+      ],
+      "artifact": "{out}"
+    },
+    {
+      "//": "Third-party variant (gui group): Compose Multiplatform for desktop. Build step 1 copies the pinned jars of deps/gui-compose.lock (Maven Central and Google Maven, the Skia runtime for this OS only) into {out}/lib with the shared fetcher in languages/java/deps/Fetch.java and puts the Compose compiler plugin of the Kotlin distribution into the kotlinc @argfile.",
+      "id": "gui-compose",
+      "label": "Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot)",
+      "default": true,
+      "tasks": [
+        "ui-window",
+        "ui-list",
+        "photo-edit",
+        "biz-desktop"
+      ],
+      "source": "src-gui-compose/{task}.kt",
+      "third_party": [
+        "org.jetbrains.compose.desktop:desktop-jvm:1.13.0",
+        "org.jetbrains.compose.material:material-desktop:1.13.0",
+        "org.jetbrains.compose.foundation:foundation-desktop:1.13.0",
+        "org.jetbrains.compose.animation:animation-core-desktop:1.13.0",
+        "org.jetbrains.compose.material:material-ripple-desktop:1.13.0",
+        "org.jetbrains.compose.animation:animation-desktop:1.13.0",
+        "org.jetbrains.compose.foundation:foundation-layout-desktop:1.13.0",
+        "org.jetbrains.compose.ui:ui-skiko-desktop:1.13.0",
+        "org.jetbrains.compose.ui:ui-unit-desktop:1.13.0",
+        "org.jetbrains.compose.ui:ui-graphics-desktop:1.13.0",
+        "org.jetbrains.compose.ui:ui-geometry-desktop:1.13.0",
+        "org.jetbrains.compose.ui:ui-text-desktop:1.13.0",
+        "org.jetbrains.compose.ui:ui-util-desktop:1.13.0",
+        "org.jetbrains.compose.ui:ui-tooling-preview-desktop:1.13.0",
+        "org.jetbrains.compose.ui:ui-desktop:1.13.0",
+        "org.jetbrains.compose.runtime:runtime-desktop:1.13.0",
+        "org.jetbrains.compose.runtime:runtime-saveable-desktop:1.13.0",
+        "androidx.lifecycle:lifecycle-runtime-desktop:2.11.0",
+        "androidx.lifecycle:lifecycle-viewmodel-desktop:2.11.0",
+        "androidx.lifecycle:lifecycle-runtime-compose-desktop:2.11.0",
+        "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose-desktop:2.9.6",
+        "androidx.savedstate:savedstate-compose-desktop:1.5.0",
+        "org.jetbrains.androidx.savedstate:savedstate-compose-desktop:1.3.6",
+        "androidx.savedstate:savedstate-desktop:1.5.0",
+        "androidx.lifecycle:lifecycle-common-jvm:2.11.0",
+        "androidx.lifecycle:lifecycle-viewmodel-savedstate-desktop:2.11.0",
+        "androidx.lifecycle:lifecycle-viewmodel-compose-desktop:2.11.0",
+        "androidx.compose.runtime:runtime-saveable-desktop:1.13.0",
+        "org.jetbrains.androidx.navigationevent:navigationevent-compose-desktop:1.1.0",
+        "androidx.navigationevent:navigationevent-compose-desktop:1.1.1",
+        "androidx.navigationevent:navigationevent-desktop:1.1.1",
+        "androidx.compose.runtime:runtime-annotation-jvm:1.13.0",
+        "androidx.compose.runtime:runtime-retain-desktop:1.13.0",
+        "androidx.compose.runtime:runtime-desktop:1.13.0",
+        "org.jetbrains.skiko:skiko-awt:0.156.1",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+        "androidx.graphics:graphics-shapes-desktop:1.1.0",
+        "androidx.collection:collection-jvm:1.6.0",
+        "org.jetbrains.kotlinx:atomicfu-jvm:0.28.0",
+        "androidx.arch.core:core-common:2.2.0",
+        "androidx.annotation:annotation-jvm:1.9.1",
+        "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3",
+        "org.jetbrains:annotations:23.0.0",
+        "org.jetbrains.runtime:jbr-api:1.9.0",
+        "org.jspecify:jspecify:1.0.0",
+        "org.jetbrains.skiko:skiko-awt-runtime-windows-x64:0.156.1 (os=windows arch=x86_64)",
+        "org.jetbrains.skiko:skiko-awt-runtime-linux-x64:0.156.1 (os=linux arch=x86_64)",
+        "org.jetbrains.skiko:skiko-awt-runtime-macos-arm64:0.156.1 (os=darwin arch=arm64)"
+      ],
+      "notes": "Compose Desktop (Skia through skiko, drawn into an AWT window): Material Text/Button/TextField/Checkbox, LazyColumn as the list. The Compose compiler plugin is the one shipped with the Kotlin compiler (lib/compose-compiler-plugin.jar, same version as kotlinc)",
+      "set_env": {
+        "AWT_FORCE_HEADFUL": "true"
+      },
+      "tools": {
+        "kotlinc": {
+          "windows": [
+            "kotlinc",
+            "~/scoop/apps/kotlin/current/bin/kotlinc.bat",
+            "C:/Program Files/Kotlin/kotlinc/bin/kotlinc.bat"
+          ],
+          "darwin": [
+            "kotlinc",
+            "/opt/homebrew/bin/kotlinc",
+            "/usr/local/bin/kotlinc",
+            "~/.sdkman/candidates/kotlin/current/bin/kotlinc"
+          ],
+          "default": [
+            "kotlinc",
+            "~/.sdkman/candidates/kotlin/current/bin/kotlinc",
+            "/snap/bin/kotlinc"
+          ]
+        },
+        "java": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/java.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe",
+            "C:/Program Files/Java/jdk-2*/bin/java.exe",
+            "$JAVA_HOME/bin/java.exe",
+            "java"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/java",
+            "/opt/homebrew/opt/openjdk/bin/java",
+            "/usr/local/opt/openjdk/bin/java",
+            "java"
+          ],
+          "default": [
+            "$JAVA_HOME/bin/java",
+            "java"
+          ]
+        },
+        "composeplugin": {
+          "windows": [
+            "~/scoop/apps/kotlin/current/lib/compose-compiler-plugin.jar",
+            "C:/Program Files/Kotlin/kotlinc/lib/compose-compiler-plugin.jar"
+          ],
+          "darwin": [
+            "/opt/homebrew/opt/kotlin/libexec/lib/compose-compiler-plugin.jar",
+            "/usr/local/opt/kotlin/libexec/lib/compose-compiler-plugin.jar",
+            "~/.sdkman/candidates/kotlin/current/lib/compose-compiler-plugin.jar"
+          ],
+          "default": [
+            "~/.sdkman/candidates/kotlin/current/lib/compose-compiler-plugin.jar",
+            "/snap/kotlin/current/lib/compose-compiler-plugin.jar"
+          ]
+        }
+      },
+      "version": [
+        "{kotlinc}",
+        "-version"
+      ],
+      "build": [
+        [
+          "{java}",
+          "{root}/languages/java/deps/Fetch.java",
+          "fetch",
+          "{langdir}/deps/gui-compose.lock",
+          "{root}/build/maven",
+          "{out}/lib",
+          "{os}",
+          "{arch}",
+          "-Xplugin={composeplugin}"
+        ],
+        [
+          "{kotlinc}",
+          "@{out}/lib.args",
+          "-jvm-target",
+          "21",
+          "{src}",
+          "-include-runtime",
+          "-d",
+          "{out}/{task}.jar"
+        ]
+      ],
+      "run": [
+        "{java}",
+        "--enable-native-access=ALL-UNNAMED",
+        "-cp",
+        "{out}/{task}.jar{pathsep}{out}/lib/*",
+        "Main"
+      ],
+      "artifact": "{out}"
+    },
+    {
+      "//": "Third-party variant (image group): TwelveMonkeys imageio-pnm decodes the PPM (ImageIO plugin); everything after the decode is hand-written, including the PGM/PPM header (TwelveMonkeys' PNM writer adds a '# CREATOR' line). Build step 1 copies the pinned jars of deps/image-twelvemonkeys.lock into {out}/lib with the shared fetcher in languages/java/deps/Fetch.java.",
+      "id": "image-twelvemonkeys",
+      "label": "TwelveMonkeys imageio-pnm 3.15 (decode only), Swing, Kotlin/JVM (HotSpot)",
+      "default": true,
+      "tasks": [
+        "image",
+        "photo-edit"
+      ],
+      "source": "src-image-twelvemonkeys/{task}.kt",
+      "third_party": [
+        "com.twelvemonkeys.imageio:imageio-pnm:3.15.3",
+        "com.twelvemonkeys.imageio:imageio-core:3.15.3",
+        "com.twelvemonkeys.common:common-lang:3.15.3",
+        "com.twelvemonkeys.common:common-io:3.15.3",
+        "com.twelvemonkeys.common:common-image:3.15.3"
+      ],
+      "notes": "Decode only: ImageIO.read (TwelveMonkeys PNMImageReader) into a BufferedImage, Raster.getPixels for the RGB samples. Grayscale, blur, tone curve, crop and the output header stay hand-written (the library's PNM writer adds a '# CREATOR' comment line, so it cannot write the expected bytes). photo-edit shows the result with Swing, as the stdlib row does",
+      "set_env": {
+        "AWT_FORCE_HEADFUL": "true"
+      },
+      "tools": {
+        "kotlinc": {
+          "windows": [
+            "kotlinc",
+            "~/scoop/apps/kotlin/current/bin/kotlinc.bat",
+            "C:/Program Files/Kotlin/kotlinc/bin/kotlinc.bat"
+          ],
+          "darwin": [
+            "kotlinc",
+            "/opt/homebrew/bin/kotlinc",
+            "/usr/local/bin/kotlinc",
+            "~/.sdkman/candidates/kotlin/current/bin/kotlinc"
+          ],
+          "default": [
+            "kotlinc",
+            "~/.sdkman/candidates/kotlin/current/bin/kotlinc",
+            "/snap/bin/kotlinc"
+          ]
+        },
+        "java": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/java.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe",
+            "C:/Program Files/Java/jdk-2*/bin/java.exe",
+            "$JAVA_HOME/bin/java.exe",
+            "java"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/java",
+            "/opt/homebrew/opt/openjdk/bin/java",
+            "/usr/local/opt/openjdk/bin/java",
+            "java"
+          ],
+          "default": [
+            "$JAVA_HOME/bin/java",
+            "java"
+          ]
+        }
+      },
+      "version": [
+        "{kotlinc}",
+        "-version"
+      ],
+      "build": [
+        [
+          "{java}",
+          "{root}/languages/java/deps/Fetch.java",
+          "fetch",
+          "{langdir}/deps/image-twelvemonkeys.lock",
+          "{root}/build/maven",
+          "{out}/lib",
+          "{os}",
+          "{arch}"
+        ],
+        [
+          "{kotlinc}",
+          "@{out}/lib.args",
+          "{src}",
+          "-include-runtime",
+          "-d",
+          "{out}/{task}.jar"
+        ]
+      ],
+      "run": [
+        "{java}",
+        "-cp",
+        "{out}/{task}.jar{pathsep}{out}/lib/*",
+        "Main"
+      ],
+      "artifact": "{out}"
+    }
+  ],
+  "tasks": {
+    "hello": {}, "primes": {}, "matmul": {}, "sort": {}, "wordfreq": {}, "fileio": {}, "image": {}, "http": {},
+    "json": { "notes": "no JSON API in kotlin-stdlib or the JDK (kotlinx.serialization is a separate library): hand-written recursive-descent parser and serializer" },
+    "csv": { "notes": "no CSV reader in kotlin-stdlib or the JDK: hand-written RFC 4180 parser as a Sequence" },
+    "fswalk": { "notes": "JDK java.nio.file.Files.walkFileTree + BasicFileAttributes" },
+    "gunzip": { "notes": "JDK java.util.zip.GZIPInputStream (checks the trailer CRC-32/size itself); header parsed by hand for FNAME" },
+    "ui-window": { "notes": "Swing (javax.swing, part of the JDK = Kotlin/JVM's platform library): GUI tier 1 on Windows, macOS and Linux; the awt variant uses plain AWT (java.awt.Frame/Label/Button, heavyweight peers), also tier 1" },
+    "ui-list": { "notes": "Swing JList + DefaultListModel.addAll (tier 1); awt variant: java.awt.List filled before its peer exists (no addAll or redraw switch in AWT), a native LISTBOX on Windows" },
+    "biz-desktop": { "notes": "Swing (tier 1): JList + DefaultListModel, JTextField/JCheckBox/JTextArea form; JDK java.net.http.HttpClient (HTTP/1.1) for customer A, java.net.Socket + hand-written HTTP/1.1 for B; hand-written JSON parser and serializer (kotlinx.serialization is a separate library)" },
+    "biz-web": { "notes": "JDK com.sun.net.httpserver.HttpServer on virtual threads; HTML built with buildString + a hand-written escaper; URLDecoder for the form bodies; hand-written JSON parser for the customers file" },
+    "photo-edit": { "notes": "Swing (tier 1): java.awt.image.BufferedImage (TYPE_INT_RGB) painted 1:1 by a JComponent; centre pixel read back with BufferedImage.getRGB; tone-curve table for brightness + contrast, separable integer blur" },
+    "orders-api": { "notes": "JDK com.sun.net.httpserver.HttpServer on virtual threads; hand-written JSON parser that keeps integers (no fraction/exponent) apart from other numbers; one lock for state + journal, FileOutputStream.write per journal line (unbuffered, reaches the OS)" },
+    "invoice": { "notes": "split(',') on the unquoted CSV files; money as Long in the spec's integer units (ten-thousandths, cents), half-up as (x + d/2) / d" },
+    "log-analyzer": { "notes": "kotlin.text.Regex (a wrapper over the JDK's java.util.regex) with the spec's expression, matchEntire; per-URL growable IntArray for the nearest-rank p95" },
+    "spreadsheet": { "notes": "hand-written recursive-descent parser into a sealed class tree, evaluated with an exhaustive when; Kahn's algorithm (kotlin.collections.ArrayDeque) for the evaluation order; %.10g written out with BigDecimal" },
+    "chat-server": { "notes": "JDK java.net.ServerSocket, a reader and a writer virtual thread per connection (blocking I/O), a LinkedBlockingQueue per client, a lock per room (kotlinx.coroutines is a separate library)" },
+    "backup-sync": { "notes": "kotlin.io.path walk() + JDK java.security.MessageDigest SHA-256 + copyTo" },
+    "sensor-decode": { "notes": "JDK InputStream.readNBytes in 64 KiB chunks with a carry-over; table-driven CRC-16; payload fields assembled by hand from signed bytes" }
+  }
+}

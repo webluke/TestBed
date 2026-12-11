@@ -1,0 +1,91 @@
+{
+  "//": "Use-case profiles: which language fits which kind of job. Each profile scores every language on the tasks that matter for that job (task weights), with its own metric weights, the capability areas it requires (ids from config/capabilities.json) and an ecosystem weight. Score = weighted average of the sub-scores, 0-100; see docs/METHODOLOGY.md ('Use-case profiles'). Edit freely: add, remove or re-weight profiles; a task id that does not exist (yet) is ignored.",
+  "defaults": {
+    "//": "Weights every profile gets unless it sets its own 'coverage', 'capabilities' or 'dependencies'. coverage = share (by task weight) of the profile's tasks the language can do; capabilities = level in the required areas; dependencies = 100 / (1 + third-party packages used).",
+    "coverage": 15,
+    "capabilities": 10,
+    "dependencies": 5
+  },
+  "profiles": [
+    {
+      "id": "business",
+      "name": "Business / line-of-business apps",
+      "description": "Forms over data: desktop and web front ends for customer records, invoicing and spreadsheets.",
+      "runs_on": ["desktop", "web"],
+      "tasks": { "biz-desktop": 3, "biz-web": 3, "invoice": 2, "spreadsheet": 2, "json": 1, "csv": 1, "hello": 1 },
+      "metrics": { "speed": 20, "cpu": 5, "memory": 10, "startup": 10, "artifact": 5, "code_size": 20 },
+      "requires": ["desktop_gui", "web_backend"],
+      "ecosystem": 15
+    },
+    {
+      "id": "saas",
+      "name": "SaaS / web back end",
+      "description": "HTTP and JSON services with durable state, server-rendered pages and live connections.",
+      "runs_on": ["server"],
+      "tasks": { "orders-api": 3, "biz-web": 2, "chat-server": 1, "http": 2, "json": 1 },
+      "metrics": { "speed": 25, "cpu": 20, "memory": 15, "startup": 5, "artifact": 5, "code_size": 10 },
+      "requires": ["web_backend"],
+      "ecosystem": 15
+    },
+    {
+      "id": "data",
+      "name": "Data processing / ETL / reporting",
+      "description": "Batch jobs that parse, aggregate and report on logs, CSV and JSON.",
+      "runs_on": ["server", "batch"],
+      "tasks": { "log-analyzer": 3, "invoice": 2, "csv": 2, "json": 2, "wordfreq": 1, "gunzip": 1, "sort": 1 },
+      "metrics": { "speed": 35, "cpu": 10, "memory": 15, "startup": 0, "artifact": 0, "code_size": 15 },
+      "requires": ["data_science", "scripting"],
+      "ecosystem": 15
+    },
+    {
+      "id": "creative",
+      "name": "Creative and media tools",
+      "description": "Desktop tools that load, filter and display images.",
+      "runs_on": ["desktop"],
+      "tasks": { "photo-edit": 3, "image": 2, "matmul": 1, "ui-window": 1 },
+      "metrics": { "speed": 30, "cpu": 5, "memory": 15, "startup": 10, "artifact": 10, "code_size": 10 },
+      "requires": ["desktop_gui"],
+      "ecosystem": 10
+    },
+    {
+      "id": "devtools",
+      "name": "Developer tools / CLI / DevOps",
+      "description": "Command-line tools that walk, hash, copy and summarise files; start-up and shipping size matter.",
+      "runs_on": ["command line"],
+      "tasks": { "backup-sync": 3, "log-analyzer": 2, "fswalk": 2, "gunzip": 1, "hello": 2 },
+      "metrics": { "speed": 25, "cpu": 5, "memory": 10, "startup": 20, "artifact": 15, "code_size": 10 },
+      "requires": ["cli", "scripting"],
+      "ecosystem": 10
+    },
+    {
+      "id": "science",
+      "name": "Scientific and engineering",
+      "description": "Number crunching: dense maths, large arrays, formula evaluation.",
+      "runs_on": ["batch"],
+      "tasks": { "matmul": 3, "primes": 2, "spreadsheet": 2, "sort": 1 },
+      "metrics": { "speed": 45, "cpu": 10, "memory": 10, "startup": 0, "artifact": 0, "code_size": 15 },
+      "requires": ["data_science"],
+      "ecosystem": 10
+    },
+    {
+      "id": "realtime",
+      "name": "Real-time and messaging",
+      "description": "Servers holding many connections and answering fast.",
+      "runs_on": ["server"],
+      "tasks": { "chat-server": 3, "orders-api": 2, "http": 2 },
+      "metrics": { "speed": 25, "cpu": 20, "memory": 20, "startup": 5, "artifact": 5, "code_size": 5 },
+      "requires": ["web_backend"],
+      "ecosystem": 10
+    },
+    {
+      "id": "embedded",
+      "name": "Embedded / systems / IoT",
+      "description": "Binary protocols and tight loops on small devices: memory and shipped size weigh more.",
+      "runs_on": ["device", "server"],
+      "tasks": { "sensor-decode": 3, "primes": 1, "sort": 1, "hello": 1 },
+      "metrics": { "speed": 20, "cpu": 10, "memory": 25, "startup": 10, "artifact": 25, "code_size": 5 },
+      "requires": ["systems"],
+      "ecosystem": 5
+    }
+  ]
+}

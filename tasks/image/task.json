@@ -1,0 +1,15 @@
+{
+  "id": "image",
+  "order": 7,
+  "title": "Image grayscale + blur",
+  "group": "core",
+  "category": "image",
+  "kind": "batch",
+  "summary": "Parse a binary PPM, convert to grayscale, 3x3 box blur with edge clamping, write a PGM.",
+  "sizes": {
+    "small":   { "args": ["{data}/image-small.ppm", "{tmp}/image-out.pgm"] },
+    "default": { "args": ["{data}/image-default.ppm", "{tmp}/image-out.pgm"] }
+  },
+  "compare": "exact",
+  "output_file": { "arg": 1, "expected_sha256_from": "expected/{size}.pgm.sha256" }
+}

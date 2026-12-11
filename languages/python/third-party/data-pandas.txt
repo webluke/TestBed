@@ -1,0 +1,5 @@
+# data-pandas: pandas and its three dependencies.
+pandas==3.1.2
+numpy==2.5.5
+python-dateutil==4.0.0
+tzdata==2026.6

@@ -1,0 +1,45 @@
+<!--
+  The `image-magicknet` third-party variant: image and photo-edit with Magick.NET (NuGet; the
+  native ImageMagick for win-x64, linux-x64 and osx-arm64 ships inside the package). Same scheme as
+  Bench.csproj: -p:BenchTask=<task> compiles only src-image-magicknet/<task>.cs into an assembly
+  named <task>. photo-edit shows its result with Windows Forms, as the stdlib row does, so it is
+  net11.0-windows and Windows-only; image is plain net11.0. Packages restore into the
+  project-local build/nuget folder, pinned by one lock file per target framework
+  (deps/image-magicknet*.packages.lock.json; RestoreLockedMode: a version drift fails the build).
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>$(BenchTask)</AssemblyName>
+    <RootNamespace>Bench</RootNamespace>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <RestorePackagesPath>$(MSBuildThisFileDirectory)../../build/nuget</RestorePackagesPath>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <BenchLockFile>$(MSBuildThisFileDirectory)deps/image-magicknet.packages.lock.json</BenchLockFile>
+  </PropertyGroup>
+  <!-- photo-edit only: Windows Forms for the display, as in Bench.csproj. -->
+  <PropertyGroup Condition="'$(BenchTask)' == 'photo-edit'">
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <BenchLockFile>$(MSBuildThisFileDirectory)deps/image-magicknet-windows.packages.lock.json</BenchLockFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <NuGetLockFilePath>$(BenchLockFile)</NuGetLockFilePath>
+    <RestoreLockedMode Condition="Exists('$(BenchLockFile)')">true</RestoreLockedMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="15.1.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="src-image-magicknet/$(BenchTask).cs" />
+  </ItemGroup>
+</Project>

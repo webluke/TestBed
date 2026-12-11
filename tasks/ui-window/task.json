@@ -1,0 +1,15 @@
+{
+  "id": "ui-window",
+  "order": 13,
+  "title": "GUI window start-up",
+  "group": "ui",
+  "category": "gui",
+  "kind": "gui",
+  "window_title": "Bench",
+  "summary": "Open a native window with a label and a button, wait until it has been painted, read the widgets back and exit: GUI start-up time and memory.",
+  "sizes": {
+    "small":   { "args": [] },
+    "default": { "args": [] }
+  },
+  "compare": "exact"
+}

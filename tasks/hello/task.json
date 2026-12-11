@@ -1,0 +1,14 @@
+{
+  "id": "hello",
+  "order": 1,
+  "title": "Hello, World! (start-up)",
+  "group": "core",
+  "category": "startup",
+  "kind": "batch",
+  "summary": "Print one line. Measures process start-up time, baseline memory and minimum artifact size.",
+  "sizes": {
+    "small":   { "args": [] },
+    "default": { "args": [] }
+  },
+  "compare": "exact"
+}

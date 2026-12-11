@@ -1,0 +1,6 @@
+# TwelveMonkeys imageio-pnm 3.15.3 (ImageIO plugin) with every transitive jar (resolved with Coursier 2.1.27)
+central com.twelvemonkeys.imageio:imageio-pnm:3.15.3 4230e4fd6438de0d3f47b18dad88868865ae360c4fa77d4441bd637f6f6ac86e
+central com.twelvemonkeys.imageio:imageio-core:3.15.3 14d96b09384c48484b376127a0338f66875e94a67c99a3e94440a724bf1e0f09
+central com.twelvemonkeys.common:common-lang:3.15.3 24454ab8b23d8aaf54bb3a54e2187fdb5d96561905157852bdf75dddb730f426
+central com.twelvemonkeys.common:common-io:3.15.3 f5a164b4868ccef6baee5139d99b1b299fcc8f809dec882435b9a8fd61d473d3
+central com.twelvemonkeys.common:common-image:3.15.3 702f6edcbc91046c8a41c15d3a35e19aa3196536507169654370e3467e48c481

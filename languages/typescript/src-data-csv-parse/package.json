@@ -1,0 +1,6 @@
+{
+  "name": "bench-data-csv-parse",
+  "private": true,
+  "type": "module",
+  "dependencies": { "csv-parse": "7.0.3" }
+}

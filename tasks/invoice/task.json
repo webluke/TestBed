@@ -1,0 +1,16 @@
+{
+  "id": "invoice",
+  "order": 19,
+  "title": "Invoice run with exact money",
+  "group": "apps",
+  "category": "batch",
+  "kind": "batch",
+  "profiles": ["business", "data"],
+  "summary": "Price 1,000,000 order lines against products, quantity discount tiers and per-region tax rates in exact integer money (ten-thousandths, rounded half-up to cents), write one invoice per customer and a grand total.",
+  "sizes": {
+    "small":   { "args": ["{data}/invoice-customers-small.csv", "{data}/invoice-products-small.csv", "{data}/invoice-orders-small.csv", "{data}/invoice-tax.csv", "{data}/invoice-discounts.csv", "{tmp}/invoices.txt"] },
+    "default": { "args": ["{data}/invoice-customers-default.csv", "{data}/invoice-products-default.csv", "{data}/invoice-orders-default.csv", "{data}/invoice-tax.csv", "{data}/invoice-discounts.csv", "{tmp}/invoices.txt"] }
+  },
+  "compare": "exact",
+  "output_file": { "arg": 5, "expected_sha256_from": "expected/{size}.invoices.sha256" }
+}

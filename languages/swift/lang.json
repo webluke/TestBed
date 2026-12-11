@@ -1,0 +1,249 @@
+{
+  "id": "swift",
+  "name": "Swift",
+  "order": 14,
+  "family": "systems",
+  "typing": "static, strong",
+  "execution": "compiled to native code (AOT, LLVM)",
+  "website": "https://www.swift.org",
+  "description": "Apple's general-purpose, memory-safe compiled language (value types, ARC, optionals), open source and available on macOS, Linux and Windows. Foundation (swift-corelibs-foundation off Apple platforms) ships with every toolchain.",
+  "source": "src/{task}.swift",
+  "comments": { "line": ["//"], "block": [["/*", "*/"]] },
+  "imports": ["^\\s*(?:@\\w+\\s+)*import\\s+(?:(?:struct|class|enum|protocol|func|var|let|typealias)\\s+)?([\\w.]+)"],
+  "third_party": [],
+  "variants": [
+    {
+      "id": "swiftc",
+      "label": "swiftc -O",
+      "platforms": ["windows"],
+      "default": true,
+      "env": "msvc",
+      "notes": "swiftc needs the Visual Studio C++ environment (Windows SDK / UCRT headers and libraries). The Swift SDK is located from %SDKROOT% (set by the installer) or the default install folder and passed with -sdk; 'winsdk' resolves to its SDKSettings.json, so '{winsdk}/..' is the SDK folder. 'swiftrt' locates the Swift runtime DLLs so their folder is put on PATH when the program runs.",
+      "tools": {
+        "swiftc": ["swiftc", "~/AppData/Local/Programs/Swift/Toolchains/*/usr/bin/swiftc.exe"],
+        "winsdk": [
+          "%SDKROOT%/SDKSettings.json",
+          "~/AppData/Local/Programs/Swift/Platforms/*/Windows.platform/Developer/SDKs/Windows.sdk/SDKSettings.json"
+        ],
+        "swiftrt": ["swiftCore.dll", "~/AppData/Local/Programs/Swift/Runtimes/*/usr/bin/swiftCore.dll"]
+      },
+      "version": ["{swiftc}", "--version"],
+      "build": [
+        ["{swiftc}", "-sdk", "{winsdk}/..", "-O", "-o", "{out}/{task}{exe}", "{src}"]
+      ],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "id": "swiftc",
+      "label": "swiftc -O",
+      "platforms": ["linux", "darwin"],
+      "default": true,
+      "tools": {
+        "swiftc": { "linux": ["swiftc", "/usr/share/swift/usr/bin/swiftc", "~/.local/share/swiftly/bin/swiftc"], "default": ["swiftc"] }
+      },
+      "version": ["{swiftc}", "--version"],
+      "build": [
+        ["{swiftc}", "-O", "-I", "{langdir}/x11", "-o", "{out}/{task}", "{src}"]
+      ],
+      "run": ["{out}/{task}"],
+      "artifact": "{out}/{task}"
+    },
+    {
+      "id": "swiftui",
+      "label": "SwiftUI, swiftc -O",
+      "platforms": ["darwin"],
+      "default": true,
+      "tasks": ["ui-window", "ui-list"],
+      "source": "src-swiftui/{task}.swift",
+      "third_party": [],
+      "notes": "SwiftUI (macOS SDK, GUI tier 2) instead of AppKit: a SwiftUI App with one Window scene, built with plain swiftc (-parse-as-library for @main) and run unbundled, no .app bundle. Texts are read back through SwiftUI's accessibility tree; ui-list uses a lazy SwiftUI List (backed by an NSTableView).",
+      "tools": {
+        "swiftc": ["swiftc"]
+      },
+      "version": ["{swiftc}", "--version"],
+      "build": [
+        ["{swiftc}", "-O", "-parse-as-library", "-o", "{out}/{task}", "{src}"]
+      ],
+      "run": ["{out}/{task}"],
+      "artifact": "{out}/{task}"
+    },
+    {
+      "id": "swiftc-static",
+      "label": "swiftc -O -static-stdlib",
+      "platforms": ["windows"],
+      "default": false,
+      "env": "msvc",
+      "notes": "Links the Swift runtime and Foundation statically, so the executable is self-contained (larger artifact, no runtime DLLs). FoundationNetworking's static library asks the linker for curl.lib, but the SDK ships it as libcurl.lib (with zlib and brotli beside it), so the build names those files and the Windows libraries curl needs; they only add code to tasks that use URLSession (biz-desktop).",
+      "tools": {
+        "swiftc": ["swiftc", "~/AppData/Local/Programs/Swift/Toolchains/*/usr/bin/swiftc.exe"],
+        "winsdk": [
+          "%SDKROOT%/SDKSettings.json",
+          "~/AppData/Local/Programs/Swift/Platforms/*/Windows.platform/Developer/SDKs/Windows.sdk/SDKSettings.json"
+        ]
+      },
+      "version": ["{swiftc}", "--version"],
+      "build": [
+        ["{swiftc}", "-sdk", "{winsdk}/..", "-O", "-static-stdlib",
+         "-Xlinker", "/NODEFAULTLIB:curl.lib", "-Xlinker", "{winsdk}/../usr/lib/swift_static/windows/x86_64/libcurl.lib", "-Xlinker", "{winsdk}/../usr/lib/swift_static/windows/x86_64/zlibstatic.lib", "-Xlinker", "{winsdk}/../usr/lib/swift_static/windows/x86_64/brotlidec.lib", "-Xlinker", "{winsdk}/../usr/lib/swift_static/windows/x86_64/brotlicommon.lib", "-Xlinker", "ws2_32.lib", "-Xlinker", "crypt32.lib", "-Xlinker", "wldap32.lib", "-Xlinker", "normaliz.lib", "-Xlinker", "bcrypt.lib", "-Xlinker", "advapi32.lib", "-Xlinker", "secur32.lib", "-Xlinker", "iphlpapi.lib",
+         "-o", "{out}/{task}{exe}", "{src}"]
+      ],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "id": "swiftc-static",
+      "label": "swiftc -O -static-stdlib",
+      "platforms": ["linux"],
+      "default": false,
+      "notes": "Links the Swift runtime and Foundation statically, so the executable is self-contained (larger artifact).",
+      "tools": {
+        "swiftc": ["swiftc", "/usr/share/swift/usr/bin/swiftc", "~/.local/share/swiftly/bin/swiftc"]
+      },
+      "version": ["{swiftc}", "--version"],
+      "build": [
+        ["{swiftc}", "-O", "-static-stdlib", "-I", "{langdir}/x11", "-o", "{out}/{task}", "{src}"]
+      ],
+      "run": ["{out}/{task}"],
+      "artifact": "{out}/{task}"
+    },
+    {
+      "//": "Third-party web framework (SwiftPM). Vapor (SwiftNIO) has no Windows support. Checkouts and the build live in build/swiftpm/web-vapor, the SwiftPM cache in build/swiftpm/cache; --force-resolved-versions builds exactly the committed Package.resolved. The product is copied into {out}.",
+      "id": "web-vapor",
+      "label": "Vapor 4.122.4 (SwiftNIO), swift build -c release",
+      "platforms": [
+        "linux",
+        "darwin"
+      ],
+      "default": true,
+      "tasks": [
+        "biz-web",
+        "orders-api",
+        "http"
+      ],
+      "source": "src-web-vapor/{task}.swift",
+      "task_status": {
+        "biz-web": { "status": "unsupported", "reason": "Vapor 4 parses every request target with URI(path:), which collapses leading slashes before routing or any middleware runs, so GET // is served as GET / (200) instead of the contract's 404 for an unknown path; the raw target is not kept anywhere on Request." }
+      },
+      "third_party": [
+        "async-http-client@1.37.1",
+        "async-kit@1.22.0",
+        "console-kit@4.16.2",
+        "multipart-kit@4.7.2",
+        "routing-kit@4.9.3",
+        "swift-algorithms@1.2.1",
+        "swift-asn1@1.7.6",
+        "swift-async-algorithms@1.1.7",
+        "swift-atomics@1.3.1",
+        "swift-certificates@1.22.0",
+        "swift-collections@1.7.7",
+        "swift-configuration@1.6.0",
+        "swift-crypto@5.2.0",
+        "swift-distributed-tracing@1.8.0",
+        "swift-http-structured-headers@1.7.0",
+        "swift-http-types@1.8.0",
+        "swift-log@1.18.0",
+        "swift-metrics@2.13.1",
+        "swift-nio-extras@1.35.4",
+        "swift-nio-http2@1.46.1",
+        "swift-nio-ssl@2.38.1",
+        "swift-nio-transport-services@1.28.0",
+        "swift-nio@2.106.0",
+        "swift-numerics@1.1.1",
+        "swift-service-context@1.5.1",
+        "swift-service-lifecycle@2.13.0",
+        "swift-system@1.9.1",
+        "vapor@4.122.4",
+        "websocket-kit@2.16.2"
+      ],
+      "notes": "Vapor routes on SwiftNIO event loops (one per core); a small middleware replaces Vapor's JSON ErrorMiddleware with the task's 404 and refuses paths the router would normalise ('//', a trailing '/'). Query strings and form bodies are decoded by hand from Vapor's raw query and collected body (Vapor's URLEncodedFormDecoder doesn't let the last repeated key win); orders-api keeps the std row's hand-written JSON parser (integers checked on the number's text). /shutdown stops the application after the response.",
+      "tools": {
+        "swift": {
+          "linux": [
+            "swift",
+            "/usr/share/swift/usr/bin/swift",
+            "~/.local/share/swiftly/bin/swift"
+          ],
+          "default": [
+            "swift"
+          ]
+        }
+      },
+      "version": [
+        "{swift}",
+        "--version"
+      ],
+      "build": [
+        [
+          "sh",
+          "-c",
+          "'{swift}' build -c release --force-resolved-versions --package-path '{langdir}/src-web-vapor' --scratch-path '{root}/build/swiftpm/web-vapor' --cache-path '{root}/build/swiftpm/cache' --product {task} && cp '{root}/build/swiftpm/web-vapor/release/{task}' '{out}/{task}'"
+        ]
+      ],
+      "run": [
+        "{out}/{task}"
+      ],
+      "artifact": "{out}/{task}"
+    },
+    {
+      "//": "Third-party HTTP client (SwiftPM), built like web-vapor. macOS only: Alamofire calls itself 'building but unsupported' off Apple platforms, and the std biz-desktop has no Linux GUI. On the Windows test machine SwiftPM itself fails before Alamofire compiles (clang can't find stdlib.h for the SwiftShims module under swift build, while plain swiftc works).",
+      "id": "net-alamofire",
+      "label": "Alamofire 5.12.2 for customer A + the std row's AppKit GUI, swift build -c release",
+      "platforms": [
+        "darwin"
+      ],
+      "default": true,
+      "tasks": [
+        "biz-desktop"
+      ],
+      "source": "src-net-alamofire/{task}.swift",
+      "third_party": [
+        "alamofire@5.12.2"
+      ],
+      "notes": "biz-desktop with AF.request (Alamofire on URLSession) for GET /customers and PUT A, waited for with a DispatchSemaphore (handler on a global queue); customer B stays the hand-written HTTP/1.1 exchange over POSIX sockets; AppKit GUI and JSON are the std row's.",
+      "tools": {
+        "swift": [
+          "swift"
+        ]
+      },
+      "version": [
+        "{swift}",
+        "--version"
+      ],
+      "build": [
+        [
+          "sh",
+          "-c",
+          "'{swift}' build -c release --force-resolved-versions --package-path '{langdir}/src-net-alamofire' --scratch-path '{root}/build/swiftpm/net-alamofire' --cache-path '{root}/build/swiftpm/cache' --product {task} && cp '{root}/build/swiftpm/net-alamofire/release/{task}' '{out}/{task}'"
+        ]
+      ],
+      "run": [
+        "{out}/{task}"
+      ],
+      "artifact": "{out}/{task}"
+    }
+  ],
+  "tasks": {
+    "hello": {}, "primes": {}, "matmul": {}, "sort": {}, "wordfreq": {}, "fileio": {}, "image": {}, "http": {},
+    "json": { "notes": "Foundation JSONDecoder / JSONEncoder (Codable)" },
+    "csv": { "notes": "hand-written RFC 4180 parser: neither the Swift standard library nor Foundation has a CSV reader" },
+    "fswalk": { "notes": "Foundation FileManager.contentsOfDirectory(atPath:) + attributesOfItem(atPath:)" },
+    "gunzip": { "notes": "hand-written inflate (RFC 1951) and CRC-32: Foundation has no gzip/deflate API off Apple platforms" },
+    "ui-window": { "notes": "AppKit on macOS (tier 2); Win32 STATIC + BUTTON via the toolchain's WinSDK module on Windows (tier 3); Xlib child windows via a module map on Linux (tier 3); variant swiftui: SwiftUI Text + Button on macOS (tier 2), read back through SwiftUI's accessibility tree" },
+    "ui-list": { "status": "implemented", "platforms": ["windows", "darwin"],
+                 "reason": "Linux: the only toolkit-free option is Xlib, which has no list control (or any widget); a list box needs Xt with Athena/Motif, separate libraries",
+                 "notes": "AppKit view-based NSTableView with a data source on macOS (tier 2); Win32 LISTBOX via WinSDK on Windows (LB_INITSTORAGE + LB_ADDSTRING, redraw off; tier 3); variant swiftui: lazy SwiftUI List (NSTableView-backed) on macOS (tier 2)" },
+    "invoice": { "notes": "byte-level split of the simple CSV files, money in Int" },
+    "log-analyzer": { "notes": "the standard library's Regex (_StringProcessing) with the spec's expression, wholeMatch per line" },
+    "spreadsheet": { "notes": "hand-written tokenizer and recursive-descent parser over the bytes, Kahn's algorithm, String(format: \"%.10g\")" },
+    "backup-sync": { "notes": "FileManager.contentsOfDirectory with an explicit stack; hand-written SHA-256 (FIPS 180-4): Foundation has none off Apple platforms (CryptoKit is Apple-only)" },
+    "sensor-decode": { "notes": "FileHandle 64 KiB chunks into a window buffer, hand-written CRC-16/CCITT-FALSE table" },
+    "orders-api": { "notes": "OS sockets (Winsock / POSIX, as in http) with hand-written HTTP/1.1 (Foundation has no HTTP server), a Foundation Thread per connection, hand-written JSON parser (integers checked on the number text); one NSLock for ids, state and the journal append" },
+    "biz-web": { "notes": "OS sockets with hand-written HTTP/1.1 (as orders-api), a Foundation Thread per connection, customers via JSONDecoder (Codable), pages built with string interpolation; one NSLock over the records" },
+    "chat-server": { "notes": "OS sockets (Winsock / POSIX, as in http), a Foundation Thread per connection with its own line buffer, an NSLock per room (held while broadcasting) and per client (writes); lines handled as bytes, TCP_NODELAY" },
+    "photo-edit": { "notes": "lookup table + separable exact-sum blur over unsafe buffer pointers; shown with AppKit NSBitmapImageRep in an NSImageView on macOS (tier 2), a Win32 DIB section via WinSDK on Windows (tier 3), an Xlib XImage via the CX11 module map on Linux (tier 3); the centre pixel is read back from that image object" },
+    "biz-desktop": { "status": "implemented", "platforms": ["windows", "darwin"],
+                     "reason": "Linux: the only toolkit-free option is Xlib, which has no list control (or any widget), as in ui-list",
+                     "notes": "URLSession (FoundationNetworking off Apple platforms) for the list and customer A, OS sockets for customer B; JSONDecoder for records, hand-written PUT body (field order); AppKit NSTableView + NSTextField/NSTextView on macOS (tier 2), Win32 LISTBOX/EDIT/BUTTON via WinSDK on Windows (tier 3)" }
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "id": "fortran",
+  "name": "Fortran",
+  "order": 16,
+  "family": "scientific",
+  "typing": "static, strong",
+  "execution": "compiled to native code (AOT)",
+  "website": "https://fortran-lang.org",
+  "description": "The original high-level language for numerical computing (1957), here in modern free-form Fortran 2008/2018. Excellent at array math; its standard library has no sort, hash map or sockets, so those are written by hand or unsupported.",
+  "source": "src/{task}.f90",
+  "comments": {
+    "line": [
+      "!"
+    ],
+    "block": []
+  },
+  "imports": [
+    "(?i)^\\s*use\\b\\s*(?:,\\s*(?:intrinsic|non_intrinsic)\\s*)?(?:::)?\\s*(\\w+)"
+  ],
+  "third_party": [],
+  "variants": [
+    {
+      "id": "gfortran",
+      "label": "GNU Fortran -O2",
+      "platforms": [
+        "windows"
+      ],
+      "default": true,
+      "tools": {
+        "fc": [
+          "gfortran",
+          "~/scoop/apps/mingw-winlibs/current/bin/gfortran.exe",
+          "C:/msys64/ucrt64/bin/gfortran.exe",
+          "C:/msys64/mingw64/bin/gfortran.exe"
+        ]
+      },
+      "version": [
+        "{fc}",
+        "--version"
+      ],
+      "build": [
+        [
+          "{fc}",
+          "-O2",
+          "-cpp",
+          "-DBENCH_WINDOWS",
+          "-o",
+          "{out}/{task}{exe}",
+          "{src}",
+          "-lws2_32",
+          "-luser32",
+          "-lgdi32"
+        ]
+      ],
+      "run": [
+        "{out}/{task}{exe}"
+      ],
+      "artifact": "{out}/{task}{exe}",
+      "notes": "-cpp with a per-OS macro selects the bind(C) declarations of the OS API (gfortran predefines no OS macro in Fortran preprocessing); ws2_32 (Winsock) is used only by the network tasks, user32/gdi32 only by the GUI tasks."
+    },
+    {
+      "id": "gfortran",
+      "label": "GNU Fortran -O2",
+      "platforms": [
+        "linux"
+      ],
+      "default": true,
+      "tools": {
+        "fc": [
+          "gfortran",
+          "/usr/bin/gfortran-*"
+        ]
+      },
+      "version": [
+        "{fc}",
+        "--version"
+      ],
+      "build": [
+        [
+          "sh",
+          "-c",
+          "case \"$1\" in ui-*|photo-edit) set -- \"$@\" -lX11;; esac; shift; exec \"$@\"",
+          "sh",
+          "{task}",
+          "{fc}",
+          "-O2",
+          "-cpp",
+          "-DBENCH_LINUX",
+          "-o",
+          "{out}/{task}{exe}",
+          "{src}"
+        ]
+      ],
+      "run": [
+        "{out}/{task}{exe}"
+      ],
+      "artifact": "{out}/{task}{exe}",
+      "notes": "-lX11 only for the GUI tasks (Xlib through bind(C))."
+    },
+    {
+      "id": "gfortran",
+      "label": "GNU Fortran -O2",
+      "platforms": [
+        "darwin"
+      ],
+      "default": true,
+      "tools": {
+        "fc": [
+          "gfortran",
+          "/opt/homebrew/bin/gfortran",
+          "/usr/local/bin/gfortran",
+          "/opt/homebrew/bin/gfortran-*",
+          "/usr/local/bin/gfortran-*"
+        ]
+      },
+      "version": [
+        "{fc}",
+        "--version"
+      ],
+      "build": [
+        [
+          "{fc}",
+          "-O2",
+          "-cpp",
+          "-DBENCH_MACOS",
+          "-o",
+          "{out}/{task}{exe}",
+          "{src}"
+        ]
+      ],
+      "run": [
+        "{out}/{task}{exe}"
+      ],
+      "artifact": "{out}/{task}{exe}",
+      "notes": "AppKit and the Objective-C runtime are opened at run time with dlopen, so no -framework flags."
+    },
+    {
+      "id": "ifx",
+      "label": "Intel ifx -O2",
+      "platforms": [
+        "linux"
+      ],
+      "arch": [
+        "x86_64"
+      ],
+      "default": false,
+      "tools": {
+        "fc": [
+          "ifx",
+          "/opt/intel/oneapi/compiler/latest/bin/ifx"
+        ]
+      },
+      "version": [
+        "{fc}",
+        "--version"
+      ],
+      "build": [
+        [
+          "sh",
+          "-c",
+          "case \"$1\" in ui-*|photo-edit) set -- \"$@\" -lX11;; esac; shift; exec \"$@\"",
+          "sh",
+          "{task}",
+          "{fc}",
+          "-O2",
+          "-fpp",
+          "-DBENCH_LINUX",
+          "-static-intel",
+          "-o",
+          "{out}/{task}{exe}",
+          "{src}"
+        ]
+      ],
+      "run": [
+        "{out}/{task}{exe}"
+      ],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party data variant. json-fortran 9.3.1 and csv-fortran 4.0.1 are built with fpm 0.14.0 into build/deps/fortran/<os> by languages/fortran/deps/install.sh.",
+      "id": "data-jsonfortran-csvfortran",
+      "label": "json-fortran 9.3.1 + csv-fortran 4.0.1 (fpm 0.14.0), GNU Fortran -O2",
+      "platforms": ["windows"],
+      "default": true,
+      "tasks": ["json", "invoice"],
+      "source": "src-data-jsonfortran-csvfortran/{task}.f90",
+      "third_party": ["json-fortran 9.3.1", "csv-fortran 4.0.1"],
+      "task_status": { "csv": { "status": "not_implemented", "reason": "csv-fortran splits every line on each comma and only strips quotes around a whole cell: no quoted commas, doubled quotes or line breaks inside fields, which the csv task (RFC 4180) requires" } },
+      "notes": "json: json_core%load tree walked with get_child/get_next, output built as json_value objects and written with json_core%print; json-fortran (character kind 1) keeps \\uXXXX escapes as text, so they are decoded to UTF-8 by hand after reading. invoice: csv_file%read + get(column) for all five files, then the stdlib version's integer money code. Fortran has no hash table, so the counting tables are hand-written as in the stdlib rows",
+      "tools": { "fc": ["gfortran", "~/scoop/apps/mingw-winlibs/current/bin/gfortran.exe"] },
+      "version": ["{fc}", "--version"],
+      "build": [["{fc}", "-O2", "-I{root}/build/deps/fortran/{os}/include", "-o", "{out}/{task}{exe}", "{src}",
+                 "-L{root}/build/deps/fortran/{os}/lib", "-ljson-fortran", "-lcsv-fortran", "-static"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party data variant. json-fortran 9.3.1 and csv-fortran 4.0.1 are built with fpm 0.14.0 into build/deps/fortran/<os> by languages/fortran/deps/install.sh.",
+      "id": "data-jsonfortran-csvfortran",
+      "label": "json-fortran 9.3.1 + csv-fortran 4.0.1 (fpm 0.14.0), GNU Fortran -O2",
+      "platforms": ["linux", "darwin"],
+      "default": true,
+      "tasks": ["json", "invoice"],
+      "source": "src-data-jsonfortran-csvfortran/{task}.f90",
+      "third_party": ["json-fortran 9.3.1", "csv-fortran 4.0.1"],
+      "task_status": { "csv": { "status": "not_implemented", "reason": "csv-fortran splits every line on each comma and only strips quotes around a whole cell: no quoted commas, doubled quotes or line breaks inside fields, which the csv task (RFC 4180) requires" } },
+      "notes": "json: json_core%load tree walked with get_child/get_next, output built as json_value objects and written with json_core%print; json-fortran (character kind 1) keeps \\uXXXX escapes as text, so they are decoded to UTF-8 by hand after reading. invoice: csv_file%read + get(column) for all five files, then the stdlib version's integer money code. Fortran has no hash table, so the counting tables are hand-written as in the stdlib rows",
+      "tools": { "fc": { "darwin": ["gfortran", "/opt/homebrew/bin/gfortran", "/usr/local/bin/gfortran"], "default": ["gfortran"] } },
+      "version": ["{fc}", "--version"],
+      "build": [["{fc}", "-O2", "-I{root}/build/deps/fortran/{os}/include", "-o", "{out}/{task}{exe}", "{src}",
+                 "-L{root}/build/deps/fortran/{os}/lib", "-ljson-fortran", "-lcsv-fortran"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    }
+  ],
+  "tasks": {
+    "hello": {},
+    "primes": {},
+    "matmul": {},
+    "sort": {},
+    "wordfreq": {},
+    "fileio": {},
+    "image": {},
+    "http": {
+      "notes": "Winsock / BSD sockets through bind(C) (ISO_C_BINDING); one connection at a time, Connection: close"
+    },
+    "json": {},
+    "csv": {},
+    "fswalk": {
+      "notes": "FindFirstFileW/FindNextFileW on Windows, opendir/readdir + INQUIRE(SIZE=) on POSIX, through bind(C)"
+    },
+    "gunzip": {
+      "notes": "inflate (RFC 1951), gzip header and CRC-32 written by hand; Fortran has no compression in its standard library"
+    },
+    "ui-window": {
+      "notes": "tier 3 through bind(C): Win32 user32/gdi32 on Windows, Xlib on Linux, AppKit via the Objective-C runtime (dlopen) on macOS"
+    },
+    "ui-list": {
+      "status": "implemented",
+      "platforms": [
+        "windows",
+        "darwin"
+      ],
+      "reason": "no list control on Linux: Fortran has no GUI library and Xlib (the tier-3 option) has no widgets",
+      "notes": "tier 3 through bind(C): Win32 LISTBOX on Windows, NSTableView with Cocoa bindings via the Objective-C runtime on macOS"
+    },
+    "biz-desktop": {
+      "status": "implemented",
+      "platforms": [
+        "windows",
+        "darwin"
+      ],
+      "reason": "no list, edit or check-box controls on Linux: Fortran has no GUI library and Xlib (the tier-3 option) has no widgets",
+      "notes": "tier 3 through bind(C): Win32 LISTBOX/EDIT/BUTTON controls on Windows, AppKit (NSTableView bound to an NSArrayController, NSTextField, NSTextView, NSButton) via the Objective-C runtime on macOS. Fortran has no HTTP client, so all four requests are hand-written HTTP/1.1 over OS TCP sockets (Winsock / BSD sockets through bind(C)); JSON is a hand-written parser and serializer"
+    },
+    "biz-web": {
+      "notes": "sockets through bind(C) as in http; one request at a time; hand-written JSON parser, url decoding and HTML in a growable buffer; text stays UTF-8 bytes"
+    },
+    "photo-edit": {
+      "notes": "tier 3 through bind(C): Win32 DIB section shown by a SS_BITMAP STATIC control on Windows, Xlib XImage + XPutImage on Linux, NSBitmapImageRep in an NSImageView via the Objective-C runtime on macOS; integer pixel maths in plain arrays"
+    },
+    "orders-api": {
+      "notes": "sockets through bind(C) as in http; one request at a time, so each change and its journal line (FLUSH, no fsync) are atomic; strict hand-written JSON parser"
+    },
+    "invoice": {
+      "notes": "hand-written hash table, counting sort and merge sort; one stream read per file, one stream write"
+    },
+    "log-analyzer": {
+      "notes": "hand-written scanner for the spec regex, interning hash table, growable arrays via move_alloc"
+    },
+    "spreadsheet": {
+      "notes": "recursive descent into node arrays, int64-key hash table, Kahn order; %.10g from an ES17.9E3 write"
+    },
+    "chat-server": {
+      "notes": "sockets through bind(C) as in http; one thread and one poll() loop (WSAPoll on Windows) over blocking sockets"
+    },
+    "backup-sync": {
+      "notes": "hand-written SHA-256 (int64 words, masked); directory walk, file I/O and mkdir through bind(C): Win32 W functions on Windows, opendir/readdir/mkdir + stream I/O on POSIX"
+    },
+    "sensor-decode": {
+      "notes": "64 KiB stream reads with carry, table-driven CRC-16 with bit intrinsics"
+    }
+  }
+}

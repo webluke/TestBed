@@ -1,0 +1,3 @@
+window=Bench
+label=Hello, World!
+button=Quit

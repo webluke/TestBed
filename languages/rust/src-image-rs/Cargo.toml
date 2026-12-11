@@ -1,0 +1,18 @@
+# Third-party variant "image-rs": the image crate with only its PNM codec. Exact version (=) and the
+# committed Cargo.lock pin the whole tree.
+[package]
+name = "bench-image-rs"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+image = { version = "=0.25.10", default-features = false, features = ["pnm"] }
+
+[[bin]]
+name = "image"
+path = "image.rs"
+
+[[bin]]
+name = "photo-edit"
+path = "photo-edit.rs"

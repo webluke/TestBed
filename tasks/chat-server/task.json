@@ -1,0 +1,16 @@
+{
+  "id": "chat-server",
+  "order": 22,
+  "title": "Chat server, many connections",
+  "group": "apps",
+  "category": "server",
+  "kind": "server",
+  "profiles": ["saas", "realtime"],
+  "driver": "chat",
+  "summary": "Line-protocol chat server over TCP: 500 concurrent clients in 20 rooms, every message broadcast to the room exactly once and in per-sender order; throughput, delivery latency and memory at peak connections.",
+  "sizes": {
+    "small":   { "args": ["{port}"], "driver_args": { "clients": 20,  "rooms": 2,  "messages": 5 } },
+    "default": { "args": ["{port}"], "driver_args": { "clients": 500, "rooms": 20, "messages": 20 } }
+  },
+  "compare": "driver"
+}

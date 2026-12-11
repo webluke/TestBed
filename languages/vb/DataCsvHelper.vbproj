@@ -1,0 +1,41 @@
+<!--
+  The `data-csvhelper` third-party variant: csv and invoice read with CsvHelper (NuGet). Same scheme
+  as Bench.vbproj: -p:BenchTask=<task> compiles only src-data-csvhelper/<task>.vb into an assembly
+  named <task>. Packages restore into the project-local build/nuget folder, pinned by the lock file
+  deps/data-csvhelper.packages.lock.json (RestoreLockedMode: a version drift fails the build).
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- net11.0 = the current .NET release and the one every test machine (and the harness) has;
+         builds with SDK 11 or newer. -->
+    <TargetFramework>net11.0</TargetFramework>
+    <!-- Framework-dependent builds may also run on a newer major runtime. No effect on Native AOT. -->
+    <RollForward>Major</RollForward>
+    <LangVersion>latest</LangVersion>
+    <OptionStrict>On</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <AssemblyName>$(BenchTask)</AssemblyName>
+    <RootNamespace>Bench</RootNamespace>
+    <StartupObject>Bench.Program</StartupObject>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <!-- Output formatting is culture-invariant anyway; skipping ICU makes start-up cheaper. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- No .pdb next to the program, so the artifact size is the program only. -->
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <RestorePackagesPath>$(MSBuildThisFileDirectory)../../build/nuget</RestorePackagesPath>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode Condition="Exists('$(MSBuildThisFileDirectory)deps/data-csvhelper.packages.lock.json')">true</RestoreLockedMode>
+    <NuGetLockFilePath>$(MSBuildThisFileDirectory)deps/data-csvhelper.packages.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CsvHelper" Version="34.1.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="src-data-csvhelper/$(BenchTask).vb" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,19 @@
+# generated / machine-specific
+/build/
+/data/
+/config/local.json
+*.tmp
+# per-language build leftovers
+bin/
+obj/
+*.class
+*.o
+*.obj
+*.hi
+*.exe
+*.pdb
+.DS_Store
+__pycache__/
+*.pyc
+/Code/
+aqtinstall.log

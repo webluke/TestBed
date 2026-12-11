@@ -1,0 +1,14 @@
+{
+  "id": "wordfreq",
+  "order": 5,
+  "title": "Word frequency",
+  "group": "core",
+  "category": "text",
+  "kind": "batch",
+  "summary": "Read a text file, split into lower-cased ASCII words, count with a hash map, print top 10.",
+  "sizes": {
+    "small":   { "args": ["{data}/text-small.txt"] },
+    "default": { "args": ["{data}/text-default.txt"] }
+  },
+  "compare": "exact"
+}

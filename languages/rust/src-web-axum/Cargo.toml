@@ -1,0 +1,25 @@
+# Third-party variant "web-axum": axum on tokio (with serde/serde_json, which axum's Json, Query
+# and Form use). Exact versions (=) and the committed Cargo.lock pin the whole tree.
+[package]
+name = "bench-web-axum"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+axum = "=0.8.9"
+tokio = { version = "=1.54.1", features = ["full"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+
+[[bin]]
+name = "http"
+path = "http.rs"
+
+[[bin]]
+name = "biz-web"
+path = "biz-web.rs"
+
+[[bin]]
+name = "orders-api"
+path = "orders-api.rs"

@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "run_id": "20261211-150535",
+  "label": "linux-wsl2-x86-64-intel-core-i9-14900kf",
+  "started": "2026-12-11T15:05:35.8970003-07:00",
+  "finished": "2026-12-11T15:07:28.7229113-07:00",
+  "host": {
+    "label": "linux-wsl2-x86-64-intel-core-i9-14900kf",
+    "os": "linux",
+    "os_version": "Ubuntu 24.04.2 LTS",
+    "arch": "x86_64",
+    "cpu": "Intel(R) Core(TM) i9-14900KF",
+    "cores": 4,
+    "memory_gb": 37.2,
+    "dotnet": ".NET 11.0.1"
+  },
+  "settings": {
+    "size": "default",
+    "runs": 5,
+    "warmup": 1,
+    "timeout_sec": 300,
+    "excluded_cpus": [],
+    "private_desktop_tasks": []
+  },
+  "toolchains": [
+    {
+      "lang": "perl",
+      "variant": "perl",
+      "label": "perl",
+      "version": "perl v5.38.2 (linux)",
+      "tools": {
+        "perl": "/usr/bin/perl"
+      },
+      "missing": []
+    }
+  ],
+  "results": [
+    {
+      "lang": "perl",
+      "variant": "perl",
+      "task": "sensor-decode",
+      "status": "ok",
+      "at": "2026-12-11T15:07:28.7041411-07:00",
+      "artifact_bytes": 5625,
+      "samples": [
+        {
+          "wall_ms": 18798.174,
+          "cpu_ms": 18797.147,
+          "user_ms": 18785.147,
+          "sys_ms": 12,
+          "cpu_util": 1,
+          "peak_rss_kb": 7144
+        },
+        {
+          "wall_ms": 18371.774,
+          "cpu_ms": 18775.123,
+          "user_ms": 18762.86,
+          "sys_ms": 12.263,
+          "cpu_util": 1.022,
+          "peak_rss_kb": 6924
+        },
+        {
+          "wall_ms": 19041.751,
+          "cpu_ms": 19040.955,
+          "user_ms": 19024.955,
+          "sys_ms": 16,
+          "cpu_util": 1,
+          "peak_rss_kb": 7112
+        },
+        {
+          "wall_ms": 18805.858,
+          "cpu_ms": 18862.017,
+          "user_ms": 18841.96,
+          "sys_ms": 20.057,
+          "cpu_util": 1.003,
+          "peak_rss_kb": 7060
+        },
+        {
+          "wall_ms": 18436.155,
+          "cpu_ms": 18712.547,
+          "user_ms": 18708.487,
+          "sys_ms": 4.06,
+          "cpu_util": 1.015,
+          "peak_rss_kb": 6912
+        }
+      ],
+      "summary": {
+        "wall_ms": {
+          "median": 18798.174,
+          "min": 18371.774,
+          "max": 19041.751,
+          "mean": 18690.742,
+          "stdev": 280.426
+        },
+        "cpu_ms": {
+          "median": 18797.147,
+          "min": 18712.547,
+          "max": 19040.955,
+          "mean": 18837.558,
+          "stdev": 125.626
+        },
+        "user_ms": {
+          "median": 18785.147,
+          "min": 18708.487,
+          "max": 19024.955,
+          "mean": 18824.682,
+          "stdev": 121.752
+        },
+        "sys_ms": {
+          "median": 12.263,
+          "min": 4.06,
+          "max": 20.057,
+          "mean": 12.876,
+          "stdev": 5.92
+        },
+        "cpu_util": {
+          "median": 1.003,
+          "min": 1,
+          "max": 1.022,
+          "mean": 1.008,
+          "stdev": 0.01
+        },
+        "peak_rss_kb": {
+          "median": 7060,
+          "min": 6912,
+          "max": 7144,
+          "mean": 7030.4,
+          "stdev": 106.98
+        }
+      }
+    }
+  ]
+}

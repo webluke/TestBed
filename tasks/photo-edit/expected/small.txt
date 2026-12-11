@@ -1,0 +1,7 @@
+window=Photo
+width=128
+height=96
+sum_r=1675280
+sum_g=2144048
+sum_b=2293326
+center=64,48:165,213,237

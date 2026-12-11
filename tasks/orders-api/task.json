@@ -1,0 +1,17 @@
+{
+  "id": "orders-api",
+  "order": 18,
+  "title": "Orders REST API with journal",
+  "group": "apps",
+  "category": "server",
+  "kind": "server",
+  "profiles": ["saas", "realtime"],
+  "driver": "orders",
+  "restart": true,
+  "summary": "JSON REST service: create, read, list and transition orders under a concurrent mixed read/write load, every change appended to a journal; restarted and checked against the replayed state.",
+  "sizes": {
+    "small":   { "args": ["{port}", "{data}/customers-small.json",   "{tmp}/orders-journal.jsonl"], "driver_args": { "clients": 4, "requests": 300,  "write_pct": 30, "customers": "customers-small.json" } },
+    "default": { "args": ["{port}", "{data}/customers-default.json", "{tmp}/orders-journal.jsonl"], "driver_args": { "clients": 8, "requests": 6000, "write_pct": 30, "customers": "customers-default.json" } }
+  },
+  "compare": "driver"
+}

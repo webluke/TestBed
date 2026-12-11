@@ -1,0 +1,17 @@
+dirs=20
+files=151
+bytes=687289
+empty_dirs=0
+non_ascii=62
+max_depth=5
+largest=backup_1/config_13/Fotos_16/archive/big_dataset.bin 100000
+ext=(none) 27 121738
+ext=bin 1 100000
+ext=log 15 84156
+ext=jpg 25 76333
+ext=md 13 74270
+ext=py 9 54254
+ext=png 10 51998
+ext=gz 10 45727
+ext=cs 12 28748
+ext=txt 15 24852

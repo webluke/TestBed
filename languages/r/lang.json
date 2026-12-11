@@ -1,0 +1,148 @@
+{
+  "id": "r",
+  "name": "R",
+  "order": 64,
+  "family": "scientific",
+  "typing": "dynamic, strong",
+  "execution": "interpreted (AST interpreter + bytecode compiler for closures)",
+  "website": "https://www.r-project.org",
+  "description": "Language and environment for statistical computing. Idiomatic R is vectorised: loops over whole vectors run in C, while scalar loops go through the interpreter.",
+  "source": "src/{task}.R",
+  "comments": { "line": ["#"], "block": [] },
+  "imports": ["^\\s*library\\(\\s*[\"']?([\\w.]+)", "^\\s*require\\(\\s*[\"']?([\\w.]+)", "^\\s*requireNamespace\\(\\s*[\"']([\\w.]+)"],
+  "third_party": [],
+  "variants": [
+    {
+      "id": "rscript",
+      "label": "Rscript",
+      "tools": {
+        "rscript": {
+          "windows": ["Rscript", "~/scoop/apps/r/current/bin/x64/Rscript.exe", "C:/Program Files/R/R-*/bin/x64/Rscript.exe"],
+          "darwin": ["Rscript", "/Library/Frameworks/R.framework/Resources/bin/Rscript", "/opt/homebrew/bin/Rscript", "/usr/local/bin/Rscript"],
+          "default": ["Rscript", "/usr/bin/Rscript", "/usr/local/bin/Rscript"]
+        }
+      },
+      "version": ["{rscript}", "--version"],
+      "build": [],
+      "run": ["{rscript}", "--vanilla", "{src}"],
+      "artifact": "{src}"
+    },
+    {
+      "//": "Third-party data variant. The run line puts build/R-lib (languages/r/third-party/install.R, pinned in LOCK.txt) first on .libPaths() and then sources the task file; the stdlib row never sees build/R-lib.",
+      "id": "data-jsonlite-readr-dplyr",
+      "label": "jsonlite 2.0.0 ⚠ + readr 2.2.0 + dplyr 1.2.1 (CRAN), Rscript",
+      "default": true,
+      "tasks": ["json", "csv", "invoice", "log-analyzer"],
+      "source": "src-data-jsonlite-readr-dplyr/{task}.R",
+      "third_party": ["jsonlite 2.0.0", "readr 2.2.0", "dplyr 1.2.1", "cli 3.6.6", "clipr 0.8.1",
+                      "crayon 1.5.3", "glue 1.8.1", "hms 1.1.4", "lifecycle 1.0.5", "R6 2.6.1", "rlang 1.3.0",
+                      "tibble 3.3.1", "vroom 1.7.1", "withr 3.0.3", "cpp11 0.5.5", "tzdb 0.5.0",
+                      "pkgconfig 2.0.3", "vctrs 0.7.3", "magrittr 2.0.5", "pillar 1.11.1", "bit64 4.8.6",
+                      "tidyselect 1.2.1", "progress 1.2.3", "bit 4.6.0", "utf8 1.2.6", "prettyunits 1.2.0",
+                      "generics 0.1.4"],
+      "notes": "CRAN packages from build/R-lib, installed from the Posit Package Manager snapshot of 2026-12-09 (binaries on all three OSes). ⚠ jsonlite's last release was 2025-03-27, over a year ago. log-analyzer still matches lines with base R's PCRE regexpr(): readr and dplyr have no regex engine; readr streams the file and dplyr does the grouping.",
+      "tools": {
+        "rscript": {
+          "windows": ["Rscript", "~/scoop/apps/r/current/bin/x64/Rscript.exe", "C:/Program Files/R/R-*/bin/x64/Rscript.exe"],
+          "darwin": ["Rscript", "/Library/Frameworks/R.framework/Resources/bin/Rscript", "/opt/homebrew/bin/Rscript", "/usr/local/bin/Rscript"],
+          "default": ["Rscript", "/usr/bin/Rscript", "/usr/local/bin/Rscript"]
+        }
+      },
+      "version": ["{rscript}", "--vanilla", "-e",
+                  ".libPaths(r'({root}/build/R-lib)'); suppressPackageStartupMessages({library(jsonlite); library(readr); library(dplyr)}); cat(R.version.string, ', jsonlite ', format(packageVersion('jsonlite')), ', readr ', format(packageVersion('readr')), ', dplyr ', format(packageVersion('dplyr')), '\\n', sep = '')"],
+      "build": [],
+      "run": ["{rscript}", "--vanilla", "-e", ".libPaths(r'({root}/build/R-lib)'); source(r'({src})')"],
+      "artifact": "{src}"
+    },
+    {
+      "//": "Third-party web variant: plumber from build/R-lib (see data-jsonlite-readr-dplyr for the .libPaths() rule).",
+      "id": "web-plumber",
+      "label": "plumber 1.3.3 (CRAN), Rscript",
+      "default": true,
+      "tasks": ["biz-web", "orders-api", "http"],
+      "source": "src-web-plumber/{task}.R",
+      "third_party": ["plumber 1.3.3", "httpuv 1.6.17", "later 1.4.8", "promises 1.5.0", "Rcpp 1.1.2",
+                      "R6 2.6.1", "rlang 1.3.0", "lifecycle 1.0.5", "cli 3.6.6", "crayon 1.5.3",
+                      "jsonlite 2.0.0", "magrittr 2.0.5", "mime 0.13", "sodium 1.4.0", "stringi 1.8.9",
+                      "swagger 5.36.0", "webutils 1.2.3", "fastmap 1.2.0", "otel 0.3.0", "curl 8.2.0"],
+      "notes": "CRAN packages from build/R-lib (Posit Package Manager snapshot of 2026-12-09). plumber's programmatic router on httpuv, bound to 127.0.0.1, one R thread (httpuv does the socket I/O on its own thread). Handlers return the response object, so plumber's serializers are skipped and the bodies are byte-identical to the stdlib row; 405 answers are turned off (any other method is 404) and no body parser runs. biz-web and orders-api keep the hand-written JSON parser: orders-api must tell 2 from 2.0, which jsonlite cannot.",
+      "tools": {
+        "rscript": {
+          "windows": ["Rscript", "~/scoop/apps/r/current/bin/x64/Rscript.exe", "C:/Program Files/R/R-*/bin/x64/Rscript.exe"],
+          "darwin": ["Rscript", "/Library/Frameworks/R.framework/Resources/bin/Rscript", "/opt/homebrew/bin/Rscript", "/usr/local/bin/Rscript"],
+          "default": ["Rscript", "/usr/bin/Rscript", "/usr/local/bin/Rscript"]
+        }
+      },
+      "version": ["{rscript}", "--vanilla", "-e",
+                  ".libPaths(r'({root}/build/R-lib)'); suppressPackageStartupMessages(library(plumber)); cat(R.version.string, ', plumber ', format(packageVersion('plumber')), ', httpuv ', format(packageVersion('httpuv')), '\\n', sep = '')"],
+      "build": [],
+      "run": ["{rscript}", "--vanilla", "-e", ".libPaths(r'({root}/build/R-lib)'); source(r'({src})')"],
+      "artifact": "{src}"
+    },
+    {
+      "//": "Third-party net variant: httr2 from build/R-lib (see data-jsonlite-readr-dplyr for the .libPaths() rule). The GUI is the stdlib row's tcltk.",
+      "id": "net-httr2",
+      "label": "httr2 1.3.0 (CRAN) + tcltk, Rscript",
+      "default": true,
+      "tasks": ["biz-desktop"],
+      "source": "src-net-httr2/{task}.R",
+      "third_party": ["httr2 1.3.0", "curl 8.2.0", "openssl 3.0.0", "askpass 1.2.1", "sys 3.4.3", "cli 3.6.6",
+                      "glue 1.8.1", "lifecycle 1.0.5", "magrittr 2.0.5", "R6 2.6.1", "rlang 1.3.0",
+                      "vctrs 0.7.3", "withr 3.0.3"],
+      "notes": "CRAN packages from build/R-lib (Posit Package Manager snapshot of 2026-12-09). httr2 loads the customer list and sends customer A's PUT (base R's url() can only GET); customer B stays hand-written HTTP/1.1 over socketConnection(). Window, JSON parser and output are the stdlib row's tcltk code.",
+      "tools": {
+        "rscript": {
+          "windows": ["Rscript", "~/scoop/apps/r/current/bin/x64/Rscript.exe", "C:/Program Files/R/R-*/bin/x64/Rscript.exe"],
+          "darwin": ["Rscript", "/Library/Frameworks/R.framework/Resources/bin/Rscript", "/opt/homebrew/bin/Rscript", "/usr/local/bin/Rscript"],
+          "default": ["Rscript", "/usr/bin/Rscript", "/usr/local/bin/Rscript"]
+        }
+      },
+      "version": ["{rscript}", "--vanilla", "-e",
+                  ".libPaths(r'({root}/build/R-lib)'); suppressPackageStartupMessages(library(httr2)); cat(R.version.string, ', httr2 ', format(packageVersion('httr2')), ', curl ', format(packageVersion('curl')), ' (libcurl ', curl::curl_version()$version, ')\\n', sep = '')"],
+      "build": [],
+      "run": ["{rscript}", "--vanilla", "-e", ".libPaths(r'({root}/build/R-lib)'); source(r'({src})')"],
+      "artifact": "{src}"
+    },
+    {
+      "//": "Third-party image variant: magick from build/R-lib (see data-jsonlite-readr-dplyr for the .libPaths() rule). The Windows and macOS CRAN binaries bundle ImageMagick; on Ubuntu magick links the system ImageMagick 6 (libmagick++-dev).",
+      "id": "image-magick",
+      "label": "magick 2.9.1 (CRAN, ImageMagick) + tcltk, Rscript",
+      "default": true,
+      "tasks": ["image", "photo-edit"],
+      "source": "src-image-magick/{task}.R",
+      "third_party": ["magick 2.9.1", "Rcpp 1.1.2", "magrittr 2.0.5", "curl 8.2.0"],
+      "notes": "CRAN packages from build/R-lib (Posit Package Manager snapshot of 2026-12-09). magick decodes the PPM, crops (photo-edit) and writes the PGM/PPM (its PNM writer gives the exact header); grayscale, blur and the tone curve stay vectorised R (ImageMagick's own steps are floating point). photo-edit shows magick's PPM bytes in the stdlib row's tcltk photo image. ImageMagick: 6.9.13 bundled in the Windows binary; the system's 6.9.12 on Ubuntu (libmagick++-dev); the macOS binary bundles its own.",
+      "tools": {
+        "rscript": {
+          "windows": ["Rscript", "~/scoop/apps/r/current/bin/x64/Rscript.exe", "C:/Program Files/R/R-*/bin/x64/Rscript.exe"],
+          "darwin": ["Rscript", "/Library/Frameworks/R.framework/Resources/bin/Rscript", "/opt/homebrew/bin/Rscript", "/usr/local/bin/Rscript"],
+          "default": ["Rscript", "/usr/bin/Rscript", "/usr/local/bin/Rscript"]
+        }
+      },
+      "version": ["{rscript}", "--vanilla", "-e",
+                  ".libPaths(r'({root}/build/R-lib)'); suppressPackageStartupMessages(library(magick)); cat(R.version.string, ', magick ', format(packageVersion('magick')), ' (ImageMagick ', format(magick_config()$version), ')\\n', sep = '')"],
+      "build": [],
+      "run": ["{rscript}", "--vanilla", "-e", ".libPaths(r'({root}/build/R-lib)'); source(r'({src})')"],
+      "artifact": "{src}"
+    }
+  ],
+  "tasks": {
+    "hello": {}, "primes": {}, "matmul": {}, "sort": {}, "wordfreq": {}, "fileio": {}, "image": {}, "http": {},
+    "json": { "notes": "no JSON in base R (jsonlite is CRAN): hand-written parser, vectorised (gregexpr tokeniser, cumsum/findInterval structure check, split() per depth level)" },
+    "csv": { "notes": "base R read.csv (RFC 4180 quoting, doubled quotes, embedded line breaks); rowsum() for the group totals" },
+    "fswalk": { "notes": "base R list.files(recursive = TRUE, include.dirs = TRUE) + file.info()" },
+    "gunzip": { "notes": "header parsed by hand; memDecompress(type = \"gzip\") inflates and checks the trailer CRC-32" },
+    "ui-window": { "notes": "GUI tier 1: tcltk (Tk), part of base R" },
+    "ui-list": { "notes": "GUI tier 1: tcltk listbox, bulk insert in one call" },
+    "biz-desktop": { "notes": "GUI tier 1: tcltk. Base R's HTTP client (url(), libcurl) can only GET, so it loads the list; customer A's PUT and both requests for B are hand-written HTTP/1.1 over socketConnection(); hand-written JSON parser" },
+    "biz-web": { "notes": "base R has no HTTP server: HTTP/1.1 by hand on serverSocket/socketAccept, one connection at a time; hand-written JSON parser" },
+    "photo-edit": { "notes": "GUI tier 1: tcltk photo image (image create photo -data <PPM bytes>, pixel read back with get); vectorised integer maths, separable blur over shifted copies of the whole array" },
+    "orders-api": { "notes": "HTTP/1.1 by hand on serverSocket/socketAccept, one connection at a time; hand-written JSON parser" },
+    "invoice": { "notes": "vectorised: scan(), match(), findInterval(), rowsum(); integer-valued doubles" },
+    "log-analyzer": { "notes": "PCRE regexpr(perl = TRUE) over blocks of 100,000 lines, captures cut out with substring()" },
+    "spreadsheet": { "notes": "vectorised gregexpr() tokeniser, recursive-descent parser, Kahn's algorithm" },
+    "chat-server": { "notes": "single-threaded socketSelect() loop over non-blocking socket connections. R allows 128 connections unless started with --max-connections (R >= 4.4), and the run line is shared by all tasks, so the script runs itself once more in a child Rscript with --max-connections=1024 (the extra start is measured); on R < 4.4 it stays at 128 and cannot hold 500 clients" },
+    "backup-sync": { "notes": "list.files(recursive = TRUE) + tools::sha256sum() + file.copy(); needs R >= 4.5 (older base R has no SHA-256, only MD5)" },
+    "sensor-decode": { "notes": "readBin() in 64 KiB chunks; candidates classified with vector operations" }
+  }
+}

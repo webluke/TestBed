@@ -1,0 +1,52 @@
+cells=3640
+formulas=3239
+errors=22
+cycles=9
+cell F142 7607.4
+cell F168 705762.385
+cell E181 774.02
+cell J28 0.3
+cell G142 822.54
+cell I137 3.967420864
+cell G35 0
+cell H117 -853.14
+cell C153 1169.65
+cell A1944 1944
+cell A1847 1847
+cell A1750 1750
+cell A1653 1653
+cell A1556 1556
+cell A1459 1459
+cell A1362 1362
+cell A1265 1265
+cell A1168 1168
+cell A1071 1071
+cell A974 974
+cell A877 877
+cell A780 780
+cell A683 683
+cell A586 586
+cell A489 489
+cell A392 392
+cell A295 295
+cell A198 198
+cell A101 101
+cell A4 4
+cell F193 852.24028
+cell E27 1281.59
+cell F77 446
+cell B176 546.02
+cell D2 335.814
+cell I55 962.28
+cell D77 25231.28
+cell H17 5716.01
+col A 2001000 0
+col B 97381.18 0
+col C 91285.74 0
+col D -2570145.306 0
+col E 10372812.32 4
+col F 8420260.707 0
+col G 14914042.14 0
+col H 4824126.186 1
+col I 14655879.65 0
+col J 1.234578778e+11 17

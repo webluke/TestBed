@@ -1,0 +1,8 @@
+customers=25
+invoices=22
+lines=398
+rejected=2
+subtotal=15879754.25
+tax=2703252.26
+total=18583006.51
+largest=C000001|3118825.72

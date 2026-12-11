@@ -1,0 +1,11 @@
+bytes=150000012
+packets=15652845
+temperature count=5479626 min=-40.00 max=85.00 mean=22.41
+accel count=5479376 x=-16000/16000/0 y=-16000/16000/0 z=-16000/16000/995
+gps count=2347184 lat=-0.0004407/0.7065073/0.3530288 lon=-179.9990000/179.9122350/-0.3372966
+battery count=2346659 min=3297 max=4203 mean=3478
+bad_header=45512
+bad_crc=38391
+truncated=1
+gaps=103865
+skipped_bytes=4429489

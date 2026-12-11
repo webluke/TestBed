@@ -1,0 +1,2 @@
+PUT /customers/17	{"id":17,"name":"Zoë \"Z\" <b>&amp;</b> 😀 O'Neil","email":"zoe+o'neil@example.co.uk","phone":"+33 1 23 45 67 89","credit_limit":250000,"active":false,"notes":"Line one & <two>\nLine 2: 50% off, x=1&y=2\ttab, café 😀 \"done\""}
+PUT /customers/1997	{"id":1997,"name":"Łukasz Ö'Brien-Søndergaard 李","email":"lukasz.obrien@example.pl","phone":"+48 12 345 67 89","credit_limit":1000000,"active":true,"notes":"Paid by card, ref C:\\billing\\42\n\tindented line 😀\nlast <line> & \"end\""}

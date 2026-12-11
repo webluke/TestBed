@@ -1,0 +1,101 @@
+{
+  "id": "asm",
+  "name": "x86-64 Assembly",
+  "order": 5,
+  "family": "low-level",
+  "typing": "untyped (registers and bytes)",
+  "execution": "assembled to native code (NASM), linked by gcc",
+  "website": "https://www.nasm.us",
+  "description": "Hand-written x86-64 assembly (NASM syntax), one source per task for both the Windows x64 and System V ABIs via a small macro include. Assembly has no standard library: I/O and memory come from the C runtime (printf, fopen/fread/fwrite, malloc), while every computation - sieve, LCG, matrix multiply, quicksort, hash table, CRC-32, blur, inflate, CSV and JSON parsing - is written in assembly. GUI tasks call Win32 (Windows) or Xlib (Linux) directly.",
+  "source": "src/{task}.asm",
+  "comments": { "line": [";"], "block": [] },
+  "imports": ["(?i)^\\s*%include\\s+\"([^\"]+)\"", "(?i)(?:^[ \\t]*CEXTERN[ \\t]+|\\G[ \\t]*,[ \\t]*)(\\w+)", "(?i)^\\s*extern\\s+(\\w+)"],
+  "third_party": [],
+  "variants": [
+    {
+      "id": "nasm-win64",
+      "label": "NASM win64 + gcc link",
+      "platforms": ["windows"],
+      "arch": ["x86_64"],
+      "default": true,
+      "tools": {
+        "nasm": ["nasm", "~/scoop/apps/nasm/current/nasm.exe", "C:/Program Files/NASM/nasm.exe", "%LOCALAPPDATA%/bin/NASM/nasm.exe", "~/scoop/apps/mingw-winlibs/current/bin/nasm.exe"],
+        "cc": ["gcc", "~/scoop/apps/mingw-winlibs/current/bin/gcc.exe", "C:/msys64/ucrt64/bin/gcc.exe", "C:/msys64/mingw64/bin/gcc.exe"]
+      },
+      "version": ["{nasm}", "-v"],
+      "build": [
+        ["{nasm}", "-f", "win64", "-I", "{srcdir}/", "-o", "{out}/{task}{obj}", "{src}"],
+        ["{cc}", "-o", "{out}/{task}{exe}", "{out}/{task}{obj}", "-lws2_32", "-luser32", "-lshell32", "-lgdi32", "-lwinhttp"]
+      ],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "id": "nasm-elf64",
+      "label": "NASM elf64 + gcc link",
+      "platforms": ["linux"],
+      "arch": ["x86_64"],
+      "default": true,
+      "tools": {
+        "nasm": ["nasm"],
+        "cc": ["gcc", "cc"]
+      },
+      "version": ["{nasm}", "-v"],
+      "build": [
+        ["{nasm}", "-f", "elf64", "-I", "{srcdir}/", "-o", "{out}/{task}{obj}", "{src}"],
+        ["{cc}", "-o", "{out}/{task}{exe}", "{out}/{task}{obj}", "-lm"]
+      ],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    }
+  ],
+  "tasks": {
+    "hello": {},
+    "primes": {},
+    "matmul": {},
+    "sort": {},
+    "wordfreq": {},
+    "fileio": {},
+    "image": {},
+    "http": {},
+    "json": {
+      "notes": "hand-written RFC 8259 recursive-descent parser (streaming, strings decoded in place) and serializer; strtod for number conversion"
+    },
+    "csv": {
+      "notes": "RFC 4180 state machine decoding fields in place; hand-written hash table; C runtime only for file I/O, memory and printf"
+    },
+    "fswalk": {
+      "notes": "OS directory API as the spec allows: FindFirstFileW/FindNextFileW (Unicode) on Windows, opendir/readdir + lstat on Linux"
+    },
+    "gunzip": {
+      "notes": "gzip header, inflate (stored/fixed/dynamic Huffman, table decoding) and CRC-32 all written in assembly"
+    },
+    "ui-window": {
+      "status": "implemented",
+      "platforms": ["windows", "linux"],
+      "reason": "tier 3: Win32 user32 on Windows, Xlib (loaded with dlopen) on Linux; the macOS build is not supported (see README)",
+      "notes": "GUI tier 3 (raw OS windowing API): Win32 STATIC + BUTTON controls on Windows; Xlib child windows on Linux"
+    },
+    "ui-list": {
+      "status": "implemented",
+      "platforms": ["windows"],
+      "reason": "tier 3 Win32 LISTBOX on Windows; Xlib (Linux's native API) has no list control and the task rules out a hand-made widget; the macOS build is not supported",
+      "notes": "GUI tier 3: Win32 LISTBOX filled with LB_ADDSTRING (redraw off, LB_INITSTORAGE)"
+    },
+    "invoice": { "notes": "customer ids index a direct table (no sort needed), SKUs a hash table; exact integer money; output formatted in assembly" },
+    "sensor-decode": { "notes": "64 KiB fread window with a carry; CRC-16 table, scan rule, statistics and formatting in assembly" },
+    "log-analyzer": { "notes": "no regex engine: a hand-written left-to-right parser equivalent to the spec's expression (as in C); FNV-1a interning, heapsort for p95" },
+    "spreadsheet": { "notes": "recursive-descent parser into a node array, Kahn's algorithm with an explicit queue; strtod, pow, floor, qsort and printf %.10g from the C runtime (libm on Linux)" },
+    "backup-sync": { "notes": "OS directory API as in fswalk (FindFirstFileW + _wfopen on Windows, opendir/readdir/lstat on Linux); hand-written SHA-256" },
+    "chat-server": { "notes": "one thread, one poll() loop over non-blocking sockets (WSAPoll on Windows), as in C; per-client input/output buffers" },
+    "photo-edit": { "notes": "integer image maths in assembly; Win32 DIB section in a SS_BITMAP STATIC control / Xlib XImage via dlopen; pixel read back from the DIB bits / XGetPixel" },
+    "orders-api": { "notes": "blocking accept loop as in http (one request at a time, Connection: close); hand-written HTTP request reader and RFC 8259 JSON parser into an index-linked node tree; journal via fwrite + fflush" },
+    "biz-web": { "notes": "HTTP and JSON code shared in spirit with orders-api (one request at a time, hand-written request reader and JSON parser); hand-written form/query decoding, HTML escaping and validation; pages appended to a growing buffer" },
+    "biz-desktop": {
+      "status": "implemented",
+      "platforms": ["windows"],
+      "reason": "tier 3 Win32 on Windows; Linux's Xlib has no list control, text field or check box (a hand-drawn one would be a custom widget, which the task rules out), as in ui-list; the macOS build is not supported",
+      "notes": "GUI tier 3: Win32 LISTBOX/EDIT/STATIC/check box through the W functions (UTF-8 <-> UTF-16 with MultiByteToWideChar); WinHTTP (the Windows SDK's HTTP client API) for the list and customer A, hand-written HTTP/1.1 over Winsock for customer B; orders-api's JSON parser and a hand-written serializer"
+    }
+  }
+}

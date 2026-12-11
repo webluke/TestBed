@@ -1,0 +1,4 @@
+name=archive-small.dat
+bytes=278533
+lines=2974
+crc32=12bf82a9

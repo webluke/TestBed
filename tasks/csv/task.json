@@ -1,0 +1,14 @@
+{
+  "id": "csv",
+  "order": 10,
+  "title": "CSV parse and group-by",
+  "group": "desktop",
+  "category": "data-formats",
+  "kind": "batch",
+  "summary": "Parse a 32 MB RFC 4180 CSV file (quoted commas, doubled quotes, line breaks inside fields) and aggregate revenue per category and customer in exact cents.",
+  "sizes": {
+    "small":   { "args": ["{data}/sales-small.csv"] },
+    "default": { "args": ["{data}/sales-default.csv"] }
+  },
+  "compare": "exact"
+}

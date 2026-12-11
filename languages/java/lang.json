@@ -1,0 +1,589 @@
+{
+  "id": "java",
+  "name": "Java",
+  "order": 22,
+  "family": "managed",
+  "typing": "static, strong",
+  "execution": "compiled to JVM bytecode, JIT-compiled by HotSpot",
+  "website": "https://openjdk.org",
+  "description": "Object-oriented language on the Java Virtual Machine, with a large standard library (the JDK) that includes collections, NIO file I/O and an HTTP server.",
+  "source": "src/{Task}.java",
+  "comments": { "line": ["//"], "block": [["/*", "*/"]] },
+  "imports": ["^\\s*import\\s+(?:static\\s+)?([\\w.]+)"],
+  "third_party": [],
+  "variants": [
+    {
+      "id": "hotspot",
+      "label": "OpenJDK HotSpot",
+      "set_env": { "AWT_FORCE_HEADFUL": "true" },
+      "tools": {
+        "javac": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/javac.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/javac.exe",
+            "C:/Program Files/Java/jdk-2*/bin/javac.exe",
+            "$JAVA_HOME/bin/javac.exe",
+            "javac"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/javac",
+            "/opt/homebrew/opt/openjdk/bin/javac",
+            "/usr/local/opt/openjdk/bin/javac",
+            "javac"
+          ],
+          "default": ["$JAVA_HOME/bin/javac", "javac"]
+        },
+        "java": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/java.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe",
+            "C:/Program Files/Java/jdk-2*/bin/java.exe",
+            "$JAVA_HOME/bin/java.exe",
+            "java"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/java",
+            "/opt/homebrew/opt/openjdk/bin/java",
+            "/usr/local/opt/openjdk/bin/java",
+            "java"
+          ],
+          "default": ["$JAVA_HOME/bin/java", "java"]
+        }
+      },
+      "version": ["{java}", "-version"],
+      "build": [
+        ["{javac}", "-d", "{out}", "{src}"]
+      ],
+      "run": ["{java}", "-cp", "{out}", "{Task}"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "awt",
+      "label": "AWT, OpenJDK HotSpot",
+      "default": true,
+      "tasks": ["ui-window", "ui-list"],
+      "source": "src-awt/{Task}.java",
+      "third_party": [],
+      "set_env": { "AWT_FORCE_HEADFUL": "true" },
+      "tools": {
+        "javac": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/javac.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/javac.exe",
+            "C:/Program Files/Java/jdk-2*/bin/javac.exe",
+            "$JAVA_HOME/bin/javac.exe",
+            "javac"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/javac",
+            "/opt/homebrew/opt/openjdk/bin/javac",
+            "/usr/local/opt/openjdk/bin/javac",
+            "javac"
+          ],
+          "default": ["$JAVA_HOME/bin/javac", "javac"]
+        },
+        "java": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/java.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe",
+            "C:/Program Files/Java/jdk-2*/bin/java.exe",
+            "$JAVA_HOME/bin/java.exe",
+            "java"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/java",
+            "/opt/homebrew/opt/openjdk/bin/java",
+            "/usr/local/opt/openjdk/bin/java",
+            "java"
+          ],
+          "default": ["$JAVA_HOME/bin/java", "java"]
+        }
+      },
+      "version": ["{java}", "-version"],
+      "build": [
+        ["{javac}", "-d", "{out}", "{src}"]
+      ],
+      "run": ["{java}", "-cp", "{out}", "{Task}"],
+      "artifact": "{out}"
+    },
+    {
+      "//": "Third-party variant (data group): Jackson + Apache Commons CSV. Build step 1 copies the pinned jars of deps/data-jackson.lock (SHA-256 checked, cached in build/maven) into {out}/lib; see deps/Fetch.java.",
+      "id": "data-jackson",
+      "label": "Jackson 2.23 + Commons CSV 1.14 (⚠ last release over a year ago), OpenJDK HotSpot",
+      "default": true,
+      "tasks": ["json", "csv", "invoice"],
+      "source": "src-data-jackson/{Task}.java",
+      "third_party": ["com.fasterxml.jackson.core:jackson-databind:2.23.0", "com.fasterxml.jackson.core:jackson-core:2.23.0",
+                      "com.fasterxml.jackson.core:jackson-annotations:2.23", "org.apache.commons:commons-csv:1.14.1",
+                      "commons-io:commons-io:2.20.0", "commons-codec:commons-codec:1.19.0"],
+      "notes": "jackson-databind tree model (ObjectMapper.readTree / ArrayNode) for json; Commons CSV (CSVFormat.RFC4180 / DEFAULT with header) for csv and invoice. Commons CSV 1.14.1 is from 2025-07-30: last release over a year ago",
+      "tools": {
+        "javac": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/javac.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/javac.exe",
+            "C:/Program Files/Java/jdk-2*/bin/javac.exe",
+            "$JAVA_HOME/bin/javac.exe",
+            "javac"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/javac",
+            "/opt/homebrew/opt/openjdk/bin/javac",
+            "/usr/local/opt/openjdk/bin/javac",
+            "javac"
+          ],
+          "default": ["$JAVA_HOME/bin/javac", "javac"]
+        },
+        "java": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/java.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe",
+            "C:/Program Files/Java/jdk-2*/bin/java.exe",
+            "$JAVA_HOME/bin/java.exe",
+            "java"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/java",
+            "/opt/homebrew/opt/openjdk/bin/java",
+            "/usr/local/opt/openjdk/bin/java",
+            "java"
+          ],
+          "default": ["$JAVA_HOME/bin/java", "java"]
+        }
+      },
+      "version": ["{java}", "-version"],
+      "build": [
+        ["{java}", "{langdir}/deps/Fetch.java", "fetch", "{langdir}/deps/data-jackson.lock", "{root}/build/maven", "{out}/lib", "{os}", "{arch}"],
+        ["{javac}", "-cp", "{out}/lib/*", "-d", "{out}/classes", "{src}"]
+      ],
+      "run": ["{java}", "-cp", "{out}/classes{pathsep}{out}/lib/*", "{Task}"],
+      "artifact": "{out}"
+    },
+    {
+      "//": "Third-party variant (net group): OkHttp as the HTTP client of biz-desktop (the load and customer A); customer B stays a raw socket. Build step 1 copies the pinned jars of deps/net-okhttp.lock into {out}/lib.",
+      "id": "net-okhttp",
+      "label": "OkHttp 5.5, Swing, OpenJDK HotSpot",
+      "default": true,
+      "tasks": [
+        "biz-desktop"
+      ],
+      "source": "src-net-okhttp/{Task}.java",
+      "third_party": [
+        "com.squareup.okhttp3:okhttp-jvm:5.5.1",
+        "com.squareup.okio:okio-jvm:3.18.1",
+        "org.jetbrains.kotlin:kotlin-stdlib:2.1.21",
+        "org.jetbrains:annotations:13.0"
+      ],
+      "notes": "OkHttpClient + Call.execute (synchronous) for GET /customers and customer A's PUT; java.net.Socket with a hand-written HTTP/1.1 request for customer B; Swing window as in the stdlib row. OkHttp is written in Kotlin, so kotlin-stdlib comes along",
+      "set_env": {
+        "AWT_FORCE_HEADFUL": "true"
+      },
+      "tools": {
+        "javac": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/javac.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/javac.exe",
+            "C:/Program Files/Java/jdk-2*/bin/javac.exe",
+            "$JAVA_HOME/bin/javac.exe",
+            "javac"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/javac",
+            "/opt/homebrew/opt/openjdk/bin/javac",
+            "/usr/local/opt/openjdk/bin/javac",
+            "javac"
+          ],
+          "default": [
+            "$JAVA_HOME/bin/javac",
+            "javac"
+          ]
+        },
+        "java": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/java.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe",
+            "C:/Program Files/Java/jdk-2*/bin/java.exe",
+            "$JAVA_HOME/bin/java.exe",
+            "java"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/java",
+            "/opt/homebrew/opt/openjdk/bin/java",
+            "/usr/local/opt/openjdk/bin/java",
+            "java"
+          ],
+          "default": [
+            "$JAVA_HOME/bin/java",
+            "java"
+          ]
+        }
+      },
+      "version": [
+        "{java}",
+        "-version"
+      ],
+      "build": [
+        [
+          "{java}",
+          "{langdir}/deps/Fetch.java",
+          "fetch",
+          "{langdir}/deps/net-okhttp.lock",
+          "{root}/build/maven",
+          "{out}/lib",
+          "{os}",
+          "{arch}"
+        ],
+        [
+          "{javac}",
+          "-cp",
+          "{out}/lib/*",
+          "-d",
+          "{out}/classes",
+          "{src}"
+        ]
+      ],
+      "run": [
+        "{java}",
+        "-cp",
+        "{out}/classes{pathsep}{out}/lib/*",
+        "{Task}"
+      ],
+      "artifact": "{out}"
+    },
+    {
+      "//": "Third-party variant (web group): Spring Boot (Spring MVC on embedded Tomcat). Build step 1 copies the pinned jars of deps/web-spring.lock (39 jars) into {out}/lib. Classes are in package bench (component scanning).",
+      "id": "web-spring",
+      "label": "Spring Boot 4.2 (Spring MVC, embedded Tomcat 11), OpenJDK HotSpot",
+      "default": true,
+      "tasks": [
+        "biz-web",
+        "orders-api",
+        "http"
+      ],
+      "source": "src-web-spring/{Task}.java",
+      "third_party": [
+        "ch.qos.logback:logback-classic:1.6.6",
+        "ch.qos.logback:logback-core:1.6.6",
+        "com.fasterxml.jackson.core:jackson-annotations:2.21",
+        "commons-logging:commons-logging:1.3.5",
+        "io.micrometer:micrometer-commons:1.18.0",
+        "io.micrometer:micrometer-observation:1.18.0",
+        "jakarta.annotation:jakarta.annotation-api:3.0.0",
+        "org.apache.logging.log4j:log4j-api:2.26.1",
+        "org.apache.logging.log4j:log4j-to-slf4j:2.26.1",
+        "org.apache.tomcat.embed:tomcat-embed-core:11.0.27",
+        "org.apache.tomcat.embed:tomcat-embed-el:11.0.27",
+        "org.apache.tomcat.embed:tomcat-embed-websocket:11.0.27",
+        "org.jspecify:jspecify:1.0.1",
+        "org.slf4j:jul-to-slf4j:2.0.20",
+        "org.slf4j:slf4j-api:2.0.20",
+        "org.springframework:spring-aop:7.1.0",
+        "org.springframework:spring-beans:7.1.0",
+        "org.springframework:spring-context:7.1.0",
+        "org.springframework:spring-core:7.1.0",
+        "org.springframework:spring-expression:7.1.0",
+        "org.springframework:spring-web:7.1.0",
+        "org.springframework:spring-webmvc:7.1.0",
+        "org.springframework.boot:spring-boot:4.2.0",
+        "org.springframework.boot:spring-boot-autoconfigure:4.2.0",
+        "org.springframework.boot:spring-boot-http-converter:4.2.0",
+        "org.springframework.boot:spring-boot-jackson:4.2.0",
+        "org.springframework.boot:spring-boot-servlet:4.2.0",
+        "org.springframework.boot:spring-boot-starter:4.2.0",
+        "org.springframework.boot:spring-boot-starter-jackson:4.2.0",
+        "org.springframework.boot:spring-boot-starter-logging:4.2.0",
+        "org.springframework.boot:spring-boot-starter-tomcat:4.2.0",
+        "org.springframework.boot:spring-boot-starter-tomcat-runtime:4.2.0",
+        "org.springframework.boot:spring-boot-starter-web:4.2.0",
+        "org.springframework.boot:spring-boot-tomcat:4.2.0",
+        "org.springframework.boot:spring-boot-web-server:4.2.0",
+        "org.springframework.boot:spring-boot-webmvc:4.2.0",
+        "org.yaml:snakeyaml:2.7",
+        "tools.jackson.core:jackson-core:3.1.8",
+        "tools.jackson.core:jackson-databind:3.1.8"
+      ],
+      "notes": "Spring Boot 4.2 with spring-boot-starter-web: @RestController handlers on embedded Tomcat 11 (default platform thread pool), Jackson 3 (the starter's JSON library) for request and response bodies and the customers file, Spring's HtmlUtils for HTML escaping. Configured in code (no application.properties); unknown paths and wrong methods are mapped to the spec's 404 by a @RestControllerAdvice",
+      "tools": {
+        "javac": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/javac.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/javac.exe",
+            "C:/Program Files/Java/jdk-2*/bin/javac.exe",
+            "$JAVA_HOME/bin/javac.exe",
+            "javac"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/javac",
+            "/opt/homebrew/opt/openjdk/bin/javac",
+            "/usr/local/opt/openjdk/bin/javac",
+            "javac"
+          ],
+          "default": [
+            "$JAVA_HOME/bin/javac",
+            "javac"
+          ]
+        },
+        "java": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/java.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe",
+            "C:/Program Files/Java/jdk-2*/bin/java.exe",
+            "$JAVA_HOME/bin/java.exe",
+            "java"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/java",
+            "/opt/homebrew/opt/openjdk/bin/java",
+            "/usr/local/opt/openjdk/bin/java",
+            "java"
+          ],
+          "default": [
+            "$JAVA_HOME/bin/java",
+            "java"
+          ]
+        }
+      },
+      "version": [
+        "{java}",
+        "-version"
+      ],
+      "build": [
+        [
+          "{java}",
+          "{langdir}/deps/Fetch.java",
+          "fetch",
+          "{langdir}/deps/web-spring.lock",
+          "{root}/build/maven",
+          "{out}/lib",
+          "{os}",
+          "{arch}"
+        ],
+        [
+          "{javac}",
+          "-cp",
+          "{out}/lib/*",
+          "-parameters",
+          "-d",
+          "{out}/classes",
+          "{src}"
+        ]
+      ],
+      "run": [
+        "{java}",
+        "-cp",
+        "{out}/classes{pathsep}{out}/lib/*",
+        "bench.{Task}"
+      ],
+      "artifact": "{out}"
+    },
+    {
+      "//": "Third-party variant (gui group): OpenJFX (JavaFX) from Maven Central. Build step 1 copies the pinned jars of deps/gui-javafx.lock for this OS (the platform-classifier jars win / linux / mac-aarch64, plus the empty 'javafx.*Empty' jars Maven publishes next to them) into {out}/lib, which is the module path.",
+      "id": "gui-javafx",
+      "label": "JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot",
+      "default": true,
+      "tasks": [
+        "ui-window",
+        "ui-list",
+        "photo-edit",
+        "biz-desktop"
+      ],
+      "source": "src-gui-javafx/{Task}.java",
+      "third_party": [
+        "org.openjfx:javafx-base:27.0.1.1",
+        "org.openjfx:javafx-graphics:27.0.1.1",
+        "org.openjfx:javafx-controls:27.0.1.1"
+      ],
+      "notes": "JavaFX controls (Stage/Scene, Label, Button, ListView over an ObservableList, TextField/CheckBox/TextArea in a GridPane, WritableImage in an ImageView) on the module path; each module is a platform jar (classifier win, linux or mac-aarch64). Started with Platform.startup (no Application subclass); 'painted' = the second animation pulse after show(). Licence GPL-2.0 with the Classpath Exception. biz-desktop keeps the JDK's HttpClient and a raw socket",
+      "tools": {
+        "javac": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/javac.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/javac.exe",
+            "C:/Program Files/Java/jdk-2*/bin/javac.exe",
+            "$JAVA_HOME/bin/javac.exe",
+            "javac"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/javac",
+            "/opt/homebrew/opt/openjdk/bin/javac",
+            "/usr/local/opt/openjdk/bin/javac",
+            "javac"
+          ],
+          "default": [
+            "$JAVA_HOME/bin/javac",
+            "javac"
+          ]
+        },
+        "java": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/java.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe",
+            "C:/Program Files/Java/jdk-2*/bin/java.exe",
+            "$JAVA_HOME/bin/java.exe",
+            "java"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/java",
+            "/opt/homebrew/opt/openjdk/bin/java",
+            "/usr/local/opt/openjdk/bin/java",
+            "java"
+          ],
+          "default": [
+            "$JAVA_HOME/bin/java",
+            "java"
+          ]
+        }
+      },
+      "version": [
+        "{java}",
+        "-version"
+      ],
+      "build": [
+        [
+          "{java}",
+          "{langdir}/deps/Fetch.java",
+          "fetch",
+          "{langdir}/deps/gui-javafx.lock",
+          "{root}/build/maven",
+          "{out}/lib",
+          "{os}",
+          "{arch}"
+        ],
+        [
+          "{javac}",
+          "--module-path",
+          "{out}/lib",
+          "--add-modules",
+          "javafx.controls",
+          "-d",
+          "{out}/classes",
+          "{src}"
+        ]
+      ],
+      "run": [
+        "{java}",
+        "--module-path",
+        "{out}/lib",
+        "--add-modules",
+        "javafx.controls",
+        "--enable-native-access=javafx.graphics",
+        "-cp",
+        "{out}/classes",
+        "{Task}"
+      ],
+      "artifact": "{out}"
+    },
+    {
+      "//": "Third-party variant (image group): TwelveMonkeys imageio-pnm decodes the PPM (ImageIO plugin); everything after the decode is hand-written, including the PGM/PPM header (TwelveMonkeys' PNM writer adds a '# CREATOR' line). Build step 1 copies the pinned jars of deps/image-twelvemonkeys.lock into {out}/lib with the shared fetcher in deps/Fetch.java.",
+      "id": "image-twelvemonkeys",
+      "label": "TwelveMonkeys imageio-pnm 3.15 (decode only), Swing, OpenJDK HotSpot",
+      "default": true,
+      "tasks": [
+        "image",
+        "photo-edit"
+      ],
+      "source": "src-image-twelvemonkeys/{Task}.java",
+      "third_party": [
+        "com.twelvemonkeys.imageio:imageio-pnm:3.15.3",
+        "com.twelvemonkeys.imageio:imageio-core:3.15.3",
+        "com.twelvemonkeys.common:common-lang:3.15.3",
+        "com.twelvemonkeys.common:common-io:3.15.3",
+        "com.twelvemonkeys.common:common-image:3.15.3"
+      ],
+      "notes": "Decode only: ImageIO.read (TwelveMonkeys PNMImageReader) into a BufferedImage, Raster.getPixels for the RGB samples. Grayscale, blur, tone curve, crop and the output header stay hand-written (the library's PNM writer adds a '# CREATOR' comment line, so it cannot write the expected bytes). photo-edit shows the result with Swing, as the stdlib row does",
+      "set_env": {
+        "AWT_FORCE_HEADFUL": "true"
+      },
+      "tools": {
+        "javac": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/javac.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/javac.exe",
+            "C:/Program Files/Java/jdk-2*/bin/javac.exe",
+            "$JAVA_HOME/bin/javac.exe",
+            "javac"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/javac",
+            "/opt/homebrew/opt/openjdk/bin/javac",
+            "/usr/local/opt/openjdk/bin/javac",
+            "javac"
+          ],
+          "default": [
+            "$JAVA_HOME/bin/javac",
+            "javac"
+          ]
+        },
+        "java": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/java.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe",
+            "C:/Program Files/Java/jdk-2*/bin/java.exe",
+            "$JAVA_HOME/bin/java.exe",
+            "java"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/java",
+            "/opt/homebrew/opt/openjdk/bin/java",
+            "/usr/local/opt/openjdk/bin/java",
+            "java"
+          ],
+          "default": [
+            "$JAVA_HOME/bin/java",
+            "java"
+          ]
+        }
+      },
+      "version": [
+        "{java}",
+        "-version"
+      ],
+      "build": [
+        [
+          "{java}",
+          "{langdir}/deps/Fetch.java",
+          "fetch",
+          "{langdir}/deps/image-twelvemonkeys.lock",
+          "{root}/build/maven",
+          "{out}/lib",
+          "{os}",
+          "{arch}"
+        ],
+        [
+          "{javac}",
+          "-cp",
+          "{out}/lib/*",
+          "-d",
+          "{out}/classes",
+          "{src}"
+        ]
+      ],
+      "run": [
+        "{java}",
+        "-cp",
+        "{out}/classes{pathsep}{out}/lib/*",
+        "{Task}"
+      ],
+      "artifact": "{out}"
+    }
+  ],
+  "tasks": {
+    "hello": {}, "primes": {}, "matmul": {}, "sort": {}, "wordfreq": {}, "fileio": {}, "image": {}, "http": {},
+    "json": { "notes": "no JSON API in the JDK: hand-written recursive-descent parser and serializer" },
+    "csv": { "notes": "no CSV reader in the JDK: hand-written RFC 4180 parser" },
+    "fswalk": { "notes": "java.nio.file.Files.walkFileTree + BasicFileAttributes" },
+    "gunzip": { "notes": "java.util.zip.GZIPInputStream (checks the trailer CRC-32/size itself); header parsed by hand for FNAME" },
+    "ui-window": { "notes": "Swing (javax.swing, ships with the JDK): GUI tier 1 on Windows, macOS and Linux; the awt variant uses plain AWT (java.awt.Frame/Label/Button, heavyweight peers), also tier 1" },
+    "ui-list": { "notes": "Swing JList + DefaultListModel.addAll (tier 1); awt variant: java.awt.List filled before its peer exists (no addAll or redraw switch in AWT), a native LISTBOX on Windows" },
+    "biz-desktop": { "notes": "Swing (tier 1): JList + DefaultListModel, JTextField/JCheckBox/JTextArea form; java.net.http.HttpClient (HTTP/1.1) for customer A, java.net.Socket + hand-written HTTP/1.1 for B; hand-written JSON parser and serializer (no JSON API in the JDK)" },
+    "biz-web": { "notes": "com.sun.net.httpserver.HttpServer (jdk.httpserver module) on virtual threads; HTML built with StringBuilder + a hand-written escaper; URLDecoder for the form bodies; hand-written JSON parser for the customers file" },
+    "photo-edit": { "notes": "Swing (tier 1): java.awt.image.BufferedImage (TYPE_INT_RGB) painted 1:1 by a JComponent; centre pixel read back with BufferedImage.getRGB; tone-curve table for brightness + contrast, separable integer blur" },
+    "orders-api": { "notes": "com.sun.net.httpserver.HttpServer on virtual threads; hand-written JSON parser that keeps integers (no fraction/exponent) apart from other numbers; one lock for state + journal, FileOutputStream.write per journal line (unbuffered, reaches the OS)" },
+    "invoice": { "notes": "String.split on the unquoted CSV files; money as long in the spec's integer units (ten-thousandths, cents), half-up as (x + d/2) / d" },
+    "log-analyzer": { "notes": "java.util.regex with the spec's expression (Matcher.matches, whole line); per-URL growable int[] for the nearest-rank p95" },
+    "spreadsheet": { "notes": "hand-written recursive-descent parser into a sealed interface of records, evaluated with a pattern-matching switch; Kahn's algorithm (ArrayDeque) for the evaluation order; %.10g written out with BigDecimal (Java's %g neither strips zeros nor rounds the exact binary value)" },
+    "chat-server": { "notes": "java.net.ServerSocket, a reader and a writer virtual thread per connection (blocking I/O), a LinkedBlockingQueue per client, a lock per room" },
+    "backup-sync": { "notes": "Files.walkFileTree + java.security.MessageDigest SHA-256 (the JDK's own implementation) + Files.copy" },
+    "sensor-decode": { "notes": "FileInputStream.readNBytes in 64 KiB chunks with a carry-over; table-driven CRC-16; payload fields assembled by hand (signed bytes masked with & 0xFF)" }
+  }
+}

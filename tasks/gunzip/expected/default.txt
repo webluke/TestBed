@@ -1,0 +1,4 @@
+name=archive-default.dat
+bytes=35651593
+lines=379920
+crc32=d56428b5

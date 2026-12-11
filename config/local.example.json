@@ -1,0 +1,15 @@
+{
+  "//": "Copy to config/local.json (git-ignored) for machine-specific settings.",
+  "path": [
+    "/opt/homebrew/opt/llvm/bin"
+  ],
+  "env": {
+    "JAVA_HOME": "/Library/Java/JavaVirtualMachines/temurin-25.jdk/Contents/Home"
+  },
+  "tools": {
+    "java": "/usr/lib/jvm/java-25/bin/java",
+    "c/gcc/cc": "gcc-14"
+  },
+  "exclude_cpus": [],
+  "exclude_cpus_note": "Optional (Windows): logical CPU numbers the measured programs must not run on, e.g. a core that produces wrong results. Recorded in each results file."
+}

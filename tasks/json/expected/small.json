@@ -1,0 +1,134 @@
+[
+  {
+    "id": 286,
+    "name": "Björn García",
+    "city": "Xi'an",
+    "score": 99.89
+  },
+  {
+    "id": 217,
+    "name": "Dmitri Ivanov",
+    "city": "Málaga",
+    "score": 99.82
+  },
+  {
+    "id": 189,
+    "name": "Yara Søndergaard",
+    "city": "Reykjavík",
+    "score": 99.54
+  },
+  {
+    "id": 295,
+    "name": "Kai Ivanov",
+    "city": "São Paulo",
+    "score": 99.1
+  },
+  {
+    "id": 161,
+    "name": "Valentina Jansen",
+    "city": "Tallinn",
+    "score": 98.57
+  },
+  {
+    "id": 56,
+    "name": "Łukasz Jansen",
+    "city": "Cairo",
+    "score": 98.52
+  },
+  {
+    "id": 176,
+    "name": "Zoë Haddad",
+    "city": "Nairobi",
+    "score": 98.5
+  },
+  {
+    "id": 100,
+    "name": "Dmitri Dubois",
+    "city": "Nairobi",
+    "score": 98.49
+  },
+  {
+    "id": 33,
+    "name": "Nnamdi Jansen",
+    "city": "Kyiv",
+    "score": 98.39
+  },
+  {
+    "id": 102,
+    "name": "Quinn Smith",
+    "city": "Denver",
+    "score": 98.02
+  },
+  {
+    "id": 177,
+    "name": "Łukasz O'Neil",
+    "city": "Nairobi",
+    "score": 97.87
+  },
+  {
+    "id": 262,
+    "name": "李 O'Neil",
+    "city": "São Paulo",
+    "score": 97
+  },
+  {
+    "id": 150,
+    "name": "Dmitri García",
+    "city": "Göteborg",
+    "score": 96.82
+  },
+  {
+    "id": 240,
+    "name": "李 Haddad",
+    "city": "Porto",
+    "score": 95.25
+  },
+  {
+    "id": 23,
+    "name": "さくら García",
+    "city": "Kraków",
+    "score": 94.26
+  },
+  {
+    "id": 204,
+    "name": "Ren Okafor",
+    "city": "Hà Nội",
+    "score": 93.83
+  },
+  {
+    "id": 62,
+    "name": "Hiro Öztürk",
+    "city": "Hà Nội",
+    "score": 93.65
+  },
+  {
+    "id": 5,
+    "name": "Mia Søndergaard",
+    "city": "Perth",
+    "score": 92.96
+  },
+  {
+    "id": 84,
+    "name": "Tomás García",
+    "city": "Kyiv",
+    "score": 92.6
+  },
+  {
+    "id": 249,
+    "name": "Eve Dubois",
+    "city": "Quito",
+    "score": 92.3
+  },
+  {
+    "id": 123,
+    "name": "Dmitri Haddad",
+    "city": "Denver",
+    "score": 91.51
+  },
+  {
+    "id": 19,
+    "name": "Nnamdi Okafor",
+    "city": "Riga",
+    "score": 90.87
+  }
+]

@@ -1,0 +1,433 @@
+{
+  "id": "cpp",
+  "name": "C++",
+  "order": 11,
+  "family": "systems",
+  "typing": "static, weak",
+  "execution": "compiled to native code (AOT)",
+  "website": "https://isocpp.org",
+  "description": "C++20: zero-cost abstractions over C - RAII, templates (std::sort inlines its comparator), std::vector, std::unordered_map and std::string_view - but still no networking in the standard library. Built with GCC, Clang and MSVC at -O2.",
+  "source": "src/{task}.cpp",
+  "comments": { "line": ["//"], "block": [["/*", "*/"]] },
+  "imports": ["^\\s*#\\s*include\\s*[<\"]([^>\"]+)"],
+  "third_party": [],
+  "variants": [
+    {
+      "id": "gcc",
+      "label": "g++ -O2 (MinGW-w64, static)",
+      "platforms": ["windows"],
+      "default": true,
+      "tools": { "cxx": ["g++", "~/scoop/apps/mingw-winlibs/current/bin/g++.exe", "C:/msys64/ucrt64/bin/g++.exe"] },
+      "version": ["{cxx}", "--version"],
+      "build": [["{cxx}", "-O2", "-std=c++20", "-static", "-o", "{out}/{task}{exe}", "{src}", "-lws2_32", "-luser32", "-lgdi32", "-lwinhttp"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}",
+      "notes": "-static links libstdc++ and libgcc into the .exe (no MinGW runtime DLLs needed); ws2_32 (Winsock) is only used by the network tasks, user32/gdi32 only by the GUI tasks, winhttp only by biz-desktop (unused import libraries add nothing)."
+    },
+    {
+      "id": "gcc",
+      "label": "g++ -O2",
+      "platforms": ["linux"],
+      "default": true,
+      "tools": { "cxx": ["g++"] },
+      "version": ["{cxx}", "--version"],
+      "build": [["sh", "-c", "case \"$1\" in ui-*|photo-edit|biz-desktop) set -- \"$@\" -lX11;; esac; shift; exec \"$@\"",
+                 "sh", "{task}", "{cxx}", "-O2", "-std=c++20", "-o", "{out}/{task}{exe}", "{src}"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "id": "clang",
+      "label": "clang++ -O2",
+      "platforms": ["darwin"],
+      "default": true,
+      "tools": { "cxx": ["clang++", "/opt/homebrew/opt/llvm/bin/clang++", "/usr/local/opt/llvm/bin/clang++"] },
+      "version": ["{cxx}", "--version"],
+      "build": [["sh", "-c", "case \"$1\" in ui-*|photo-edit|biz-desktop) set -- \"$@\" -framework AppKit -lobjc;; esac; shift; exec \"$@\"",
+                 "sh", "{task}", "{cxx}", "-O2", "-std=c++20", "-o", "{out}/{task}{exe}", "{src}"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}",
+      "notes": "On macOS 'g++' is normally an alias for Apple Clang, so clang++ (with libc++) is the default there."
+    },
+    {
+      "id": "clang",
+      "label": "clang++ -O2",
+      "platforms": ["linux"],
+      "default": false,
+      "tools": { "cxx": ["clang++", "clang++-20", "clang++-19", "clang++-18"] },
+      "version": ["{cxx}", "--version"],
+      "build": [["sh", "-c", "case \"$1\" in ui-*|photo-edit|biz-desktop) set -- \"$@\" -lX11;; esac; shift; exec \"$@\"",
+                 "sh", "{task}", "{cxx}", "-O2", "-std=c++20", "-o", "{out}/{task}{exe}", "{src}"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "id": "clang",
+      "label": "clang++ -O2 (MSVC target)",
+      "platforms": ["windows"],
+      "default": false,
+      "env": "msvc",
+      "tools": {
+        "cxx": [
+          "clang++",
+          "C:/Program Files/LLVM/bin/clang++.exe",
+          "C:/Program Files/Microsoft Visual Studio/*/*/VC/Tools/Llvm/x64/bin/clang++.exe"
+        ]
+      },
+      "version": ["{cxx}", "--version"],
+      "build": [["{cxx}", "-O2", "-std=c++20", "-D_CRT_SECURE_NO_WARNINGS", "-o", "{out}/{task}{exe}", "{src}", "-lws2_32", "-luser32", "-lgdi32", "-lwinhttp"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}",
+      "notes": "LLVM's clang++ on Windows targets the MSVC ABI and uses the Visual Studio STL, libraries and linker, hence env=msvc."
+    },
+    {
+      "id": "msvc",
+      "label": "MSVC /O2",
+      "platforms": ["windows"],
+      "default": true,
+      "env": "msvc",
+      "tools": { "cl": ["cl"] },
+      "version": ["cmd", "/c", "cl 2>&1 1>nul"],
+      "build": [[
+        "{cl}", "/nologo", "/O2", "/std:c++20", "/EHsc", "/permissive-", "/D_CRT_SECURE_NO_WARNINGS",
+        "/Fo{out}/{task}{obj}", "/Fe{out}/{task}{exe}", "{src}", "ws2_32.lib", "user32.lib", "gdi32.lib", "winhttp.lib"
+      ]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}",
+      "notes": "/EHsc enables standard C++ exception handling; cl links the static CRT and STL (/MT) by default, so the .exe is self-contained."
+    },
+    {
+      "id": "mfc",
+      "label": "MFC, MSVC /O2 (static)",
+      "platforms": ["windows"],
+      "default": true,
+      "tasks": ["ui-window", "ui-list"],
+      "source": "src-mfc/{task}.cpp",
+      "third_party": [],
+      "env": "msvc",
+      "tools": { "cl": ["cl"] },
+      "version": ["cmd", "/c", "cl 2>&1 1>nul"],
+      "build": [[
+        "{cl}", "/nologo", "/O2", "/std:c++20", "/EHsc", "/permissive-",
+        "/Fo{out}/{task}{obj}", "/Fe{out}/{task}{exe}", "{src}",
+        "/link", "/SUBSYSTEM:CONSOLE", "/ENTRY:wWinMainCRTStartup"
+      ]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}",
+      "notes": "GUI tier 2: MFC (Microsoft Foundation Classes), the C++ class library over Win32 that ships with Visual Studio as the optional 'C++ MFC for latest build tools' component (Microsoft.VisualStudio.Component.VC.ATLMFC), not with the 'Desktop development with C++' defaults. Code only (no .rc file): CWinApp + CFrameWnd with CStatic/CButton; ui-list uses CListBox with InitStorage + SetRedraw(FALSE) + AddString, as the Win32 version. MFC is linked statically (static CRT, uafxcw.lib), so the .exe is self-contained and its size is what ships; the shared-MFC alternative (_AFXDLL /MD) gives a small .exe that needs mfc140u.dll and the VC++ runtime from the redistributable. Console subsystem with entry wWinMainCRTStartup, so MFC's own wWinMain runs the app and stdout works."
+    },
+    {
+      "//": "Third-party data variant. The headers are vendored into build/deps/cpp/include by languages/cpp/deps/install.sh (pinned versions and sha256).",
+      "id": "data-nlohmann-csvparser",
+      "label": "nlohmann/json 3.12.0 (last release over a year ago) + csv-parser 5.9.1, g++ -O2 (MinGW-w64, static)",
+      "platforms": ["windows"],
+      "default": true,
+      "tasks": ["json", "csv", "invoice"],
+      "source": "src-data-nlohmann-csvparser/{task}.cpp",
+      "third_party": ["nlohmann/json 3.12.0", "vincentlaucsb/csv-parser 5.9.1"],
+      "notes": "json: nlohmann::json::parse DOM, output built as nlohmann::ordered_json and written with dump(); csv and invoice: csv::CSVReader with an explicit RFC 4180 format (no delimiter guessing), compiled with CSV_ENABLE_THREADS=0 so the reader does not start its read-ahead thread (batch tasks are single-threaded). The aggregation and integer money code is the stdlib version's",
+      "tools": { "cxx": ["g++", "~/scoop/apps/mingw-winlibs/current/bin/g++.exe"] },
+      "version": ["{cxx}", "--version"],
+      "build": [["{cxx}", "-O2", "-std=c++20", "-static", "-DCSV_ENABLE_THREADS=0",
+                 "-I{root}/build/deps/cpp/include", "-o", "{out}/{task}{exe}", "{src}"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party data variant (Linux: g++, macOS: Apple clang++), same vendored headers.",
+      "id": "data-nlohmann-csvparser",
+      "label": "nlohmann/json 3.12.0 (last release over a year ago) + csv-parser 5.9.1, -O2",
+      "platforms": ["linux", "darwin"],
+      "default": true,
+      "tasks": ["json", "csv", "invoice"],
+      "source": "src-data-nlohmann-csvparser/{task}.cpp",
+      "third_party": ["nlohmann/json 3.12.0", "vincentlaucsb/csv-parser 5.9.1"],
+      "notes": "json: nlohmann::json::parse DOM, output built as nlohmann::ordered_json and written with dump(); csv and invoice: csv::CSVReader with an explicit RFC 4180 format (no delimiter guessing), compiled with CSV_ENABLE_THREADS=0 so the reader does not start its read-ahead thread (batch tasks are single-threaded). The aggregation and integer money code is the stdlib version's",
+      "tools": { "cxx": { "darwin": ["clang++"], "default": ["g++"] } },
+      "version": ["{cxx}", "--version"],
+      "build": [["{cxx}", "-O2", "-std=c++20", "-DCSV_ENABLE_THREADS=0",
+                 "-I{root}/build/deps/cpp/include", "-o", "{out}/{task}{exe}", "{src}"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party web variant. httplib.h is vendored into build/deps/cpp/include by languages/cpp/deps/install.sh.",
+      "id": "web-cpp-httplib",
+      "label": "cpp-httplib 0.70.0, g++ -O2 (MinGW-w64, static)",
+      "platforms": ["windows"],
+      "default": true,
+      "tasks": ["biz-web", "orders-api", "http"],
+      "source": "src-web-cpp-httplib/{task}.cpp",
+      "third_party": ["cpp-httplib 0.70.0"],
+      "notes": "httplib::Server with its router (exact paths and full-match regexes for ids), query/form decoding into req.params and the default thread pool; an error handler gives the spec's 404 body to unrouted requests, and a pre-routing handler sends HEAD there too (httplib routes HEAD to GET handlers). The driver's Connection: close makes httplib close after every response. The app code (JSON parser, pages, validation, order store and its flush-without-fsync journal) is the stdlib version's",
+      "tools": { "cxx": ["g++", "~/scoop/apps/mingw-winlibs/current/bin/g++.exe"] },
+      "version": ["{cxx}", "--version"],
+      "build": [["{cxx}", "-O2", "-std=c++20", "-static", "-D_WIN32_WINNT=0x0A00", "-I{root}/build/deps/cpp/include",
+                 "-o", "{out}/{task}{exe}", "{src}", "-lws2_32"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party web variant (Linux: g++, macOS: Apple clang++), same vendored header.",
+      "id": "web-cpp-httplib",
+      "label": "cpp-httplib 0.70.0, -O2",
+      "platforms": ["linux", "darwin"],
+      "default": true,
+      "tasks": ["biz-web", "orders-api", "http"],
+      "source": "src-web-cpp-httplib/{task}.cpp",
+      "third_party": ["cpp-httplib 0.70.0"],
+      "notes": "httplib::Server with its router (exact paths and full-match regexes for ids), query/form decoding into req.params and the default thread pool; an error handler gives the spec's 404 body to unrouted requests, and a pre-routing handler sends HEAD there too (httplib routes HEAD to GET handlers). The driver's Connection: close makes httplib close after every response. The app code (JSON parser, pages, validation, order store and its flush-without-fsync journal) is the stdlib version's",
+      "tools": { "cxx": { "darwin": ["clang++"], "default": ["g++"] } },
+      "version": ["{cxx}", "--version"],
+      "build": [["{cxx}", "-O2", "-std=c++20", "-pthread", "-I{root}/build/deps/cpp/include",
+                 "-o", "{out}/{task}{exe}", "{src}"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party net variant: biz-desktop with cpp-httplib's client for customer A. httplib.h is vendored into build/deps/cpp/include by languages/cpp/deps/install.sh.",
+      "id": "net-cpp-httplib",
+      "label": "cpp-httplib 0.70.0 (client), g++ -O2 (MinGW-w64, static)",
+      "platforms": ["windows"],
+      "default": true,
+      "tasks": ["biz-desktop"],
+      "source": "src-net-cpp-httplib/{task}.cpp",
+      "third_party": ["cpp-httplib 0.70.0"],
+      "task_status": { "biz-desktop": { "status": "implemented", "platforms": ["windows", "darwin"], "reason": "Linux: the GUI half is the stdlib row's, and Xlib has no list control (or any widget)" } },
+      "notes": "Customer A over httplib::Client (a connection per request with Connection: close; no proxy lookup); customer B stays hand-written HTTP/1.1 over OS sockets, as the spec asks. The GUI (Win32 / AppKit via the Objective-C runtime) and the JSON code are the stdlib version's",
+      "tools": { "cxx": ["g++", "~/scoop/apps/mingw-winlibs/current/bin/g++.exe"] },
+      "version": ["{cxx}", "--version"],
+      "build": [["{cxx}", "-O2", "-std=c++20", "-static", "-D_WIN32_WINNT=0x0A00", "-I{root}/build/deps/cpp/include",
+                 "-o", "{out}/{task}{exe}", "{src}", "-lws2_32", "-luser32", "-lgdi32"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party net variant (macOS: Apple clang++; Linux has no stdlib GUI for this task).",
+      "id": "net-cpp-httplib",
+      "label": "cpp-httplib 0.70.0 (client), -O2",
+      "platforms": ["linux", "darwin"],
+      "default": true,
+      "tasks": ["biz-desktop"],
+      "source": "src-net-cpp-httplib/{task}.cpp",
+      "third_party": ["cpp-httplib 0.70.0"],
+      "task_status": { "biz-desktop": { "status": "implemented", "platforms": ["windows", "darwin"], "reason": "Linux: the GUI half is the stdlib row's, and Xlib has no list control (or any widget)" } },
+      "notes": "Customer A over httplib::Client (a connection per request with Connection: close; no proxy lookup); customer B stays hand-written HTTP/1.1 over OS sockets, as the spec asks. The GUI (Win32 / AppKit via the Objective-C runtime) and the JSON code are the stdlib version's",
+      "tools": { "cxx": { "darwin": ["clang++"], "default": ["g++"] } },
+      "version": ["{cxx}", "--version"],
+      "build": [["sh", "-c", "case \"$(uname -s)\" in Darwin) set -- \"$@\" -framework AppKit -lobjc;; esac; exec \"$@\"", "sh",
+                 "{cxx}", "-O2", "-std=c++20", "-pthread", "-I{root}/build/deps/cpp/include", "-o", "{out}/{task}{exe}", "{src}"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party GUI variant: Qt 6.12.1 MSVC 2022 kit in build/qt (languages/cpp/deps/install.sh); windeployqt copies the Qt DLLs and plugins next to the .exe.",
+      "id": "gui-qt",
+      "label": "Qt 6.12.1 Widgets, MSVC /O2",
+      "platforms": ["windows"],
+      "default": true,
+      "tasks": ["ui-window", "ui-list", "biz-desktop", "photo-edit"],
+      "source": "src-gui-qt/{task}.cpp",
+      "third_party": ["Qt 6.12.1 (qtbase: Core, Gui, Widgets, Network)"],
+      "task_status": {
+        "ui-list": { "notes": "QListView + QStringListModel (uniformItemSizes): Qt has the list control that Xlib lacks, so this row covers Linux too" },
+        "biz-desktop": { "notes": "Qt Widgets form; QNetworkAccessManager for customer A, raw HTTP/1.1 over QTcpSocket for customer B. Covers Linux too" }
+      },
+      "notes": "Qt 6.12.1 qtbase prebuilt by the Qt Company, installed into build/qt by languages/cpp/deps/install.sh (aqtinstall 3.3.0; on Windows qt_windows.py, as aqtinstall cannot read the Windows repository layout). No moc: no Q_OBJECT classes. Painted = the window's first QEvent::Paint (event filter); Qt paints and flushes in the same expose handling. ui-list and biz-desktop: QListView over a QStringListModel with uniformItemSizes; photo-edit: QImage (RGB888) -> QPixmap in a QLabel, the pixel read back from the label's pixmap; biz-desktop: QLineEdit/QPlainTextEdit/QCheckBox in a QFormLayout, customer A over QNetworkAccessManager (proxy off), customer B hand-written HTTP/1.1 over a QTcpSocket. Windows: dynamic Qt DLLs + the qwindows platform plugin and qmodernwindowsstyle deployed into the build folder by windeployqt (counted in the artifact); the MSVC runtime is the system's",
+      "env": "msvc",
+      "tools": {"cl": ["cl"]},
+      "version": ["{root}/build/qt/6.12.1/msvc2022_64/bin/qmake.exe", "-query", "QT_VERSION"],
+      "build": [["{cl}", "/nologo", "/O2", "/std:c++20", "/EHsc", "/permissive-", "/Zc:__cplusplus", "/MD", "/utf-8", "/DQT_NO_DEBUG", "/I{root}/build/qt/6.12.1/msvc2022_64/include", "/I{root}/build/qt/6.12.1/msvc2022_64/include/QtCore", "/I{root}/build/qt/6.12.1/msvc2022_64/include/QtGui", "/I{root}/build/qt/6.12.1/msvc2022_64/include/QtWidgets", "/I{root}/build/qt/6.12.1/msvc2022_64/include/QtNetwork", "/Fo{out}/{task}{obj}", "/Fe{out}/{task}{exe}", "{src}", "/link", "/LIBPATH:{root}/build/qt/6.12.1/msvc2022_64/lib", "Qt6Core.lib", "Qt6Gui.lib", "Qt6Widgets.lib", "Qt6Network.lib", "/SUBSYSTEM:CONSOLE"],
+                ["{root}/build/qt/6.12.1/msvc2022_64/bin/windeployqt.exe", "--release", "--no-translations", "--no-system-d3d-compiler", "--no-opengl-sw", "--no-compiler-runtime", "--verbose", "0", "{out}/{task}{exe}"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}"
+    },
+    {
+      "//": "Third-party GUI variant: Qt 6.12.1 linux_gcc_64 kit in build/qt (aqtinstall, with its ICU 73 archive).",
+      "id": "gui-qt",
+      "label": "Qt 6.12.1 Widgets, g++ -O2",
+      "platforms": ["linux"],
+      "default": true,
+      "tasks": ["ui-window", "ui-list", "biz-desktop", "photo-edit"],
+      "source": "src-gui-qt/{task}.cpp",
+      "third_party": ["Qt 6.12.1 (qtbase: Core, Gui, Widgets, Network)", "ICU 73.2 (Qt's archive)"],
+      "task_status": {
+        "ui-list": { "notes": "QListView + QStringListModel (uniformItemSizes): Qt has the list control that Xlib lacks, so this row covers Linux too" },
+        "biz-desktop": { "notes": "Qt Widgets form; QNetworkAccessManager for customer A, raw HTTP/1.1 over QTcpSocket for customer B. Covers Linux too" }
+      },
+      "notes": "Qt 6.12.1 qtbase prebuilt by the Qt Company, installed into build/qt by languages/cpp/deps/install.sh (aqtinstall 3.3.0; on Windows qt_windows.py, as aqtinstall cannot read the Windows repository layout). No moc: no Q_OBJECT classes. Painted = the window's first QEvent::Paint (event filter); Qt paints and flushes in the same expose handling. ui-list and biz-desktop: QListView over a QStringListModel with uniformItemSizes; photo-edit: QImage (RGB888) -> QPixmap in a QLabel, the pixel read back from the label's pixmap; biz-desktop: QLineEdit/QPlainTextEdit/QCheckBox in a QFormLayout, customer A over QNetworkAccessManager (proxy off), customer B hand-written HTTP/1.1 over a QTcpSocket. Linux: QT_QPA_PLATFORM=wayland;xcb, so Qt uses the Wayland compositor when there is one (WSLg) and X11 otherwise; the xcb plugin also needs libxcb-icccm4 and libxcb-keysyms1 from the distro, which are not installed on the WSL test machine",
+      "set_env": {"QT_QPA_PLATFORM": "wayland;xcb"},
+      "tools": {"cxx": ["g++"]},
+      "version": ["{root}/build/qt/6.12.1/gcc_64/bin/qmake", "-query", "QT_VERSION"],
+      "build": [["{cxx}", "-O2", "-std=c++20", "-fPIC", "-I{root}/build/qt/6.12.1/gcc_64/include", "-I{root}/build/qt/6.12.1/gcc_64/include/QtCore", "-I{root}/build/qt/6.12.1/gcc_64/include/QtGui", "-I{root}/build/qt/6.12.1/gcc_64/include/QtWidgets", "-I{root}/build/qt/6.12.1/gcc_64/include/QtNetwork", "-o", "{out}/{task}{exe}", "{src}", "-L{root}/build/qt/6.12.1/gcc_64/lib", "-Wl,-rpath,{root}/build/qt/6.12.1/gcc_64/lib", "-lQt6Widgets", "-lQt6Gui", "-lQt6Network", "-lQt6Core"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party GUI variant: Qt 6.12.1 clang_64 kit (frameworks) in build/qt (aqtinstall).",
+      "id": "gui-qt",
+      "label": "Qt 6.12.1 Widgets, clang++ -O2",
+      "platforms": ["darwin"],
+      "default": true,
+      "tasks": ["ui-window", "ui-list", "biz-desktop", "photo-edit"],
+      "source": "src-gui-qt/{task}.cpp",
+      "third_party": ["Qt 6.12.1 (qtbase: Core, Gui, Widgets, Network)"],
+      "task_status": {
+        "ui-list": { "notes": "QListView + QStringListModel (uniformItemSizes): Qt has the list control that Xlib lacks, so this row covers Linux too" },
+        "biz-desktop": { "notes": "Qt Widgets form; QNetworkAccessManager for customer A, raw HTTP/1.1 over QTcpSocket for customer B. Covers Linux too" }
+      },
+      "notes": "Qt 6.12.1 qtbase prebuilt by the Qt Company, installed into build/qt by languages/cpp/deps/install.sh (aqtinstall 3.3.0; on Windows qt_windows.py, as aqtinstall cannot read the Windows repository layout). No moc: no Q_OBJECT classes. Painted = the window's first QEvent::Paint (event filter); Qt paints and flushes in the same expose handling. ui-list and biz-desktop: QListView over a QStringListModel with uniformItemSizes; photo-edit: QImage (RGB888) -> QPixmap in a QLabel, the pixel read back from the label's pixmap; biz-desktop: QLineEdit/QPlainTextEdit/QCheckBox in a QFormLayout, customer A over QNetworkAccessManager (proxy off), customer B hand-written HTTP/1.1 over a QTcpSocket. macOS: the Qt frameworks are linked from build/qt with an rpath (not copied into an app bundle)",
+      "tools": {"cxx": ["clang++"]},
+      "version": ["{root}/build/qt/6.12.1/macos/bin/qmake", "-query", "QT_VERSION"],
+      "build": [["{cxx}", "-O2", "-std=c++20", "-F{root}/build/qt/6.12.1/macos/lib", "-I{root}/build/qt/6.12.1/macos/lib/QtCore.framework/Headers", "-I{root}/build/qt/6.12.1/macos/lib/QtGui.framework/Headers", "-I{root}/build/qt/6.12.1/macos/lib/QtWidgets.framework/Headers", "-I{root}/build/qt/6.12.1/macos/lib/QtNetwork.framework/Headers", "-o", "{out}/{task}{exe}", "{src}", "-Wl,-rpath,{root}/build/qt/6.12.1/macos/lib", "-framework", "QtWidgets", "-framework", "QtGui", "-framework", "QtNetwork", "-framework", "QtCore"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party image variant: OpenCV 5.1.0 built from source with CMake (winlibs MinGW, static) into build/opencv/windows by languages/cpp/deps/opencv.sh.",
+      "id": "image-opencv",
+      "label": "OpenCV 5.1.0, g++ -O2 (MinGW-w64, static)",
+      "platforms": [
+        "windows"
+      ],
+      "default": true,
+      "tasks": [
+        "image",
+        "photo-edit"
+      ],
+      "source": "src-image-opencv/{task}.cpp",
+      "third_party": [
+        "OpenCV 5.1.0 (core, imgproc, imgcodecs, geometry, flann; built from source)",
+        "zlib 1.3.2 (OpenCV's bundled copy)",
+        "HarfBuzz 14.2.1 (OpenCV's bundled copy)"
+      ],
+      "notes": "image: cv::imread (PPM decoder), grayscale by hand (the spec's integer weights; cv::cvtColor rounds differently), cv::boxFilter with an unnormalised 3x3 box into CV_32S and BORDER_REPLICATE, the /9 by hand, cv::imwrite (PPM encoder). photo-edit: cv::imread, cv::LUT for the brightness/contrast table, cv::sepFilter2D with the [1 4 6 4 1] kernel into CV_32F and BORDER_REPLICATE (exact: every sum is an integer below 2^24), the rounding shift by hand, the crop as a ROI; the window is the stdlib version's. OpenCV 5.1.0 is built from source into build/opencv by languages/cpp/deps/opencv.sh: static, BUILD_LIST=core,imgproc,imgcodecs (which pulls in geometry and flann), only the PxM codec, bundled zlib, no IPP/OpenCL/parallel backend, so it runs single-threaded",
+      "tools": {
+        "cxx": [
+          "g++",
+          "~/scoop/apps/mingw-winlibs/current/bin/g++.exe"
+        ]
+      },
+      "version": [
+        "{cxx}",
+        "--version"
+      ],
+      "build": [
+        [
+          "{cxx}",
+          "-O2",
+          "-std=c++20",
+          "-static",
+          "-I{root}/build/opencv/windows/include",
+          "-o",
+          "{out}/{task}{exe}",
+          "{src}",
+          "-L{root}/build/opencv/windows/x64/mingw/staticlib",
+          "-lopencv_imgcodecs510",
+          "-lopencv_imgproc510",
+          "-lopencv_geometry510",
+          "-lopencv_flann510",
+          "-lopencv_core510",
+          "-llibharfbuzz",
+          "-lzlib",
+          "-luser32",
+          "-lgdi32",
+          "-lole32",
+          "-loleaut32",
+          "-luuid",
+          "-lcomdlg32"
+        ]
+      ],
+      "run": [
+        "{out}/{task}{exe}"
+      ],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party image variant (Linux: g++, macOS: Apple clang++): OpenCV 5.1.0 built from source with CMake (cmake from PyPI, project-local) into build/opencv/<os>.",
+      "id": "image-opencv",
+      "label": "OpenCV 5.1.0, -O2",
+      "platforms": [
+        "linux",
+        "darwin"
+      ],
+      "default": true,
+      "tasks": [
+        "image",
+        "photo-edit"
+      ],
+      "source": "src-image-opencv/{task}.cpp",
+      "third_party": [
+        "OpenCV 5.1.0 (core, imgproc, imgcodecs, geometry, flann; built from source)",
+        "zlib 1.3.2 (OpenCV's bundled copy)",
+        "HarfBuzz 14.2.1 (OpenCV's bundled copy)"
+      ],
+      "notes": "image: cv::imread (PPM decoder), grayscale by hand (the spec's integer weights; cv::cvtColor rounds differently), cv::boxFilter with an unnormalised 3x3 box into CV_32S and BORDER_REPLICATE, the /9 by hand, cv::imwrite (PPM encoder). photo-edit: cv::imread, cv::LUT for the brightness/contrast table, cv::sepFilter2D with the [1 4 6 4 1] kernel into CV_32F and BORDER_REPLICATE (exact: every sum is an integer below 2^24), the rounding shift by hand, the crop as a ROI; the window is the stdlib version's. OpenCV 5.1.0 is built from source into build/opencv by languages/cpp/deps/opencv.sh: static, BUILD_LIST=core,imgproc,imgcodecs (which pulls in geometry and flann), only the PxM codec, bundled zlib, no IPP/OpenCL/parallel backend, so it runs single-threaded",
+      "tools": {
+        "cxx": {
+          "darwin": [
+            "clang++"
+          ],
+          "default": [
+            "g++"
+          ]
+        }
+      },
+      "version": [
+        "{cxx}",
+        "--version"
+      ],
+      "build": [
+        [
+          "sh",
+          "-c",
+          "case \"$(uname -s)\" in Darwin) set -- \"$@\" -framework AppKit -lobjc;; *) set -- \"$@\" -lX11 -lpthread -ldl;; esac; exec \"$@\"",
+          "sh",
+          "{cxx}",
+          "-O2",
+          "-std=c++20",
+          "-I{root}/build/opencv/{os}/include/opencv5",
+          "-o",
+          "{out}/{task}{exe}",
+          "{src}",
+          "-L{root}/build/opencv/{os}/lib",
+          "-L{root}/build/opencv/{os}/lib/opencv5/3rdparty",
+          "-lopencv_imgcodecs",
+          "-lopencv_imgproc",
+          "-lopencv_geometry",
+          "-lopencv_flann",
+          "-lopencv_core",
+          "-llibharfbuzz",
+          "-lzlib"
+        ]
+      ],
+      "run": [
+        "{out}/{task}{exe}"
+      ],
+      "artifact": "{out}/{task}{exe}"
+    }
+  ],
+  "tasks": {
+    "hello": {}, "primes": {}, "matmul": {}, "sort": {}, "wordfreq": {}, "fileio": {}, "image": {}, "http": {},
+    "json": { "notes": "hand-written RFC 8259 parser (std::variant tree) and serializer: the C++ standard library has no JSON support" },
+    "csv": { "notes": "hand-written RFC 4180 reader over std::string_view (in-place unquoting); std::map / std::unordered_map" },
+    "fswalk": { "notes": "std::filesystem::recursive_directory_iterator" },
+    "gunzip": { "notes": "hand-written inflate (RFC 1951) and constexpr CRC-32 table: the C++ standard library has no compression" },
+    "ui-window": { "notes": "GUI tier 3: Win32 user32/gdi32 on Windows, AppKit via the Objective-C runtime C API on macOS, Xlib on Linux" },
+    "ui-list": {
+      "status": "implemented", "platforms": ["windows", "darwin"],
+      "reason": "Linux: Xlib has no list control (or any widget); a list box needs Xt with Athena/Motif, which are separate libraries",
+      "notes": "GUI tier 3: Win32 LISTBOX on Windows, AppKit NSTableView with a runtime-built data source on macOS"
+    },
+    "invoice": {},
+    "sensor-decode": {},
+    "log-analyzer": { "notes": "std::regex (ECMAScript) with the spec's expression and std::regex_match" },
+    "spreadsheet": { "notes": "recursive-descent parser into a std::unique_ptr tree; Kahn's algorithm with std::deque; %.10g via snprintf" },
+    "backup-sync": { "notes": "std::filesystem for listing, reading and copying; SHA-256 by hand (no standard-library SHA-256)" },
+    "chat-server": { "notes": "OS sockets (Winsock / BSD); a reader and a writer std::thread per connection with an unbounded outbox" },
+    "orders-api": { "notes": "OS sockets, one std::thread per connection; the json task's parser with integer-preserving numbers; std::ofstream journal flushed per change" },
+    "biz-web": { "notes": "HTTP by hand over OS sockets, one std::thread per connection; pages built with std::string" },
+    "photo-edit": { "notes": "GUI tier 3 as in ui-window: Win32 DIB section / AppKit NSBitmapImageRep via the objc runtime / Xlib XImage" },
+    "biz-desktop": { "status": "implemented", "platforms": ["windows", "darwin"], "reason": "Linux: Xlib has no list control (or any widget), as in ui-list; a list box needs Xt with Athena/Motif, which are separate libraries", "notes": "GUI tier 3: Win32 LISTBOX/EDIT/check box on Windows, AppKit NSTableView/NSTextField/NSTextView via the Objective-C runtime on macOS; the platform SDK's HTTP client API for customer A (WinHTTP; NSURLSession with a block), hand-written HTTP/1.1 over OS sockets for customer B; the json task's parser" }
+  }
+}

@@ -1,0 +1,56 @@
+<!--
+  One tiny project shared by all VB.NET tasks. The harness picks the task with -p:BenchTask=<task>,
+  so exactly one source file (src/<task>.vb) is compiled into an assembly named <task>.
+  Build output and intermediates go where lang.json says (-o and -artifacts-path inside the
+  per-task build folder), so nothing is written next to the sources.
+  Standard library only: no PackageReference items.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- net11.0 = the current .NET release and the one every test machine (and the harness) has;
+         builds with SDK 11 or newer. -->
+    <TargetFramework>net11.0</TargetFramework>
+    <!-- Framework-dependent builds may also run on a newer major runtime. No effect on Native AOT. -->
+    <RollForward>Major</RollForward>
+    <LangVersion>latest</LangVersion>
+    <OptionStrict>On</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <AssemblyName>$(BenchTask)</AssemblyName>
+    <RootNamespace>Bench</RootNamespace>
+    <StartupObject>Bench.Program</StartupObject>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <!-- Output formatting is culture-invariant anyway; skipping ICU makes start-up cheaper. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- No .pdb next to the program, so the artifact size is the program only. -->
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <!-- GUI tasks (ui-*, and the GUI apps biz-desktop and photo-edit) only: Windows Forms from the
+       Microsoft.WindowsDesktop.App shared framework (part of the Windows .NET runtime, not a NuGet
+       package). Windows-only, so lang.json lists these tasks for "windows" and this group never
+       applies to the other tasks or other OSes.
+       MyType=Empty: no generated My.Application / VB application framework; Sub Main is the entry.
+       _SuppressWinFormsTrimError only matters for the optional Native AOT variant (WinForms
+       trimming/AOT is not officially supported by Microsoft). -->
+  <PropertyGroup Condition="$(BenchTask.StartsWith('ui-')) Or '$(BenchTask)' == 'biz-desktop' Or '$(BenchTask)' == 'photo-edit'">
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <MyType>Empty</MyType>
+    <_SuppressWinFormsTrimError>true</_SuppressWinFormsTrimError>
+  </PropertyGroup>
+  <!-- Web apps (biz-web, orders-api) only: ASP.NET Core from the Microsoft.AspNetCore.App shared
+       framework, which ships with the .NET SDK and runtime installers (not a NuGet package). The
+       apps group allows first-party frameworks; the older http task stays on HttpListener. (The
+       request delegate source generator C# uses is C#-only; VB's handlers are plain
+       RequestDelegates, which need no generator or reflection.) -->
+  <ItemGroup Condition="'$(BenchTask)' == 'biz-web' Or '$(BenchTask)' == 'orders-api'">
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="src/$(BenchTask).vb" />
+  </ItemGroup>
+</Project>

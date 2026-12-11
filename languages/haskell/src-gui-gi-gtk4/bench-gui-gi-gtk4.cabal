@@ -1,0 +1,28 @@
+cabal-version: 3.0
+name:          bench-gui-gi-gtk4
+version:       0.1
+synopsis:      Haskell third-party variant gui-gi-gtk4: GTK 4 through gi-gtk4 (haskell-gi)
+build-type:    Simple
+
+common shared
+  default-language: GHC2021
+  ghc-options:      -O2
+  hs-source-dirs:   .
+  build-depends:    base, bytestring, text, haskell-gi-base, gi-glib, gi-gobject, gi-gio, gi-gdk4, gi-gtk4 ==4.0.13
+
+executable ui-window
+  import:        shared
+  main-is:       ui-window.hs
+
+executable ui-list
+  import:        shared
+  main-is:       ui-list.hs
+
+executable photo-edit
+  import:        shared
+  main-is:       photo-edit.hs
+  build-depends: array
+
+executable biz-desktop
+  import:        shared
+  main-is:       biz-desktop.hs

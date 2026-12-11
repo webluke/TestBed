@@ -1,0 +1,27 @@
+cabal-version: 3.0
+name:          bench-web-servant
+version:       0.1
+synopsis:      Haskell third-party variant web-servant: servant-server on Warp
+build-type:    Simple
+
+common shared
+  default-language: GHC2021
+  -- Warp is built for GHC's threaded runtime: one capability per core.
+  ghc-options:      -O2 -threaded "-with-rtsopts=-N"
+  hs-source-dirs:   .
+  build-depends:    base, bytestring, text,
+                    servant-server ==0.20.3.0, warp ==3.4.22, wai, http-types, aeson ==2.3.3.0
+
+executable http
+  import:        shared
+  main-is:       http.hs
+
+executable biz-web
+  import:        shared
+  main-is:       biz-web.hs
+  build-depends: containers, lucid, servant-lucid, http-api-data
+
+executable orders-api
+  import:        shared
+  main-is:       orders-api.hs
+  build-depends: containers, directory, scientific, vector

@@ -1,0 +1,19 @@
+{
+  "id": "photo-edit",
+  "order": 17,
+  "title": "Photo editing GUI",
+  "group": "apps",
+  "category": "desktop",
+  "kind": "gui",
+  "window_title": "Photo",
+  "shots_size": "shots",
+  "profiles": ["creative"],
+  "summary": "Brightness, contrast and a 5x5 Gaussian blur over a 1920x1080 PPM in exact integer maths, crop, show the result in a window with the toolkit's image facility, read a pixel back from it, save a PPM.",
+  "sizes": {
+    "small":   { "args": ["{data}/photo-small.ppm",   "{tmp}/photo-out.ppm", "16",  "12", "128",  "96"] },
+    "default": { "args": ["{data}/photo-default.ppm", "{tmp}/photo-out.ppm", "160", "90", "1600", "900"] },
+    "shots":   { "args": ["{data}/photo-default.ppm", "{tmp}/photo-out.ppm", "880", "480", "640", "360"] }
+  },
+  "compare": "exact",
+  "output_file": { "arg": 1, "expected_sha256_from": "expected/{size}.ppm.sha256" }
+}

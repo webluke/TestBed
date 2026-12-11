@@ -1,0 +1,17 @@
+{
+  "id": "biz-desktop",
+  "order": 15,
+  "title": "Customer records desktop app",
+  "group": "apps",
+  "category": "desktop",
+  "kind": "gui",
+  "window_title": "Customers",
+  "profiles": ["business"],
+  "driver": "records",
+  "summary": "Load customers from the harness's records server with the HTTP client API, show them in a list and an edit form, validate and save two edits (one over the HTTP client, one over a hand-written HTTP/1.1 exchange on a raw socket), read the widgets back.",
+  "sizes": {
+    "small":   { "args": ["{port}", "{data}/biz-edits-small.json"],   "driver_args": { "customers": "customers-small.json" } },
+    "default": { "args": ["{port}", "{data}/biz-edits-default.json"], "driver_args": { "customers": "customers-default.json" } }
+  },
+  "compare": "exact"
+}

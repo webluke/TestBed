@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "run_id": "20261211-122722",
+  "label": "linux-wsl2-x86-64-intel-core-i9-14900kf",
+  "started": "2026-12-11T12:27:22.1881028-07:00",
+  "finished": "2026-12-11T12:27:25.4181213-07:00",
+  "host": {
+    "label": "linux-wsl2-x86-64-intel-core-i9-14900kf",
+    "os": "linux",
+    "os_version": "Ubuntu 24.04.2 LTS",
+    "arch": "x86_64",
+    "cpu": "Intel(R) Core(TM) i9-14900KF",
+    "cores": 4,
+    "memory_gb": 37.2,
+    "dotnet": ".NET 11.0.1"
+  },
+  "settings": {
+    "size": "default",
+    "runs": 5,
+    "warmup": 1,
+    "timeout_sec": 300,
+    "excluded_cpus": [],
+    "private_desktop_tasks": []
+  },
+  "toolchains": [
+    {
+      "lang": "csharp",
+      "variant": "jit",
+      "label": ".NET 11 (CoreCLR JIT), dotnet build -c Release",
+      "version": "11.0.101",
+      "tools": {
+        "dotnet": "/home/webluke/.dotnet/dotnet"
+      },
+      "missing": []
+    }
+  ],
+  "results": [
+    {
+      "lang": "csharp",
+      "variant": "jit",
+      "task": "http",
+      "status": "ok",
+      "at": "2026-12-11T12:27:25.3991823-07:00",
+      "build_ms": 1916.3,
+      "artifact_bytes": 43375,
+      "samples": [
+        {
+          "wall_ms": 210.919,
+          "cpu_ms": 273.243,
+          "user_ms": 217.803,
+          "sys_ms": 55.44,
+          "cpu_util": 1.295,
+          "peak_rss_kb": 69016,
+          "ready_ms": 21.424,
+          "req_per_s": 22403.404,
+          "lat_p50_ms": 0.186,
+          "lat_p90_ms": 0.488,
+          "lat_p99_ms": 5.255,
+          "lat_max_ms": 19.023,
+          "load_ms": 178.544,
+          "bytes_sent": 260000,
+          "bytes_received": 4602000,
+          "cpu_ms_per_1k_req": 68.311
+        },
+        {
+          "wall_ms": 205.222,
+          "cpu_ms": 277.044,
+          "user_ms": 199.835,
+          "sys_ms": 77.209,
+          "cpu_util": 1.35,
+          "peak_rss_kb": 67300,
+          "ready_ms": 21.76,
+          "req_per_s": 23533.219,
+          "lat_p50_ms": 0.181,
+          "lat_p90_ms": 0.486,
+          "lat_p99_ms": 5.564,
+          "lat_max_ms": 13.727,
+          "load_ms": 169.972,
+          "bytes_sent": 260000,
+          "bytes_received": 4602000,
+          "cpu_ms_per_1k_req": 69.261
+        },
+        {
+          "wall_ms": 216.896,
+          "cpu_ms": 325.211,
+          "user_ms": 224.132,
+          "sys_ms": 101.079,
+          "cpu_util": 1.499,
+          "peak_rss_kb": 69080,
+          "ready_ms": 21.739,
+          "req_per_s": 21906.417,
+          "lat_p50_ms": 0.183,
+          "lat_p90_ms": 0.506,
+          "lat_p99_ms": 4.691,
+          "lat_max_ms": 23.496,
+          "load_ms": 182.595,
+          "bytes_sent": 260000,
+          "bytes_received": 4602000,
+          "cpu_ms_per_1k_req": 81.303
+        },
+        {
+          "wall_ms": 181.895,
+          "cpu_ms": 282.009,
+          "user_ms": 201.98,
+          "sys_ms": 80.029,
+          "cpu_util": 1.55,
+          "peak_rss_kb": 69144,
+          "ready_ms": 21.607,
+          "req_per_s": 27511.83,
+          "lat_p50_ms": 0.176,
+          "lat_p90_ms": 0.397,
+          "lat_p99_ms": 4.804,
+          "lat_max_ms": 9.011,
+          "load_ms": 145.392,
+          "bytes_sent": 260000,
+          "bytes_received": 4602000,
+          "cpu_ms_per_1k_req": 70.502
+        },
+        {
+          "wall_ms": 184.453,
+          "cpu_ms": 278.724,
+          "user_ms": 226.961,
+          "sys_ms": 51.763,
+          "cpu_util": 1.511,
+          "peak_rss_kb": 69140,
+          "ready_ms": 21.503,
+          "req_per_s": 26463.795,
+          "lat_p50_ms": 0.17,
+          "lat_p90_ms": 0.348,
+          "lat_p99_ms": 4.344,
+          "lat_max_ms": 23.23,
+          "load_ms": 151.15,
+          "bytes_sent": 260000,
+          "bytes_received": 4602000,
+          "cpu_ms_per_1k_req": 69.681
+        }
+      ],
+      "summary": {
+        "wall_ms": {
+          "median": 205.222,
+          "min": 181.895,
+          "max": 216.896,
+          "mean": 199.877,
+          "stdev": 15.822
+        },
+        "cpu_ms": {
+          "median": 278.724,
+          "min": 273.243,
+          "max": 325.211,
+          "mean": 287.246,
+          "stdev": 21.457
+        },
+        "user_ms": {
+          "median": 217.803,
+          "min": 199.835,
+          "max": 226.961,
+          "mean": 214.142,
+          "stdev": 12.551
+        },
+        "sys_ms": {
+          "median": 77.209,
+          "min": 51.763,
+          "max": 101.079,
+          "mean": 73.104,
+          "stdev": 20.093
+        },
+        "cpu_util": {
+          "median": 1.499,
+          "min": 1.295,
+          "max": 1.55,
+          "mean": 1.441,
+          "stdev": 0.112
+        },
+        "peak_rss_kb": {
+          "median": 69080,
+          "min": 67300,
+          "max": 69144,
+          "mean": 68736,
+          "stdev": 804.443
+        },
+        "ready_ms": {
+          "median": 21.607,
+          "min": 21.424,
+          "max": 21.76,
+          "mean": 21.607,
+          "stdev": 0.146
+        },
+        "req_per_s": {
+          "median": 23533.219,
+          "min": 21906.417,
+          "max": 27511.83,
+          "mean": 24363.733,
+          "stdev": 2494.585
+        },
+        "lat_p50_ms": {
+          "median": 0.181,
+          "min": 0.17,
+          "max": 0.186,
+          "mean": 0.179,
+          "stdev": 0.006
+        },
+        "lat_p90_ms": {
+          "median": 0.486,
+          "min": 0.348,
+          "max": 0.506,
+          "mean": 0.445,
+          "stdev": 0.069
+        },
+        "lat_p99_ms": {
+          "median": 4.804,
+          "min": 4.344,
+          "max": 5.564,
+          "mean": 4.932,
+          "stdev": 0.481
+        },
+        "lat_max_ms": {
+          "median": 19.023,
+          "min": 9.011,
+          "max": 23.496,
+          "mean": 17.697,
+          "stdev": 6.269
+        },
+        "load_ms": {
+          "median": 169.972,
+          "min": 145.392,
+          "max": 182.595,
+          "mean": 165.531,
+          "stdev": 16.528
+        },
+        "bytes_sent": {
+          "median": 260000,
+          "min": 260000,
+          "max": 260000,
+          "mean": 260000,
+          "stdev": 0
+        },
+        "bytes_received": {
+          "median": 4602000,
+          "min": 4602000,
+          "max": 4602000,
+          "mean": 4602000,
+          "stdev": 0
+        },
+        "cpu_ms_per_1k_req": {
+          "median": 69.681,
+          "min": 68.311,
+          "max": 81.303,
+          "mean": 71.812,
+          "stdev": 5.364
+        }
+      }
+    }
+  ]
+}

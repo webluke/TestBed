@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "run_id": "20261211-122814",
+  "label": "linux-wsl2-x86-64-intel-core-i9-14900kf",
+  "started": "2026-12-11T12:28:14.8199143-07:00",
+  "finished": "2026-12-11T12:28:37.3529645-07:00",
+  "host": {
+    "label": "linux-wsl2-x86-64-intel-core-i9-14900kf",
+    "os": "linux",
+    "os_version": "Ubuntu 24.04.2 LTS",
+    "arch": "x86_64",
+    "cpu": "Intel(R) Core(TM) i9-14900KF",
+    "cores": 4,
+    "memory_gb": 37.2,
+    "dotnet": ".NET 11.0.1"
+  },
+  "settings": {
+    "size": "default",
+    "runs": 5,
+    "warmup": 1,
+    "timeout_sec": 300,
+    "excluded_cpus": [],
+    "private_desktop_tasks": []
+  },
+  "toolchains": [
+    {
+      "lang": "php",
+      "variant": "data-league-csv",
+      "label": "league/csv 9.31.1, PHP (Zend VM, no JIT)",
+      "version": "PHP 8.3.6 (cli) (built: Nov 18 2026 23:42:07) (NTS)",
+      "tools": {
+        "php": "/usr/bin/php"
+      },
+      "missing": []
+    }
+  ],
+  "results": [
+    {
+      "lang": "php",
+      "variant": "data-league-csv",
+      "task": "invoice",
+      "status": "ok",
+      "at": "2026-12-11T12:28:37.3349114-07:00",
+      "build_ms": 3166.5,
+      "artifact_bytes": 554503,
+      "samples": [
+        {
+          "wall_ms": 3164.821,
+          "cpu_ms": 3159.973,
+          "user_ms": 3063.974,
+          "sys_ms": 95.999,
+          "cpu_util": 0.998,
+          "peak_rss_kb": 351672
+        },
+        {
+          "wall_ms": 3187.857,
+          "cpu_ms": 3182.862,
+          "user_ms": 3087.017,
+          "sys_ms": 95.845,
+          "cpu_util": 0.998,
+          "peak_rss_kb": 351612
+        },
+        {
+          "wall_ms": 3169.542,
+          "cpu_ms": 3166.658,
+          "user_ms": 3034.714,
+          "sys_ms": 131.944,
+          "cpu_util": 0.999,
+          "peak_rss_kb": 351576
+        },
+        {
+          "wall_ms": 3178.134,
+          "cpu_ms": 3174.126,
+          "user_ms": 3074.185,
+          "sys_ms": 99.941,
+          "cpu_util": 0.999,
+          "peak_rss_kb": 351596
+        },
+        {
+          "wall_ms": 3168.371,
+          "cpu_ms": 3165.89,
+          "user_ms": 3029.981,
+          "sys_ms": 135.909,
+          "cpu_util": 0.999,
+          "peak_rss_kb": 351768
+        }
+      ],
+      "summary": {
+        "wall_ms": {
+          "median": 3169.542,
+          "min": 3164.821,
+          "max": 3187.857,
+          "mean": 3173.745,
+          "stdev": 9.282
+        },
+        "cpu_ms": {
+          "median": 3166.658,
+          "min": 3159.973,
+          "max": 3182.862,
+          "mean": 3169.902,
+          "stdev": 8.818
+        },
+        "user_ms": {
+          "median": 3063.974,
+          "min": 3029.981,
+          "max": 3087.017,
+          "mean": 3057.974,
+          "stdev": 24.834
+        },
+        "sys_ms": {
+          "median": 99.941,
+          "min": 95.845,
+          "max": 135.909,
+          "mean": 111.928,
+          "stdev": 20.198
+        },
+        "cpu_util": {
+          "median": 0.999,
+          "min": 0.998,
+          "max": 0.999,
+          "mean": 0.999,
+          "stdev": 0.001
+        },
+        "peak_rss_kb": {
+          "median": 351612,
+          "min": 351576,
+          "max": 351768,
+          "mean": 351644.8,
+          "stdev": 77.635
+        }
+      }
+    }
+  ]
+}

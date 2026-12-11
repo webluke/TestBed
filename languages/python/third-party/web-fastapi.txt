@@ -1,0 +1,21 @@
+# web-fastapi: FastAPI + uvicorn (h11, pure asyncio) + Jinja2 + python-multipart.
+# Every package, transitive ones included, pinned exactly; installed with --no-deps.
+# Resolved 2026-12-10 with `pip install --dry-run --report` on Windows (3.14), WSL (3.12), macOS (3.14):
+# the same set on all three.
+fastapi==0.167.0
+uvicorn==0.56.0
+Jinja2==3.1.6
+python-multipart==0.0.34
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+click==8.5.1
+h11==0.16.0
+idna==3.22
+MarkupSafe==3.0.4
+opentelemetry-api==1.46.1
+pydantic==2.14.4
+pydantic_core==2.50.5
+starlette==1.10.0
+typing_extensions==4.16.0
+typing-inspection==0.4.5

@@ -1,0 +1,7 @@
+// Clang module that lets Swift import Xlib on Linux (Swift cannot #include a C header directly).
+// Only ui-window imports it; the -I flag that points here is harmless for the other tasks.
+module CX11 [system] {
+    header "cx11.h"
+    link "X11"
+    export *
+}

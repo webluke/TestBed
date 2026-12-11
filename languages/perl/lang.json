@@ -1,0 +1,186 @@
+{
+  "id": "perl",
+  "name": "Perl",
+  "order": 62,
+  "family": "scripting",
+  "typing": "dynamic, weak",
+  "execution": "interpreted (perl compiles to an op tree, then walks it)",
+  "website": "https://www.perl.org",
+  "description": "Veteran text-processing and system-scripting language (Perl 5). Run with the perl interpreter and core modules only.",
+  "source": "src/{task}.pl",
+  "comments": { "line": ["#"], "block": [["=pod", "=cut"], ["=head1", "=cut"]] },
+  "imports": ["^\\s*(?:use|require)\\s+([A-Z][\\w:]*)"],
+  "third_party": [],
+  "variants": [
+    {
+      "id": "perl",
+      "label": "perl",
+      "default": true,
+      "tools": {
+        "perl": {
+          "windows": [
+            "C:/Strawberry/perl/bin/perl.exe",
+            "~/scoop/apps/perl/current/perl/bin/perl.exe",
+            "perl",
+            "C:/Program Files/Git/usr/bin/perl.exe"
+          ],
+          "darwin": ["perl", "/opt/homebrew/bin/perl", "/usr/local/bin/perl", "/usr/bin/perl"],
+          "default": ["perl", "/usr/bin/perl", "/usr/local/bin/perl"]
+        }
+      },
+      "version": ["{perl}", "-e", "print qq(perl $^V ($^O)\\n)"],
+      "build": [],
+      "run": ["{perl}", "{src}"],
+      "artifact": "{src}"
+    },
+    {
+      "//": "Third-party data variant. -Mlib puts build/perl5 (cpanm -L, languages/perl/third-party/dists.txt) first on @INC, ahead of the copies Strawberry Perl bundles; the stdlib row's run line never sees it.",
+      "id": "data-xs",
+      "label": "Text::CSV_XS 1.65 (CPAN), perl",
+      "default": true,
+      "tasks": ["json", "csv", "invoice"],
+      "source": "src-data-xs/{task}.pl",
+      "third_party": ["Text::CSV_XS 1.65"],
+      "task_status": {
+        "json": { "status": "unsupported", "reason": "JSON::XS 4.06 (the pick) converts numbers with a fraction or exponent with its own parser, which is not correctly rounded: 9999e-2 becomes 99.99000000000001 where 99.99 gives 99.99, so the records-default.json score sort puts id 21863 before 19255 (seen on Windows and macOS). JSON::XS has no option to return the number text, so the output cannot be made exact" }
+      },
+      "notes": "CPAN module from build/perl5 (pinned in languages/perl/third-party/dists.txt). csv and invoice use Text::CSV_XS. json is not claimed: JSON::XS's number parser is not correctly rounded (see task_status). log-analyzer is not claimed: Perl's own regex engine is already the library.",
+      "tools": {
+        "perl": {
+          "windows": ["C:/Strawberry/perl/bin/perl.exe", "~/scoop/apps/perl/current/perl/bin/perl.exe", "perl"],
+          "darwin": ["perl", "/opt/homebrew/bin/perl", "/usr/local/bin/perl", "/usr/bin/perl"],
+          "default": ["perl", "/usr/bin/perl", "/usr/local/bin/perl"]
+        }
+      },
+      "version": ["{perl}", "-Mlib={root}/build/perl5/lib/perl5", "-MText::CSV_XS", "-e", "print qq(perl $^V, Text::CSV_XS $Text::CSV_XS::VERSION\\n)"],
+      "build": [],
+      "run": ["{perl}", "-Mlib={root}/build/perl5/lib/perl5", "{src}"],
+      "artifact": "{src}"
+    },
+    {
+      "//": "Third-party web variant: Mojolicious from build/perl5 (see data-xs for the -Mlib rule).",
+      "id": "web-mojolicious",
+      "label": "Mojolicious 9.55 (CPAN), perl",
+      "default": true,
+      "tasks": ["biz-web", "orders-api", "http"],
+      "source": "src-web-mojolicious/{task}.pl",
+      "third_party": ["Mojolicious 9.55"],
+      "notes": "Mojolicious::Lite on Mojo::Server::Daemon bound to 127.0.0.1, one process with Mojo's event loop (no prefork; Windows has no fork). Mojolicious has no non-core dependencies. orders-api keeps the hand-written JSON parser because Mojo::JSON cannot tell 2 from 2.0.",
+      "tools": {
+        "perl": {
+          "windows": ["C:/Strawberry/perl/bin/perl.exe", "~/scoop/apps/perl/current/perl/bin/perl.exe", "perl"],
+          "darwin": ["perl", "/opt/homebrew/bin/perl", "/usr/local/bin/perl", "/usr/bin/perl"],
+          "default": ["perl", "/usr/bin/perl", "/usr/local/bin/perl"]
+        }
+      },
+      "version": ["{perl}", "-Mlib={root}/build/perl5/lib/perl5", "-MMojolicious", "-e", "print qq(perl $^V, Mojolicious $Mojolicious::VERSION\\n)"],
+      "build": [],
+      "run": ["{perl}", "-Mlib={root}/build/perl5/lib/perl5", "{src}"],
+      "artifact": "{src}"
+    },
+    {
+      "//": "Third-party GUI variant: Prima from build/perl5 (see data-xs for the -Mlib rule). Linux needs the X11/Xft/fontconfig/freetype dev packages at build time; macOS draws through XQuartz.",
+      "id": "gui-prima",
+      "label": "Prima 1.78 (CPAN), perl",
+      "default": true,
+      "tasks": ["biz-desktop", "photo-edit", "ui-window", "ui-list"],
+      "source": "src-gui-prima/{task}.pl",
+      "third_party": ["Prima 1.78"],
+      "set_env": { "DISPLAY": { "darwin": ":0" } },
+      "task_status": {
+        "ui-window": { "notes": "Prima::MainWindow + Label + Button; painted = first onPaint" },
+        "ui-list": { "notes": "Prima::ListBox, items set in one call (measures every item's width, draws only the visible rows); focusedItem selects and scrolls" },
+        "biz-desktop": { "notes": "Prima ListBox, InputLine, CheckBox, multi-line Edit; core HTTP::Tiny for A, raw IO::Socket::INET for B; hand-written \\G-regex JSON" },
+        "photo-edit": { "notes": "integer maths in Perl (tone curve via tr///, separable blur on packed rows); shown as a Prima::Image painted 1:1, centre pixel read back with ->pixel" }
+      },
+      "notes": "Prima's own widgets on Win32 GDI / X11 (XQuartz on macOS). ui-list: Prima::ListBox, items set in one call (it measures every item's text width, then draws only visible rows). photo-edit: integer maths in Perl, shown with a Prima::Image and read back with ->pixel. biz-desktop: core HTTP::Tiny for A, raw socket for B.",
+      "tools": {
+        "perl": {
+          "windows": ["C:/Strawberry/perl/bin/perl.exe", "~/scoop/apps/perl/current/perl/bin/perl.exe", "perl"],
+          "darwin": ["perl", "/opt/homebrew/bin/perl", "/usr/local/bin/perl", "/usr/bin/perl"],
+          "default": ["perl", "/usr/bin/perl", "/usr/local/bin/perl"]
+        }
+      },
+      "version": ["{perl}", "-Mlib={root}/build/perl5/lib/perl5", "-MPrima::noX11", "-MPrima", "-e", "print qq(perl $^V, Prima $Prima::VERSION\\n)"],
+      "build": [],
+      "run": ["{perl}", "-Mlib={root}/build/perl5/lib/perl5", "{src}"],
+      "artifact": "{src}"
+    },
+    {
+      "//": "Third-party HTTP-client variant: LWP::UserAgent for customer A; the window is gui-prima's, because core Perl has no GUI toolkit. CPAN tree as in data-xs.",
+      "id": "net-lwp",
+      "label": "libwww-perl 6.83 (LWP::UserAgent) + Prima 1.78 (CPAN), perl",
+      "default": true,
+      "tasks": ["biz-desktop"],
+      "source": "src-net-lwp/{task}.pl",
+      "set_env": { "DISPLAY": { "darwin": ":0" } },
+      "third_party": ["libwww-perl 6.83", "HTTP::Message 7.04", "URI 5.40", "Net::HTTP 6.24", "HTML::Parser 3.87", "HTML::Tagset 3.24",
+                      "HTTP::Date 6.08", "TimeDate 2.36", "LWP::MediaTypes 6.05", "Encode::Locale 1.05", "IO::HTML 1.004", "Clone 0.51",
+                      "MIME::Base32 1.303", "File::Listing 6.16", "HTTP::Negotiate 6.01", "HTTP::Cookies 6.12", "WWW::RobotRules 6.03",
+                      "Try::Tiny 0.32", "Prima 1.78"],
+      "task_status": {
+        "biz-desktop": { "notes": "LWP::UserAgent (keep-alive) for the list load and customer A, raw IO::Socket::INET for B; Prima window as in gui-prima" }
+      },
+      "notes": "Needs a GUI as well as the HTTP client, so it carries Prima (see gui-prima). The raw-socket customer B is unchanged.",
+      "tools": {
+        "perl": {
+          "windows": ["C:/Strawberry/perl/bin/perl.exe", "~/scoop/apps/perl/current/perl/bin/perl.exe", "perl"],
+          "darwin": ["perl", "/opt/homebrew/bin/perl", "/usr/local/bin/perl", "/usr/bin/perl"],
+          "default": ["perl", "/usr/bin/perl", "/usr/local/bin/perl"]
+        }
+      },
+      "version": ["{perl}", "-Mlib={root}/build/perl5/lib/perl5", "-MLWP", "-MPrima::noX11", "-MPrima", "-e", "print qq(perl $^V, libwww-perl $LWP::VERSION, Prima $Prima::VERSION\\n)"],
+      "build": [],
+      "run": ["{perl}", "-Mlib={root}/build/perl5/lib/perl5", "{src}"],
+      "artifact": "{src}"
+    },
+    {
+      "//": "Third-party image variant: Imager from build/perl5 (see data-xs for the -Mlib rule). Imager is XS; its PNM codec is built in, so no image libraries are needed (it builds PNG/JPEG/GIF/TIFF support where it finds the libraries, which the variant does not use).",
+      "id": "image-imager",
+      "label": "Imager 1.041 (CPAN), perl",
+      "default": true,
+      "tasks": ["image"],
+      "source": "src-image-imager/{task}.pl",
+      "third_party": ["Imager 1.041"],
+      "notes": "CPAN module from build/perl5 (pinned in languages/perl/third-party/dists.txt). Imager decodes the PPM and returns the rows (getsamples); grayscale, blur and the PGM header stay hand-written: Imager's conversions round differently and its PNM writer adds a #CREATOR comment line. photo-edit is not claimed: the stdlib Perl row has no photo-edit (no GUI in core Perl), and the display would need the gui group's Prima.",
+      "tools": {
+        "perl": {
+          "windows": ["C:/Strawberry/perl/bin/perl.exe", "~/scoop/apps/perl/current/perl/bin/perl.exe", "perl"],
+          "darwin": ["perl", "/opt/homebrew/bin/perl", "/usr/local/bin/perl", "/usr/bin/perl"],
+          "default": ["perl", "/usr/bin/perl", "/usr/local/bin/perl"]
+        }
+      },
+      "version": ["{perl}", "-Mlib={root}/build/perl5/lib/perl5", "-MImager", "-e", "print qq(perl $^V, Imager $Imager::VERSION\\n)"],
+      "build": [],
+      "run": ["{perl}", "-Mlib={root}/build/perl5/lib/perl5", "{src}"],
+      "artifact": "{src}"
+    }
+  ],
+  "tasks": {
+    "hello": {}, "primes": {}, "matmul": {}, "sort": {}, "wordfreq": {}, "fileio": {}, "image": {}, "http": {},
+    "json": { "notes": "hand-written regex-driven parser (core JSON::PP is quadratic on non-ASCII input and crashes Strawberry Perl 5.42.3 on the 26 MB file); JSON::PP writes the output" },
+    "csv": { "notes": "hand-written RFC 4180 parser (Text::CSV is CPAN, not core): one \\G regex per field" },
+    "fswalk": {
+      "status": "implemented", "platforms": ["linux", "darwin"],
+      "reason": "native Windows perl (Strawberry) implements readdir/stat with the ANSI code-page APIs: names outside the code page (e.g. Chinese on cp1252) come back as '?' and cannot be opened, and no core module wraps FindFirstFileW",
+      "notes": "core opendir/readdir + lstat"
+    },
+    "gunzip": { "notes": "core Compress::Raw::Zlib (raw inflate, zlib CRC-32); header and trailer parsed by hand" },
+    "ui-window": { "status": "unsupported", "reason": "no GUI toolkit in core Perl (Tk, Win32::GUI, Gtk are CPAN) and no FFI in core (Win32::API, FFI::Platypus are CPAN), so not even Win32/Xlib/AppKit can be called" },
+    "ui-list": { "status": "unsupported", "reason": "no GUI toolkit in core Perl (Tk, Win32::GUI, Gtk are CPAN) and no FFI in core (Win32::API, FFI::Platypus are CPAN), so not even Win32/Xlib/AppKit can be called" },
+    "biz-desktop": { "status": "unsupported", "reason": "no GUI toolkit in core Perl (Tk, Win32::GUI, Gtk are CPAN) and no FFI in core (Win32::API, FFI::Platypus are CPAN), so no window, list or form can be created on any OS" },
+    "biz-web": { "notes": "core Perl has no HTTP server (HTTP::Daemon, Plack, Mojolicious are CPAN): HTTP/1.1 by hand on IO::Socket::INET, one connection at a time; hand-written \\G-regex JSON parser; Encode for UTF-8" },
+    "photo-edit": { "status": "unsupported", "reason": "no GUI toolkit in core Perl (Tk, Win32::GUI, Gtk are CPAN) and no FFI in core (Win32::API, FFI::Platypus are CPAN), so the image cannot be shown in a window on any OS" },
+    "orders-api": { "notes": "HTTP/1.1 by hand on IO::Socket::INET, one connection at a time; hand-written JSON parser that keeps number text (so 2.0 and 2e0 are not integers); journal written with syswrite" },
+    "invoice": { "notes": "split on ',' and integer money with `use integer` (64-bit IV division)" },
+    "log-analyzer": { "notes": "Perl's own regex engine, the spec's expression anchored with \\A...\\z and /a" },
+    "spreadsheet": { "notes": "\\G-regex tokenizer, recursive-descent parser, Kahn's algorithm over the formula cells" },
+    "chat-server": { "notes": "IO::Select loop over non-blocking IO::Socket::INET sockets with per-client output buffers; on native Windows perl (select sees only 64 sockets) the loop runs in a pool of 16 ithreads, 60 clients each, sharing rooms and outboxes through threads::shared" },
+    "backup-sync": {
+      "status": "implemented", "platforms": ["linux", "darwin"],
+      "reason": "native Windows perl (Strawberry) implements readdir/stat/open with the ANSI code-page APIs: names outside the code page (e.g. 資料_1 on cp1252) come back as '?' and cannot be opened, and no core module wraps FindFirstFileW (as for fswalk)",
+      "notes": "core opendir/readdir + lstat, Digest::SHA (SHA-256), File::Copy, File::Path"
+    },
+    "sensor-decode": { "notes": "sysread in 64 KiB chunks, index() to the next sync byte, table CRC-16 over unpack('C*'), unpack '<' templates for the little-endian fields" }
+  }
+}

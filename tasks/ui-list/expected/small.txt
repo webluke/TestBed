@@ -1,0 +1,4 @@
+items=1000
+first=Item 000001 foxtrot-bravo 7279
+last=Item 001000 golf-juliett 652
+selected=Item 000501 lima-echo 5346

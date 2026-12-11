@@ -1,0 +1,4 @@
+items=100000
+first=Item 000001 foxtrot-bravo 7279
+last=Item 100000 foxtrot-bravo 271
+selected=Item 050001 tango-romeo 177

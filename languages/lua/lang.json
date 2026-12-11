@@ -1,0 +1,95 @@
+{
+  "id": "lua",
+  "name": "Lua",
+  "order": 63,
+  "family": "scripting",
+  "typing": "dynamic, strong",
+  "execution": "interpreted (register-based bytecode VM)",
+  "website": "https://www.lua.org",
+  "description": "Small, embeddable scripting language with a deliberately minimal standard library (no sockets, no regular expressions). Tables are its only data structure.",
+  "source": "src/{task}.lua",
+  "comments": { "line": ["--"], "block": [["--[[", "]]"]] },
+  "imports": ["\\brequire\\s*\\(?\\s*[\"']([\\w.]+)"],
+  "third_party": [],
+  "variants": [
+    {
+      "id": "puc",
+      "label": "Lua (PUC-Rio)",
+      "tools": {
+        "lua": {
+          "windows": ["lua", "lua5.5", "lua55", "lua5.4", "lua54", "~/scoop/apps/lua/current/lua*.exe"],
+          "default": ["lua5.5", "lua5.4", "lua", "lua54", "lua5.3"]
+        }
+      },
+      "version": ["{lua}", "-v"],
+      "build": [],
+      "run": ["{lua}", "{src}"],
+      "artifact": "{src}"
+    },
+    {
+      "//": "Third-party data variant. third-party/paths.lua puts build/lua/rocks (pinned in third-party/rocks.sha256) first on package.path/cpath; the stdlib row's run line never loads it.",
+      "id": "data-cjson-pcre2-ftcsv",
+      "label": "lua-cjson 2.1.0.10 + lrexlib-pcre2 2.9.4 + ftcsv 1.5.0 (last release over a year ago) (LuaRocks), Lua (PUC-Rio)",
+      "default": true,
+      "tasks": ["json", "csv", "invoice", "log-analyzer"],
+      "source": "src-data-cjson-pcre2-ftcsv/{task}.lua",
+      "third_party": ["lua-cjson 2.1.0.10", "lrexlib-pcre2 2.9.4", "PCRE2 10.49 (C library; Ubuntu 10.42, macOS Homebrew 10.49)", "ftcsv 1.5.0"],
+      "notes": "json: lua-cjson; csv and invoice: ftcsv.parseLine (streaming); log-analyzer: the spec's regex in PCRE2 via lrexlib. ftcsv's last release (2025-08-16) is over a year old. Windows: PCRE2 is built from source with MinGW and linked statically into rex_pcre2.dll.",
+      "tools": {
+        "lua": {
+          "windows": ["lua", "lua5.5", "lua55", "lua5.4", "lua54", "~/scoop/apps/lua/current/lua*.exe"],
+          "default": ["lua5.5", "lua5.4", "lua", "lua54", "lua5.3"]
+        }
+      },
+      "version": ["{lua}", "-e", "dofile[[{langdir}/third-party/paths.lua]]", "-e", "print(_VERSION .. ', lua-cjson ' .. require('cjson')._VERSION .. ', ' .. require('ftcsv')._VERSION .. ', PCRE2 ' .. require('rex_pcre2').version())"],
+      "build": [],
+      "run": ["{lua}", "-e", "dofile[[{langdir}/third-party/paths.lua]]", "{src}"],
+      "artifact": "{src}"
+    },
+    {
+      "//": "Third-party web variant: Pegasus from build/lua/rocks (see data-cjson-pcre2-ftcsv for the path rule).",
+      "id": "web-pegasus",
+      "label": "Pegasus 1.1.0 (LuaRocks), Lua (PUC-Rio)",
+      "default": true,
+      "tasks": ["biz-web", "orders-api", "http"],
+      "source": "src-web-pegasus/{task}.lua",
+      "third_party": ["pegasus 1.1.0", "luasocket 3.1.0", "luafilesystem 1.9.0", "mimetypes 1.1.0", "lzlib 0.4.1.53", "zlib 1.3.1 (C library; system zlib on Ubuntu/macOS)"],
+      "task_status": {
+        "http": { "notes": "Pegasus on LuaSocket, 127.0.0.1, one blocking accept loop; Response:write sends Content-Length and closes" },
+        "biz-web": { "notes": "Pegasus; routing on the raw request target (Pegasus normalises paths); query/form decoding and JSON hand-written" },
+        "orders-api": { "notes": "Pegasus; strict hand-written JSON that keeps number text; journal f:write + f:flush (no fsync)" }
+      },
+      "notes": "Pegasus runs a blocking accept loop on PUC Lua (one request at a time). Its Lua 5.5 support is not declared by the rock; it works on 5.5 (Windows, macOS) and 5.4 (Ubuntu). lzlib/zlib come in through Pegasus' compress plugin dependency and are not loaded by these programs.",
+      "tools": {
+        "lua": {
+          "windows": ["lua", "lua5.5", "lua55", "lua5.4", "lua54", "~/scoop/apps/lua/current/lua*.exe"],
+          "default": ["lua5.5", "lua5.4", "lua", "lua54", "lua5.3"]
+        }
+      },
+      "version": ["{lua}", "-e", "dofile[[{langdir}/third-party/paths.lua]]", "-e", "require('pegasus'); print(_VERSION .. ', Pegasus 1.1.0, ' .. require('socket')._VERSION)"],
+      "build": [],
+      "run": ["{lua}", "-e", "dofile[[{langdir}/third-party/paths.lua]]", "{src}"],
+      "artifact": "{src}"
+    }
+  ],
+  "tasks": {
+    "hello": {}, "primes": {}, "matmul": {}, "sort": {}, "wordfreq": {}, "fileio": {}, "image": {},
+    "http": { "status": "unsupported", "reason": "Lua's standard library (io, os, string, table, math, utf8, coroutine) has no networking at all; sockets need the third-party LuaSocket C module" },
+    "json": { "notes": "no JSON in the standard library: hand-written recursive-descent parser and serializer (string.find patterns, utf8.char/utf8.len)" },
+    "csv": { "notes": "no CSV reader in the standard library: hand-written RFC 4180 parser over the whole file (string.find)" },
+    "fswalk": { "status": "unsupported", "reason": "Lua's standard library cannot list a directory: io/os only open, remove and rename paths by name. Directory enumeration needs the third-party LuaFileSystem C module (or io.popen of ls/dir, which is shelling out), and PUC Lua has no FFI to call opendir/FindFirstFileW" },
+    "gunzip": { "notes": "no compression in the standard library: hand-written inflate (stored/fixed/dynamic Huffman blocks) and CRC-32 with native bit operators" },
+    "ui-window": { "status": "unsupported", "reason": "Lua's standard library has no GUI, and PUC Lua has no FFI to call user32/AppKit/Xlib; every GUI option (IUP, wxLua, LOVE, lua-ffi) is a third-party C module" },
+    "ui-list": { "status": "unsupported", "reason": "Lua's standard library has no GUI, and PUC Lua has no FFI to call user32/AppKit/Xlib; every GUI option (IUP, wxLua, LOVE, lua-ffi) is a third-party C module" },
+    "biz-desktop": { "status": "unsupported", "reason": "needs a GUI and a network client: Lua's standard library has neither (no GUI, no sockets), and PUC Lua has no FFI to reach user32/AppKit/Xlib or the OS socket API; IUP/wxLua and LuaSocket are third-party C modules" },
+    "biz-web": { "status": "unsupported", "reason": "Lua's standard library has no networking at all (io, os, string, table, math, utf8, coroutine), so it cannot listen on a TCP port; a web server needs the third-party LuaSocket C module" },
+    "photo-edit": { "status": "unsupported", "reason": "Lua's standard library has no GUI or image display, and PUC Lua has no FFI to call user32/AppKit/Xlib; every GUI option (IUP, wxLua, LOVE, lua-ffi) is a third-party C module" },
+    "orders-api": { "status": "unsupported", "reason": "Lua's standard library has no networking at all (io, os, string, table, math, utf8, coroutine), so it cannot listen on a TCP port; an HTTP server needs the third-party LuaSocket C module" },
+    "invoice": { "notes": "lines split with string.find; 64-bit integer money with floor division //" },
+    "log-analyzer": { "notes": "no regular expressions in Lua: hand-written path, one anchored Lua pattern per line (string.match) plus a check of the bytes field, whose (\\d+|-) alternation Lua patterns cannot express" },
+    "spreadsheet": { "notes": "string.find tokenizer, recursive-descent parser, Kahn's algorithm; literals forced to floats (+ 0.0) so integer arithmetic cannot wrap" },
+    "chat-server": { "status": "unsupported", "reason": "Lua's standard library has no networking at all (io, os, string, table, math, utf8, coroutine), so it cannot accept TCP connections; sockets need the third-party LuaSocket C module" },
+    "backup-sync": { "status": "unsupported", "reason": "Lua's standard library cannot list a directory: io/os only open, remove and rename paths by name (as for fswalk). Directory enumeration needs the third-party LuaFileSystem C module, io.popen of ls/dir is shelling out, and PUC Lua has no FFI for opendir/FindFirstFileW" },
+    "sensor-decode": { "notes": "f:read(65536) chunks, string.find to the next sync byte, table CRC-16 with native bit operators, string.unpack for the little-endian fields" }
+  }
+}

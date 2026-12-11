@@ -1,0 +1,102 @@
+# Language sources and bad results (2026-12-10)
+
+Review of `languages/*/src` against the saved timings in `docs/data/results.json`. The app tasks still have no saved timings. Nothing below is a license to change an algorithm that the spec asked for.
+
+## Fix before the next measured run
+
+These sources make a published number mean something other than the task.
+
+> **Fixed 2026-12-10 (`check` passes on all three machines; timings are `run --no-save`, size default, one run):**
+>
+> - **Python and PHP `gunzip`:** both now use the same hand-written table loop as their `fileio`. PHP feeds it 64 KiB slices, so `unpack('C*')` stays small.
+>   - Python: Windows 2.81 s, WSL 1.97 s, Mac 2.05 s.
+>   - PHP: Windows 1.64 s, WSL 1.19 s, Mac 527 ms.
+> - **Python `http`, `biz-web` and `orders-api` handlers:** these now set `disable_nagle_algorithm = True`, which is http.server's own switch for `TCP_NODELAY` on the accepted socket. Python `http` on the Mac went from 35.7 s to 310 ms. The saved results still hold the old numbers until the next measured run.
+>
+> **Fixed 2026-12-11 (found by the stage-5 `run --no-save` pass):**
+>
+> - **Swift `backup-sync` on Linux:** `FileManager.createFile(atPath:contents:)` is an atomic write (temporary file + rename) in swift-corelibs-foundation, and it waited on the disk for each of the 1,199 copies. It took 3.8–4.0 s wall against 0.5 s CPU in both Swift variants on WSL; every other language took 0.1–0.9 s. The spec asks only for the content, so Linux now writes with POSIX `mkdir`/`open`/`write`, the same path the macOS build already used for NFC names (`languages/swift/src/backup-sync.swift`). WSL went to 0.36 s (C: 0.24 s) with identical output. Windows still uses Foundation.
+> - **Not changed, noise:** on Windows the first `backup-sync` of the session (asm, 34 s) and Swift `-O` / SBCL `--script` `fswalk` (23–26 s) stalled once with 2–3 s CPU and came back at 0.6–1.3 s on re-run (first-run antivirus scan; the warm-up absorbs it). On WSL, Perl `primes` segfaulted once and Kotlin Compose `biz-desktop` timed out once; both passed every re-run.
+
+> **Full measured run, 2026-12-11 (saved):** Windows 1,050 ok / 17 unsupported; Mac 905 ok / 44 unsupported; WSL 937 ok on the first pass with 7 failures (C# `http` server crash, PHP `league/csv` `invoice`, Perl `matmul`, `spreadsheet` (wrong float), `sensor-decode`, PHP Imagick `photo-edit`, Perl Prima `photo-edit`). Saved single-row re-runs fixed five. **Still failing on WSL only, four runs each:** PHP Imagick `photo-edit` (segfault) and Perl Prima `photo-edit` ("Bizarre copy of UNKNOWN in map iterator" at `photo-edit.pl:56`, which is plain Perl arithmetic). Both pass on Windows and the Mac and passed `check` and `run --no-save --runs 1` on WSL. Not yet debugged: the faulty cores 14/15 (which WSL can't avoid) are the first suspect, since a full run executes each row six times; a code fault is still possible.
+
+### Python and PHP `gunzip` compute the trailer CRC in C
+
+`tasks/gunzip/README.md` says: if the standard library checks the trailer, that is enough; otherwise compute the CRC-32 the way `fileio` does, which is a hand-written table. Both of these take the raw-deflate path, so the library does not check the trailer, and then call a C CRC anyway:
+
+- `languages/python/src/gunzip.py` uses `zlib.decompressobj(-zlib.MAX_WBITS)` and `zlib.crc32`.
+- `languages/php/src/gunzip.php` uses `inflate_init(ZLIB_ENCODING_RAW)` and `hash('crc32b')`. The comment in that file says the CRC loop is what `fileio` measures.
+
+`fileio` for the same languages, on a similar number of bytes, is the hand-written loop:
+
+| | Python `fileio` | Python `gunzip` | PHP `fileio` | PHP `gunzip` |
+|---|---:|---:|---:|---:|
+| WSL | 1.67 s | 130 ms | 894 ms | 130 ms |
+| Windows | 2.37 s | 122 ms | 1.20 s | 162 ms |
+| Mac | 1.90 s | 64 ms | 480 ms | 151 ms |
+
+The inflate is allowed (the spec says to use the standard library's deflate). The CRC call is not, and it is most of the gap between these two columns. Perl's `Compress::Raw::Zlib` with `-CRC32 => 1` is the library checking the trailer, which the spec allows. Go, C#, Java, JavaScript, and R use a gzip decoder that checks the trailer itself. Leave those.
+
+Replace the Python and PHP CRC with the same hand-written update as their `fileio` sources. Do not switch them to a gzip helper that hides the CRC inside the library just to get the fast number back.
+
+### Python `http` on the Mac is a socket-write artifact
+
+Same file, `languages/python/src/http.py`, three machines:
+
+| | wall time |
+|---|---:|
+| WSL | 1.05 s |
+| Windows | 1.55 s |
+| Mac | 35.7 s (five runs, 35.72–35.75 s) |
+
+No other language's `http` is slower on the Mac than on WSL. C, Rust, and Go are faster on the Mac. The Python server is `http.server.BaseHTTPRequestHandler`, which writes the header block in `flush_headers` and the body in a second `wfile.write`, and never sets `TCP_NODELAY`. A small second write plus macOS delayed ACK stalls each of the harness's connection-per-request calls. R's server writes the header and body in one `writeBin` and is 2.4 s on the Mac, not 36 s.
+
+Do not replace `http.server` with another stack to make the Mac number look like WSL. Set `TCP_NODELAY` on the accepted socket, or write one buffer. Re-measure with `run --no-save` on the Mac before any saved run. Until that number moves, do not rank Python's Mac `http` result.
+
+R binds `serverSocket()` to all interfaces because base R has no address argument (`languages/r/src/http.R`). The harness still connects to 127.0.0.1. That is a spec miss, not the cause of the 2.4 s.
+
+### Windows `http` is the same floor for every language
+
+On Windows every passing `http` result sits between about 0.9 s and 1.5 s, including Assembly, C, Rust, and Go. The same programs are 60–150 ms on WSL. Rewriting the servers will not move that column. Look at the harness client and the OS before touching language code.
+
+### Windows `ui-list` is Start11's hook inside Explorer, not a broken list control
+
+Sampled stacks of the slow insert land in `NotifyWinEvent` → `NtUserNotifyWinEvent`. The probe loads no extra DLL. The listener is Stardock Start11: `C:\Program Files (x86)\Stardock\Start11\Start10_64.dll` is injected into `explorer.exe`.
+
+20,000 `LB_ADDSTRING` calls, redraw off:
+
+| Setup | time |
+|---|---:|
+| Private desktop | 0.10 s |
+| Explorer restarted, Start11 not injected yet | 0.23–0.24 s |
+| Same Explorer after `Start10_64.dll` is back | 0.75 s |
+| Explorer process stopped | 0.08–0.09 s |
+
+100,000 items on the interactive desktop (Start11 loaded) was 6.1–8.1 s, and 0.58–1.1 s on a private desktop. Quitting `Start11_64.exe` left the DLL and the hook inside Explorer, and the insert stayed slow. Stopping TextInputHost, NVIDIA Overlay, Discord, Everything, Greenshot, SearchHost, and the other shell hosts did not remove it.
+
+**Measured on a private desktop from 2026-12-10.** `tasks/ui-list/task.json` sets `"windows_desktop": "private"`, and the Windows runner starts the program on a desktop the harness creates (`PrivateDesktop` in `tools/bench/lib/ProcessRun.cs`). Start11's hook is registered on the interactive desktop and never sees those events. The screen is switched to that desktop for each run: left hidden, it made Tk's per-item `GetDC(NULL)` about twice as slow and tkinter's 100,000-item insert went from about 1.3 s to 3.5–5.5 s. The saved Windows `ui-list` numbers below and in `docs/data/results.json` predate this and stay wrong until the next measured run.
+
+Do not rewrite the LISTBOX loop and do not replace the control. Swing 0.66 s and WPF 0.63 s are lists that never create 100,000 native items, so Start11's event hook is not on their path. AWT still uses the native list box and still pays this.
+
+`languages/java/src-awt/UiList.java` uses that same native `LISTBOX` through a heavyweight peer. Saved Windows samples: Java AWT 17.0 s, Kotlin AWT 21.9 s, against raw `LB_ADDSTRING` at 6–8 s and Swing at 0.66 s. AWT pays the desktop tax and then more of its own. WSL AWT is 0.19 s. Don't read 17–22 s as Java being that slow at lists, and don't "fix" the AWT variant by turning it into Swing.
+
+## Leave these alone
+
+They look like bugs because the ratio is huge. They are the spec, followed.
+
+- **R `fileio`** (`languages/r/src/fileio.R`): 18–29 s, 280–560×. R integers are 32-bit and cannot hold a CRC, so the update is a per-byte interpreted loop on doubles. The spec forbids a library CRC. A C CRC would make R win `fileio` by not running R.
+- **Haskell `sort`** (`languages/haskell/src/sort.hs`): 2.2–3.7 s, 76–118×. `Data.List.sort` on a boxed list, which is the standard-library sort the task asks for. An `STUArray` quicksort is a different program.
+- **Lua `gunzip`**: about 2.8 s on all three machines, 24–46×. Hand-written inflate, because PUC Lua has no deflate. Stable across machines, so it is not a hang.
+- **VB `csv`**: 1.4–1.8 s, 16–39× (`languages/vb/src/csv.vb`). `Microsoft.VisualBasic.FileIO.TextFieldParser` is the CSV reader in the VB runtime. C# hand-writes a parser because the BCL has none. The gap is that parser. Replacing it with the C# parser would stop the row measuring VB's own library.
+- **Perl `matmul`, Python `matmul`, PHP `image`, and the other 10–60× interpreter loops.** Triple loops and per-pixel loops in those languages. No BLAS, no shell-out, no extra threads. Fortran's `matmul` deliberately does not call the `MATMUL` intrinsic (`languages/fortran/src/matmul.f90`).
+- **Assembly `sort`** does not call `qsort`. Calling it would measure libc. The multiply trick for `mod 1000` passed verification.
+- **Haskell `fswalk` on Windows, 17×** (`languages/haskell/src/fswalk.hs`): per entry it calls `doesDirectoryExist`, `pathIsSymbolicLink`, and `getFileSize` on `String` paths. C's `FindFirstFile` returns the size in the listing. One `getFileStatus`-style call would be a fair speedup; dropping to a C walk would not.
+- **Swift `fswalk`, 14× on Windows** (`languages/swift/src/fswalk.swift`): `contentsOfDirectory` plus `attributesOfItem` per file. The file already records that `enumerator(atPath:)` was about 4× slower on Windows, which is why the walk is by hand. Still one stat per file more than C.
+
+## Checked, not a problem
+
+- No batch task (`primes`, `matmul`, `sort`, `wordfreq`, `fileio`, `image`, `json`, `csv`, `fswalk`, `gunzip`) starts extra threads, calls BLAS, shells out, or reads a CRC from a library. `fileio` uses a 65536-byte chunk in every language. `sensor-decode` uses a 65536-byte read in every language.
+- `spreadsheet` sources order cells with an explicit queue (Kahn). Recursion is over one formula, not over the 10,000-cell chain.
+- `http` threads are allowed by `tasks/http/README.md`. Go, Java, C#, and Kotlin using several threads is not a cheat.
+- Toolkit variants with a `tasks` list stay out of the composite. C# `winui3` is the only third-party variant in a `lang.json`. `languages/rust/src-data-serde/` is not wired up, so it is not in any result.
+- A few Windows runs have one sample several times the median (`asm` `matmul` max 143 ms vs median 34 ms, `haskell` `image` max 197 vs 55, `deno` `ui-window` max 2.7 s vs 0.57 s). The published figure is the median. That is the machine noise in `docs/METHODOLOGY.md`, not a logic bug. WSL `objc` `ui-list` is the same shape (median 111 ms, max 600 ms).
