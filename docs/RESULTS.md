@@ -1,6 +1,6 @@
 # Benchmark results
 
-_Generated 2026-12-11 15:49 -07:00 by `bench report`. Interactive version: [testbed.webluke.net](https://testbed.webluke.net/). Source and raw results: [github.com/webluke/TestBed](https://github.com/webluke/TestBed). Method: [METHODOLOGY.md](METHODOLOGY.md)._
+_Generated 2026-12-11 16:15 -07:00 by `bench report`. Interactive version: [testbed.webluke.net](https://testbed.webluke.net/). Source and raw results: [github.com/webluke/TestBed](https://github.com/webluke/TestBed). Method: [METHODOLOGY.md](METHODOLOGY.md)._
 
 ## At a glance
 

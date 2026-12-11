@@ -95,6 +95,8 @@ tbody tr:hover td { background: var(--series-wash); }
 .lname:focus-visible { outline: 2px solid var(--series); outline-offset: 1px; }
 .kdot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; flex: none; }
 .variant { color: var(--ink-2); font-size: 12.5px; }
+table.heat td:first-child .variant { display: inline-block; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+td.lbl { max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .klegend { display: flex; gap: 6px 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); align-items: center; }
 .klegend .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; vertical-align: -2px; margin-right: 6px; }
 .filterrow { display: flex; gap: 10px 24px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
@@ -650,6 +652,18 @@ let COMPOSITE = [];
 function host() { return HOSTS[S.host]; }
 
 /** Rows = language variants with at least one real result on the selected host. */
+/** "serde_json 1.0.157 + csv 1.4.0 (last release over a year ago), cargo --release" -> "serde_json + csv":
+ *  the part before the first top-level comma, without brackets or versions (as Profiles.ShortLibs). */
+function shortLibs(label) {
+  let out = "", depth = 0;
+  for (const c of String(label)) {
+    if (c === "(") depth++; else if (c === ")") depth = Math.max(0, depth - 1);
+    else if (depth === 0) { if (c === ",") break; out += c; }
+  }
+  return out.replace(/(?<=\S)[ @]v?\d+(\.\d+)+[\w.+-]*/g, "").replace(/\s+/g, " ").trim() || String(label);
+}
+/** A table cell with a short text and the full text on hover. */
+const labelCell = row => ({ text: row.label, title: row.full || row.label, v: row.label });
 function rows() {
   const h = host(); if (!h) return [];
   const by = new Map();
@@ -670,7 +684,10 @@ function rows() {
     row.name = L.name; row.label = tc?.label || (v ? v.label : row.variant); row.order = L.order ?? 999;
     // GUI-toolkit variants run only some tasks: they show in the task tables but get no composite score.
     row.partial = !!v?.tasks?.length; row.third = [...(L.third_party || []), ...(v?.third_party || [])];
-    if (v?.third_party?.length) row.label += ` (third-party: ${v.third_party.join(", ")})`;
+    // Third-party rows: the visible label is the library names ("axum + tokio"); the full label and every
+    // package (transitive ones included) go in row.full, shown on hover.
+    row.full = row.label;
+    if (v?.third_party?.length) { row.full += ` · third-party: ${v.third_party.join(", ")}`; row.label = shortLibs(row.label) + " · third-party"; }
     out.push(row);
   }
   return out.sort((a, b) => a.order - b.order || a.label.localeCompare(b.label));
@@ -729,7 +746,7 @@ function resultTipHtml(row, task, r) {
   add("artifact", fmtBytes(r.artifact_bytes));
   const c = D.code?.[row.lang]?.[task]; if (c) add("code lines", fmtNum(c.code_lines));
   add("runs", r.n || null);
-  return `<b>${esc(row.name)}</b> <span class="k">${esc(row.label)}</span><br><span class="k">${esc(t.title || task)}</span><table>${lines.join("")}</table>` +
+  return `<b>${esc(row.name)}</b> <span class="k">${esc(row.full || row.label)}</span><br><span class="k">${esc(t.title || task)}</span><table>${lines.join("")}</table>` +
     `<span class="k">Click for the language card</span>`;
 }
 
@@ -823,6 +840,7 @@ function sortableTable(el, headers, data, initial, opts = {}) {
   const val = c => c && typeof c === "object" ? c.v : c;
   function cell(c, i) {
     if (c && typeof c === "object" && c.lang) return `<td>${langBtn(c.lang, c.v)}</td>`;
+    if (c && typeof c === "object" && c.title != null) return `<td class="lbl" title="${esc(c.title)}">${esc(c.text)}</td>`;
     if (c && typeof c === "object") return `<td class="num">${c.html ?? c.f(c.v)}</td>`;
     return `<td class="${i >= textCols ? "num" : ""}">${esc(c)}</td>`;
   }
@@ -1178,7 +1196,7 @@ function taskColumns(t) {
 function taskTable(el, t, items) {
   const cols = taskColumns(t).filter(c => items.some(it => c[1](it.r, it.row) != null));
   sortableTable(el, ["Language", "Variant", ...cols.map(c => c[0])],
-    items.map(it => [langCell(it.row.lang), it.row.label, ...cols.map(c => ({ v: c[1](it.r, it.row), f: x => x == null ? "—" : c[2](x) }))]));
+    items.map(it => [langCell(it.row.lang), labelCell(it.row), ...cols.map(c => ({ v: c[1](it.r, it.row), f: x => x == null ? "—" : c[2](x) }))]));
 }
 const rateKey = (items) => items.some(it => med(it.r, "req_per_s") != null) ? "req_per_s" : "msgs_per_s";
 function renderAppSeg() {
@@ -1329,7 +1347,7 @@ function renderHeat() {
       const b = binOf(ratio);
       return `<td class="cell" tabindex="0" data-k="${esc(row.key)}|${esc(t.id)}" style="background:var(--h${b});color:var(--hk${b})">${M.fmt(v)}<span class="r">${fmtRatio(ratio)}</span></td>`;
     }).join("");
-    return `<tr><td>${langBtn(row.lang, row.name)}<br><span class="variant">${esc(row.label)}</span></td>${cells}<td class="num"><b>${g ? fmtRatio(g) : "—"}</b><br><span class="variant">${n}/${TS.length} tasks</span></td></tr>`;
+    return `<tr><td>${langBtn(row.lang, row.name)}<br><span class="variant" title="${esc(row.full || row.label)}">${esc(row.label)}</span></td>${cells}<td class="num"><b>${g ? fmtRatio(g) : "—"}</b><br><span class="variant">${n}/${TS.length} tasks</span></td></tr>`;
   }).join("");
   $("heat").innerHTML = head + `<tbody>${body}</tbody>`;
   $("heat").querySelectorAll("td[data-k]").forEach(td => {
@@ -1548,7 +1566,7 @@ function renderCost() {
     const r = row.res[task.id], c = D.code?.[row.lang]?.[task.id];
     const dev = c ? devCost(row.lang, c) : null, ai = c ? aiCost(model, c) : null;
     const perM = runCostPerM(p, r, server), run = perM * exec / 1e6 * months;
-    return [langCell(row.lang), row.label, { v: dev, f: money }, { v: ai, f: money }, { v: perM, f: money }, { v: run, f: money },
+    return [langCell(row.lang), labelCell(row), { v: dev, f: money }, { v: ai, f: money }, { v: perM, f: money }, { v: run, f: money },
       { v: dev != null ? dev + run : null, f: money }, { v: ai != null ? ai + run : null, f: money }];
   });
   sortableTable($("costTable"), ["Language", "Variant", "Developer (one-off)", `AI: ${model.name}`, `Run / 1M ${unit}`, `Run: ${fmtNum(exec)}/mo × ${months} mo`, "Total (developer)", "Total (AI)"], data, 6);
@@ -1643,11 +1661,11 @@ function renderScore() {
       `Standard-library coverage still counts all ${TASKS.length} tasks.`) +
     (held.length ? ` Not ranked, incomplete (implements a measured task without a passing result here): ${held.map(x => `${esc(x.row.name)} ${esc(x.row.label)} (${codeList(x.incomplete)})`).join("; ")}.` : "");
   rankBars($("scoreChart"), scored.map(x => ({ lang: x.row.lang, name: x.row.name, sub: x.row.label, v: x.total,
-    tip: `<b>${esc(x.row.name)}</b> <span class="k">${esc(x.row.label)}</span><table>${Object.keys(S.weights).map(k => `<tr><td class="k">${esc(k.replace("_", " "))}</td><td>${x.s[k] == null ? "—" : x.s[k].toFixed(0)}</td></tr>`).join("")}</table>` })),
+    tip: `<b>${esc(x.row.name)}</b> <span class="k">${esc(x.row.full || x.row.label)}</span><table>${Object.keys(S.weights).map(k => `<tr><td class="k">${esc(k.replace("_", " "))}</td><td>${x.s[k] == null ? "—" : x.s[k].toFixed(0)}</td></tr>`).join("")}</table>` })),
     v => v.toFixed(0), { max: 100, ticks: [0, 25, 50, 75, 100], left: 300, label: name, empty: "No results on this machine yet." });
   const keys = Object.keys(S.weights);
   sortableTable($("scoreTable"), ["Language", "Variant", full ? "Composite" : `Score (${measured.length} tasks)`, ...keys.map(k => k.replace("_", " "))],
-    scored.map(x => [langCell(x.row.lang), x.row.label, { v: x.total, f: v => v.toFixed(1) }, ...keys.map(k => ({ v: x.s[k], f: v => v == null ? "—" : v.toFixed(0) }))]), 2, { asc: false });
+    scored.map(x => [langCell(x.row.lang), labelCell(x.row), { v: x.total, f: v => v.toFixed(1) }, ...keys.map(k => ({ v: x.s[k], f: v => v == null ? "—" : v.toFixed(0) }))]), 2, { asc: false });
 }
 
 // ============================================================================================
@@ -1685,7 +1703,7 @@ function renderOverall() {
   const th = (c, label, title) => `<th ${c === "lang" ? "" : `class="num"`} aria-sort="${col === c ? (asc ? "ascending" : "descending") : "none"}" ${title ? `title="${esc(title)}"` : ""}><button type="button" class="thb" data-c="${esc(c)}">${esc(label)}${col === c ? (asc ? " ▲" : " ▼") : ""}</button></th>`;
   const titles = { overall: "Average of Jobs and All tasks", jobs: `Mean of the job scores (${measuredP.length} jobs measured here)`, all: "Composite over every task, weighted as in the score section" };
   el.innerHTML = `<thead><tr>${th("lang", "Language")}${cols.map(([c, l], i) => th(c, l, titles[c]) + (i === 2 ? `<th class="gap" aria-hidden="true"></th>` : "")).join("")}</tr></thead><tbody>` +
-    data.map(d => `<tr><td class="lc">${langBtn(d.id)}${d.row ? `<div class="variant">${esc(d.row.label)}</div>` : ""}</td>${cols.map(([c], i) => {
+    data.map(d => `<tr><td class="lc">${langBtn(d.id)}${d.row ? `<div class="variant" title="${esc(d.row.full || d.row.label)}">${esc(d.row.label)}</div>` : ""}</td>${cols.map(([c], i) => {
       const v = val(d, c);
       const cell = v == null ? `<td class="sc none" tabindex="0" data-c="${esc(d.id)}|${c}">—</td>`
         : `<td class="sc${Math.round(v) === top[c] ? " best" : ""}${c === "overall" ? " ov" : ""}" tabindex="0" data-c="${esc(d.id)}|${c}" style="background:var(--h${scoreBin(v)});color:var(--hk${scoreBin(v)})">${Math.round(v)}</td>`;
@@ -1694,7 +1712,7 @@ function renderOverall() {
   el.querySelectorAll("th .thb").forEach(b => b.onclick = () => { const c = b.dataset.c; S.ovSort = S.ovSort.col === c ? { col: c, asc: !S.ovSort.asc } : { col: c, asc: c === "lang" }; renderOverall(); });
   el.querySelectorAll("td.sc").forEach(td => {
     const [id, c] = td.dataset.c.split("|"), d = data.find(x => x.id === id);
-    bindTip(td, () => `<b>${esc(d.name)}</b>${d.row ? ` <span class="k">${esc(d.row.label)}</span>` : ""}<br>` + (
+    bindTip(td, () => `<b>${esc(d.name)}</b>${d.row ? ` <span class="k">${esc(d.row.full || d.row.label)}</span>` : ""}<br>` + (
       c === "overall" ? (d.overall == null ? "No overall score: it needs both a job mean and an all-task composite." : `(${d.jobs.toFixed(0)} jobs + ${d.all.toFixed(0)} all tasks) ÷ 2 = <b>${d.overall.toFixed(0)}</b>`)
       : c === "jobs" ? (d.jobs == null ? "No job score here." : `Mean of ${d.nJobs} job score(s): <b>${d.jobs.toFixed(0)}</b>${d.nJobs < measuredP.length ? ` (of ${measuredP.length} jobs measured)` : ""}`)
       : c === "all" ? (d.all == null ? "No all-task composite: incomplete (a task it implements has no passing result here) or no results." : `All-task composite: <b>${d.all.toFixed(0)}</b>`)
