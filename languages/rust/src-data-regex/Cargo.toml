@@ -1,0 +1,14 @@
+# First-party package variant "data-regex": the regex crate, published by the Rust project
+# (rust-lang/regex). Exact version (=) and the committed Cargo.lock pin the whole dependency tree.
+[package]
+name = "bench-data-regex"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+regex = "=1.13.2"
+
+[[bin]]
+name = "log-analyzer"
+path = "log-analyzer.rs"

@@ -4,7 +4,8 @@
 // the capability areas the job requires and an ecosystem weight. For every machine and every
 // language the report computes two scores per profile:
 //
-//   std   standard library only: the language's rows without third-party packages
+//   std   first-party only: the language's rows without third-party packages (the standard library plus
+//         packages published by the language's own organization, "first_party" in lang.json)
 //   libs  with common libraries: all of the language's rows, third-party variants included
 //
 // Scoring (same machinery as the composite score, restricted to the profile; METHODOLOGY.md):

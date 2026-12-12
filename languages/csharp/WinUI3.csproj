@@ -3,8 +3,9 @@
   of the Windows App SDK. Same scheme as Bench.csproj: -p:BenchTask=<task> compiles only
   src-winui3/<task>.cs into an assembly named <task>. Code-only WinUI (no XAML files).
 
-  This is the one THIRD-PARTY dependency of the C# entry: the Microsoft.WindowsAppSDK NuGet package
-  (Microsoft-made, but not part of .NET or the Windows SDK). It is used as an *unpackaged*,
+  It needs the Microsoft.WindowsAppSDK NuGet package: not part of .NET or the Windows SDK, but
+  published by Microsoft, the developer of C#, so it counts as first-party ("first_party" in
+  lang.json). It is used as an *unpackaged*,
   *framework-dependent* app: WindowsPackageType=None (no MSIX), and the WinUI binaries come from the
   Windows App Runtime framework package installed on the machine (winget install
   Microsoft.WindowsAppRuntime.2.4). The package version is pinned to 2.4.0 so it matches that

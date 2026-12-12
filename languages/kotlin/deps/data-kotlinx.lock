@@ -1,9 +1,4 @@
-# kotlinx-serialization-json 1.13.0 + kotlin-csv (com.jsoizo) 2.1.0 with their transitive jars (resolved with
-# Coursier 2.1.27). kotlin-stdlib is not listed: the program jar carries kotlinc's own runtime.
+# kotlinx-serialization-json 1.13.0 (JetBrains, first-party) with its one transitive jar (resolved with Coursier 2.1.27).
+# kotlin-stdlib is not listed: the program jar carries kotlinc's own runtime.
 central org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0 389b0dd9b4b952db889c160a2478b1cbe54680804f5315756108389dbe9df251
 central org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0 db2eb98f585a408970ce726af9dfbaccbdfe5df498ccd9dba9918d208974302d
-central com.jsoizo:kotlin-csv-jvm:2.1.0 52fa2ab46d82a5c7b4f25589d3960f5f2748493d99f5038ce08962e3e5fd5965
-central org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2 5ca175b38df331fd64155b35cd8cae1251fa9ee369709b36d42e0a288ccce3fd
-central org.jetbrains.kotlinx:kotlinx-io-core-jvm:0.9.0 338872148faa4a44acc9bfa91343813d51784e8d47f005ad4406647297f85041
-central org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:0.9.0 43a8c9d7c5460622c4ffe7e7c9443736af1a69183316b532de78a9aafa86b636
-central org.jetbrains:annotations:23.0.0 7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05

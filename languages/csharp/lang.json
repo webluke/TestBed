@@ -93,14 +93,14 @@
       "artifact": "{out}/bin"
     },
     {
-      "//": "Third GUI toolkit: WinUI 3 from the Microsoft.WindowsAppSDK NuGet package (third-party), unpackaged (WindowsPackageType=None) and framework-dependent on the installed Windows App Runtime 2.4. Own project WinUI3.csproj.",
+      "//": "Third GUI toolkit: WinUI 3 from the Microsoft.WindowsAppSDK NuGet package (first-party: published by Microsoft, the developer of C#), unpackaged (WindowsPackageType=None) and framework-dependent on the installed Windows App Runtime 2.4. Own project WinUI3.csproj.",
       "id": "winui3",
       "label": "WinUI 3 (Windows App SDK 2.4, unpackaged, framework-dependent), .NET 11 (CoreCLR JIT)",
       "platforms": ["windows"],
       "default": true,
       "tasks": ["ui-window", "ui-list"],
       "source": "src-winui3/{task}.cs",
-      "third_party": ["Microsoft.WindowsAppSDK"],
+      "first_party": ["Microsoft.WindowsAppSDK"],
       "notes": "WinUI 3 (Windows App SDK, NuGet), code-only (no XAML). Needs the Windows App Runtime 2.4 installed (winget install Microsoft.WindowsAppRuntime.2.4); the artifact counts the app folder (projection DLLs + bootstrapper) but not that runtime. ui-list: ListView with ItemsSource, UI-virtualized by default (ItemsStackPanel)",
       "set_env": { "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1", "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1" },
       "tools": {
@@ -111,6 +111,58 @@
                  "--artifacts-path", "{out}/work", "-o", "{out}/bin", "--nologo"]],
       "run": ["{out}/bin/{task}{exe}"],
       "artifact": "{out}/bin"
+    },
+    {
+      "//": "First-party package variant (gui group): .NET MAUI, Microsoft's own cross-platform UI (the maui workload plus the Microsoft.Maui.* NuGet packages, all published by Microsoft, the developer of C#), code-only (no XAML), own project GuiMaui.csproj, packages restored into build/nuget and pinned by deps/gui-maui.<tfm>.packages.lock.json. Windows: WinUI 3 underneath, unpackaged, Windows App SDK bundled into the output. macOS: Mac Catalyst, run from inside the .app bundle. MAUI has no Linux target.",
+      "id": "gui-maui",
+      "label": ".NET MAUI 11 (WinUI 3, unpackaged), .NET 11 (CoreCLR JIT)",
+      "platforms": ["windows"],
+      "default": true,
+      "tasks": ["ui-window", "ui-list", "photo-edit", "biz-desktop"],
+      "task_status": {
+        "ui-window": { "status": "implemented", "platforms": ["windows", "darwin"], "reason": "MAUI has no Linux target", "notes": "MAUI runs on Windows and macOS (Mac Catalyst), so this variant lifts the stdlib row's Windows-only limit on macOS (not Linux)" },
+        "ui-list": { "status": "implemented", "platforms": ["windows", "darwin"], "reason": "MAUI has no Linux target", "notes": "MAUI runs on Windows and macOS (Mac Catalyst), so this variant lifts the stdlib row's Windows-only limit on macOS (not Linux)" },
+        "photo-edit": { "status": "implemented", "platforms": ["windows", "darwin"], "reason": "MAUI has no Linux target", "notes": "MAUI runs on Windows and macOS (Mac Catalyst), so this variant lifts the stdlib row's Windows-only limit on macOS (not Linux)" },
+        "biz-desktop": { "status": "implemented", "platforms": ["windows", "darwin"], "reason": "MAUI has no Linux target", "notes": "MAUI runs on Windows and macOS (Mac Catalyst), so this variant lifts the stdlib row's Windows-only limit on macOS (not Linux)" }
+      },
+      "source": "src-gui-maui/{task}.cs",
+      "first_party": ["Microsoft.Maui.Controls 11.0.0", "Microsoft.Maui.Controls.Core 11.0.0", "Microsoft.Maui.Core 11.0.0", "Microsoft.Maui.Essentials 11.0.0", "Microsoft.Maui.Graphics 11.0.0", "Microsoft.Maui.Graphics.Win2D.WinUI.Desktop 11.0.0", "Microsoft.WindowsAppSDK 2.5.1", "Microsoft.Graphics.Win2D 1.4.0", "Microsoft.Web.WebView2 1.0.4258.31", "Microsoft.Extensions.* 11.0.0"],
+      "notes": "MAUI (Microsoft, first-party) on WinUI 3, code-only (Platform.cs is the entry point instead of App.xaml). The Windows App SDK runtime is bundled (self-contained), so the artifact is large and nothing extra has to be installed. Far less used than WinForms, WPF or Avalonia, and no Linux. CollectionView for the lists, Image with a WinUI WriteableBitmap set through its handler for photo-edit (MAUI's image sources have no pixel access), Entry/Editor/CheckBox form for biz-desktop. First paint = the second CompositionTarget.Rendering after the page's Loaded. HTTP and JSON in biz-desktop are the stdlib row's",
+      "set_env": { "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1", "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1" },
+      "tools": {
+        "dotnet": { "windows": ["dotnet", "C:/Program Files/dotnet/dotnet.exe", "~/.dotnet/dotnet.exe"] }
+      },
+      "version": ["{dotnet}", "--version"],
+      "build": [["{dotnet}", "build", "{langdir}/GuiMaui.csproj", "-c", "Release", "-p:BenchTask={task}",
+                 "--artifacts-path", "{out}/work", "-o", "{out}/bin", "--nologo"]],
+      "run": ["{out}/bin/{task}{exe}"],
+      "artifact": "{out}/bin"
+    },
+    {
+      "//": "The same gui-maui variant on macOS: Mac Catalyst (UIKit on macOS). The build puts <task>.app in {out}/bin next to loose build files; the run and the artifact are the app bundle.",
+      "id": "gui-maui",
+      "label": ".NET MAUI 11 (Mac Catalyst), .NET 11 (CoreCLR JIT)",
+      "platforms": ["darwin"],
+      "default": true,
+      "tasks": ["ui-window", "ui-list", "photo-edit", "biz-desktop"],
+      "task_status": {
+        "ui-window": { "status": "implemented", "platforms": ["windows", "darwin"], "reason": "MAUI has no Linux target", "notes": "MAUI runs on Windows and macOS (Mac Catalyst), so this variant lifts the stdlib row's Windows-only limit on macOS (not Linux)" },
+        "ui-list": { "status": "implemented", "platforms": ["windows", "darwin"], "reason": "MAUI has no Linux target", "notes": "MAUI runs on Windows and macOS (Mac Catalyst), so this variant lifts the stdlib row's Windows-only limit on macOS (not Linux)" },
+        "photo-edit": { "status": "implemented", "platforms": ["windows", "darwin"], "reason": "MAUI has no Linux target", "notes": "MAUI runs on Windows and macOS (Mac Catalyst), so this variant lifts the stdlib row's Windows-only limit on macOS (not Linux)" },
+        "biz-desktop": { "status": "implemented", "platforms": ["windows", "darwin"], "reason": "MAUI has no Linux target", "notes": "MAUI runs on Windows and macOS (Mac Catalyst), so this variant lifts the stdlib row's Windows-only limit on macOS (not Linux)" }
+      },
+      "source": "src-gui-maui/{task}.cs",
+      "first_party": ["Microsoft.Maui.Controls 11.0.0", "Microsoft.Maui.Controls.Core 11.0.0", "Microsoft.Maui.Core 11.0.0", "Microsoft.Maui.Essentials 11.0.0", "Microsoft.Maui.Graphics 11.0.0", "Microsoft.Extensions.* 11.0.0"],
+      "notes": "MAUI (Microsoft, first-party) on Mac Catalyst, code-only (Platform.cs is the entry point and scene delegate, src-gui-maui/Info.plist the scene manifest). Needs the maui-maccatalyst workload and Xcode. Far less used than WinForms, WPF or Avalonia, and no Linux. CollectionView for the lists, Image with a CGImage set on its UIImageView for photo-edit, Entry/Editor/CheckBox form for biz-desktop. First paint = the second CADisplayLink callback after the page's Loaded. The result lines go straight to file descriptor 1 (.NET's Console writes to the system log on Mac Catalyst). HTTP and JSON in biz-desktop are the stdlib row's (with the managed SocketsHttpHandler, not NSURLSession)",
+      "set_env": { "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1", "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1" },
+      "tools": {
+        "dotnet": { "darwin": ["dotnet", "/usr/local/share/dotnet/dotnet", "/opt/homebrew/bin/dotnet", "~/.dotnet/dotnet"] }
+      },
+      "version": ["{dotnet}", "--version"],
+      "build": [["{dotnet}", "build", "{langdir}/GuiMaui.csproj", "-c", "Release", "-p:BenchTask={task}",
+                 "--artifacts-path", "{out}/work", "-o", "{out}/bin", "--nologo"]],
+      "run": ["{out}/bin/{task}.app/Contents/MacOS/{task}"],
+      "artifact": "{out}/bin/{task}.app"
     },
     {
       "//": "Third-party variant (data group): CsvHelper from NuGet, own project DataCsvHelper.csproj, packages restored into build/nuget and pinned by deps/data-csvhelper.packages.lock.json. Built like the jit variant.",
@@ -366,15 +418,15 @@
     "fswalk": { "notes": "DirectoryInfo.EnumerateFileSystemInfos with EnumerationOptions (AttributesToSkip = 0)" },
     "gunzip": { "notes": "System.IO.Compression.GZipStream (zlib); header parsed by hand for FNAME; zlib verifies the trailer CRC-32" },
     "ui-window": { "status": "implemented", "platforms": ["windows"],
-                   "reason": "Windows Forms (tier 2) is Windows-only; .NET has no GUI toolkit for Linux or macOS",
+                   "reason": "Windows Forms (tier 2) is Windows-only; Microsoft's cross-platform UI, .NET MAUI (the gui-maui variant), covers macOS but has no Linux target",
                    "notes": "GUI tier 2: Windows Forms (net11.0-windows, UseWindowsForms). Native AOT: works, but WinForms trimming/AOT is not officially supported" },
     "ui-list": { "status": "implemented", "platforms": ["windows"],
-                 "reason": "Windows Forms (tier 2) is Windows-only; .NET has no GUI toolkit for Linux or macOS",
+                 "reason": "Windows Forms (tier 2) is Windows-only; Microsoft's cross-platform UI, .NET MAUI (the gui-maui variant), covers macOS but has no Linux target",
                  "notes": "GUI tier 2: Windows Forms ListBox, Items.AddRange inside BeginUpdate/EndUpdate" },
     "biz-desktop": { "status": "implemented", "platforms": ["windows"],
-                     "reason": "Windows Forms (tier 2) is Windows-only; .NET has no GUI toolkit for Linux or macOS",
+                     "reason": "Windows Forms (tier 2) is Windows-only; Microsoft's cross-platform UI, .NET MAUI (the gui-maui variant), covers macOS but has no Linux target",
                      "notes": "GUI tier 2: Windows Forms ListBox + TextBox/CheckBox form; HttpClient for A, Socket + hand-written HTTP/1.1 for B; source-generated System.Text.Json" }, "biz-web": { "notes": "ASP.NET Core minimal APIs (Kestrel, CreateSlimBuilder, request delegate source generator) from the Microsoft.AspNetCore.App shared framework; HTML built with StringBuilder + WebUtility.HtmlEncode (Razor Pages/MVC are not Native AOT compatible); HttpRequest.ReadFormAsync for the posts" }, "photo-edit": { "status": "implemented", "platforms": ["windows"],
-                    "reason": "Windows Forms (tier 2) is Windows-only; .NET has no GUI toolkit for Linux or macOS",
+                    "reason": "Windows Forms (tier 2) is Windows-only; Microsoft's cross-platform UI, .NET MAUI (the gui-maui variant), covers macOS but has no Linux target",
                     "notes": "GUI tier 2: System.Drawing.Bitmap (24bpp, filled via LockBits) in a WinForms PictureBox; centre pixel read back with Bitmap.GetPixel; tone-curve table for brightness + contrast, separable integer blur" },
     "orders-api": { "notes": "ASP.NET Core minimal APIs (Kestrel, CreateSlimBuilder, request delegate source generator) from the Microsoft.AspNetCore.App shared framework; JsonDocument for strict request checks, source-generated System.Text.Json for responses and the journal; one lock for state + journal" },
     "invoice": { "notes": "string.Split on the unquoted CSV files; money in System.Decimal (exact base 10), Math.Round(..., MidpointRounding.AwayFromZero) for the half-up steps" },

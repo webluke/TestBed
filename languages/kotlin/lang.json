@@ -111,26 +111,19 @@
       "artifact": "{out}/{task}.jar"
     },
     {
-      "//": "Third-party variant (data group): kotlinx.serialization-json + kotlin-csv. Build step 1 copies the pinned jars of deps/data-kotlinx.lock (SHA-256 checked, cached in build/maven) into {out}/lib with the shared fetcher in languages/java/deps/Fetch.java.",
+      "//": "First-party package variant (data group): kotlinx.serialization-json, published by JetBrains, the developer of Kotlin. Build step 1 copies the pinned jars of deps/data-kotlinx.lock (SHA-256 checked, cached in build/maven) into {out}/lib with the shared fetcher in languages/java/deps/Fetch.java.",
       "id": "data-kotlinx",
-      "label": "kotlinx.serialization-json 1.13 + kotlin-csv 2.1, Kotlin/JVM (HotSpot)",
+      "label": "kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot)",
       "default": true,
       "tasks": [
-        "json",
-        "csv",
-        "invoice"
+        "json"
       ],
       "source": "src-data-kotlinx/{task}.kt",
-      "third_party": [
+      "first_party": [
         "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0",
-        "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0",
-        "com.jsoizo:kotlin-csv-jvm:2.1.0",
-        "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2",
-        "org.jetbrains.kotlinx:kotlinx-io-core-jvm:0.9.0",
-        "org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:0.9.0",
-        "org.jetbrains:annotations:23.0.0"
+        "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0"
       ],
-      "notes": "kotlinx.serialization JSON tree (Json.parseToJsonElement / buildJsonArray; no @Serializable classes, so no compiler plugin) for json; kotlin-csv (csvReader().readFromFile, a lazy Sequence of records) for csv and invoice. The program jar carries kotlinc's own kotlin-stdlib, as in the stdlib row",
+      "notes": "kotlinx.serialization JSON tree (Json.parseToJsonElement / buildJsonArray; no @Serializable classes, so no compiler plugin). The program jar carries kotlinc's own kotlin-stdlib, as in the stdlib row",
       "set_env": {
         "AWT_FORCE_HEADFUL": "true"
       },
@@ -183,6 +176,98 @@
           "{root}/languages/java/deps/Fetch.java",
           "fetch",
           "{langdir}/deps/data-kotlinx.lock",
+          "{root}/build/maven",
+          "{out}/lib",
+          "{os}",
+          "{arch}"
+        ],
+        [
+          "{kotlinc}",
+          "@{out}/lib.args",
+          "{src}",
+          "-include-runtime",
+          "-d",
+          "{out}/{task}.jar"
+        ]
+      ],
+      "run": [
+        "{java}",
+        "-cp",
+        "{out}/{task}.jar{pathsep}{out}/lib/*",
+        "Main"
+      ],
+      "artifact": "{out}"
+    },
+    {
+      "//": "Third-party variant (data group): kotlin-csv (com.jsoizo). Build step 1 copies the pinned jars of deps/data-kotlin-csv.lock (SHA-256 checked, cached in build/maven) into {out}/lib with the shared fetcher in languages/java/deps/Fetch.java.",
+      "id": "data-kotlin-csv",
+      "label": "kotlin-csv 2.1, Kotlin/JVM (HotSpot)",
+      "default": true,
+      "tasks": [
+        "csv",
+        "invoice"
+      ],
+      "source": "src-data-kotlin-csv/{task}.kt",
+      "third_party": [
+        "com.jsoizo:kotlin-csv-jvm:2.1.0",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2",
+        "org.jetbrains.kotlinx:kotlinx-io-core-jvm:0.9.0",
+        "org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:0.9.0",
+        "org.jetbrains:annotations:23.0.0"
+      ],
+      "notes": "kotlin-csv (csvReader().readFromFile, a lazy Sequence of records) for csv and invoice. The program jar carries kotlinc's own kotlin-stdlib, as in the stdlib row",
+      "set_env": {
+        "AWT_FORCE_HEADFUL": "true"
+      },
+      "tools": {
+        "kotlinc": {
+          "windows": [
+            "kotlinc",
+            "~/scoop/apps/kotlin/current/bin/kotlinc.bat",
+            "C:/Program Files/Kotlin/kotlinc/bin/kotlinc.bat"
+          ],
+          "darwin": [
+            "kotlinc",
+            "/opt/homebrew/bin/kotlinc",
+            "/usr/local/bin/kotlinc",
+            "~/.sdkman/candidates/kotlin/current/bin/kotlinc"
+          ],
+          "default": [
+            "kotlinc",
+            "~/.sdkman/candidates/kotlin/current/bin/kotlinc",
+            "/snap/bin/kotlinc"
+          ]
+        },
+        "java": {
+          "windows": [
+            "C:/Program Files/Microsoft/jdk-2*/bin/java.exe",
+            "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe",
+            "C:/Program Files/Java/jdk-2*/bin/java.exe",
+            "$JAVA_HOME/bin/java.exe",
+            "java"
+          ],
+          "darwin": [
+            "$JAVA_HOME/bin/java",
+            "/opt/homebrew/opt/openjdk/bin/java",
+            "/usr/local/opt/openjdk/bin/java",
+            "java"
+          ],
+          "default": [
+            "$JAVA_HOME/bin/java",
+            "java"
+          ]
+        }
+      },
+      "version": [
+        "{kotlinc}",
+        "-version"
+      ],
+      "build": [
+        [
+          "{java}",
+          "{root}/languages/java/deps/Fetch.java",
+          "fetch",
+          "{langdir}/deps/data-kotlin-csv.lock",
           "{root}/build/maven",
           "{out}/lib",
           "{os}",
@@ -423,7 +508,7 @@
       "artifact": "{out}"
     },
     {
-      "//": "Third-party variant (gui group): Compose Multiplatform for desktop. Build step 1 copies the pinned jars of deps/gui-compose.lock (Maven Central and Google Maven, the Skia runtime for this OS only) into {out}/lib with the shared fetcher in languages/java/deps/Fetch.java and puts the Compose compiler plugin of the Kotlin distribution into the kotlinc @argfile.",
+      "//": "First-party package variant (gui group): Compose Multiplatform for desktop, published by JetBrains, the developer of Kotlin. Build step 1 copies the pinned jars of deps/gui-compose.lock (Maven Central and Google Maven, the Skia runtime for this OS only) into {out}/lib with the shared fetcher in languages/java/deps/Fetch.java and puts the Compose compiler plugin of the Kotlin distribution into the kotlinc @argfile.",
       "id": "gui-compose",
       "label": "Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot)",
       "default": true,
@@ -434,7 +519,7 @@
         "biz-desktop"
       ],
       "source": "src-gui-compose/{task}.kt",
-      "third_party": [
+      "first_party": [
         "org.jetbrains.compose.desktop:desktop-jvm:1.13.0",
         "org.jetbrains.compose.material:material-desktop:1.13.0",
         "org.jetbrains.compose.foundation:foundation-desktop:1.13.0",

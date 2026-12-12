@@ -66,6 +66,10 @@ sealed class VariantDef
     public List<string> Tasks = new();            // runs only these tasks (empty = all), e.g. a GUI-toolkit variant
     public string? Source;                        // overrides the language's "source" pattern for this variant
     public List<string> ThirdParty = new();       // packages this variant needs beyond the standard library
+    // Packages installed separately but published by the organization that develops the language itself
+    // (Microsoft for C#/VB, JetBrains for Kotlin, OpenJDK for Java, the Rust project, ...): first-party, so
+    // they do not make the row third-party. Shown in the report; not counted as dependencies.
+    public List<string> FirstParty = new();
     public Dictionary<string, LangTask> TaskStatus = new();  // per-variant override of the language's task status
     public bool DropLeadingBlankLines;            // the runtime itself prints empty lines before the program's output (electron.exe on Windows)
 
@@ -219,6 +223,7 @@ static class Config
                 Tasks = StrList(v["tasks"]),
                 Source = Str(v, "source"),
                 ThirdParty = StrList(v["third_party"]),
+                FirstParty = StrList(v["first_party"]),
                 DropLeadingBlankLines = v["drop_leading_blank_lines"]?.GetValue<bool>() ?? false,
             };
             if (v["task_status"] is JsonObject ts)

@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "run_id": "20261211-171924",
+  "label": "windows-x86-64-intel-core-i9-14900kf",
+  "started": "2026-12-11T17:19:24.8450451-07:00",
+  "finished": "2026-12-11T17:19:32.2521828-07:00",
+  "host": {
+    "label": "windows-x86-64-intel-core-i9-14900kf",
+    "os": "windows",
+    "os_version": "Microsoft Windows 10.0.26300",
+    "arch": "x86_64",
+    "cpu": "Intel(R) Core(TM) i9-14900KF",
+    "cores": 32,
+    "memory_gb": 63.8,
+    "dotnet": ".NET 11.0.0"
+  },
+  "settings": {
+    "size": "default",
+    "runs": 5,
+    "warmup": 1,
+    "timeout_sec": 300,
+    "excluded_cpus": [
+      14,
+      15
+    ],
+    "private_desktop_tasks": [
+      "ui-list"
+    ]
+  },
+  "toolchains": [
+    {
+      "lang": "rust",
+      "variant": "data-regex",
+      "label": "regex 1.13.2 (Rust project), cargo --release",
+      "version": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+      "tools": {
+        "cargo": "C:\\Users\\weblu\\.cargo\\bin\\cargo.exe"
+      },
+      "missing": []
+    }
+  ],
+  "results": [
+    {
+      "lang": "rust",
+      "variant": "data-regex",
+      "task": "log-analyzer",
+      "status": "ok",
+      "at": "2026-12-11T17:19:32.2336375-07:00",
+      "build_ms": 244,
+      "artifact_bytes": 1789440,
+      "samples": [
+        {
+          "wall_ms": 1134.474,
+          "cpu_ms": 1109.375,
+          "user_ms": 1015.625,
+          "sys_ms": 93.75,
+          "cpu_util": 0.978,
+          "peak_rss_kb": 25164,
+          "peak_private_kb": 15300,
+          "io_read_bytes": 168564983,
+          "io_write_bytes": 2658,
+          "processes": 2
+        },
+        {
+          "wall_ms": 1154.21,
+          "cpu_ms": 1140.625,
+          "user_ms": 1031.25,
+          "sys_ms": 109.375,
+          "cpu_util": 0.988,
+          "peak_rss_kb": 25072,
+          "peak_private_kb": 15304,
+          "io_read_bytes": 168564983,
+          "io_write_bytes": 2658,
+          "processes": 2
+        },
+        {
+          "wall_ms": 1197.094,
+          "cpu_ms": 1171.875,
+          "user_ms": 1125,
+          "sys_ms": 46.875,
+          "cpu_util": 0.979,
+          "peak_rss_kb": 25092,
+          "peak_private_kb": 15304,
+          "io_read_bytes": 168564983,
+          "io_write_bytes": 2658,
+          "processes": 2
+        },
+        {
+          "wall_ms": 1139.025,
+          "cpu_ms": 1140.625,
+          "user_ms": 1093.75,
+          "sys_ms": 46.875,
+          "cpu_util": 1.001,
+          "peak_rss_kb": 25144,
+          "peak_private_kb": 15296,
+          "io_read_bytes": 168564983,
+          "io_write_bytes": 2658,
+          "processes": 2
+        },
+        {
+          "wall_ms": 1142.405,
+          "cpu_ms": 1125,
+          "user_ms": 1078.125,
+          "sys_ms": 46.875,
+          "cpu_util": 0.985,
+          "peak_rss_kb": 25164,
+          "peak_private_kb": 15332,
+          "io_read_bytes": 168564983,
+          "io_write_bytes": 2658,
+          "processes": 2
+        }
+      ],
+      "summary": {
+        "wall_ms": {
+          "median": 1142.405,
+          "min": 1134.474,
+          "max": 1197.094,
+          "mean": 1153.442,
+          "stdev": 25.473
+        },
+        "cpu_ms": {
+          "median": 1140.625,
+          "min": 1109.375,
+          "max": 1171.875,
+          "mean": 1137.5,
+          "stdev": 23.176
+        },
+        "user_ms": {
+          "median": 1078.125,
+          "min": 1015.625,
+          "max": 1125,
+          "mean": 1068.75,
+          "stdev": 45.015
+        },
+        "sys_ms": {
+          "median": 46.875,
+          "min": 46.875,
+          "max": 109.375,
+          "mean": 68.75,
+          "stdev": 30.459
+        },
+        "cpu_util": {
+          "median": 0.985,
+          "min": 0.978,
+          "max": 1.001,
+          "mean": 0.986,
+          "stdev": 0.009
+        },
+        "peak_rss_kb": {
+          "median": 25144,
+          "min": 25072,
+          "max": 25164,
+          "mean": 25127.2,
+          "stdev": 42.652
+        },
+        "peak_private_kb": {
+          "median": 15304,
+          "min": 15296,
+          "max": 15332,
+          "mean": 15307.2,
+          "stdev": 14.255
+        },
+        "io_read_bytes": {
+          "median": 168564983,
+          "min": 168564983,
+          "max": 168564983,
+          "mean": 168564983,
+          "stdev": 0
+        },
+        "io_write_bytes": {
+          "median": 2658,
+          "min": 2658,
+          "max": 2658,
+          "mean": 2658,
+          "stdev": 0
+        },
+        "processes": {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "mean": 2,
+          "stdev": 0
+        }
+      }
+    }
+  ]
+}

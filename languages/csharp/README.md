@@ -101,9 +101,11 @@ Variants:
   `BenchTask` starts with `ui-`**, so the other twelve tasks build exactly as before on every OS. Both
   programs use an explicit `[STAThread] Main` and stay console-subsystem executables so stdout reaches
   the harness. First paint = the `Shown` event, then `Refresh()` + `Application.DoEvents()`.
-  .NET has no GUI toolkit for Linux or macOS (MAUI does not target Linux and is a workload, Avalonia is
-  third-party), so the ui tasks are `platforms: ["windows"]`. Raw P/Invoke to libX11/AppKit (tier 3)
-  would be possible but was not done.
+  WinForms is Windows-only, so the stdlib rows of the GUI tasks are `platforms: ["windows"]`.
+  Microsoft's cross-platform UI, .NET MAUI (a workload plus Microsoft NuGet packages, so
+  first-party), runs them on macOS in the `gui-maui` variant below; nothing first-party targets
+  Linux (Avalonia, the third-party `gui-avalonia` variant, does). Raw P/Invoke to libX11/AppKit
+  (tier 3) would be possible but was not done.
 * **Native AOT + WinForms**: Microsoft does not support trimming/Native AOT for WinForms yet (the SDK
   stops with NETSDK1175). `Bench.csproj` sets `_SuppressWinFormsTrimError=true` for the ui tasks; the
   ILCompiler then reports only framework-internal warnings (IL3053 for System.Windows.Forms,
@@ -123,8 +125,8 @@ All ten build with the same `Bench.csproj` and run in both variants (`jit` and N
 
 | Task | First-party tools | Windows | Linux | macOS |
 |------|-------------------|---------|-------|-------|
-| `biz-desktop` | Windows Forms + `HttpClient` + `Socket` | yes | unsupported | unsupported |
-| `photo-edit` | Windows Forms `PictureBox` + `System.Drawing.Bitmap` | yes | unsupported | unsupported |
+| `biz-desktop` | Windows Forms + `HttpClient` + `Socket` | yes | unsupported | `gui-maui` only |
+| `photo-edit` | Windows Forms `PictureBox` + `System.Drawing.Bitmap` | yes | unsupported | `gui-maui` only |
 | `biz-web`, `orders-api` | ASP.NET Core minimal APIs (Kestrel) | yes | yes | yes |
 | `invoice`, `log-analyzer`, `spreadsheet`, `chat-server`, `backup-sync`, `sensor-decode` | base class library | yes | yes | yes |
 
@@ -177,15 +179,17 @@ All ten build with the same `Bench.csproj` and run in both variants (`jit` and N
 * `sensor-decode`: `Stream.ReadAtLeast` in 64 KiB chunks into one buffer with a carry-over of fewer
   than 13 bytes; `Span.IndexOf` skips to the next sync byte; table-driven CRC-16; `BinaryPrimitives`.
 
-## GUI toolkit variants: `wpf` and `winui3` (ui-window, ui-list only)
+## GUI toolkit variants: `wpf`, `winui3` and `gui-maui`
 
-Two more Windows UI systems run the two GUI tasks as separate variants. Each has its own project
-file and source folder, so `Bench.csproj` and `src/` are untouched. Both are code-only (no XAML):
+Three more Microsoft UI systems run the GUI tasks as separate variants. Each has its own project
+file and source folder, so `Bench.csproj` and `src/` are untouched. All are code-only (no XAML) and
+first-party: the NuGet packages they need are Microsoft's, listed as `first_party` in `lang.json`.
 
-| Variant | Toolkit | Project / sources | Third-party | Artifact (output folder) |
-|---------|---------|-------------------|-------------|--------------------------|
-| `wpf` | WPF (`Microsoft.WindowsDesktop.App` shared framework), GUI tier 2 | [`Wpf.csproj`](Wpf.csproj), `src-wpf/` | none | ~170 KB; the shared runtime is not counted |
-| `winui3` | WinUI 3 from the Windows App SDK 2.4 | [`WinUI3.csproj`](WinUI3.csproj), `src-winui3/` | `Microsoft.WindowsAppSDK` (NuGet) | ~38 MB, see below |
+| Variant | Toolkit | Tasks | Project / sources | Packages | Artifact (output folder) |
+|---------|---------|-------|-------------------|----------|--------------------------|
+| `wpf` | WPF (`Microsoft.WindowsDesktop.App` shared framework), GUI tier 2 | `ui-window`, `ui-list` | [`Wpf.csproj`](Wpf.csproj), `src-wpf/` | none | ~170 KB; the shared runtime is not counted |
+| `winui3` | WinUI 3 from the Windows App SDK 2.4 | `ui-window`, `ui-list` | [`WinUI3.csproj`](WinUI3.csproj), `src-winui3/` | `Microsoft.WindowsAppSDK` (NuGet, first-party) | ~38 MB, see below |
+| `gui-maui` | .NET MAUI 11: WinUI 3 on Windows, Mac Catalyst on macOS | the four GUI tasks | [`GuiMaui.csproj`](GuiMaui.csproj), `src-gui-maui/` | `Microsoft.Maui.Controls` 11.0.0 and what it brings (Windows App SDK 2.5.1, Win2D, WebView2, `Microsoft.Extensions.*`: all Microsoft) | ~158 MB on Windows (Windows App SDK bundled), ~75 MB `.app` on macOS |
 
 * Both are framework-dependent JIT builds like `jit` (`dotnet build -c Release`), console-subsystem
   exes with an explicit `[STAThread] Main`.
@@ -212,7 +216,37 @@ file and source folder, so `Bench.csproj` and `src/` are untouched. Both are cod
   metapackage also brings the AI, ONNX Runtime and WebView2 projections), `Microsoft.Windows.SDK.NET.dll`
   and the bootstrapper, about 38 MB. The Windows App Runtime framework package itself is not counted,
   like the .NET shared runtime.
-* No Linux/macOS: both toolkits are Windows-only.
+* No Linux/macOS: WPF and WinUI 3 are Windows-only.
+* **.NET MAUI** (`gui-maui`) is Microsoft's own cross-platform UI, so it counts as first-party even
+  though it is a workload (`maui-windows`, `maui-maccatalyst`) plus NuGet packages. Downsides
+  measured here: it has far fewer users than WinForms, WPF or Avalonia, has no Linux target, ships
+  the whole Windows App SDK with every Windows app (158 MB), and on macOS needs Xcode, the Mac
+  Catalyst workload and an app bundle. `GuiMaui.csproj` targets `net11.0-windows10.0.19041.0` on
+  Windows and `net11.0-maccatalyst` on macOS; packages restore into `build/nuget`, pinned by one lock
+  file per target framework in `deps/`.
+  * Code-only: `src-gui-maui/Platform.cs` replaces App.xaml and the template's `Platforms/` folder.
+    On Windows it has its own `[STAThread] Main` (`Application.Start`) and a `MauiWinUIApplication`
+    that is also the app's XAML metadata provider: it asks WinUI's controls provider and the two MAUI
+    ships (`Microsoft.Maui.Core_XamlTypeInfo`, `Microsoft.Maui.Controls.Controls_Core_XamlTypeInfo`),
+    as the generated one would; without MAUI's, WinUI cannot load MAUI's window template and the app
+    stops with a stowed exception. Unpackaged and self-contained (`WindowsAppSDKSelfContained`), so
+    nothing beyond .NET has to be installed. On Mac Catalyst it has `UIApplication.Main`, an
+    `AppDelegate` and a `SceneDelegate`; `src-gui-maui/Info.plist` holds the scene manifest the
+    Catalyst 27 SDK requires and the Mac idiom (device family 6; the template's iPad idiom scales the
+    UI to 77%). The harness runs `bin/<task>.app/Contents/MacOS/<task>` directly.
+  * Output: on Mac Catalyst .NET's `Console` writes to the system log, so `Program.Finish` writes
+    the result to file descriptor 1 itself. Relative paths do not work there (the app does not keep
+    the working directory); the harness passes absolute ones.
+  * Each task file is a MAUI `Application` whose `CreateWindow` builds the window. "Painted" is the
+    platform's second frame after the page's `Loaded` (`CompositionTarget.Rendering` on Windows, a
+    `CADisplayLink` on macOS). `ui-list` uses `CollectionView` (MAUI's list; `ListView` is obsolete)
+    with `SelectedItem` and `ScrollTo`; on macOS it is slow at 100,000 lines (about 8 s: about 5 s for
+    the items alone, 3 s more for the scroll; `MeasureFirstItem` does not help). `photo-edit` shows a
+    platform bitmap in MAUI's `Image` through its handler, because MAUI's image sources have no pixel
+    access: a WinUI `WriteableBitmap` read back through `PixelBuffer`, a `CGImage` read back through
+    its data provider. `biz-desktop` uses a `CollectionView`, `Entry`, `CheckBox` and an `Editor`
+    (WinUI keeps its line ends as `\r`, turned back into `\n` on reading); HTTP and JSON are the
+    stdlib row's, with `SocketsHttpHandler` named so macOS does not switch to NSURLSession.
 
 ## Third-party variants
 

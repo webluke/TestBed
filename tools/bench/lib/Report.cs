@@ -35,6 +35,7 @@ static partial class Report
         var tasks = Config.LoadTasks();
         var langs = Config.LoadLanguages();
         var hosts = LoadHosts();
+        DropReassigned(hosts, langs);
         var costs = Costs.Load();
         var scoring = Config.ReadJson(Path.Combine(Paths.Config, "scoring.json"));
         var caps = Config.ReadJson(Path.Combine(Paths.Config, "capabilities.json")).AsObject();
@@ -103,6 +104,21 @@ static partial class Report
         return byLabel.Values.OrderByDescending(h => h.Updated).ToList();
     }
 
+    /// <summary>Drops saved results for a task that lang.json no longer gives that variant (its "tasks"
+    /// list), e.g. after a task moved to a new variant because its packages were reclassified. The
+    /// results stay in results/runs; they just don't describe the current variant any more.</summary>
+    static void DropReassigned(List<HostResults> hosts, List<LangDef> langs)
+    {
+        var byLang = langs.ToDictionary(l => l.Id);
+        foreach (var h in hosts)
+            foreach (var (key, r) in h.Results.ToList())
+            {
+                if (!byLang.TryGetValue(r.Lang, out var l)) continue;
+                var defs = l.Variants.Where(v => v.Id == r.Variant).ToList();
+                if (defs.Count > 0 && defs.All(v => v.Tasks.Count > 0 && !v.Tasks.Contains(r.Task))) h.Results.Remove(key);
+            }
+    }
+
     // ------------------------------------------------------------------------------------------
     // JSON for the page
     // ------------------------------------------------------------------------------------------
@@ -128,6 +144,7 @@ static partial class Report
                     ["platforms"] = new JsonArray(v.Platforms.Select(p => (JsonNode)p).ToArray()),
                     ["tasks"] = new JsonArray(v.Tasks.Select(x => (JsonNode)x).ToArray()),
                     ["third_party"] = new JsonArray(v.ThirdParty.Select(x => (JsonNode)x).ToArray()),
+                    ["first_party"] = new JsonArray(v.FirstParty.Select(x => (JsonNode)x).ToArray()),
                     // Per-variant overrides of the language's task status (the page's coverage needs them).
                     ["task_status"] = new JsonObject(v.TaskStatus.Select(kv => new KeyValuePair<string, JsonNode?>(kv.Key, new JsonObject
                     {
@@ -433,7 +450,7 @@ static partial class Report
         sb.AppendLine();
         sb.AppendLine("Which language fits which kind of job. Each profile scores languages on the tasks that matter for that job, with its own metric weights, " +
                       "required capability areas and ecosystem weight ([config/profiles.json](../config/profiles.json), method in [METHODOLOGY.md](METHODOLOGY.md#use-case-profiles)). " +
-                      "The rankings per machine are under [At a glance](#at-a-glance): **standard library only**, and **with common libraries** (third-party variants included, best row per task).");
+                      "The rankings per machine are under [At a glance](#at-a-glance): **first-party only** (the standard library plus packages from the language's own organization), and **with common libraries** (third-party variants included, best row per task).");
         sb.AppendLine();
         sb.AppendLine("| Profile | Runs on | Tasks (weight) | Requires |");
         sb.AppendLine("|---|---|---|---|");
@@ -481,7 +498,7 @@ static partial class Report
         sb.AppendLine("## At a glance");
         sb.AppendLine();
         sb.AppendLine("Which language fits which kind of job? Each use-case profile scores every language 0–100 (higher is better) on the tasks that matter for that job. " +
-                      "**Standard library only** counts the languages' standard-library rows; **with common libraries** also counts third-party variants. " +
+                      "**First-party only** counts the rows that use the standard library and packages published by the language's own organization (Microsoft for C#, JetBrains for Kotlin, the Rust project, ...); **with common libraries** also counts third-party variants. " +
                       "What each profile weighs is under [Use-case profiles](#use-case-profiles); the method is in [METHODOLOGY.md](METHODOLOGY.md#use-case-profiles). " +
                       "Scores compare languages on one machine; don't compare them across machines. " +
                       "A job is **not measured** on a machine until every task it weights has results there, and then a language that implements one of those tasks " +
@@ -500,7 +517,7 @@ static partial class Report
             sb.AppendLine();
             sb.AppendLine($"{h.Host.Cpu} · {h.Host.OsVersion} ({h.Host.Arch}) · updated {h.Updated:yyyy-MM-dd}");
             sb.AppendLine();
-            sb.AppendLine(libs != null ? "| Job | Top 3, standard library only | Top 3, with common libraries |" : "| Job | Top 3 |");
+            sb.AppendLine(libs != null ? "| Job | Top 3, first-party only | Top 3, with common libraries |" : "| Job | Top 3 |");
             sb.AppendLine(libs != null ? "|---|---|---|" : "|---|---|");
             foreach (var p in list)
                 sb.AppendLine($"| **{Esc(Profiles.Name(p))}** | {Top3(std[Profiles.Id(p)])} |" + (libs != null ? $" {Top3(libs[Profiles.Id(p)])} |" : ""));
@@ -516,7 +533,7 @@ static partial class Report
                 sb.AppendLine();
                 continue;
             }
-            foreach (var (title, ranked) in new[] { ("standard library only", std), ("with common libraries", libs) })
+            foreach (var (title, ranked) in new[] { ("first-party only", std), ("with common libraries", libs) })
             {
                 if (ranked == null) continue;
                 var best = list.ToDictionary(Profiles.Id, p => ranked[Profiles.Id(p)].Where(s => s.Total != null).Select(s => Math.Round(s.Total!.Value)).DefaultIfEmpty(double.NaN).Max());
@@ -556,7 +573,8 @@ static partial class Report
                 {
                     var def = l.Variants.FirstOrDefault(v => v.Id == id && (v.Platforms.Count == 0 || v.Platforms.Contains(h.Host.Os))) ?? l.Variants.First(v => v.Id == id);
                     var label = h.Toolchains.TryGetValue($"{l.Id}/{id}", out var tc) && tc.Label.Length > 0 ? tc.Label : def.Label;
-                    if (def.ThirdParty.Count > 0) label += $" (third-party: {string.Join(", ", def.ThirdParty)})";
+                    if (def.ThirdParty.Count > 0) label = $"{Profiles.ShortLibs(label)} (third-party, {def.ThirdParty.Count} package{(def.ThirdParty.Count == 1 ? "" : "s")})";
+                    else if (def.FirstParty.Count > 0) label += $" (first-party, {def.FirstParty.Count} package{(def.FirstParty.Count == 1 ? "" : "s")})";
                     rows.Add(new Row(l.Id, id, label, def.Tasks.Count > 0));
                 }
         return rows;

@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "run_id": "20261211-171201",
+  "label": "darwin-arm64-apple-m4",
+  "started": "2026-12-11T17:12:01.766484-07:00",
+  "finished": "2026-12-11T17:12:09.95803-07:00",
+  "host": {
+    "label": "darwin-arm64-apple-m4",
+    "os": "darwin",
+    "os_version": "macOS 26.7.2",
+    "arch": "arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memory_gb": 16,
+    "dotnet": ".NET 11.0.1"
+  },
+  "settings": {
+    "size": "default",
+    "runs": 5,
+    "warmup": 1,
+    "timeout_sec": 300,
+    "excluded_cpus": [],
+    "private_desktop_tasks": []
+  },
+  "toolchains": [
+    {
+      "lang": "rust",
+      "variant": "data-regex",
+      "label": "regex 1.13.2 (Rust project), cargo --release",
+      "version": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "tools": {
+        "cargo": "/opt/homebrew/opt/rustup/bin/cargo"
+      },
+      "missing": []
+    }
+  ],
+  "results": [
+    {
+      "lang": "rust",
+      "variant": "data-regex",
+      "task": "log-analyzer",
+      "status": "ok",
+      "at": "2026-12-11T17:12:09.943557-07:00",
+      "build_ms": 127.6,
+      "artifact_bytes": 2274192,
+      "samples": [
+        {
+          "wall_ms": 1306.156,
+          "cpu_ms": 1305.401,
+          "user_ms": 1293.467,
+          "sys_ms": 11.934,
+          "cpu_util": 0.999,
+          "peak_rss_kb": 17200,
+          "io_read_bytes": 0,
+          "io_write_bytes": 0
+        },
+        {
+          "wall_ms": 1303.795,
+          "cpu_ms": 1303.061,
+          "user_ms": 1291.087,
+          "sys_ms": 11.974,
+          "cpu_util": 0.999,
+          "peak_rss_kb": 17168,
+          "io_read_bytes": 0,
+          "io_write_bytes": 0
+        },
+        {
+          "wall_ms": 1309.655,
+          "cpu_ms": 1308.894,
+          "user_ms": 1296.487,
+          "sys_ms": 12.407,
+          "cpu_util": 0.999,
+          "peak_rss_kb": 17136,
+          "io_read_bytes": 0,
+          "io_write_bytes": 0
+        },
+        {
+          "wall_ms": 1300.621,
+          "cpu_ms": 1300.149,
+          "user_ms": 1287.748,
+          "sys_ms": 12.401,
+          "cpu_util": 1,
+          "peak_rss_kb": 17184,
+          "io_read_bytes": 0,
+          "io_write_bytes": 0
+        },
+        {
+          "wall_ms": 1305.145,
+          "cpu_ms": 1304.398,
+          "user_ms": 1291.809,
+          "sys_ms": 12.589,
+          "cpu_util": 0.999,
+          "peak_rss_kb": 17216,
+          "io_read_bytes": 0,
+          "io_write_bytes": 0
+        }
+      ],
+      "summary": {
+        "wall_ms": {
+          "median": 1305.145,
+          "min": 1300.621,
+          "max": 1309.655,
+          "mean": 1305.074,
+          "stdev": 3.303
+        },
+        "cpu_ms": {
+          "median": 1304.398,
+          "min": 1300.149,
+          "max": 1308.894,
+          "mean": 1304.381,
+          "stdev": 3.204
+        },
+        "user_ms": {
+          "median": 1291.809,
+          "min": 1287.748,
+          "max": 1296.487,
+          "mean": 1292.12,
+          "stdev": 3.208
+        },
+        "sys_ms": {
+          "median": 12.401,
+          "min": 11.934,
+          "max": 12.589,
+          "mean": 12.261,
+          "stdev": 0.291
+        },
+        "cpu_util": {
+          "median": 0.999,
+          "min": 0.999,
+          "max": 1,
+          "mean": 0.999,
+          "stdev": 0
+        },
+        "peak_rss_kb": {
+          "median": 17184,
+          "min": 17136,
+          "max": 17216,
+          "mean": 17180.8,
+          "stdev": 30.777
+        },
+        "io_read_bytes": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "stdev": 0
+        },
+        "io_write_bytes": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "stdev": 0
+        }
+      }
+    }
+  ]
+}

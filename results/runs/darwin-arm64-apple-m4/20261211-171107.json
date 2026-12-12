@@ -1,0 +1,278 @@
+{
+  "schema": 1,
+  "run_id": "20261211-171107",
+  "label": "darwin-arm64-apple-m4",
+  "started": "2026-12-11T17:11:07.821372-07:00",
+  "finished": "2026-12-11T17:11:22.1541-07:00",
+  "host": {
+    "label": "darwin-arm64-apple-m4",
+    "os": "darwin",
+    "os_version": "macOS 26.7.2",
+    "arch": "arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memory_gb": 16,
+    "dotnet": ".NET 11.0.1"
+  },
+  "settings": {
+    "size": "default",
+    "runs": 5,
+    "warmup": 1,
+    "timeout_sec": 300,
+    "excluded_cpus": [],
+    "private_desktop_tasks": []
+  },
+  "toolchains": [
+    {
+      "lang": "kotlin",
+      "variant": "data-kotlin-csv",
+      "label": "kotlin-csv 2.1, Kotlin/JVM (HotSpot)",
+      "version": "info: kotlinc-jvm 2.5.0 (JRE 27.0.1.1)",
+      "tools": {
+        "kotlinc": "/opt/homebrew/bin/kotlinc",
+        "java": "/opt/homebrew/opt/openjdk/bin/java"
+      },
+      "missing": []
+    }
+  ],
+  "results": [
+    {
+      "lang": "kotlin",
+      "variant": "data-kotlin-csv",
+      "task": "csv",
+      "status": "ok",
+      "at": "2026-12-11T17:11:13.554583-07:00",
+      "build_ms": 2950.9,
+      "artifact_bytes": 7736825,
+      "samples": [
+        {
+          "wall_ms": 302.284,
+          "cpu_ms": 585.214,
+          "user_ms": 559.887,
+          "sys_ms": 25.327,
+          "cpu_util": 1.936,
+          "peak_rss_kb": 161024,
+          "io_read_bytes": 8192,
+          "io_write_bytes": 32768
+        },
+        {
+          "wall_ms": 306.006,
+          "cpu_ms": 595.947,
+          "user_ms": 567.718,
+          "sys_ms": 28.229,
+          "cpu_util": 1.948,
+          "peak_rss_kb": 218928,
+          "io_read_bytes": 8192,
+          "io_write_bytes": 32768
+        },
+        {
+          "wall_ms": 309.967,
+          "cpu_ms": 600.624,
+          "user_ms": 575.251,
+          "sys_ms": 25.373,
+          "cpu_util": 1.938,
+          "peak_rss_kb": 140432,
+          "io_read_bytes": 8192,
+          "io_write_bytes": 32768
+        },
+        {
+          "wall_ms": 302.169,
+          "cpu_ms": 590.18,
+          "user_ms": 564.087,
+          "sys_ms": 26.093,
+          "cpu_util": 1.953,
+          "peak_rss_kb": 160528,
+          "io_read_bytes": 8192,
+          "io_write_bytes": 32768
+        },
+        {
+          "wall_ms": 302.622,
+          "cpu_ms": 588.924,
+          "user_ms": 562.561,
+          "sys_ms": 26.363,
+          "cpu_util": 1.946,
+          "peak_rss_kb": 159936,
+          "io_read_bytes": 8192,
+          "io_write_bytes": 32768
+        }
+      ],
+      "summary": {
+        "wall_ms": {
+          "median": 302.622,
+          "min": 302.169,
+          "max": 309.967,
+          "mean": 304.61,
+          "stdev": 3.39
+        },
+        "cpu_ms": {
+          "median": 590.18,
+          "min": 585.214,
+          "max": 600.624,
+          "mean": 592.178,
+          "stdev": 6.095
+        },
+        "user_ms": {
+          "median": 564.087,
+          "min": 559.887,
+          "max": 575.251,
+          "mean": 565.901,
+          "stdev": 5.944
+        },
+        "sys_ms": {
+          "median": 26.093,
+          "min": 25.327,
+          "max": 28.229,
+          "mean": 26.277,
+          "stdev": 1.18
+        },
+        "cpu_util": {
+          "median": 1.946,
+          "min": 1.936,
+          "max": 1.953,
+          "mean": 1.944,
+          "stdev": 0.007
+        },
+        "peak_rss_kb": {
+          "median": 160528,
+          "min": 140432,
+          "max": 218928,
+          "mean": 168169.6,
+          "stdev": 29677.582
+        },
+        "io_read_bytes": {
+          "median": 8192,
+          "min": 8192,
+          "max": 8192,
+          "mean": 8192,
+          "stdev": 0
+        },
+        "io_write_bytes": {
+          "median": 32768,
+          "min": 32768,
+          "max": 32768,
+          "mean": 32768,
+          "stdev": 0
+        }
+      }
+    },
+    {
+      "lang": "kotlin",
+      "variant": "data-kotlin-csv",
+      "task": "invoice",
+      "status": "ok",
+      "at": "2026-12-11T17:11:22.153733-07:00",
+      "build_ms": 3131.5,
+      "artifact_bytes": 7741814,
+      "samples": [
+        {
+          "wall_ms": 861.873,
+          "cpu_ms": 1780.573,
+          "user_ms": 1627.084,
+          "sys_ms": 153.489,
+          "cpu_util": 2.066,
+          "peak_rss_kb": 733488,
+          "io_read_bytes": 507904,
+          "io_write_bytes": 48222208
+        },
+        {
+          "wall_ms": 879.753,
+          "cpu_ms": 1812.671,
+          "user_ms": 1677.065,
+          "sys_ms": 135.606,
+          "cpu_util": 2.06,
+          "peak_rss_kb": 737616,
+          "io_read_bytes": 12288,
+          "io_write_bytes": 48222208
+        },
+        {
+          "wall_ms": 883.081,
+          "cpu_ms": 1821.297,
+          "user_ms": 1648.477,
+          "sys_ms": 172.82,
+          "cpu_util": 2.062,
+          "peak_rss_kb": 735696,
+          "io_read_bytes": 8192,
+          "io_write_bytes": 48222208
+        },
+        {
+          "wall_ms": 853.429,
+          "cpu_ms": 1803.788,
+          "user_ms": 1652.775,
+          "sys_ms": 151.013,
+          "cpu_util": 2.114,
+          "peak_rss_kb": 732752,
+          "io_read_bytes": 389120,
+          "io_write_bytes": 48222208
+        },
+        {
+          "wall_ms": 896.853,
+          "cpu_ms": 1770.668,
+          "user_ms": 1646.647,
+          "sys_ms": 124.021,
+          "cpu_util": 1.974,
+          "peak_rss_kb": 739600,
+          "io_read_bytes": 36864,
+          "io_write_bytes": 48222208
+        }
+      ],
+      "summary": {
+        "wall_ms": {
+          "median": 879.753,
+          "min": 853.429,
+          "max": 896.853,
+          "mean": 874.998,
+          "stdev": 17.343
+        },
+        "cpu_ms": {
+          "median": 1803.788,
+          "min": 1770.668,
+          "max": 1821.297,
+          "mean": 1797.799,
+          "stdev": 21.459
+        },
+        "user_ms": {
+          "median": 1648.477,
+          "min": 1627.084,
+          "max": 1677.065,
+          "mean": 1650.41,
+          "stdev": 17.875
+        },
+        "sys_ms": {
+          "median": 151.013,
+          "min": 124.021,
+          "max": 172.82,
+          "mean": 147.39,
+          "stdev": 18.588
+        },
+        "cpu_util": {
+          "median": 2.062,
+          "min": 1.974,
+          "max": 2.114,
+          "mean": 2.055,
+          "stdev": 0.051
+        },
+        "peak_rss_kb": {
+          "median": 735696,
+          "min": 732752,
+          "max": 739600,
+          "mean": 735830.4,
+          "stdev": 2845.158
+        },
+        "io_read_bytes": {
+          "median": 36864,
+          "min": 8192,
+          "max": 507904,
+          "mean": 190873.6,
+          "stdev": 239162.21
+        },
+        "io_write_bytes": {
+          "median": 48222208,
+          "min": 48222208,
+          "max": 48222208,
+          "mean": 48222208,
+          "stdev": 0
+        }
+      }
+    }
+  ]
+}

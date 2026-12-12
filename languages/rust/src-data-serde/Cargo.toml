@@ -1,4 +1,5 @@
-# Third-party variant "data-serde": serde_json, csv, regex and rust_decimal from crates.io.
+# Third-party variant "data-serde": serde_json, csv and rust_decimal from crates.io (log-analyzer and the
+# regex crate moved to the first-party variant "data-regex").
 # Exact versions (=) and the committed Cargo.lock pin the whole dependency tree.
 [package]
 name = "bench-data-serde"
@@ -10,7 +11,6 @@ publish = false
 serde = { version = "=1.0.230", features = ["derive"] }
 serde_json = "=1.0.157"
 csv = "=1.4.0"
-regex = "=1.13.2"
 rust_decimal = "=1.43.0"
 
 [[bin]]
@@ -24,7 +24,3 @@ path = "csv.rs"
 [[bin]]
 name = "invoice"
 path = "invoice.rs"
-
-[[bin]]
-name = "log-analyzer"
-path = "log-analyzer.rs"

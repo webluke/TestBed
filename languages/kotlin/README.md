@@ -105,18 +105,26 @@ tasks/ui-window/README.md). The Swing programs use a one-shot `javax.swing.Timer
 thread waits on a latch; the `awt` programs sleep on the main thread (AWT has no timer class) while
 the EDT keeps running and repainting. Unset or empty changes nothing.
 
-## Third-party variants
+## Library variants (first-party and third-party)
 
-Five more variants, each running only the tasks its library changes, from its own `src-<variant>/`
-folder (`source` in `lang.json`). The `jvm` sources stay library-free. All picks come from the
+Six more variants, each running only the tasks its library changes, from its own `src-<variant>/`
+folder (`source` in `lang.json`). The `jvm` sources stay library-free. The picks come from the
 third-party pick list (`docs/superpowers/specs/2026-12-10-third-party-picks.md`).
+
+**First-party** (`first_party` in `lang.json`): packages JetBrains, the developer of Kotlin,
+publishes. They count in the report's "first-party only" view and keep a full dependency score:
+`data-kotlinx` (kotlinx.serialization) and `gui-compose` (Compose Multiplatform). Compose's
+transitive jars include 17 Google `androidx` libraries (Compose's runtime is shared with Jetpack
+Compose) and `org.jspecify`; they come in with JetBrains' package and are counted with it. The
+others are third-party.
 
 | Variant | Library (version) | Tasks | Why this library |
 |---|---|---|---|
-| `data-kotlinx` | kotlinx.serialization-json 1.13.0 + kotlin-csv 2.1.0 | `json`, `csv`, `invoice` | JetBrains' own JSON library; kotlin-csv is the common Kotlin CSV reader. |
+| `data-kotlinx` (first-party) | kotlinx.serialization-json 1.13.0 | `json` | JetBrains' own JSON library. |
+| `data-kotlin-csv` | kotlin-csv 2.1.0 (+ kotlinx-coroutines, kotlinx-io) | `csv`, `invoice` | The common Kotlin CSV reader (by a third party, so the JSON variant is split from it). |
 | `net-okhttp` | OkHttp 5.5.1 (+ Okio) | `biz-desktop` | Written in Kotlin; the most used JVM HTTP client outside the JDK. |
 | `web-spring` | Spring Boot 4.2.0 + kotlin-reflect 2.5.0 | `biz-web`, `orders-api`, `http` | The de facto JVM web framework, with first-class Kotlin support. |
-| `gui-compose` | Compose Multiplatform 1.13.0 (desktop; Skia through skiko 0.156.1) | `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | The standard Kotlin desktop UI. |
+| `gui-compose` (first-party) | Compose Multiplatform 1.13.0 (desktop; Skia through skiko 0.156.1) | `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | The standard Kotlin desktop UI. |
 | `image-twelvemonkeys` | TwelveMonkeys imageio-pnm 3.15.3 (decode only) | `image`, `photo-edit` | No Kotlin-native image library is common; this is the standard ImageIO plugin set. |
 
 **Install (project-local, reproducible).** Same mechanism as Java: build step 1 runs the shared
@@ -141,8 +149,9 @@ Compose compiler plugin is the one shipped with the Kotlin compiler
 
 **Differences from the stdlib row:**
 
-* **`data-kotlinx`:** `Json.parseToJsonElement` with `buildJsonArray`/`addJsonObject` for `json`;
-  `csvReader().readFromFile`/`readAllFromFile` for `csv` and `invoice`.
+* **`data-kotlinx`:** `Json.parseToJsonElement` with `buildJsonArray`/`addJsonObject` for `json`.
+* **`data-kotlin-csv`:** `csvReader().readFromFile`/`readAllFromFile` for `csv` and `invoice`
+  (`src-data-kotlin-csv/`, `deps/data-kotlin-csv.lock`).
 * **`net-okhttp`:** OkHttp (`toRequestBody`, `execute().use { it.code }`) for the load and
   customer A; customer B stays on the raw socket; Swing window.
 * **`web-spring`:** as Java's `web-spring` (in-code properties, a 404 advice, `byte[]` bodies for

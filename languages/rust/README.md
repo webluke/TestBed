@@ -109,17 +109,23 @@ its `WM_TIMER`; macOS runs `nextEventMatchingMask:untilDate:inMode:dequeue:` unt
 Xlib has no timers, so Linux waits with `poll` on the X connection and handles events
 (`XPending`/`XNextEvent`, redrawing on Expose) until the deadline.
 
-## Third-party variants
+## Library variants (first-party and third-party)
 
 The `src/` rows use the standard library only and are built with plain `rustc`. These variants use
 one common crate per need group (the pick list is
 `docs/superpowers/specs/2026-12-10-third-party-picks.md`), each a Cargo package of its own in
 `src-<variant>/` (`Cargo.toml` pins every direct dependency with `=`, the committed `Cargo.lock`
-pins the rest) with one `[[bin]]` per task the library changes:
+pins the rest) with one `[[bin]]` per task the library changes.
+
+**First-party:** crates the Rust project itself maintains (under the `rust-lang` organization)
+count as first-party (`first_party` in `lang.json`), like the standard library: they stay in the
+report's "first-party only" view with a full dependency score. `regex` is one, so `log-analyzer`
+moved out of `data-serde` into its own `data-regex` variant. The other variants are third-party.
 
 | Variant | Crates | Tasks | Why this one |
 |---|---|---|---|
-| `data-serde` | serde_json 1.0.157 + serde 1.0.230, csv 1.4.0 ⚠, regex 1.13.2, rust_decimal 1.43.0 (22 crates) | `json`, `csv`, `invoice`, `log-analyzer` | The default crate for each job (crates.io, last 90 days: serde_json 519M, regex 391M, csv 75M, rust_decimal 51M downloads) |
+| `data-regex` (first-party) | regex 1.13.2 (+ regex-automata, regex-syntax, aho-corasick, memchr: 5 crates, all rust-lang) | `log-analyzer` | The Rust project's regex crate (391M downloads in the last 90 days) |
+| `data-serde` | serde_json 1.0.157 + serde 1.0.230, csv 1.4.0 ⚠, rust_decimal 1.43.0 | `json`, `csv`, `invoice` | The default crate for each job (crates.io, last 90 days: serde_json 519M, csv 75M, rust_decimal 51M downloads) |
 | `web-axum` | axum 0.8.9 + tokio 1.54.1 (54 crates on Windows, 55 on Linux/macOS) | `http`, `biz-web`, `orders-api` | The most-downloaded Rust web framework (200M in 90 days; actix-web 14.7M) |
 | `gui-egui` | eframe/egui 0.38.0, winit + wgpu (180 crates on Windows, 281 on Linux, 179 on macOS) | `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | The most-downloaded native GUI crate (12.7M in 90 days; Tauri is a webview framework, iced 1.1M) |
 | `net-reqwest` | reqwest 0.13.5, `blocking` only (72 crates on Windows, 70 on macOS) | `biz-desktop` (customer A) | The default HTTP client (315M in 90 days; ureq 107M) |
@@ -142,8 +148,9 @@ needs `libxkbcommon-x11-0` and `libgl1` at run time, which WSLg already has.
   skipped) and writes the output with `serde_json`; `csv` reads `StringRecord`s with the csv crate
   and still turns prices into integer cents by hand; `invoice` reads the five files with the csv
   crate and computes every amount as a `rust_decimal::Decimal` rounded with
-  `MidpointAwayFromZero` (the spec's half-up for these non-negative values); `log-analyzer` uses
-  `regex::bytes::Regex` with the spec's expression unchanged (`(?-u)`, so `\d` and `\S` are ASCII).
+  `MidpointAwayFromZero` (the spec's half-up for these non-negative values).
+* `data-regex`: `log-analyzer` uses `regex::bytes::Regex` with the spec's expression unchanged
+  (`(?-u)`, so `\d` and `\S` are ASCII).
 * `web-axum` runs on tokio's multi-threaded runtime (hyper underneath), where the stdlib `http` is
   single-threaded and `biz-web`/`orders-api` use a thread per connection. Each route gets its own method fallback, so another method on a known
   path is the task's 404 (axum's default is 405). Query strings and form bodies go through

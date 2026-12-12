@@ -1,0 +1,68 @@
+<!--
+  The `gui-maui` variant: the GUI tasks (ui-window, ui-list, photo-edit, biz-desktop) on .NET MAUI,
+  Microsoft's own cross-platform UI. First-party: MAUI is a .NET workload plus Microsoft.Maui.*
+  packages from NuGet, all published by Microsoft. Code-only (no XAML). Same scheme as Bench.csproj:
+  -p:BenchTask=<task> compiles src-gui-maui/<task>.cs (the MAUI Application for that task) and
+  src-gui-maui/Platform.cs (the per-OS entry point and the first-frame hook) into an app named <task>.
+
+  Windows: WinUI 3 underneath, unpackaged (WindowsPackageType=None) with the Windows App SDK runtime
+  bundled into the output (self-contained), so nothing beyond the .NET runtime has to be installed.
+  macOS: Mac Catalyst (UIKit on macOS); the output is <task>.app and the harness runs the executable
+  inside it directly. MAUI has no Linux target.
+
+  OutputType Exe on Windows (console subsystem) so stdout reaches the harness, as in WinUI3.csproj.
+  Packages restore into the project-local build/nuget folder, pinned by one lock file per target
+  framework, deps/gui-maui.<tfm>.packages.lock.json (RestoreLockedMode: a version drift fails the
+  build). Mac Catalyst: src-gui-maui/Info.plist is the app manifest (scene manifest, Mac idiom).
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework Condition="$([MSBuild]::IsOSPlatform('windows'))">net11.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework Condition="$([MSBuild]::IsOSPlatform('osx'))">net11.0-maccatalyst</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <AssemblyName>$(BenchTask)</AssemblyName>
+    <RootNamespace>Bench</RootNamespace>
+    <ApplicationTitle>$(BenchTask)</ApplicationTitle>
+    <ApplicationId>net.webluke.testbed.$(BenchTask)</ApplicationId>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <RestorePackagesPath>$(MSBuildThisFileDirectory)../../build/nuget</RestorePackagesPath>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <NuGetLockFilePath>$(MSBuildThisFileDirectory)deps/gui-maui.$(TargetFramework).packages.lock.json</NuGetLockFilePath>
+    <RestoreLockedMode Condition="Exists('$(NuGetLockFilePath)')">true</RestoreLockedMode>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('windows'))">
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifier>$(NETCoreSdkRuntimeIdentifier)</RuntimeIdentifier>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>false</SelfContained>
+    <!-- Code-only app: our own [STAThread] Main instead of the one generated from App.xaml. -->
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('osx'))">
+    <SupportedOSPlatformVersion>17.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifier>maccatalyst-arm64</RuntimeIdentifier>
+    <AppBundleManifest>src-gui-maui/Info.plist</AppBundleManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="src-gui-maui/$(BenchTask).cs" />
+    <Compile Include="src-gui-maui/Platform.cs" />
+  </ItemGroup>
+</Project>

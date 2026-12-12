@@ -165,6 +165,7 @@ table.pgrid td.sc.none { background: var(--muted-cell); color: var(--ink-2); }
 table.pgrid td.sc.best { box-shadow: inset 0 0 0 2px var(--ink); font-weight: 750; }
 table.pgrid td.sc.best::after { content: " ★"; font-size: 11px; }
 table.pgrid td.mean { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); padding-left: 10px; }
+sup.pkg { font-size: 9px; font-weight: 600; margin-left: 2px; opacity: .85; letter-spacing: .02em; }
 table.pgrid td.sc.ov { font-weight: 750; font-size: 14px; }
 table.pgrid th.gap, table.pgrid td.gap { width: 10px; min-width: 10px; padding: 0; background: none; }
 table.pgrid td.lc .variant { font-size: 11.5px; color: var(--ink-2); max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -324,8 +325,9 @@ table.caps td.lv0 { background: var(--muted-cell); color: var(--ink-2); }
       <p class="note" id="capsNote"></p>
     </div>
     <div class="card" style="margin-top:16px">
-      <p class="sub-h">What ships in the standard distribution (✓ everywhere · ½ partial or some OSes · — third-party)</p>
+      <p class="sub-h">What a language has first-party: in the standard distribution, or from a package published by the language's own organization</p>
       <div class="scroll"><table class="caps" id="stdTable"></table></div>
+      <p class="note" id="stdNote"></p>
     </div>
   </section>
 
@@ -688,6 +690,7 @@ function rows() {
     // package (transitive ones included) go in row.full, shown on hover.
     row.full = row.label;
     if (v?.third_party?.length) { row.full += ` · third-party: ${v.third_party.join(", ")}`; row.label = shortLibs(row.label) + " · third-party"; }
+    else if (v?.first_party?.length) row.full += ` · first-party package from the language's own organization: ${v.first_party.join(", ")}`;
     out.push(row);
   }
   return out.sort((a, b) => a.order - b.order || a.label.localeCompare(b.label));
@@ -885,7 +888,7 @@ function renderIntro() {
 // A: start from the job (profile tiles + expandable full ranking)
 // ============================================================================================
 function renderViewSegs() {
-  const html = [["std", "Standard library only"], ["libs", "With common libraries"]].map(([v, l]) =>
+  const html = [["std", "First-party only"], ["libs", "With common libraries"]].map(([v, l]) =>
     `<button type="button" data-v="${v}" aria-pressed="${S.view === v}">${l}</button>`).join("");
   document.querySelectorAll(".viewseg").forEach(seg => {
     seg.innerHTML = html;
@@ -1071,7 +1074,7 @@ function openLang(id) {
     ["Toolchains here", tcs.length ? tcs.slice(0, 6).map(t => `${esc(t.label)}${t.version ? ` <span class="note">${esc(t.version.slice(0, 40))}</span>` : ""}`).join("<br>") : `<span class="note">none on this machine</span>`],
     ["GUI toolkit", gui.length ? gui.slice(0, 5).map(g => `${esc(g.kit)} <span class="tier">${esc(tierLabel(g.tier))}</span> <span class="note">${[...g.os].map(o => esc(OS_NAME[o] || o)).join(", ")}</span>`).join("<br>")
       : capGui >= 1 ? "one ships with the standard library (no screenshots yet)" : capGui > 0 ? "partly in the standard distribution (no screenshots yet)" : `<span class="note">none in the standard library</span>`],
-    ["Third-party packages", third.length ? esc(third.join(", ")) : "none: standard library only"],
+    ["Third-party packages", third.length ? esc(third.join(", ")) : "none: first-party only"],
     ["Artifact size", hello ? `${fmtBytes(hello.artifact_bytes)} <span class="note">hello, ${esc(variantLabel(id, hello.variant))}</span>` : `<span class="note">—</span>`],
     ["Code written", lc.stats.length ? `${fmtNum(lc.code)} lines over ${lc.stats.length} tasks (${fmtNum(lc.avg)} per task)` : "—"],
   ];
@@ -1083,7 +1086,7 @@ function openLang(id) {
   $("langBody").innerHTML = `<p class="lc-sub">${esc(L.description || "")}${L.website ? ` <a href="${esc(L.website)}" rel="noopener">Website</a>` : ""}</p>
     ${bestFit.length ? `<div class="bestfit"><span class="note">Best fit:</span>${bestFit.map(x => `<span class="chip">${esc(x.p.name)} · #${x.rank}</span>`).join("")}</div>` : ""}
     <div class="lc-cols">
-      <div><p class="sub-h">Score per job <span class="note" style="font-weight:400">(${S.view === "libs" ? "with common libraries" : "standard library only"}; # = rank; not measured = a task of the job has no results here)</span></p><div class="hbars" style="gap:6px">${barRows}</div></div>
+      <div><p class="sub-h">Score per job <span class="note" style="font-weight:400">(${S.view === "libs" ? "with common libraries" : "first-party only"}; # = rank; not measured = a task of the job has no results here)</span></p><div class="hbars" style="gap:6px">${barRows}</div></div>
       <div><p class="sub-h">Facts</p><dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>
     </div>
     ${shots.length ? `<p class="sub-h" style="margin-top:16px">Screenshots</p><div class="thumbs">${shots.map(s => `<button type="button" class="thumb" data-shot="${s.i}" aria-label="Enlarge: ${esc(shotTitle(s))}"><div class="ib"><img src="${esc(s.image)}" alt="" loading="lazy"></div><div class="tc">${esc(galTab(s.task))} · ${esc(OS_NAME[s.os] || s.os)}${s.variant_label ? " · " + esc(s.variant_label) : ""}</div></button>`).join("")}</div>` : ""}`;
@@ -1479,12 +1482,15 @@ function renderCaps() {
     `Gap cost = for each ticked area, ${Object.entries(CAPS.gap_factor || {}).sort((a, b) => b[0] - a[0]).map(([k, v]) => `${LEVEL_TXT[+k]} ×${v}`).join(", ")} of its hours ` +
     `(${areas.map(a => `${esc(a.label.toLowerCase())} ${a.gap_hours} h`).join(", ")}), plus the hours for each missing standard-library feature, at the language's hourly rate from the cost model. Hover a cell for the reasoning.`;
   const part = v => v >= 1 ? "✓" : v > 0 ? "½" : "—";
+  $("stdNote").innerHTML = `✓ everywhere · ½ partial (some OSes or runtimes only) · — needs third-party code. <sup class="pkg">pkg</sup> = provided by a first-party package: published by the organization that develops the language (Microsoft, JetBrains, the Rust project, Apple, the Deno team) and installed separately. Hover a cell for the package.`;
   $("stdTable").innerHTML = `<thead><tr><th>Language</th>${feats.map(f => `<th>${esc(f.label)}</th>`).join("")}<th class="num">Coverage</th></tr></thead><tbody>` +
     langs.slice().sort((a, b) => a.l.order - b.l.order).map(x => {
       const cov = feats.reduce((a, f) => a + (x.c.stdlib?.[f.id] || 0), 0);
       return `<tr><td>${langBtn(x.l.id)}</td>` + feats.map(f => {
         const v = x.c.stdlib?.[f.id] || 0, b = v >= 1 ? 5 : v > 0 ? 2 : null;
-        return `<td class="lv${b == null ? " lv0" : ""}"${b == null ? "" : ` style="background:var(--h${b});color:var(--hk${b})"`}>${part(v)}</td>`;
+        const pkg = x.c.stdlib_packages?.[f.id], note = x.c.stdlib_notes?.[f.id];
+        const tip = [pkg ? `First-party package: ${pkg}` : "", note || ""].filter(Boolean).join(". ");
+        return `<td class="lv${b == null ? " lv0" : ""}"${b == null ? "" : ` style="background:var(--h${b});color:var(--hk${b})"`}${tip ? ` title="${esc(tip)}"` : ""}>${part(v)}${pkg ? `<sup class="pkg">pkg</sup>` : ""}</td>`;
       }).join("") + `<td class="num">${+cov.toFixed(1)}/${feats.length}</td></tr>`;
     }).join("") + `</tbody>`;
 }
@@ -1720,14 +1726,14 @@ function renderOverall() {
   });
   const labels = ["< 30", "30", "40", "50", "60", "70", "80+"];
   $("ovRamp").innerHTML = `<span style="margin-right:4px">Score</span>` + labels.map((l, i) => `<span class="rst"><i style="background:var(--h${i})"></i>${l}</span>`).join("") + `<span style="margin-left:10px">★ outlined = best in column · — = no score</span>`;
-  $("ovNote").innerHTML = `Jobs uses the ${S.view === "libs" ? "with-common-libraries" : "standard-library"} view (switch above); All tasks and its parts come from the language's best-scoring toolchain${S.view === "libs" ? "" : " without third-party code"}. ` +
+  $("ovNote").innerHTML = `Jobs uses the ${S.view === "libs" ? "with-common-libraries" : "first-party"} view (switch above); All tasks and its parts come from the language's best-scoring toolchain${S.view === "libs" ? "" : " without third-party code"}. ` +
     `Scores compare languages on this machine only. A language without an Overall number is missing one of the two halves: hover it to see why.`;
 }
 
 function renderMethod() {
   const h = host();
   $("methodText").innerHTML = `
-  <p><b>What runs.</b> Each language has one source file per task under <code>languages/&lt;lang&gt;/src/</code>, written against the specifications in <code>tasks/</code>, using the standard library only (the ten apps may also use first-party frameworks that ship with the language; third-party libraries appear only in separate variants, which feed the "with common libraries" view). A C# harness (<code>tools/bench/bench.cs</code>) builds each one, runs it ${h ? h.settings.warmup : 1} time(s) unmeasured and ${h ? h.settings.runs : 5} times measured, and checks every run's output against the expected output (exact text; floating-point values within a 1e-9 relative tolerance; written files by checksum).</p>
+  <p><b>What runs.</b> Each language has one source file per task under <code>languages/&lt;lang&gt;/src/</code>, written against the specifications in <code>tasks/</code>, using the standard library only (the ten apps may also use first-party frameworks that ship with the language). Separate variants use packages installed on top: packages published by the language's own organization (Microsoft for C# and VB, JetBrains for Kotlin, OpenJDK for Java, the Rust project) count as first-party and feed the "first-party only" view; everything else is third-party and feeds the "with common libraries" view. A C# harness (<code>tools/bench/bench.cs</code>) builds each one, runs it ${h ? h.settings.warmup : 1} time(s) unmeasured and ${h ? h.settings.runs : 5} times measured, and checks every run's output against the expected output (exact text; floating-point values within a 1e-9 relative tolerance; written files by checksum).</p>
   <p><b>Jobs (use-case profiles).</b> Each job in <code>config/profiles.json</code> weights a set of tasks and metrics. A language is judged at its best toolchain per task; the score adds coverage (how much of the job it can do on this machine), capability levels, dependencies and ecosystem. A job is "not measured" until every task it weights has results on the machine, and a language that implements one of those tasks without a passing result of its own is "incomplete" and not ranked, so no score is averaged over only the tasks a language happens to pass. Full method: <a href="${REPO}/blob/main/docs/METHODOLOGY.md#use-case-profiles">METHODOLOGY.md</a>.</p>
   <p><b>How it is measured.</b> Wall time is measured from process creation to exit, so it includes runtime start-up (that's why the <code>hello</code> task exists). On <b>Windows</b> each program runs inside a Job Object: CPU time and I/O bytes cover the whole process tree, and peak memory is the larger of the main process's peak working set and the sampled working set of the tree. On <b>Linux</b> and <b>macOS</b> the harness spawns the program with <code>posix_spawn</code> and reaps it with <code>wait4()</code>, which gives exact user/system CPU and maximum resident set size. I/O is <code>/proc/&lt;pid&gt;/io</code> (logical reads/writes) on Linux and physical disk I/O on macOS, so I/O numbers are not comparable across operating systems. CPU use above 100% means more than one core was busy (JIT compiler and garbage-collector threads count).</p>
   <p><b>Network.</b> For the server tasks the harness is the client: it waits for the port to accept connections (time-to-ready), verifies the responses, then drives a fixed load from several threads. It counts every byte on the wire and records latency percentiles and throughput, and finally calls a shutdown route so the server's CPU time and peak memory can be read.</p>

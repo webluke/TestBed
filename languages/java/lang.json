@@ -377,7 +377,7 @@
       "artifact": "{out}"
     },
     {
-      "//": "Third-party variant (gui group): OpenJFX (JavaFX) from Maven Central. Build step 1 copies the pinned jars of deps/gui-javafx.lock for this OS (the platform-classifier jars win / linux / mac-aarch64, plus the empty 'javafx.*Empty' jars Maven publishes next to them) into {out}/lib, which is the module path.",
+      "//": "First-party package variant (gui group): OpenJFX (JavaFX), an OpenJDK project, from Maven Central. Build step 1 copies the pinned jars of deps/gui-javafx.lock for this OS (the platform-classifier jars win / linux / mac-aarch64, plus the empty 'javafx.*Empty' jars Maven publishes next to them) into {out}/lib, which is the module path.",
       "id": "gui-javafx",
       "label": "JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot",
       "default": true,
@@ -388,7 +388,7 @@
         "biz-desktop"
       ],
       "source": "src-gui-javafx/{Task}.java",
-      "third_party": [
+      "first_party": [
         "org.openjfx:javafx-base:27.0.1.1",
         "org.openjfx:javafx-graphics:27.0.1.1",
         "org.openjfx:javafx-controls:27.0.1.1"

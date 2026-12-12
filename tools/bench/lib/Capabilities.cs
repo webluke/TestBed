@@ -114,10 +114,19 @@ static class Capabilities
         foreach (var l in langs.Where(l => caps["languages"]?[l.Id] != null))
         {
             var c = caps["languages"]![l.Id]!;
-            sb.AppendLine($"| {l.Name} | " + string.Join(" | ", feats.Select(f => Part(Num(c["stdlib"]?[f["id"]!.GetValue<string>()])))) + " |");
+            sb.AppendLine($"| {l.Name} | " + string.Join(" | ", feats.Select(f =>
+            {
+                var id = f["id"]!.GetValue<string>();
+                return Part(Num(c["stdlib"]?[id])) + (c["stdlib_packages"]?[id] is JsonNode pk ? $" <sup title=\"{pk.GetValue<string>().Replace("\"", "'")}\">pkg</sup>" : "");
+            })) + " |");
         }
         sb.AppendLine();
-        sb.AppendLine("✓ ships with the standard distribution on every OS, ½ partial or some OSes only, — needs third-party code.");
+        sb.AppendLine("✓ first-party on every OS, ½ partial or some OSes/runtimes only, — needs third-party code. **pkg** = provided by a first-party package: " +
+                      "one published by the organization that develops the language (Microsoft, JetBrains, the Rust project, Apple, the Deno team), installed separately:");
+        sb.AppendLine();
+        foreach (var l in langs.Where(l => caps["languages"]?[l.Id]?["stdlib_packages"] is JsonObject))
+            sb.AppendLine($"- {l.Name}: " + string.Join("; ", caps["languages"]![l.Id]!["stdlib_packages"]!.AsObject()
+                .Select(kv => $"{feats.FirstOrDefault(f => f["id"]!.GetValue<string>() == kv.Key)?["label"]?.GetValue<string>() ?? kv.Key}: {kv.Value!.GetValue<string>()}")));
         sb.AppendLine();
 
         sb.AppendLine("## Ecosystem: developers, documentation and training material");

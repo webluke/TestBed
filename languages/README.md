@@ -57,6 +57,7 @@ languages/<id>/
       "tasks": ["ui-window", "ui-list"],          // runs only these tasks (omit = all)
       "source": "src-wpf/{task}.cs",              // its own sources instead of the language's "source"
       "third_party": [],                          // packages this variant needs (e.g. a NuGet package)
+      "first_party": [],                          // packages it needs that the language's own organization publishes
       "task_status": { "ui-list": { "status": "unsupported", "reason": "..." } },  // optional per-variant override
       "drop_leading_blank_lines": false,          // optional: the runtime itself prints empty lines first (electron.exe on Windows)
       "...": "tools, version, build, run, artifact as above"
@@ -73,6 +74,16 @@ A variant with `tasks` is shown in the per-task tables and in a "GUI toolkit var
 gets no overall geo-mean and no composite score, since it covers only a few tasks. Its
 `third_party` list is named next to its label and lowers its dependency score; the language-level
 `third_party` stays empty.
+
+**First-party packages.** A package published by the organization that develops the language
+counts as first-party even when it has to be added: Microsoft for C# and VB (NuGet's
+`Microsoft.Data.Sqlite`, `Microsoft.WindowsAppSDK`, `Microsoft.Maui.*`), JetBrains for Kotlin
+(`kotlinx.*`, Compose Multiplatform), OpenJDK for Java (OpenJFX), the Rust project for Rust
+(`regex`, `flate2` under rust-lang), Apple for Swift (SwiftNIO), the Deno team for Deno (`@std/*`
+on JSR). Such a variant lists them in `first_party`, not `third_party`: it stays in the
+"first-party only" view, keeps the full dependency score, and the report names the packages on
+hover. A package from anyone else (a foundation, a company or a person outside that organization)
+is `third_party`, however common.
 
 ### Placeholders
 

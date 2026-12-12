@@ -49,8 +49,12 @@ three ways:
 * **First-party tools are allowed**: what ships with the language distribution or its vendor's SDK
   (ASP.NET Core in the .NET SDK, Go `net/http` + `html/template`, Python `http.server`, Java
   `com.sun.net.httpserver`, PHP's built-in server, Node `http`, `Deno.serve`, Swift Foundation, the
-  OS GUI toolkit). Third-party packages are still not allowed in the standard-library rows; they go
-  in third-party variants (`third_party` in `lang.json`), which feed the "with common libraries" view.
+  OS GUI toolkit). A package that the language's own organization publishes counts as first-party
+  too, even when it has to be added (Microsoft's NuGet packages for C#/VB, JetBrains' `kotlinx` for
+  Kotlin, the Rust project's `regex`, Apple's SwiftNIO, ...); such a variant lists it in
+  `first_party` in `lang.json` (see [`languages/README.md`](../languages/README.md)). Third-party
+  packages are still not allowed in the standard-library rows; they go in third-party variants
+  (`third_party` in `lang.json`), which feed the "with common libraries" view.
 * **Threads are allowed** where the task says so (servers).
 * **Some are driven by the harness** (`driver` below): the harness is the browser, the API client,
   the chat clients or the records server, and checks every response.

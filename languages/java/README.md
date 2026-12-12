@@ -119,18 +119,21 @@ EDT while the main thread waits on a latch, so the window keeps repainting. AWT 
 the `awt` programs sleep on the **main** thread while the EDT runs and repaints as usual. Unset or
 empty changes nothing.
 
-## Third-party variants
+## Library variants (first-party and third-party)
 
 Five more variants, each running only the tasks its library changes, from its own `src-<variant>/`
 folder (`source` in `lang.json`). The `hotspot` sources stay JDK-only. All picks come from the
-third-party pick list (`docs/superpowers/specs/2026-12-10-third-party-picks.md`).
+third-party pick list (`docs/superpowers/specs/2026-12-10-third-party-picks.md`). `gui-javafx` is
+first-party (`first_party` in `lang.json`): OpenJFX is an OpenJDK project, so it stays in the
+report's "first-party only" view with a full dependency score, although it is downloaded on its own
+since JavaFX left the JDK. The other four are third-party.
 
 | Variant | Library (version) | Tasks | Why this library |
 |---|---|---|---|
 | `data-jackson` | Jackson databind 2.23.0 + Apache Commons CSV 1.14.1 ⚠ | `json`, `csv`, `invoice` | Jackson is the standard Java JSON library; Commons CSV the most used CSV reader. ⚠ Commons CSV: last release over a year ago. |
 | `net-okhttp` | OkHttp 5.5.1 (+ Okio, kotlin-stdlib) | `biz-desktop` | The most used Java HTTP client outside the JDK. |
 | `web-spring` | Spring Boot 4.2.0 (Spring MVC 7, embedded Tomcat 11, Jackson 3) | `biz-web`, `orders-api`, `http` | The de facto Java web framework. |
-| `gui-javafx` | OpenJFX 27.0.1.1 (base, graphics, controls) | `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | The Java UI after Swing. Licence: GPL-2.0 with Classpath Exception. |
+| `gui-javafx` (first-party) | OpenJFX 27.0.1.1 (base, graphics, controls) | `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | The Java UI after Swing. Licence: GPL-2.0 with Classpath Exception. |
 | `image-twelvemonkeys` | TwelveMonkeys imageio-pnm 3.15.3 (decode only) | `image`, `photo-edit` | The standard ImageIO plugin set; the JDK's ImageIO has no PNM reader. |
 
 **Install (project-local, reproducible).** No Maven or Gradle is needed to build. Each variant's
