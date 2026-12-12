@@ -532,6 +532,8 @@ fallback (⚑ 39).
 | **`gcc libgl1-mesa-dev xorg-dev`** | Go gui (Fyne) |
 | **`libxcb-cursor0 libxkbcommon-x11-0 libegl1 libfontconfig1`** | C++ gui (Qt via aqt), Python gui (PySide6) |
 | **`libnss3 libatk-bridge2.0-0t64 libgtk-3-0t64 libgbm1 libasound2t64`** | JS/TS gui (Electron); libgtk-3 also serves JavaFX |
+| **`libgtk-3-dev`** *(added 2026-12-12)* | C++ gui (wxWidgets, wxGTK); with `libcurl4-openssl-dev` for wxWebRequest |
+| **`uuid-dev`** *(added 2026-12-12)* | C++ web (Drogon) |
 | **`libx11-dev libxft-dev libxrender-dev libfontconfig1-dev libfreetype-dev`** | Perl gui (Prima) |
 | *(runtime, usually already present with WSLg)* `libgl1`, `libice6`, `libsm6` | egui, Compose, Avalonia |
 | **`libvips-dev`** (8.15.1) *(added 2026-12-10 for image)* | C image (libvips) |
@@ -556,14 +558,14 @@ listed in `config/options.json`; until it has saved passing results it counts 0.
 | Go | `web-echo` | github.com/labstack/echo/v5 v5.4.7 (no other modules) | 2026-11-20 | third | `check` ok on Windows, WSL, Mac (2026-12-11) |
 | PHP | `web-symfony` | symfony/framework-bundle 7.4.26 LTS + 24 Symfony, PSR and polyfill packages (`composer.lock`) | 2026-12-10 (Symfony 8 needs PHP 8.4; Ubuntu 24.04 has 8.3) | third | `check` ok on Windows, WSL, Mac (2026-12-11) |
 | Rust | `web-actix` | actix-web 4.22.0 (`default-features = false`, `macros`), serde 1.0.230, serde_json 1.0.157, tokio 1.54.1 (`Cargo.lock`; 104 crates on Windows, 105 on Linux/macOS) | 2026-12-08 | third | `check` ok on Windows, WSL, Mac (2026-12-11) |
-| C++ | `web-drogon` | Drogon 1.9.14, trantor 1.5.29, jsoncpp 1.9.8, zlib 1.4, built from source as static libraries (`deps/drogon.sh`, SHA-256 pinned); Linux links the system `uuid-dev` (already installed on WSL; **not yet approved**: owner to confirm) | Drogon 2026-10-12, trantor 2026-10-08, jsoncpp 2026-06-14, zlib 2026-11-05 | third | `check` ok on Windows, WSL, Mac (2026-12-11) |
+| C++ | `web-drogon` | Drogon 1.9.14, trantor 1.5.29, jsoncpp 1.9.8, zlib 1.4, built from source as static libraries (`deps/drogon.sh`, SHA-256 pinned); Linux links the system `uuid-dev` (approved 2026-12-12) | Drogon 2026-10-12, trantor 2026-10-08, jsoncpp 2026-06-14, zlib 2026-11-05 | third | `check` ok on Windows, WSL, Mac (2026-12-11) |
 | Swift | `web-hummingbird` | Hummingbird 2.29.0 + swift-log, swift-service-lifecycle, swift-http-types (named directly), 24 SwiftPM packages in `Package.resolved` | 2026-11-19 | third | `check` ok on WSL and Mac (2026-12-11); no Windows (SwiftNIO) |
 | Perl | `web-dancer2` | Dancer2 2.3.0, Plack 1.0057 (HTTP::Server::PSGI) and 72 more CPAN distributions, appended to `third-party/dists.txt` in install order | Dancer2 2026-10-27, Plack 2026-10-24 | third | `check` ok on Windows, WSL, Mac (2026-12-11) |
-| C++ | `gui-wx` | wxWidgets 3.3.4: on Windows the project's prebuilt `vc14x_x64` DLLs (base, net, core); on macOS built from source as static libraries (`deps/wxwidgets.sh`, SHA-256 pinned) | 2026-10-10 (3.4.0 is at rc1) | third | `check` ok on Windows and Mac (2026-12-11); Linux (wxGTK) needs `libgtk-3-dev` and `libcurl4-openssl-dev`: **not yet approved** |
+| C++ | `gui-wx` | wxWidgets 3.3.4: on Windows the project's prebuilt `vc14x_x64` DLLs (base, net, core); on macOS and Linux built from source as static libraries (`deps/wxwidgets.sh`, SHA-256 pinned) | 2026-10-10 (3.4.0 is at rc1) | third | `check` ok on Windows and Mac (2026-12-11); Linux (wxGTK, static, over the system GTK 3) after the owner approved `libgtk-3-dev` (2026-12-12): `check` and a saved run ok on WSL (2026-12-12) |
 | Java | `gui-swt` | org.eclipse.swt.<platform> 3.136.0 (one self-contained jar per OS, `deps/gui-swt.lock`) | 2026-12-07 | third | `check` ok on Windows, WSL, Mac (2026-12-11) |
 | Rust | `gui-iced` | iced 0.14.0 (`advanced`, `image-without-codecs`; `Cargo.lock`, 165 crates on Windows, 246 on Linux, 158 on macOS) | 2025-12-07 ⚠ over a year old; active on master (commits 2026-12), 32k stars | third | `check` ok on Windows, WSL, Mac (2026-12-11); one WSL `ui-list` run gave no output, three re-runs passed (the WSLg winit flake egui also has) |
 | Fortran | `gui-gtk4` | gtk-fortran 4.9.1 (core binding modules, built by `deps/gtk-fortran.sh` with the variant's gfortran, SHA-256 pinned) over the approved GTK 4 system install | 2026-11-25 | third | `check` ok on Windows, WSL, Mac (2026-12-11) |
-| Lua | *(IUP, not built)* | IUP 3.32 / iuplua | 2025-01-10 (last source commit 2026-03-06) | third | **Not built, owner to decide:** prebuilt Lua bindings exist for Lua 5.1–5.4 only (this project runs Lua 5.5 on Windows and the Mac), there are no macOS binaries, and Linux needs `libgtk-3-dev` (not approved) |
+| Lua | *(IUP, dropped)* | IUP 3.32 / iuplua | 2025-01-10 (last source commit 2026-03-06) | third | **Dropped by the owner (2026-12-12):** no longer supported for this project's Lua. Prebuilt Lua bindings exist for Lua 5.1–5.4 only (this project runs Lua 5.5 on Windows and the Mac) and there are no macOS binaries. Lua keeps no GUI option |
 
 Server choice: both run on waitress (pure Python, on Flask's deployment list) because gunicorn,
 the usual Linux server for both, does not run on Windows.

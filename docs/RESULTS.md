@@ -1,6 +1,6 @@
 # Benchmark results
 
-_Generated 2026-12-11 22:28 -07:00 by `bench report`. Interactive version: [testbed.webluke.net](https://testbed.webluke.net/). Source and raw results: [github.com/webluke/TestBed](https://github.com/webluke/TestBed). Method: [METHODOLOGY.md](METHODOLOGY.md)._
+_Generated 2026-12-12 01:47 -07:00 by `bench report`. Interactive version: [testbed.webluke.net](https://testbed.webluke.net/). Source and raw results: [github.com/webluke/TestBed](https://github.com/webluke/TestBed). Method: [METHODOLOGY.md](METHODOLOGY.md)._
 
 ## At a glance
 
@@ -8,14 +8,14 @@ Which language fits which kind of job? Each use-case profile scores every langua
 
 ### `linux-wsl2-x86-64-intel-core-i9-14900kf`
 
-Intel(R) Core(TM) i9-14900KF · Ubuntu 24.04.2 LTS (x86_64) · updated 2026-12-11
+Intel(R) Core(TM) i9-14900KF · Ubuntu 24.04.2 LTS (x86_64) · updated 2026-12-12
 
 | Job | Top 3, first-party only | Top 3, with common libraries |
 |---|---|---|
-| **Business / line-of-business apps** | 1. Python **60** · 2. Java **54** · 3. Kotlin **52** | 1. Python **63** · 2. C++ **60** (with Qt Widgets; cpp-httplib; nlohmann/json + csv-parser) · 3. C# **58** (with Avalonia; CsvHelper) |
+| **Business / line-of-business apps** | 1. Python **60** · 2. Java **54** · 3. Kotlin **52** | 1. Python **63** · 2. C++ **61** (with Qt Widgets; cpp-httplib; nlohmann/json + csv-parser) · 3. C# **58** (with Avalonia; CsvHelper) |
 | **SaaS / web back end** | 1. Go **61** · 2. C# **60** · 3. JavaScript **59** | 1. PHP **67** · 2. Go **63** · 3. C **63** (with GNU libmicrohttpd) |
 | **Data processing / ETL / reporting** | 1. Python **59** · 2. C **57** · 3. C# **54** | 1. Python **59** · 2. Rust **55** (with serde_json + csv + rust_decimal) · 3. C **55** (with cJSON + PCRE2) |
-| **Creative and media tools** | 1. Java **56** · 2. Python **49** · 3. C++ **49** | 1. C++ **69** (with Qt Widgets) · 2. Rust **66** · 3. C **64**<br>_incomplete, not ranked:_ Perl (`photo-edit`) |
+| **Creative and media tools** | 1. Java **56** · 2. Python **49** · 3. C++ **49** | 1. C++ **71** (with Qt Widgets) · 2. Rust **66** · 3. C **64**<br>_incomplete, not ranked:_ Perl (`photo-edit`) |
 | **Developer tools / CLI / DevOps** | 1. C **67** · 2. Rust **65** · 3. Python **61** | 1. C **67** · 2. Rust **65** · 3. Python **61** |
 | **Scientific and engineering** | 1. C++ **72** · 2. Fortran **71** · 3. Rust **66** | 1. C++ **72** · 2. Fortran **71** · 3. Rust **66** |
 | **Real-time and messaging** | 1. Go **64** · 2. C# **60** · 3. JavaScript **56** | 1. PHP **71** · 2. Go **67** · 3. C **62** (with GNU libmicrohttpd) |
@@ -54,7 +54,7 @@ Languages × jobs, with common libraries (score 0–100; **★** = best in the c
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | C | Native code | 54 | 63 | 55 | 64 | **67** ★ | 66 | 62 | 72 |
 | Rust | Native code | 57 | 61 | 55 | 66 | 65 | 66 | 59 | **73** ★ |
-| C++ | Native code | 60 | 58 | 44 | **69** ★ | 53 | **72** ★ | 56 | 65 |
+| C++ | Native code | 61 | 58 | 44 | **71** ★ | 53 | **72** ★ | 56 | 65 |
 | C# | Managed VM / JIT | 58 | 60 | 53 | 48 | 55 | 61 | 60 | 47 |
 | Python | Interpreted | **63** ★ | 57 | **59** ★ | 51 | 61 | 53 | 54 | 39 |
 | Go | Native code | 50 | 63 | 50 | 34 | 56 | 52 | 67 | 54 |
@@ -377,7 +377,7 @@ Every language implements the same 24 programs from the specs in [`tasks/`](http
 
 ## Machine: `linux-wsl2-x86-64-intel-core-i9-14900kf`
 
-Intel(R) Core(TM) i9-14900KF · 4 logical cores · 37.2 GB RAM · Ubuntu 24.04.2 LTS (x86_64) · 5 measured runs + 1 warm-up · input size `default` · updated 2026-12-11
+Intel(R) Core(TM) i9-14900KF · 4 logical cores · 37.2 GB RAM · Ubuntu 24.04.2 LTS (x86_64) · 5 measured runs + 1 warm-up · input size `default` · updated 2026-12-12
 
 ### Wall time (median)
 
@@ -428,6 +428,7 @@ geo-mean × = geometric mean over all 24 tasks of the row's time ÷ the fastest 
 | C++ | Qt Widgets (third-party, 2 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 14 ms ×7.3 | 26 ms ×1.0 | 30 ms ×1.0 | — | 69 ms ×1.0 | — | — | — | — | — | — | — | — |
 | C++ | OpenCV (third-party, 3 packages) | — | — | — | — | — | — | 10 ms ×1.2 | — | — | — | — | — | — | — | — | — | 181 ms ×2.6 | — | — | — | — | — | — | — | — |
 | C++ | Drogon (third-party, 4 packages) | — | — | — | — | — | — | — | 83 ms ×1.5 | — | — | — | — | — | — | — | 368 ms ×1.8 | — | 181 ms ×1.6 | — | — | — | — | — | — | — |
+| C++ | wxWidgets (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | 37 ms ×19 | 63 ms ×2.4 | 56 ms ×1.9 | — | 110 ms ×1.6 | — | — | — | — | — | — | — | — |
 | Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | — | — | — | — | — | — | 77 ms ×1.1 | 85 ms ×1.7 | — | — | — | — | — | — | — | — | 621 ms ×3.6 | — | — | — | — | — | — |
 | Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1.19 s ×5.5 | — | — | — | — | — |
 | Rust | axum + tokio (third-party, 55 packages) | — | — | — | — | — | — | — | 80 ms ×1.5 | — | — | — | — | — | — | — | 311 ms ×1.5 | — | 169 ms ×1.5 | — | — | — | — | — | — | — |
@@ -1088,6 +1089,7 @@ geo-mean × = geometric mean over all 24 tasks of the row's time ÷ the fastest 
 | Haskell | GHC -O2 | 21 ms | 2.0 ms | 7.2 MB | — | — | 889 ms | 8.6 MB |
 | Common Lisp | SBCL --script | 23 ms | 21 ms | 39.3 MB | — | — | — | 21 KB |
 | TypeScript | Deno | 34 ms | 30 ms | 45.8 MB | — | — | — | 19 KB |
+| C++ | wxWidgets (third-party, 1 package) | 37 ms | 41 ms | 43.4 MB | — | — | 1.95 s | 9.5 MB |
 | JavaScript | Node.js | 52 ms | 24 ms | 50.0 MB | — | — | — | 17 KB |
 | Objective-C | clang -O2 + GNUstep Base | 55 ms | 56 ms | 53.5 MB | — | — | 453 ms | 156 KB |
 | TypeScript | Node.js (type stripping) | 57 ms | 82 ms | 82.3 MB | — | — | — | 19 KB |
@@ -1121,6 +1123,7 @@ geo-mean × = geometric mean over all 24 tasks of the row's time ÷ the fastest 
 | Language | Variant | wall | CPU | peak mem | I/O read | I/O write | build | artifact |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | C++ | Qt Widgets (third-party, 2 packages) | 26 ms | 28 ms | 47.5 MB | — | — | 1.73 s | 34 KB |
+| C++ | wxWidgets (third-party, 1 package) | 63 ms | 68 ms | 64.3 MB | — | — | 1.96 s | 9.6 MB |
 | Objective-C | clang -O2 + GNUstep Base | 107 ms | 108 ms | 65.3 MB | — | — | 311 ms | 167 KB |
 | Python | CPython | 121 ms | 115 ms | 46.0 MB | — | — | — | 1 KB |
 | Python | PySide6 (third-party, 2 packages) | 129 ms | 128 ms | 95.1 MB | — | — | 18 ms | 240.6 MB |
@@ -1150,6 +1153,7 @@ geo-mean × = geometric mean over all 24 tasks of the row's time ÷ the fastest 
 | Language | Variant | wall | CPU | peak mem | I/O read | I/O write | build | artifact |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | C++ | Qt Widgets (third-party, 2 packages) | 30 ms | 29 ms | 47.5 MB | — | — | 2.96 s | 118 KB |
+| C++ | wxWidgets (third-party, 1 package) | 56 ms | 60 ms | 59.4 MB | — | — | 2.73 s | 9.9 MB |
 | Objective-C | clang -O2 + GNUstep Base | 95 ms | 95 ms | 66.6 MB | — | — | 478 ms | 210 KB |
 | Python | CPython | 124 ms | 83 ms | 39.8 MB | — | — | — | 9 KB |
 | Python | requests + tkinter (third-party, 5 packages) | 127 ms | 116 ms | 48.1 MB | — | — | 17 ms | 2.9 MB |
@@ -1258,6 +1262,7 @@ geo-mean × = geometric mean over all 24 tasks of the row's time ÷ the fastest 
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | C++ | Qt Widgets (third-party, 2 packages) | 69 ms | 68 ms | 56.8 MB | — | — | 2.00 s | 38 KB |
 | Objective-C | clang -O2 + GNUstep Base | 87 ms | 77 ms | 83.6 MB | — | — | 343 ms | 165 KB |
+| C++ | wxWidgets (third-party, 1 package) | 110 ms | 101 ms | 75.8 MB | — | — | 2.04 s | 9.5 MB |
 | C | GTK 4 (third-party, 1 package) | 165 ms | 197 ms | 223.1 MB | — | — | 499 ms | 26 KB |
 | C++ | g++ -O2 | 171 ms | 56 ms | 33.5 MB | — | — | 917 ms | 32 KB |
 | Fortran | gtk-fortran 4.9.1 + GTK 4 (system package), GNU Fortran -O2 | 172 ms | 202 ms | 251.6 MB | — | — | 443 ms | 47 KB |
@@ -1675,6 +1680,7 @@ Batch tasks: cost of running the program one million times. `http`: cost of serv
 | C++ | Qt Widgets (third-party, 2 packages) | — | — | — | — | — | — | — | — | — | — | — | — | $0.198 | $0.373 | $0.386 | — | $0.904 | — | — | — | — | — | — | — |
 | C++ | OpenCV (third-party, 3 packages) | — | — | — | — | — | — | $0.137 | — | — | — | — | — | — | — | — | — | $0.418 | — | — | — | — | — | — | — |
 | C++ | Drogon (third-party, 4 packages) | — | — | — | — | — | — | — | $0.0004 | — | — | — | — | — | — | — | $0.0005 | — | $0.0004 | — | — | — | — | — | — |
+| C++ | wxWidgets (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | $0.541 | $0.902 | $0.802 | — | $1.35 | — | — | — | — | — | — | — |
 | Rust | rustc -C opt-level=3 (= cargo --release) | $0.0049 | $0.834 | $0.069 | $0.445 | $1.50 | $0.742 | $0.127 | $0.0002 | $2.39 | $1.14 | $0.136 | $2.57 | $0.011 | — | — | $0.0005 | $0.384 | $0.0006 | $5.77 | $3.39 | $3.10 | $0.0004 | $3.50 | $2.11 |
 | Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | $0.0051 | $0.834 | $0.072 | $0.435 | $1.51 | $0.743 | $0.133 | $0.0002 | $2.40 | $1.14 | $0.132 | $2.55 | $0.011 | — | — | $0.0006 | $0.411 | $0.0006 | $6.00 | $3.31 | $3.13 | $0.0004 | $3.44 | $2.08 |
 | Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | — | — | — | — | — | — | $1.12 | $1.23 | — | — | — | — | — | — | — | — | $9.01 | — | — | — | — | — |
@@ -4888,7 +4894,7 @@ Extra variants that run only the tasks listed, to compare a language's other UI 
 | C++ | Qt 6.12.1 Widgets, MSVC /O2 | ui-window, ui-list, biz-desktop, photo-edit | windows, linux, darwin | 918 | Qt 6.12.1 (qtbase: Core, Gui, Widgets, Network) |
 | C++ | OpenCV 5.1.0, g++ -O2 (MinGW-w64, static) | image, photo-edit | windows, linux, darwin | 418 | OpenCV 5.1.0 (core, imgproc, imgcodecs, geometry, flann; built from source), zlib 1.3.2 (OpenCV's bundled copy), HarfBuzz 14.2.1 (OpenCV's bundled copy) |
 | C++ | Drogon 1.9.14, g++ -O2 (MinGW-w64, static) | biz-web, orders-api, http | windows, linux, darwin | 1141 | drogon 1.9.14, trantor 1.5.29, jsoncpp 1.9.8, zlib 1.4 |
-| C++ | wxWidgets 3.3.4 (wxMSW), MSVC /O2 | ui-window, ui-list, biz-desktop, photo-edit | windows, darwin | 978 | wxWidgets 3.3.4 (base, net, core) |
+| C++ | wxWidgets 3.3.4 (wxMSW), MSVC /O2 | ui-window, ui-list, biz-desktop, photo-edit | windows, darwin, linux | 983 | wxWidgets 3.3.4 (base, net, core) |
 | Rust | serde_json 1.0.157 + csv 1.4.0 (last release over a year ago) + rust_decimal 1.43.0, cargo --release | json, csv, invoice | windows, linux, darwin | 265 | arrayvec@0.7.9, autocfg@1.5.1, csv@1.4.0, csv-core@0.1.13, itoa@1.0.19, memchr@2.8.4, num-traits@0.2.19, proc-macro2@1.0.107, quote@1.0.47, rust_decimal@1.43.0, ryu@1.0.23, serde@1.0.230, serde_core@1.0.230, serde_derive@1.0.230, serde_json@1.0.157, syn@3.0.10, unicode-ident@1.0.27, zmij@1.0.23 |
 | Rust | regex 1.13.2 (Rust project), cargo --release | log-analyzer | windows, linux, darwin | 101 | none |
 | Rust | axum 0.8.9 + tokio 1.54.1 (multi-threaded runtime), cargo --release | biz-web, orders-api, http | windows, linux, darwin | 530 | atomic-waker@1.1.2, axum@0.8.9, axum-core@0.5.6, bytes@1.12.2, cfg-if@1.0.5, form_urlencoded@1.2.3, futures-core@0.3.34, futures-task@0.3.34, futures-util@0.3.34, http@1.6.0, http-body@1.1.0, http-body-util@0.1.5, httparse@1.10.1, httpdate@1.0.3, hyper@1.13.1, hyper-util@0.1.22, itoa@1.0.19, lock_api@0.4.14, log@0.4.35, matchit@0.8.4, memchr@2.8.4, mime@0.3.18, mio@1.2.5, once_cell@1.21.4, parking_lot@0.12.5, parking_lot_core@0.9.12, percent-encoding@2.3.2, pin-project-lite@0.2.19, proc-macro2@1.0.107, quote@1.0.47, ryu@1.0.23, scopeguard@1.2.0, serde@1.0.230, serde_core@1.0.230, serde_derive@1.0.230, serde_json@1.0.157, serde_path_to_error@0.1.20, serde_urlencoded@0.7.1, slab@0.4.12, smallvec@1.16.6, socket2@0.6.5, syn@3.0.10, sync_wrapper@1.0.3, tokio@1.54.1, tokio-macros@2.7.2, tower@0.5.3, tower-layer@0.3.3, tower-service@0.3.3, tracing@0.1.44, tracing-core@0.1.36, unicode-ident@1.0.27, windows-link@0.2.1, windows-sys@0.61.2, zmij@1.0.23 |
@@ -5010,7 +5016,7 @@ How many real ways a language gives you to build a desktop GUI or a web server, 
 |---|---:|---:|---|---|
 | x86-64 Assembly | 0.1 / 0.1 → 5 **none** | 0.2 / 0.2 → 10 **none** | Win32 / Xlib (OS API) (raw OS API / sockets, 2/4) | HTTP on sockets (raw OS API / sockets, 3/3) |
 | C | 0.1 / 0.7 → 35 | 0.2 / 0.8 → 40 | Win32 / AppKit / Xlib (OS API) (raw OS API / sockets, 2/4); GTK 4 (third-party, 4/4) | HTTP on sockets (raw OS API / sockets, 3/3); libmicrohttpd (third-party, 3/3) |
-| C++ | 0.1 / 0.7 → 35 | 0.2 / 1.4 → 60 | Win32 / AppKit / Xlib (OS API) (raw OS API / sockets, 2/4); Qt (third-party, 4/4) | HTTP on sockets (raw OS API / sockets, 3/3); cpp-httplib (third-party, 3/3); Drogon (third-party, 3/3) |
+| C++ | 0.1 / 1.3 → 58 | 0.2 / 1.4 → 60 | Win32 / AppKit / Xlib (OS API) (raw OS API / sockets, 2/4); Qt (third-party, 4/4); wxWidgets (third-party, 4/4) | HTTP on sockets (raw OS API / sockets, 3/3); cpp-httplib (third-party, 3/3); Drogon (third-party, 3/3) |
 | Rust | 0.1 / 1.3 → 58 | 0.2 / 1.4 → 60 | Win32 / AppKit / Xlib (FFI) (raw OS API / sockets, 2/4); egui (third-party, 4/4); iced (third-party, 4/4) | HTTP on std::net (raw OS API / sockets, 3/3); axum (third-party, 3/3); actix-web (third-party, 3/3) |
 | Go | 0 / 0.6 → 30 | 1 / 2.2 → 78 | Win32 (OS API) (raw OS API / sockets, 0/4); Fyne (third-party, 4/4) | net/http + html/template (first-party, 3/3); Gin (third-party, 3/3); Echo (third-party, 3/3) |
 | Swift | 0.1 / 0.1 → 5 **none** | 0.2 / 1.2 → 55 | Win32 / Xlib (OS API) (raw OS API / sockets, 2/4) | HTTP on sockets (raw OS API / sockets, 3/3); Vapor (third-party, 2/3); Hummingbird (third-party, 3/3) |
@@ -5198,6 +5204,7 @@ Score = weighted mean of popularity (log-scaled survey share and TIOBE rating), 
 | C++ | Qt 6.12.1 Widgets, g++ -O2 | 6.12.1 |
 | C++ | OpenCV 5.1.0, -O2 | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
 | C++ | Drogon 1.9.14, -O2 | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
+| C++ | wxWidgets 3.3.4 (wxGTK 3, static), g++ -O2 | 3.3.4 |
 | Rust | rustc -C opt-level=3 (= cargo --release) | rustc 1.100.1 (20ddd0171 2026-11-25) |
 | Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | rustc 1.100.1 (20ddd0171 2026-11-25) |
 | Rust | serde_json 1.0.157 + csv 1.4.0 (last release over a year ago) + regex 1.13.2 + rust_decimal 1.43.0, cargo --release | cargo 1.100.1 (3acc79c0c 2026-11-05) |

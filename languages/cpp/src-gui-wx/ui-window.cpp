@@ -3,12 +3,15 @@
 //
 // Third-party variant: wxWidgets 3.3.4 (wxWindows Library Licence), the same code on every OS: a
 // wxFrame holding a wxPanel with a wxBoxSizer, a wxStaticText and a wxButton - native controls of
-// each platform (Win32, Cocoa). wxEntry runs the app; from its main loop the program runs step by step
+// each platform (Win32, Cocoa, GTK 3). wxEntry runs the app; from its main loop the program runs step by step
 // with a nested wxGUIEventLoop of its own, as the Qt row does with processEvents.
 // "Painted" is the toolkit's own event: the label's first wxEVT_PAINT. On Windows the button is a
 // child window with paint messages of its own, so the events ready after that one are handled
-// too (DispatchTimeout(0) until none is left) before the texts are read. The texts come back from GetTitle() and
-// the controls' GetLabel().
+// too (DispatchTimeout(0) until none is left) before the texts are read. On GTK the label is a
+// GtkLabel without a window of its own, which gets no wxEVT_PAINT, so there the panel's first
+// wxEVT_PAINT is the signal: GTK draws the panel's children in the same draw pass, right after the
+// panel's handler, so the label is drawn before Dispatch() returns. The texts come back from
+// GetTitle() and the controls' GetLabel().
 //
 // BENCH_HOLD_MS (screenshots only): when set, the window stays up that many milliseconds after the
 // output is printed, with the event loop running.
@@ -45,7 +48,12 @@ int run()
     panel->SetSizer(sizer);
 
     bool painted = false;
-    label->Bind(wxEVT_PAINT, [&painted](wxPaintEvent& e) { painted = true; e.Skip(); });
+#ifdef __WXGTK__
+    wxWindow* painter = panel;                    // a GtkLabel gets no wxEVT_PAINT (see the top)
+#else
+    wxWindow* painter = label;
+#endif
+    painter->Bind(wxEVT_PAINT, [&painted](wxPaintEvent& e) { painted = true; e.Skip(); });
     frame->Show();
     while (!painted) loop.Dispatch();
     while (loop.DispatchTimeout(0) > 0) { }       // what is ready now (child windows' paints)

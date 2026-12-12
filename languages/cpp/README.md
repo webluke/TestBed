@@ -153,7 +153,7 @@ code.
 | `web-drogon` | Drogon 1.9.14 + trantor 1.5.29, jsoncpp 1.9.8, zlib 1.4 (built from source, static) | `http`, `biz-web`, `orders-api` | The second C++ web framework (14.5k ★), the full framework of the three; added 2026-12-11 for the GUI/web options score |
 | `net-cpp-httplib` | cpp-httplib 0.70.0 (`httplib::Client`) | `biz-desktop` | The same library's client; cpr only wraps libcurl |
 | `gui-qt` | Qt 6.12.1 (qtbase: Core, Gui, Widgets, Network) | `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | The most common C++ desktop toolkit |
-| `gui-wx` | wxWidgets 3.3.4 (base, net, core) | `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | The second C++ desktop toolkit (7.3k ★), and the one that wraps each platform's native controls; added 2026-12-11 for the GUI/web options score. Windows and macOS only for now: the Linux build (wxGTK) needs `libgtk-3-dev` and `libcurl4-openssl-dev`, which await the owner's approval |
+| `gui-wx` | wxWidgets 3.3.4 (base, net, core) | `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | The second C++ desktop toolkit (7.3k ★), and the one that wraps each platform's native controls; added 2026-12-11 for the GUI/web options score. Windows, macOS and Linux (wxGTK over GTK 3, after the owner approved `libgtk-3-dev` on 2026-12-12) |
 | `data-nlohmann-csvparser` | nlohmann/json 3.12.0 ⚠ + vincentlaucsb/csv-parser 5.9.1 (header-only) | `json`, `csv`, `invoice` | nlohmann is the most-starred C++ JSON library (51.2k); csv-parser is a maintained RFC 4180 reader. ⚠ nlohmann's last release (2025-04-11) is over a year old |
 | `image-opencv` | OpenCV 5.1.0 (core, imgproc, imgcodecs; built from source) | `image`, `photo-edit` | The standard C++ image library (92.0k) |
 
@@ -189,8 +189,9 @@ Dev and ReleaseDLL archives, SHA-256 pinned; 7-Zip unpacks them), the same compi
 On macOS it builds the source release with the pinned CMake wheel as static libraries (wxOSX/Cocoa,
 with wxWidgets' bundled image, zlib, expat and PCRE2 copies; no web view, media, OpenGL or STC),
 and the build line takes its flags from the installed `wx-config`. On Linux the same build makes
-wxGTK, which needs the GTK 3 and libcurl development packages; the script stops there until they
-are approved and installed.
+wxGTK, which needs `libgtk-3-dev` and `libcurl4-openssl-dev` (both approved; the script stops if
+either is missing). The static `wx-config --libs` leaves out libcurl, which `wxWebRequest` needs,
+so the Linux build line adds `-lcurl` itself.
 
 **What behaves differently.**
 
@@ -228,19 +229,20 @@ are approved and installed.
   `QT_QPA_PLATFORM=wayland;xcb`, so Qt uses the Wayland compositor where there is one (WSLg) and X11
   otherwise, which needs the two `libxcb` packages above.
 * `gui-wx` builds the four GUI tasks from one source with wxWidgets' native controls (Win32,
-  Cocoa). `wxEntry` runs the app; from its main loop each program runs once, driving a nested
+  Cocoa, GTK 3). `wxEntry` runs the app; from its main loop each program runs once, driving a nested
   `wxGUIEventLoop` with `Dispatch` until the paint, as the Qt row does with `processEvents` (on
   macOS the main loop also finishes launching the Cocoa application, which a custom `OnRun` would
   skip: the window then never paints). Painted = the first `wxEVT_PAINT` of the label
-  (`ui-window`), of the list's row window (`ui-list`, `biz-desktop`) or of the image window
+  (`ui-window`; on GTK the panel's, since a GtkLabel has no window of its own and gets no paint
+  event, and GTK draws the panel's children in the same pass), of the list's row window (`ui-list`, `biz-desktop`) or of the image window
   (`photo-edit`), then the events ready at that moment are handled too (`DispatchTimeout(0)`; on
   Windows the other controls are child windows with their own paint messages). wxPanel gets no
   paint event on macOS, so it is not watched. `ui-list` and `biz-desktop` use a virtual
   `wxListCtrl` (`wxLC_REPORT | wxLC_VIRTUAL`, one column, no header), wxWidgets' control for long
-  lists: a native list view in owner-data mode on Windows, wxWidgets' generic list on macOS.
+  lists: a native list view in owner-data mode on Windows, wxWidgets' generic list on macOS and Linux.
   `photo-edit` copies the RGB bytes into a `wxImage`, draws the `wxBitmap` 1:1 in a paint handler
   and reads the pixel back from that bitmap. `biz-desktop` uses a `wxFlexGridSizer` form, customer
-  A over `wxWebRequest` (WinHTTP on Windows, NSURLSession on macOS; proxy disabled; each request
+  A over `wxWebRequest` (WinHTTP on Windows, NSURLSession on macOS, libcurl on Linux; proxy disabled; each request
   waits in a nested loop for its state event) and customer B as hand-written HTTP/1.1 over a
   blocking `wxSocketClient`. On Windows the three DLLs are copied next to the `.exe` (counted in
   the artifact), and `wx.rc` embeds wxWidgets' common-controls 6 and per-monitor-v2 DPI manifest.

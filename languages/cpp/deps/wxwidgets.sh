@@ -10,8 +10,8 @@
 # copies of libpng, libjpeg, libtiff, libwebp, zlib, expat, PCRE2 and NanoSVG, no samples, tests or demos), installed
 # with its wx-config script, which the build lines call for the flags. macOS builds wxOSX/Cocoa
 # with the SDK alone. Linux builds wxGTK, which needs the GTK 3 development package (libgtk-3-dev)
-# and, for wxWebRequest, libcurl's (libcurl4-openssl-dev); neither is on the approved list, so the
-# script stops on Linux until they are installed.
+# and, for wxWebRequest, libcurl's (libcurl4-openssl-dev); both are on the approved list (2026-12-12)
+# and the script stops on Linux if either is missing.
 # CMake on macOS and Linux: the pinned PyPI wheel cmake==4.5.1 in build/deps/cpp/cmake-<os> (shared
 # with opencv.sh and drogon.sh).
 set -eu
@@ -53,7 +53,7 @@ if [ "$HOST_OS" = windows ]; then
 fi
 
 if [ "$HOST_OS" = linux ] && ! pkg-config --exists gtk+-3.0 libcurl; then
-  echo "wxGTK needs libgtk-3-dev and libcurl4-openssl-dev (not installed; they need the owner's approval)" >&2
+  echo "wxGTK needs libgtk-3-dev and libcurl4-openssl-dev: sudo apt install libgtk-3-dev libcurl4-openssl-dev" >&2
   exit 1
 fi
 

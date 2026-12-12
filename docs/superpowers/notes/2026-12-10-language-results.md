@@ -29,15 +29,11 @@ These sources make a published number mean something other than the task.
 > - Web, `check` ok on Windows, WSL and the Mac: Python Flask and Django, Kotlin Ktor (first-party), Java Quarkus, JS/TS Fastify (Node, Deno, Bun), Go Echo, PHP Symfony 7.4 LTS, Rust actix-web, C++ Drogon, Perl Dancer2. Swift Hummingbird runs on WSL and the Mac only (SwiftNIO has no Windows build).
 > - GUI, `check` ok on Windows, WSL and the Mac: Java SWT 3.136.0, Rust iced 0.14.0, Fortran gtk-fortran 4.9.1 (over the approved GTK 4). C++ wxWidgets 3.3.4 is ok on Windows and the Mac.
 > - Saved runs of the new combinations (web rows on `http`, `biz-web`, `orders-api`; the new GUI toolkits on the four GUI tasks; the stdlib GUI additions MFC, WinUI 3, WPF, AWT, ctypes and SwiftUI on `photo-edit` and `biz-desktop`): Windows 75 ok, Mac 72 ok, WSL 65 ok plus the expected unsupported Python ctypes `biz-desktop`. On WSL the first Kotlin Ktor and AWT runs failed to build because the login shell finds the Windows scoop `kotlinc` shim (`/mnt/c/Users/weblu/scoop/shims/kotlinc`) before sdkman's; put `~/.sdkman/candidates/kotlin/current/bin` first on PATH. The saved re-runs passed and supersede the failures (later files win).
-> - **Waiting on the owner:**
->   - Drogon on Linux links `uuid-dev`, which is already installed on WSL but not on the approved list.
->   - wxWidgets on Linux (wxGTK) needs `libgtk-3-dev` and `libcurl4-openssl-dev`, not approved. The deps script stops on Linux until they are.
->   - Lua IUP was approved as "prebuilt binaries into `build/`", but those do not fit:
->     - IUP 3.32 (2025-01-10) is the newest release, and the last source commit is 2026-03-06.
->     - Its Lua bindings are built for Lua 5.1–5.4 only. This project runs Lua 5.5 on Windows and the Mac.
->     - There are no macOS binaries. On Linux, IUP needs GTK 3 (`libgtk-3-dev`, not approved).
->
->     Not built. Lua keeps no GUI option.
+> - **Owner decisions, 2026-12-12:**
+>   - `uuid-dev` (Drogon on Linux) and `libgtk-3-dev` (wxGTK) are approved and installed on WSL; `libcurl4-openssl-dev` was already on the list. They are in the spec's Linux package table.
+>   - C++ `gui-wx` now runs on Linux: wxGTK 3.3.4 built static by `deps/wxwidgets.sh`. Two Linux-only fixes: the static `wx-config --libs` leaves out libcurl, so the build line adds `-lcurl`; and a GtkLabel gets no `wxEVT_PAINT`, so on GTK `ui-window` watches the panel's first paint (`#ifdef __WXGTK__`; Windows and macOS code unchanged, Mac re-checked). `check` passed three times on WSL, and a saved run (`20261212-014441.json`) passed all four tasks.
+>   - The first wxGTK build hung the WSL VM (`Wsl/Service/WSAETIMEDOUT`; `wsl --terminate Ubuntu-24.04` recovered it) and the second hit a gcc internal compiler error in `xh_ribbon.cpp`; the third built cleanly. Treat both as the faulty-core problem WSL cannot avoid, and re-run before debugging.
+>   - Lua IUP is dropped (not supported for this project's Lua 5.5: bindings stop at 5.4, no macOS build). Lua keeps no GUI option.
 > - Ages: iced 0.14.0 is the newest release but just over a year old (2025-12-07), so it is marked ⚠. The project is active on master.
 > - One WSL `check` of iced `ui-list` produced no output, and three re-runs passed. This is the same WSLg/winit flake that egui shows.
 

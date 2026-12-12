@@ -73,8 +73,9 @@ each with its own sources in `src-<variant>/` and only the tasks those modules c
 
 No variant for the other groups:
 
-* **gui** and **image**: the pick list has none (lgi's last release was 2017, IUP's rock is
-  stale, and no image library runs on PUC Lua 5.5).
+* **gui** and **image**: the pick list has none (lgi's last release was 2017, and no image library
+  runs on PUC Lua 5.5). IUP was considered and dropped: its Lua bindings stop at Lua 5.4 and it
+  has no macOS build, so it does not support this project's Lua 5.5.
 * **net** (LuaSocket's `socket.http`): its only task is `biz-desktop`'s HTTP-client path, and
   `biz-desktop` also needs a GUI, which Lua has neither in its standard library nor in the pick
   list. With nothing to claim, no variant was built (see the dated note in the pick list).

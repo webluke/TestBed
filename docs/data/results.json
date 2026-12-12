@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T22:27:22.7389158-07:00",
+  "generated": "2026-12-12T01:46:16.1019128-07:00",
   "tasks": [
     {
       "id": "hello",
@@ -2006,10 +2006,10 @@
           },
           "code": {
             "ui-window": {
-              "code_lines": 58,
-              "comment_lines": 16,
-              "bytes": 3264,
-              "tokens": 1149
+              "code_lines": 63,
+              "comment_lines": 19,
+              "bytes": 3718,
+              "tokens": 1290
             },
             "ui-list": {
               "code_lines": 100,
@@ -2063,10 +2063,67 @@
           },
           "code": {
             "ui-window": {
-              "code_lines": 58,
-              "comment_lines": 16,
-              "bytes": 3264,
-              "tokens": 1149
+              "code_lines": 63,
+              "comment_lines": 19,
+              "bytes": 3718,
+              "tokens": 1290
+            },
+            "ui-list": {
+              "code_lines": 100,
+              "comment_lines": 20,
+              "bytes": 5165,
+              "tokens": 1797
+            },
+            "biz-desktop": {
+              "code_lines": 642,
+              "comment_lines": 58,
+              "bytes": 29826,
+              "tokens": 10768
+            },
+            "photo-edit": {
+              "code_lines": 178,
+              "comment_lines": 23,
+              "bytes": 8821,
+              "tokens": 3411
+            }
+          }
+        },
+        {
+          "id": "gui-wx",
+          "label": "wxWidgets 3.3.4 (wxGTK 3, static), g\u002B\u002B -O2",
+          "default": true,
+          "notes": "wxWidgets\u0027 own widgets API over each platform\u0027s native controls; wxEntry runs the app; from its main loop the task runs once with a nested wxGUIEventLoop of its own (Dispatch until the paint, as the Qt row does with processEvents). Painted = the first wxEVT_PAINT of the label (ui-window), of the list\u0027s row window (ui-list, biz-desktop) or of the image window (photo-edit), then the events ready at that moment are handled too. ui-list and biz-desktop: a virtual wxListCtrl (wxLC_REPORT | wxLC_VIRTUAL, one column); photo-edit: wxImage -\u003E wxBitmap drawn 1:1 by a paint handler, the pixel read back from that bitmap; biz-desktop: wxTextCtrl/wxCheckBox in a wxFlexGridSizer, customer A over wxWebRequest (proxy disabled), customer B hand-written HTTP/1.1 over a blocking wxSocketClient. Linux: wxGTK over the system GTK 3 (libgtk-3-dev), built from the source release as static libraries (deps/wxwidgets.sh); wx-config gives the flags; wxWebRequest uses the system libcurl (named on the link line: the static wx-config leaves it out); the list control is wxWidgets\u0027 generic one.",
+          "platforms": [
+            "linux"
+          ],
+          "tasks": [
+            "ui-window",
+            "ui-list",
+            "biz-desktop",
+            "photo-edit"
+          ],
+          "third_party": [
+            "wxWidgets 3.3.4 (base, net, core; static, with its bundled libpng, libjpeg, libtiff, zlib, expat, PCRE2)"
+          ],
+          "first_party": [],
+          "task_status": {
+            "ui-list": {
+              "status": "implemented",
+              "reason": null,
+              "platforms": []
+            },
+            "biz-desktop": {
+              "status": "implemented",
+              "reason": null,
+              "platforms": []
+            }
+          },
+          "code": {
+            "ui-window": {
+              "code_lines": 63,
+              "comment_lines": 19,
+              "bytes": 3718,
+              "tokens": 1290
             },
             "ui-list": {
               "code_lines": 100,
@@ -26988,8 +27045,8 @@
   "hosts": [
     {
       "label": "linux-wsl2-x86-64-intel-core-i9-14900kf",
-      "updated": "2026-12-11T22:26:18.7891640-07:00",
-      "runs": 23,
+      "updated": "2026-12-12T01:44:51.8834831-07:00",
+      "runs": 24,
       "host": {
         "label": "linux-wsl2-x86-64-intel-core-i9-14900kf",
         "os": "linux",
@@ -27119,6 +27176,13 @@
           "variant": "web-drogon",
           "label": "Drogon 1.9.14, -O2",
           "version": "g\u002B\u002B (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+          "missing": []
+        },
+        {
+          "lang": "cpp",
+          "variant": "gui-wx",
+          "label": "wxWidgets 3.3.4 (wxGTK 3, static), g\u002B\u002B -O2",
+          "version": "3.3.4",
           "missing": []
         },
         {
@@ -36136,6 +36200,220 @@
               31764,
               31868,
               38.22
+            ]
+          }
+        },
+        {
+          "lang": "cpp",
+          "variant": "gui-wx",
+          "task": "biz-desktop",
+          "status": "ok",
+          "message": null,
+          "build_ms": 2728,
+          "artifact_bytes": 10384136,
+          "n": 5,
+          "at": "2026-12-12T01:44:49.1610708-07:00",
+          "m": {
+            "wall_ms": [
+              56.192,
+              55.713,
+              58.75,
+              1.222
+            ],
+            "cpu_ms": [
+              60.156,
+              59.66,
+              63.107,
+              1.379
+            ],
+            "user_ms": [
+              55.442,
+              44.392,
+              60.156,
+              7.132
+            ],
+            "sys_ms": [
+              4.62,
+              0,
+              16.142,
+              6.67
+            ],
+            "cpu_util": [
+              1.072,
+              1.069,
+              1.077,
+              0.003
+            ],
+            "peak_rss_kb": [
+              60856,
+              60716,
+              61108,
+              154.573
+            ],
+            "server_requests": [
+              4,
+              4,
+              4,
+              0
+            ],
+            "bytes_sent": [
+              318601,
+              318601,
+              318601,
+              0
+            ],
+            "bytes_received": [
+              1048,
+              1048,
+              1048,
+              0
+            ]
+          }
+        },
+        {
+          "lang": "cpp",
+          "variant": "gui-wx",
+          "task": "photo-edit",
+          "status": "ok",
+          "message": null,
+          "build_ms": 2041.6,
+          "artifact_bytes": 10007944,
+          "n": 5,
+          "at": "2026-12-12T01:44:51.8832688-07:00",
+          "m": {
+            "wall_ms": [
+              109.542,
+              105.233,
+              112.804,
+              3.012
+            ],
+            "cpu_ms": [
+              101.462,
+              95.78,
+              103.281,
+              2.838
+            ],
+            "user_ms": [
+              69.086,
+              64.936,
+              82.625,
+              7.305
+            ],
+            "sys_ms": [
+              30.475,
+              20.656,
+              36.526,
+              5.95
+            ],
+            "cpu_util": [
+              0.92,
+              0.894,
+              0.928,
+              0.014
+            ],
+            "peak_rss_kb": [
+              77648,
+              77604,
+              78112,
+              214.912
+            ]
+          }
+        },
+        {
+          "lang": "cpp",
+          "variant": "gui-wx",
+          "task": "ui-list",
+          "status": "ok",
+          "message": null,
+          "build_ms": 1963.9,
+          "artifact_bytes": 10015192,
+          "n": 5,
+          "at": "2026-12-12T01:44:46.0018300-07:00",
+          "m": {
+            "wall_ms": [
+              62.531,
+              59.825,
+              66.64,
+              2.584
+            ],
+            "cpu_ms": [
+              67.618,
+              65.131,
+              72.045,
+              2.574
+            ],
+            "user_ms": [
+              52.014,
+              49.531,
+              56.99,
+              3.341
+            ],
+            "sys_ms": [
+              15.604,
+              8.141,
+              22.514,
+              5.273
+            ],
+            "cpu_util": [
+              1.082,
+              1.081,
+              1.093,
+              0.005
+            ],
+            "peak_rss_kb": [
+              65876,
+              65752,
+              66356,
+              251.285
+            ]
+          }
+        },
+        {
+          "lang": "cpp",
+          "variant": "gui-wx",
+          "task": "ui-window",
+          "status": "ok",
+          "message": null,
+          "build_ms": 1950.4,
+          "artifact_bytes": 9993800,
+          "n": 5,
+          "at": "2026-12-12T01:44:43.6347375-07:00",
+          "m": {
+            "wall_ms": [
+              36.885,
+              36.144,
+              40.433,
+              1.865
+            ],
+            "cpu_ms": [
+              40.546,
+              39.563,
+              44.776,
+              2.205
+            ],
+            "user_ms": [
+              29.851,
+              25.896,
+              39.563,
+              5.211
+            ],
+            "sys_ms": [
+              12.09,
+              0,
+              17.264,
+              6.662
+            ],
+            "cpu_util": [
+              1.099,
+              1.095,
+              1.107,
+              0.004
+            ],
+            "peak_rss_kb": [
+              44480,
+              44024,
+              44704,
+              261.925
             ]
           }
         },
@@ -97104,7 +97382,7 @@
             },
             {
               "lang": "cpp",
-              "total": 60.33,
+              "total": 61.46,
               "parts": {
                 "speed": 65.67,
                 "cpu": 53.16,
@@ -97114,7 +97392,7 @@
                 "startup": 62.75,
                 "coverage": 100,
                 "capabilities": 80,
-                "options": 47.5,
+                "options": 58.75,
                 "dependencies": 16.67,
                 "ecosystem": 81.35
               },
@@ -102039,7 +102317,7 @@
           "libs": [
             {
               "lang": "cpp",
-              "total": 68.93,
+              "total": 71.11,
               "parts": {
                 "speed": 85.19,
                 "cpu": 58.33,
@@ -102049,7 +102327,7 @@
                 "startup": 62.75,
                 "coverage": 100,
                 "capabilities": 100,
-                "options": 35,
+                "options": 57.5,
                 "dependencies": 33.33,
                 "ecosystem": 81.35
               },
@@ -107741,9 +108019,9 @@
         "cpp": {
           "gui": {
             "std": 0.1,
-            "libs": 0.7,
+            "libs": 1.3,
             "std_score": 5,
-            "libs_score": 35,
+            "libs_score": 57.5,
             "std_real": false,
             "libs_real": true,
             "items": [
@@ -107771,9 +108049,9 @@
               {
                 "name": "wxWidgets",
                 "kind": "third",
-                "ok": 0,
+                "ok": 4,
                 "total": 4,
-                "on_os": false
+                "on_os": true
               }
             ]
           },
