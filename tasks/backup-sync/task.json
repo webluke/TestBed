@@ -7,6 +7,11 @@
   "kind": "batch",
   "profiles": ["devtools"],
   "summary": "Hash a source and a destination tree of about 4,700 files each (97 MB) with SHA-256, print a sorted COPY/DELETE/SAME plan and copy new and changed files into an output folder.",
+  "about": {
+    "does": "Hashes a source tree and a destination tree (about 4,700 files each, 97 MB) with SHA-256. It prints a sorted COPY / DELETE / SAME plan and copies new and changed files into an output folder.",
+    "measures": "A folder walk, hashing (the standard SHA-256 or a hand-written one) and file copying.",
+    "checked": "The plan must match exactly. The output folder's file list and the content hashes of its files must match."
+  },
   "sizes": {
     "small":   { "args": ["{data}/backup-small/src", "{data}/backup-small/dst", "{tmp}/sync-out"] },
     "default": { "args": ["{data}/backup-default/src", "{data}/backup-default/dst", "{tmp}/sync-out"] }

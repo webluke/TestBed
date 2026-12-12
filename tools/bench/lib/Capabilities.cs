@@ -17,13 +17,23 @@ static class Capabilities
     static double Num(JsonNode? n, double fallback = 0) =>
         n is JsonValue v && v.TryGetValue<double>(out var d) ? d : fallback;
 
-    /// <summary>0-100: 75% from the areas the project needs (level/3), 25% from standard-library features.</summary>
+    /// <summary>Score 0..1 of one capability level: config "level_scores" (0, 25, 60, 100 by default,
+    /// steeper than level/3 so a first-choice language stands out), or level/3 without that table.</summary>
+    public static double LevelScore(JsonObject caps, double level)
+    {
+        var table = caps["level_scores"];
+        int lo = (int)Math.Floor(level), hi = (int)Math.Ceiling(level);
+        double At(int x) => table?[x.ToString(Inv)] is JsonValue v && v.TryGetValue<double>(out var d) ? d / 100 : x / 3.0;
+        return lo == hi ? At(lo) : At(lo) + (level - lo) * (At(hi) - At(lo));
+    }
+
+    /// <summary>0-100: 75% from the areas the project needs (LevelScore), 25% from standard-library features.</summary>
     public static double? CapabilityScore(JsonObject caps, string langId)
     {
         var l = caps["languages"]?[langId];
         if (l == null) return null;
         var needed = caps["areas"]!.AsArray().Where(a => a!["needed"]?.GetValue<bool>() == true).Select(a => a!["id"]!.GetValue<string>()).ToList();
-        var areas = needed.Count == 0 ? 0 : needed.Average(id => Num(l["areas"]?[id]) / 3);
+        var areas = needed.Count == 0 ? 0 : needed.Average(id => LevelScore(caps, Num(l["areas"]?[id])));
         var feats = caps["stdlib_features"]!.AsArray().Select(f => f!["id"]!.GetValue<string>()).ToList();
         var std = feats.Count == 0 ? 0 : feats.Average(id => Num(l["stdlib"]?[id]));
         return 100 * (0.75 * areas + 0.25 * std);

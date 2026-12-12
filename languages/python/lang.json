@@ -26,7 +26,7 @@
       "label": "CPython + ctypes (OS GUI API)",
       "platforms": ["windows", "darwin"],
       "default": true,
-      "tasks": ["ui-window", "ui-list"],
+      "tasks": ["ui-window", "ui-list", "photo-edit", "biz-desktop"],
       "source": "src-ctypes/{task}.py",
       "third_party": [],
       "tools": { "python": { "windows": ["python", "py"], "darwin": ["python3.14", "python3"], "default": ["python3", "python"] } },
@@ -34,15 +34,18 @@
       "build": [],
       "run": ["{python}", "-P", "-X", "utf8", "{src}"],
       "artifact": "{src}",
-      "notes": "GUI tier 3 without tkinter: the OS windowing API through the standard-library ctypes FFI. Windows: Win32 user32 STATIC/BUTTON/LISTBOX (LB_INITSTORAGE + LB_ADDSTRING with WM_SETREDRAW off). macOS: AppKit through libobjc's objc_msgSend (NSWindow, NSTextField, NSButton, NSTableView with a data-source class built at run time)."
+      "notes": "GUI tier 3 without tkinter: the OS windowing API through the standard-library ctypes FFI. Windows: Win32 user32 STATIC/BUTTON/LISTBOX (LB_INITSTORAGE + LB_ADDSTRING with WM_SETREDRAW off). macOS: AppKit through libobjc's objc_msgSend (NSWindow, NSTextField, NSButton, NSTableView with a data-source class built at run time). photo-edit: a 32-bit DIB section BitBlt'd in WM_PAINT (Windows) or an NSBitmapImageRep in an NSImageView (macOS), centre pixel read back from that bitmap. biz-desktop: Win32 LISTBOX + STATIC/EDIT/BUTTON form, the multi-line notes EDIT converting \n <-> \r\n (Windows), or NSTableView + NSTextField/NSButton check box/NSTextView (macOS); urllib.request for A, socket for B, as the tkinter row."
     },
     {
       "id": "ctypes",
       "label": "CPython + ctypes (OS GUI API)",
       "platforms": ["linux"],
       "default": true,
-      "tasks": ["ui-window", "ui-list"],
-      "task_status": { "ui-list": { "status": "unsupported", "reason": "Xlib has no list control (or any widget); a list box needs Xt with Athena/Motif, separate libraries" } },
+      "tasks": ["ui-window", "ui-list", "photo-edit", "biz-desktop"],
+      "task_status": {
+        "ui-list": { "status": "unsupported", "reason": "Xlib has no list control (or any widget); a list box needs Xt with Athena/Motif, separate libraries" },
+        "biz-desktop": { "status": "unsupported", "reason": "Xlib has no list control, text field or check box; the form needs Xt with Athena/Motif, separate libraries" }
+      },
       "source": "src-ctypes/{task}.py",
       "third_party": [],
       "tools": { "python": { "darwin": ["python3.14", "python3"], "default": ["python3", "python"] } },
@@ -50,7 +53,7 @@
       "build": [],
       "run": ["{python}", "-P", "-X", "utf8", "{src}"],
       "artifact": "{src}",
-      "notes": "GUI tier 3 without tkinter: Xlib (libX11) through the standard-library ctypes FFI; the label and button are child windows drawing their own WM_NAME. ui-list is not available on Linux: Xlib has no list control (or any widget), and Xt with Athena/Motif are separate libraries."
+      "notes": "GUI tier 3 without tkinter: Xlib (libX11) through the standard-library ctypes FFI; the label and button are child windows drawing their own WM_NAME. photo-edit: a ZPixmap XImage drawn with XPutImage on Expose, centre pixel read back through the XImage's get_pixel (what the XGetPixel macro calls). ui-list and biz-desktop are not available on Linux: Xlib has no list control, text field or check box (or any widget), and Xt with Athena/Motif are separate libraries."
     },
     {
       "//": "Third-party variant (need group web). Packages are pinned in third-party/web-fastapi.txt and installed by the build step into build/python-tp/web-fastapi (pip --target, --no-deps); the run line puts that folder first on sys.path. -I keeps user site-packages and PYTHON* variables out.",
@@ -66,6 +69,36 @@
       "run": ["{python}", "-I", "-X", "utf8", "-c", "import sys,runpy;sys.path.insert(0,sys.argv.pop(1));sys.argv.pop(0);runpy.run_path(sys.argv[0],run_name='__main__')", "{root}/build/python-tp/web-fastapi", "{src}"],
       "artifact": "{root}/build/python-tp/web-fastapi",
       "notes": "FastAPI on uvicorn without uvicorn[standard]: the pure-Python h11 protocol and the stdlib asyncio loop (no uvloop, no httptools), one process, async handlers. Templates in biz-web are Jinja2 with autoescape; form bodies go through python-multipart (Starlette's request.form()). FastAPI's trailing-slash redirect is off and its 404/405 JSON is replaced by the contract's bodies. The artifact is the installed package folder."
+    },
+    {
+      "//": "Third-party variant (need group web). Packages pinned in third-party/web-flask.txt; install and run lines as web-fastapi.",
+      "id": "web-flask",
+      "label": "Flask 3.1 on waitress 3.0 (WSGI, 4 threads), CPython",
+      "default": true,
+      "tasks": ["http", "biz-web", "orders-api"],
+      "source": "src-web-flask/{task}.py",
+      "third_party": ["Flask==3.1.3", "Werkzeug==3.1.9", "Jinja2==3.1.6", "MarkupSafe==3.0.4", "itsdangerous==2.2.0", "click==8.5.1", "blinker==1.9.0", "waitress==3.0.2"],
+      "tools": { "python": { "windows": ["python", "py"], "darwin": ["python3.14", "python3"], "default": ["python3", "python"] } },
+      "version": ["{python}", "--version"],
+      "build": [["{python}", "-I", "-X", "utf8", "{langdir}/third-party/install.py", "{langdir}/third-party/web-flask.txt", "{root}/build/python-tp/web-flask"]],
+      "run": ["{python}", "-I", "-X", "utf8", "-c", "import sys,runpy;sys.path.insert(0,sys.argv.pop(1));sys.argv.pop(0);runpy.run_path(sys.argv[0],run_name='__main__')", "{root}/build/python-tp/web-flask", "{src}"],
+      "artifact": "{root}/build/python-tp/web-flask",
+      "notes": "Flask (Werkzeug routing, Jinja2 templates) as a WSGI app on waitress, the pure-Python production WSGI server on Flask's deployment list (gunicorn does not run on Windows): one asyncore I/O thread, 4 worker threads (waitress's default), one lock around the shared state. Werkzeug's slash merging is off and 405 is answered as the contract's 404. The artifact is the installed package folder."
+    },
+    {
+      "//": "Third-party variant (need group web). Packages pinned in third-party/web-django.txt; install and run lines as web-fastapi.",
+      "id": "web-django",
+      "label": "Django 6.1 on waitress 3.0 (WSGI, 4 threads), CPython",
+      "default": true,
+      "tasks": ["http", "biz-web", "orders-api"],
+      "source": "src-web-django/{task}.py",
+      "third_party": ["Django==6.1.4", "asgiref==3.13.0", "sqlparse==0.6.1", "tzdata==2026.6", "waitress==3.0.2"],
+      "tools": { "python": { "windows": ["python", "py"], "darwin": ["python3.14", "python3"], "default": ["python3", "python"] } },
+      "version": ["{python}", "--version"],
+      "build": [["{python}", "-I", "-X", "utf8", "{langdir}/third-party/install.py", "{langdir}/third-party/web-django.txt", "{root}/build/python-tp/web-django"]],
+      "run": ["{python}", "-I", "-X", "utf8", "-c", "import sys,runpy;sys.path.insert(0,sys.argv.pop(1));sys.argv.pop(0);runpy.run_path(sys.argv[0],run_name='__main__')", "{root}/build/python-tp/web-django", "{src}"],
+      "artifact": "{root}/build/python-tp/web-django",
+      "notes": "Django configured in the source file (settings.configure: no database, no apps, no middleware) as a WSGI app on waitress (gunicorn, the usual Django server on Linux, does not run on Windows): 4 worker threads, one lock around the shared state. biz-web renders with the Django template language (autoescape on); orders-api uses JsonResponse-style json.dumps bodies. Unknown paths go through handler404, other methods are answered 404 by the views. The artifact is the installed package folder."
     },
     {
       "//": "Third-party variant (need group net): requests for biz-desktop's HTTP-client path. Install and run lines as web-fastapi.",

@@ -6,6 +6,11 @@
   "category": "cpu",
   "kind": "batch",
   "summary": "Sieve of Eratosthenes up to N; count, sum and largest prime.",
+  "about": {
+    "does": "Runs a Sieve of Eratosthenes over a flag array up to 20,000,000 (small: 100,000), then prints how many primes there are, their sum and the largest.",
+    "measures": "Plain integer loops and array indexing, with no library help: how well the compiler, JIT or interpreter handles basic CPU and memory work.",
+    "checked": "The three numbers must match exactly."
+  },
   "sizes": {
     "small":   { "args": ["100000"] },
     "default": { "args": ["20000000"] }

@@ -93,9 +93,9 @@ On Windows, swift-corelibs-foundation's file APIs are much slower than on macOS/
 
 ### SwiftUI variant (macOS)
 
-`--variant swiftui` (macOS only, on by default) runs `ui-window` and `ui-list` with **SwiftUI**, Apple's
-declarative framework in the macOS SDK (tier 2), from `src-swiftui/`. Both pass `check` at both sizes
-(macOS 26.7, Apple Swift 6.4.2, M4).
+`--variant swiftui` (macOS only, on by default) runs the four GUI tasks (`ui-window`, `ui-list`,
+`photo-edit`, `biz-desktop`) with **SwiftUI**, Apple's declarative framework in the macOS SDK (tier 2),
+from `src-swiftui/`. All pass `check` (macOS 26.7, Apple Swift 6.4.2, M4).
 
 * **A real SwiftUI App**, one `Window` scene, built with plain `swiftc -O -parse-as-library` (for `@main`)
   and run unbundled: no Xcode project, no `.app`, no Info.plist. A small `NSApplicationDelegate` sets the
@@ -115,6 +115,16 @@ declarative framework in the macOS SDK (tier 2), from `src-swiftui/`. Both pass 
   macOS 26 (any `List` does).
 * Default size, one run: `ui-window` about 0.27 s / 81 MB (AppKit 0.30 s / 47 MB), `ui-list` about
   0.61 s / 207 MB (AppKit 0.33 s / 67 MB): SwiftUI keeps per-row identities for all 100,000 rows.
+* **photo-edit:** the std row's pixel maths; the result goes into an `NSBitmapImageRep` in an `NSImage`,
+  shown by `Image(nsImage:).interpolation(.none)` framed at the crop size in a `Window("Photo")` scene.
+  After the paint signal the centre pixel is read back from that rep (`getPixel`).
+* **biz-desktop:** a `List` with a selection binding (scrolled with `ScrollViewReader`) and a `Grid` form
+  (`Text` id, `TextField`s, `Toggle` with `.checkbox` style, `TextEditor`) bound to an `@Observable`
+  model (one property per line: the macro rejects a multi-variable `var`). Every value is read back
+  from the accessibility tree through an `.accessibilityIdentifier` per widget (`AXTextField`,
+  `AXCheckBox` 0/1, `AXTextArea`, `AXStaticText`); after each change the script hops the main queue
+  until the widgets show the model. An empty `Text` has no accessibility element, so the id label is
+  only looked up once it has text. Customer A through `URLSession`, B with a POSIX socket, as the std row.
 
 ## App tasks
 
@@ -158,6 +168,7 @@ use one common package per need group (the pick list is
 | Variant | Package | Tasks | Why this one |
 |---|---|---|---|
 | `web-vapor` | Vapor 4.122.4 on SwiftNIO (29 packages) | `http`, `orders-api` (`biz-web`: not claimed, below) | The most-starred Swift web framework (26.2k ★; Hummingbird 1.9k) |
+| `web-hummingbird` | Hummingbird 2.29.0 on SwiftNIO (24 packages) | `http`, `biz-web`, `orders-api` | The second Swift server framework (1.9k ★), part of the Swift Server Workgroup's ecosystem; added 2026-12-11 for the GUI/web options score |
 | `net-alamofire` | Alamofire 5.12.2 (1 package) | `biz-desktop` (customer A) | The common Swift HTTP client library (42.4k ★) |
 
 There is no GUI, data or image variant: SwiftUI/AppKit, Foundation's JSON/Regex/Decimal and
@@ -171,7 +182,8 @@ the committed `Package.resolved`; the checkouts and build products live in
 
 **Where they run.**
 
-* `web-vapor` is Linux and macOS only: SwiftNIO, and so Vapor, does not support Windows.
+* `web-vapor` and `web-hummingbird` are Linux and macOS only: SwiftNIO, and so both frameworks,
+  does not support Windows.
 * `net-alamofire` is macOS only. Alamofire calls itself "building but unsupported" off Apple
   platforms, and the stdlib `biz-desktop` whose GUI it reuses is AppKit-only. On the Windows test
   machine SwiftPM itself also fails before Alamofire compiles: under `swift build`, clang can't
@@ -193,6 +205,14 @@ the committed `Package.resolved`; the checkouts and build products live in
   middleware runs, so `GET //` is served as the list page (200) instead of the contract's 404, and
   the raw target is kept nowhere on `Request`. The program is in `src-web-vapor/biz-web.swift`
   (the driver stops at that first 404 probe, so its later checks were not reached).
+* `web-hummingbird` is the `web-vapor` program on Hummingbird 2: the forms, pages and JSON are the
+  same code. The application runs in a ServiceLifecycle `ServiceGroup` without signal handlers,
+  and `/shutdown` triggers the group's graceful shutdown after its response. A router middleware
+  refuses `HEAD` (Hummingbird answers it with the GET route) and any path the router would
+  normalise (its trie drops empty segments, so `//` and a trailing `/` would match), reading the
+  raw request target from `request.head.path`, and turns every router or handler error into the
+  task's 404. Because the raw target is available, `biz-web` is claimed here, unlike in
+  `web-vapor`. The handlers are async, so the customers and orders locks use `NSLock.withLock`.
 * `net-alamofire` sends customer A's `GET /customers` and `PUT` with `AF.request` (Alamofire on
   `URLSession`) and waits with a `DispatchSemaphore`, the response handler running on a global
   queue; customer B stays the hand-written HTTP/1.1 exchange over POSIX sockets.

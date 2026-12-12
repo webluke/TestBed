@@ -154,6 +154,21 @@
       "build": [],
       "run": ["{perl}", "-Mlib={root}/build/perl5/lib/perl5", "{src}"],
       "artifact": "{src}"
+    },
+    {
+      "//": "Third-party web variant: Dancer2 from build/perl5 (see data-xs for the -Mlib rule).",
+      "id": "web-dancer2",
+      "label": "Dancer2 2.3.0 (CPAN, HTTP::Server::PSGI), perl",
+      "default": true,
+      "tasks": ["biz-web", "orders-api", "http"],
+      "source": "src-web-dancer2/{task}.pl",
+      "third_party": ["Dancer2 2.3.0", "Plack 1.0057"],
+      "notes": "Dancer2 routes compiled to a PSGI app, served by Plack's HTTP::Server::PSGI on 127.0.0.1 (one process, one connection at a time; Windows has no fork). A before hook answers HEAD and abnormal paths, an after_error hook gives the spec's 404 body. /shutdown commits psgix.harakiri. orders-api keeps the hand-written JSON parser because JSON::MaybeXS cannot tell 2 from 2.0.",
+      "tools": { "perl": { "windows": ["C:/Strawberry/perl/bin/perl.exe", "~/scoop/apps/perl/current/perl/bin/perl.exe", "perl"], "darwin": ["perl", "/opt/homebrew/bin/perl", "/usr/local/bin/perl", "/usr/bin/perl"], "default": ["perl", "/usr/bin/perl", "/usr/local/bin/perl"] } },
+      "version": ["{perl}", "-Mlib={root}/build/perl5/lib/perl5", "-MDancer2", "-MPlack", "-e", "print qq(perl $^V, Dancer2 $Dancer2::VERSION, Plack $Plack::VERSION\\n)"],
+      "build": [],
+      "run": ["{perl}", "-Mlib={root}/build/perl5/lib/perl5", "{src}"],
+      "artifact": "{src}"
     }
   ],
   "tasks": {

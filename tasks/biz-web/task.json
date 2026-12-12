@@ -8,6 +8,11 @@
   "profiles": ["business", "saas"],
   "driver": "browser",
   "summary": "Server-rendered CRUD web app over 2,000 customers: paged HTML table, edit form, urlencoded posts with validation, 303 after a save, 422 with errors; concurrent scripted browser sessions check every page.",
+  "about": {
+    "does": "A server-rendered web app over 2,000 customers: a paged HTML table, an edit form, URL-encoded form posts with validation, a 303 redirect after a save, and 422 with the error list for bad input.",
+    "measures": "A typical CRUD website, using a web framework or the standard HTTP server: routing, form decoding and HTML escaping. It runs under 8 concurrent simulated users (2,000 sessions), and the run reports requests per second, latency, CPU per request and memory.",
+    "checked": "A scripted browser checks every page against its own model of the data: status codes, redirect targets, every table row and form value, and the error lists. At the end it re-reads every page."
+  },
   "sizes": {
     "small":   { "args": ["{port}", "{data}/customers-small.json"],   "driver_args": { "clients": 4, "sessions": 40,   "customers": "customers-small.json" } },
     "default": { "args": ["{port}", "{data}/customers-default.json"], "driver_args": { "clients": 8, "sessions": 2000, "customers": "customers-default.json" } }

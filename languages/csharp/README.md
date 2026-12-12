@@ -78,7 +78,7 @@ Variants:
 | `csv` | none in the BCL: a ~45-line RFC 4180 parser in `src/csv.cs` | yes | yes | yes |
 | `fswalk` | `DirectoryInfo.EnumerateFileSystemInfos` + `EnumerationOptions` | yes | yes | yes |
 | `gunzip` | `System.IO.Compression.GZipStream` (zlib) | yes | yes | yes |
-| `ui-window`, `ui-list` | Windows Forms, **GUI tier 2** | yes | unsupported | unsupported |
+| `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | Windows Forms (the `jit` and `aot` rows), **GUI tier 2** | yes | unsupported | unsupported |
 
 * `json`: reflection-free APIs only (`JsonSerializer` with reflection would not work under Native AOT;
   a source-generated context would be the other option). Note lengths are counted in code points with
@@ -187,8 +187,8 @@ first-party: the NuGet packages they need are Microsoft's, listed as `first_part
 
 | Variant | Toolkit | Tasks | Project / sources | Packages | Artifact (output folder) |
 |---------|---------|-------|-------------------|----------|--------------------------|
-| `wpf` | WPF (`Microsoft.WindowsDesktop.App` shared framework), GUI tier 2 | `ui-window`, `ui-list` | [`Wpf.csproj`](Wpf.csproj), `src-wpf/` | none | ~170 KB; the shared runtime is not counted |
-| `winui3` | WinUI 3 from the Windows App SDK 2.4 | `ui-window`, `ui-list` | [`WinUI3.csproj`](WinUI3.csproj), `src-winui3/` | `Microsoft.WindowsAppSDK` (NuGet, first-party) | ~38 MB, see below |
+| `wpf` | WPF (`Microsoft.WindowsDesktop.App` shared framework), GUI tier 2 | the four GUI tasks | [`Wpf.csproj`](Wpf.csproj), `src-wpf/` | none | ~170 KB; the shared runtime is not counted |
+| `winui3` | WinUI 3 from the Windows App SDK 2.4 | the four GUI tasks | [`WinUI3.csproj`](WinUI3.csproj), `src-winui3/` | `Microsoft.WindowsAppSDK` (NuGet, first-party) | ~38 MB, see below |
 | `gui-maui` | .NET MAUI 11: WinUI 3 on Windows, Mac Catalyst on macOS | the four GUI tasks | [`GuiMaui.csproj`](GuiMaui.csproj), `src-gui-maui/` | `Microsoft.Maui.Controls` 11.0.0 and what it brings (Windows App SDK 2.5.1, Win2D, WebView2, `Microsoft.Extensions.*`: all Microsoft) | ~158 MB on Windows (Windows App SDK bundled), ~75 MB `.app` on macOS |
 
 * Both are framework-dependent JIT builds like `jit` (`dotnet build -c Release`), console-subsystem
@@ -198,7 +198,13 @@ first-party: the NuGet packages they need are Microsoft's, listed as `first_part
   `ListBox.ItemsSource` to the line array. WPF's `ListBox` is **UI-virtualized by default**
   (`VirtualizingStackPanel`): it creates item containers only for the visible rows, which is the
   idiomatic WPF way and why it is much faster than WinForms/Win32 `LISTBOX` at 100,000 items (no
-  per-item native message). The WPF SDK leaves `System.IO` out of the implicit usings.
+  per-item native message). The WPF SDK leaves `System.IO` and `System.Net.Http` out of the
+  implicit usings. `photo-edit` fills a `WriteableBitmap` (`Bgr24`, rows padded to 4 bytes) with
+  `WritePixels`, shows it in an `Image` with `Stretch=None` and reads the centre pixel back with
+  `CopyPixels`. `biz-desktop` binds a `ListBox` to an `ObservableCollection<string>` (an item is
+  replaced by index), with a `Label` for the id, `TextBox`es, a `CheckBox` and a multi-line `TextBox`
+  (`AcceptsReturn`, `AcceptsTab`; it keeps `\n` as set, so no conversion); `UpdateLayout()` before
+  the read-back. HTTP, JSON and validation are the WinForms row's code.
 * **WinUI 3**: unpackaged (`WindowsPackageType=None`) and **framework-dependent**: the WinUI binaries
   come from the Windows App Runtime 2.4 framework package installed on the machine
   (`winget install Microsoft.WindowsAppRuntime.2.4`), found at start-up by the SDK's generated
@@ -210,7 +216,14 @@ first-party: the NuGet packages they need are Microsoft's, listed as `first_part
   merges `XamlControlsResources`. WinUI has no "first frame shown" event; the programs wait for the
   content's `Loaded` event and then the second `CompositionTarget.Rendering` callback. `ui-list`
   uses a `ListView` (WinUI's recommended list control; virtualized by default with
-  `ItemsStackPanel`), `ScrollIntoView` in `Loaded`.
+  `ItemsStackPanel`), `ScrollIntoView` in `Loaded`. `photo-edit` writes BGRA into a
+  `WriteableBitmap` through `PixelBuffer.AsStream()`, shows it in an `Image` with `Stretch=None`
+  (the window is resized by the `XamlRoot.RasterizationScale` so 1 image pixel = 1 device pixel) and
+  reads the centre pixel back from the `PixelBuffer`. `biz-desktop` uses a `ListView` over an
+  `ObservableCollection<string>`, a `TextBlock` for the id, `TextBox`es, a `CheckBox` and a
+  multi-line `TextBox`, which stores line ends as `\r`: the notes are read back with `\r\n` and
+  `\r` turned into `\n`. The script runs on the second `Rendering` frame after `Loaded`; customers
+  are loaded before `Application.Start`.
 * **WinUI artifact size**: the output folder holds what ships with the app: `Microsoft.WinUI.dll`,
   the C#/WinRT projections of every Windows App SDK component (the `Microsoft.WindowsAppSDK`
   metapackage also brings the AI, ONNX Runtime and WebView2 projections), `Microsoft.Windows.SDK.NET.dll`

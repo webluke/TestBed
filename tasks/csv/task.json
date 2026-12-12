@@ -6,6 +6,11 @@
   "category": "data-formats",
   "kind": "batch",
   "summary": "Parse a 32 MB RFC 4180 CSV file (quoted commas, doubled quotes, line breaks inside fields) and aggregate revenue per category and customer in exact cents.",
+  "about": {
+    "does": "Parses a 32 MB RFC 4180 CSV file (quoted commas, doubled quotes, line breaks inside fields) and adds up revenue per category and per customer in exact cents.",
+    "measures": "CSV parsing (the standard reader, or a hand-written one where there is none), text-to-number conversion, hash maps, and integer money.",
+    "checked": "stdout must match exactly."
+  },
   "sizes": {
     "small":   { "args": ["{data}/sales-small.csv"] },
     "default": { "args": ["{data}/sales-default.csv"] }

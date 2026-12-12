@@ -78,10 +78,10 @@
       "label": "WPF, .NET 11 (CoreCLR JIT)",
       "platforms": ["windows"],
       "default": true,
-      "tasks": ["ui-window", "ui-list"],
+      "tasks": ["ui-window", "ui-list", "photo-edit", "biz-desktop"],
       "source": "src-wpf/{task}.cs",
       "third_party": [],
-      "notes": "GUI tier 2: WPF, code-only (no XAML). ui-list: ListBox with ItemsSource, UI-virtualized by default (VirtualizingStackPanel)",
+      "notes": "GUI tier 2: WPF, code-only (no XAML). ui-list: ListBox with ItemsSource, UI-virtualized by default (VirtualizingStackPanel). photo-edit: WriteableBitmap (Bgr24) in an Image with Stretch=None, centre pixel read back with CopyPixels. biz-desktop: ListBox over an ObservableCollection, Label/TextBox/CheckBox/multi-line TextBox (AcceptsReturn, keeps \\n) form; HttpClient for A, Socket for B, as the WinForms row",
       "set_env": { "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1", "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1" },
       "tools": {
         "dotnet": { "windows": ["dotnet", "C:/Program Files/dotnet/dotnet.exe", "~/.dotnet/dotnet.exe"] }
@@ -98,10 +98,10 @@
       "label": "WinUI 3 (Windows App SDK 2.4, unpackaged, framework-dependent), .NET 11 (CoreCLR JIT)",
       "platforms": ["windows"],
       "default": true,
-      "tasks": ["ui-window", "ui-list"],
+      "tasks": ["ui-window", "ui-list", "photo-edit", "biz-desktop"],
       "source": "src-winui3/{task}.cs",
       "first_party": ["Microsoft.WindowsAppSDK"],
-      "notes": "WinUI 3 (Windows App SDK, NuGet), code-only (no XAML). Needs the Windows App Runtime 2.4 installed (winget install Microsoft.WindowsAppRuntime.2.4); the artifact counts the app folder (projection DLLs + bootstrapper) but not that runtime. ui-list: ListView with ItemsSource, UI-virtualized by default (ItemsStackPanel)",
+      "notes": "WinUI 3 (Windows App SDK, NuGet), code-only (no XAML). Needs the Windows App Runtime 2.4 installed (winget install Microsoft.WindowsAppRuntime.2.4); the artifact counts the app folder (projection DLLs + bootstrapper) but not that runtime. ui-list: ListView with ItemsSource, UI-virtualized by default (ItemsStackPanel). photo-edit: WriteableBitmap (BGRA through PixelBuffer) in an Image with Stretch=None, centre pixel read back from the PixelBuffer. biz-desktop: ListView over an ObservableCollection, TextBlock/TextBox/CheckBox form; the multi-line TextBox stores line ends as \\r, so the notes are read back with \\r -> \\n; HttpClient for A, Socket for B",
       "set_env": { "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1", "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1" },
       "tools": {
         "dotnet": { "windows": ["dotnet", "C:/Program Files/dotnet/dotnet.exe", "~/.dotnet/dotnet.exe"] }

@@ -6,6 +6,11 @@
   "category": "compression",
   "kind": "batch",
   "summary": "Decompress an 18 MB gzip file (header with file name, dynamic and stored deflate blocks), verify the trailer and report size, line count and CRC-32.",
+  "about": {
+    "does": "Decompresses an 18 MB gzip file (a header with a file name, dynamic and stored deflate blocks), verifies the trailer, and reports the size, the line count and the CRC-32.",
+    "measures": "The standard zlib/deflate support and streaming. Languages without it write inflate by hand.",
+    "checked": "stdout must match exactly."
+  },
   "sizes": {
     "small":   { "args": ["{data}/archive-small.gz"] },
     "default": { "args": ["{data}/archive-default.gz"] }

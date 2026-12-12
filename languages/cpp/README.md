@@ -10,7 +10,7 @@ C++20, built three ways: g++, clang++ and MSVC, all at the usual release level (
 | `gcc`   | Windows (MinGW-w64), Linux | yes | g++ 16.2.0, WinLibs MinGW-w64 UCRT build (Windows 11 x64) |
 | `msvc`  | Windows | yes | MSVC 19.44 (Visual Studio 2022 v14.44) |
 | `clang` | macOS (default), Linux and Windows (off by default) | macOS only | LLVM clang 21.1.6 (Windows, MSVC target), Apple clang 21 (macOS arm64), clang 21 (Ubuntu 24.04) |
-| `mfc`   | Windows (`ui-window`, `ui-list` only) | yes | MSVC 19.44 + MFC 14.44 (Visual Studio 2022), static MFC |
+| `mfc`   | Windows (the four GUI tasks) | yes | MSVC 19.44 + MFC 14.44 (Visual Studio 2022), static MFC |
 
 ## Installing
 
@@ -90,7 +90,7 @@ Notes on the GUI code:
 
 ## GUI toolkit variant: MFC (`mfc`, Windows)
 
-A second UI system for `ui-window` and `ui-list` (sources in `src-mfc/`): **MFC**, Microsoft's C++ class library
+A second UI system for the four GUI tasks (sources in `src-mfc/`): **MFC**, Microsoft's C++ class library
 over Win32, GUI **tier 2** (the platform SDK's class library). It is not third-party, but it is an optional Visual
 Studio component: install "C++ MFC for latest v143 build tools (x86 & x64)"
 (`Microsoft.VisualStudio.Component.VC.ATLMFC`); the variant uses the same `cl` and developer environment as `msvc`.
@@ -102,6 +102,12 @@ Studio component: install "C++ MFC for latest v143 build tools (x86 & x64)"
 * `ui-list` fills the `CListBox` exactly like the Win32 version: `SetRedraw(FALSE)`, `InitStorage`, `AddString` per
   line, `SetCurSel(N / 2)`. `CListBox` is a thin wrapper of the Win32 `LISTBOX`, so the desktop-hook slowdown noted
   above applies to it too.
+* `photo-edit`: the Win32 program's pixel maths (with `(std::min)` against the `min` macro). A `CImage`
+  (`Create(w, -h, 24)`, a top-down DIB section filled through `GetBits`/`GetPitch`) is `BitBlt`ed in the frame's
+  `OnPaint`; the centre pixel is read back with `CImage::GetPixel`.
+* `biz-desktop`: the Win32 program's JSON, validation, WinHTTP client (customer A) and Winsock exchange (customer B),
+  with an MFC form: `CListBox` (`InitStorage` + `SetRedraw(FALSE)`), `CStatic`, five `CEdit`s (the multi-line notes
+  edit converts `\n` to `\r\n` and back), a check-box `CButton` and a Save `CButton` wired with `ON_BN_CLICKED`.
 * **Static MFC:** no `_AFXDLL`, static CRT (`/MT`, `cl`'s default), MFC's `uafxcw.lib` chosen by its own
   `#pragma comment(lib)`. The `.exe` (about 2.6 MB) depends only on Windows system DLLs, so the artifact size is what
   ships. Shared MFC (`/MD /D_AFXDLL`) would give a small `.exe` that needs `mfc140u.dll` and the VC++ runtime from the
@@ -132,7 +138,6 @@ SHA-256. One file per task.
   with the toolkit's loop running - a Win32 thread timer whose id the loop matches, an `NSDate` deadline for
   `nextEventMatchingMask:untilDate:`, `select()` on the X connection, and in the MFC variant a `CWnd::SetTimer` on the
   frame whose `OnTimer` destroys it while `CWinApp::Run()` keeps pumping. Unset or empty changes nothing.
-* The `mfc` variant stays limited to `ui-window` and `ui-list`, like the C# WPF variant.
 
 ## Third-party variants
 
@@ -145,8 +150,10 @@ code.
 | Variant | Library | Tasks | Why this one |
 |---|---|---|---|
 | `web-cpp-httplib` | cpp-httplib 0.70.0 (header-only) | `http`, `biz-web`, `orders-api` | The most-starred C++ HTTP library (17.0k, ahead of Drogon and Crow) |
+| `web-drogon` | Drogon 1.9.14 + trantor 1.5.29, jsoncpp 1.9.8, zlib 1.4 (built from source, static) | `http`, `biz-web`, `orders-api` | The second C++ web framework (14.5k ★), the full framework of the three; added 2026-12-11 for the GUI/web options score |
 | `net-cpp-httplib` | cpp-httplib 0.70.0 (`httplib::Client`) | `biz-desktop` | The same library's client; cpr only wraps libcurl |
 | `gui-qt` | Qt 6.12.1 (qtbase: Core, Gui, Widgets, Network) | `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | The most common C++ desktop toolkit |
+| `gui-wx` | wxWidgets 3.3.4 (base, net, core) | `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | The second C++ desktop toolkit (7.3k ★), and the one that wraps each platform's native controls; added 2026-12-11 for the GUI/web options score. Windows and macOS only for now: the Linux build (wxGTK) needs `libgtk-3-dev` and `libcurl4-openssl-dev`, which await the owner's approval |
 | `data-nlohmann-csvparser` | nlohmann/json 3.12.0 ⚠ + vincentlaucsb/csv-parser 5.9.1 (header-only) | `json`, `csv`, `invoice` | nlohmann is the most-starred C++ JSON library (51.2k); csv-parser is a maintained RFC 4180 reader. ⚠ nlohmann's last release (2025-04-11) is over a year old |
 | `image-opencv` | OpenCV 5.1.0 (core, imgproc, imgcodecs; built from source) | `image`, `photo-edit` | The standard C++ image library (92.0k) |
 
@@ -168,6 +175,22 @@ uses winlibs' CMake and Ninja; Linux and macOS have no system CMake, so the scri
 wheel `cmake==4.5.1` into `build/deps/cpp/cmake-<os>`. Nothing is installed system-wide. Qt's Linux
 `xcb` plugin needs `libxcb-icccm4` and `libxcb-keysyms1`, which are not on the approved list; see the
 `gui-qt` note below.
+`sh languages/cpp/deps/drogon.sh` builds Drogon 1.9.14 statically into `build/drogon/<os>` the
+same way (same compilers and CMake): trantor 1.5.29 is unpacked into Drogon's empty submodule
+folder and built with it, jsoncpp 1.9.8 and zlib 1.4 are built first, and only the HTTP server is
+built (no ORM, `drogon_ctl`, Brotli, YAML config, c-ares or TLS). Linux links the system `libuuid`
+(`uuid-dev`, which was already installed on the WSL machine but is not on the pick list's approved
+packages: the owner needs to approve it); macOS has it in libSystem, Windows uses Rpcrt4. On macOS trantor's
+`-Werror` meets an Apple clang 21 warning about an ignored `[[nodiscard]]` result, so that one
+warning is built with `-Wno-error=unused-result`.
+`sh languages/cpp/deps/wxwidgets.sh` installs wxWidgets 3.3.4 into `build/wx/3.3.4/<os>`. On
+Windows it unpacks the wxWidgets project's own prebuilt MSVC binaries (headers, the `vc14x_x64`
+Dev and ReleaseDLL archives, SHA-256 pinned; 7-Zip unpacks them), the same compiler as `gui-qt`.
+On macOS it builds the source release with the pinned CMake wheel as static libraries (wxOSX/Cocoa,
+with wxWidgets' bundled image, zlib, expat and PCRE2 copies; no web view, media, OpenGL or STC),
+and the build line takes its flags from the installed `wx-config`. On Linux the same build makes
+wxGTK, which needs the GTK 3 and libcurl development packages; the script stops there until they
+are approved and installed.
 
 **What behaves differently.**
 
@@ -178,6 +201,17 @@ wheel `cmake==4.5.1` into `build/deps/cpp/cmake-<os>`. Nothing is installed syst
   and the url-encoded form; the last value of a repeated key wins, as in the stdlib row.
   `/shutdown` calls `svr.stop()` from its handler. The driver sends `Connection: close`, so there is
   still one connection per request.
+* `web-drogon` registers the handlers with `app().registerHandler` (exact paths) and
+  `registerHandlerViaRegex` (the id paths; the id is the handler's argument) and runs one event
+  loop per I/O thread (`setThreadNum(0)`: one per CPU) instead of a thread per connection. Drogon
+  matches paths case-insensitively, answers `HEAD` with the `GET` handler and falls back to
+  serving files from the working directory, so `contract_routing()` narrows it: a pre-routing
+  advice answers `HEAD`, a trailing `/` and upper-case letters with 404, `setFileTypes({})` serves
+  no files, and the default handler and custom error handler turn Drogon's 403, 404 and 405 into
+  the spec's 404. Query and form values share one parameter map (the last value of a repeated key
+  wins). `orders-api` reads the raw body and keeps the stdlib row's JSON parser rather than
+  Drogon's jsoncpp, so the checks keep their order and codes. `/shutdown` writes its response
+  from the I/O thread and then calls `app().quit()`.
 * `net-cpp-httplib` sends customer A through `httplib::Client` (one connection per request, no
   proxy lookup); customer B stays hand-written HTTP/1.1, as the spec asks. The GUI half is the
   stdlib row's, so there is no Linux row (`gui-qt` covers Linux). MinGW needs
@@ -193,6 +227,23 @@ wheel `cmake==4.5.1` into `build/deps/cpp/cmake-<os>`. Nothing is installed syst
   (counted in the artifact); Linux and macOS link `build/qt` through an rpath. On Linux the row sets
   `QT_QPA_PLATFORM=wayland;xcb`, so Qt uses the Wayland compositor where there is one (WSLg) and X11
   otherwise, which needs the two `libxcb` packages above.
+* `gui-wx` builds the four GUI tasks from one source with wxWidgets' native controls (Win32,
+  Cocoa). `wxEntry` runs the app; from its main loop each program runs once, driving a nested
+  `wxGUIEventLoop` with `Dispatch` until the paint, as the Qt row does with `processEvents` (on
+  macOS the main loop also finishes launching the Cocoa application, which a custom `OnRun` would
+  skip: the window then never paints). Painted = the first `wxEVT_PAINT` of the label
+  (`ui-window`), of the list's row window (`ui-list`, `biz-desktop`) or of the image window
+  (`photo-edit`), then the events ready at that moment are handled too (`DispatchTimeout(0)`; on
+  Windows the other controls are child windows with their own paint messages). wxPanel gets no
+  paint event on macOS, so it is not watched. `ui-list` and `biz-desktop` use a virtual
+  `wxListCtrl` (`wxLC_REPORT | wxLC_VIRTUAL`, one column, no header), wxWidgets' control for long
+  lists: a native list view in owner-data mode on Windows, wxWidgets' generic list on macOS.
+  `photo-edit` copies the RGB bytes into a `wxImage`, draws the `wxBitmap` 1:1 in a paint handler
+  and reads the pixel back from that bitmap. `biz-desktop` uses a `wxFlexGridSizer` form, customer
+  A over `wxWebRequest` (WinHTTP on Windows, NSURLSession on macOS; proxy disabled; each request
+  waits in a nested loop for its state event) and customer B as hand-written HTTP/1.1 over a
+  blocking `wxSocketClient`. On Windows the three DLLs are copied next to the `.exe` (counted in
+  the artifact), and `wx.rc` embeds wxWidgets' common-controls 6 and per-monitor-v2 DPI manifest.
 * `data-nlohmann-csvparser`: `json` parses into an `nlohmann::json` DOM and writes an
   `nlohmann::ordered_json` with `dump()`. `csv` and `invoice` read through `csv::CSVReader` with an
   explicit RFC 4180 format (no delimiter guessing), built with `CSV_ENABLE_THREADS=0` so the reader

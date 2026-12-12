@@ -60,8 +60,9 @@
     {
       "id": "awt",
       "label": "AWT, OpenJDK HotSpot",
+      "notes": "AWT heavyweight components only (java.awt.Frame, Label, Button, java.awt.List, TextField, Checkbox, TextArea, Canvas), no Swing. photo-edit: the BufferedImage painted by a Canvas, centre pixel read back with getRGB. biz-desktop: java.awt.List + GridBagLayout form (TextArea folds \\r\\n on read); java.net.http.HttpClient for A, Socket for B, as the Swing row",
       "default": true,
-      "tasks": ["ui-window", "ui-list"],
+      "tasks": ["ui-window", "ui-list", "photo-edit", "biz-desktop"],
       "source": "src-awt/{Task}.java",
       "third_party": [],
       "set_env": { "AWT_FORCE_HEADFUL": "true" },
@@ -564,6 +565,59 @@
         "{out}/classes{pathsep}{out}/lib/*",
         "{Task}"
       ],
+      "artifact": "{out}"
+    },
+    {
+      "//": "Third-party variant (web group): Quarkus 4.0 with Quarkus REST (Jakarta REST on Vert.x) and Jackson 3. Quarkus needs its Maven plugin (build-time augmentation), so the build step runs a pinned Apache Maven 3.9.16 through deps/Maven.java (downloaded once into build/maven-dist, SHA-512 checked) on src-web-quarkus/pom.xml, with artifacts in build/m2. third_party lists the jars of quarkus-app/lib/main.",
+      "id": "web-quarkus",
+      "label": "Quarkus 4.0 (Quarkus REST on Vert.x), Java (HotSpot)",
+      "default": true,
+      "tasks": ["http", "biz-web", "orders-api"],
+      "source": "src-web-quarkus/{Task}.java",
+      "third_party": ["com.fasterxml.jackson.core:jackson-annotations:2.21", "io.netty:netty-buffer:4.2.20.Final", "io.netty:netty-codec-base:4.2.20.Final", "io.netty:netty-codec-classes-quic:4.2.20.Final", "io.netty:netty-codec-compression:4.2.20.Final", "io.netty:netty-codec-dns:4.2.20.Final", "io.netty:netty-codec-haproxy:4.2.20.Final", "io.netty:netty-codec-http2:4.2.20.Final", "io.netty:netty-codec-http3:4.2.20.Final", "io.netty:netty-codec-http:4.2.20.Final", "io.netty:netty-codec-socks:4.2.20.Final", "io.netty:netty-common:4.2.20.Final", "io.netty:netty-handler-proxy:4.2.20.Final", "io.netty:netty-handler:4.2.20.Final", "io.netty:netty-resolver-dns:4.2.20.Final", "io.netty:netty-resolver:4.2.20.Final", "io.netty:netty-tcnative-classes:2.0.85.Final", "io.netty:netty-transport-native-unix-common:4.2.20.Final", "io.netty:netty-transport:4.2.20.Final", "io.quarkus.arc:arc:4.0.2", "io.quarkus.resteasy.reactive:resteasy-reactive-common-types:4.0.2", "io.quarkus.resteasy.reactive:resteasy-reactive-common:4.0.2", "io.quarkus.resteasy.reactive:resteasy-reactive-jackson:4.0.2", "io.quarkus.resteasy.reactive:resteasy-reactive-vertx:4.0.2", "io.quarkus.resteasy.reactive:resteasy-reactive:4.0.2", "io.quarkus.security:quarkus-security:2.3.2", "io.quarkus.vertx.utils:quarkus-vertx-utils:4.0.2", "io.quarkus:quarkus-arc:4.0.2", "io.quarkus:quarkus-core:4.0.2", "io.quarkus:quarkus-credentials:4.0.2", "io.quarkus:quarkus-fs-util:1.4.4", "io.quarkus:quarkus-jackson:4.0.2", "io.quarkus:quarkus-jsonp:4.0.2", "io.quarkus:quarkus-mutiny:4.0.2", "io.quarkus:quarkus-netty:4.0.2", "io.quarkus:quarkus-rest-common:4.0.2", "io.quarkus:quarkus-rest-jackson-common:4.0.2", "io.quarkus:quarkus-rest-jackson:4.0.2", "io.quarkus:quarkus-rest:4.0.2", "io.quarkus:quarkus-security-runtime-spi:4.0.2", "io.quarkus:quarkus-smallrye-context-propagation:4.0.2", "io.quarkus:quarkus-tls-registry-spi:4.0.2", "io.quarkus:quarkus-tls-registry:4.0.2", "io.quarkus:quarkus-vertx-http:4.0.2", "io.quarkus:quarkus-vertx:4.0.2", "io.quarkus:quarkus-virtual-threads:4.0.2", "io.smallrye.certs:smallrye-private-key-pem-parser:1.1.3", "io.smallrye.common:smallrye-common-annotation:2.20.0", "io.smallrye.common:smallrye-common-classloader:2.20.0", "io.smallrye.common:smallrye-common-search:2.20.0", "io.smallrye.common:smallrye-common-vertx5-context:2.20.0", "io.smallrye.config:smallrye-config-common:4.2.2", "io.smallrye.config:smallrye-config-core:4.2.2", "io.smallrye.config:smallrye-config-microprofile:4.2.2", "io.smallrye.config:smallrye-config:4.2.2", "io.smallrye.reactive:mutiny-smallrye-context-propagation:3.3.2", "io.smallrye.reactive:mutiny-zero-flow-adapters:1.3.1", "io.smallrye.reactive:mutiny:3.3.2", "io.smallrye.reactive:smallrye-mutiny-vertx-auth-common:4.1.2", "io.smallrye.reactive:smallrye-mutiny-vertx-bridge-common:4.1.2", "io.smallrye.reactive:smallrye-mutiny-vertx-core:4.1.2", "io.smallrye.reactive:smallrye-mutiny-vertx-health-check:4.1.2", "io.smallrye.reactive:smallrye-mutiny-vertx-runtime:4.1.2", "io.smallrye.reactive:smallrye-mutiny-vertx-uri-template:4.1.2", "io.smallrye.reactive:smallrye-mutiny-vertx-web-common:4.1.2", "io.smallrye.reactive:smallrye-mutiny-vertx-web:4.1.2", "io.smallrye:smallrye-context-propagation-api:2.4.0", "io.smallrye:smallrye-context-propagation-storage:2.4.0", "io.smallrye:smallrye-context-propagation:2.4.0", "io.smallrye:smallrye-fault-tolerance-vertx:7.1.1", "io.vertx:vertx-auth-common:5.2.3", "io.vertx:vertx-bridge-common:5.2.3", "io.vertx:vertx-codegen-api:5.2.3", "io.vertx:vertx-core-logging:5.2.3", "io.vertx:vertx-core:5.2.3", "io.vertx:vertx-eventbus-bridge-common:5.2.3", "io.vertx:vertx-health-check:5.2.3", "io.vertx:vertx-uri-template:5.2.3", "io.vertx:vertx-web-common:5.2.3", "io.vertx:vertx-web:5.2.3", "jakarta.activation:jakarta.activation-api:2.1.4", "jakarta.annotation:jakarta.annotation-api:3.0.0", "jakarta.cdi:jakarta.cdi-api:5.0.0", "jakarta.cdi:jakarta.cdi-lang-model-api:5.0.0", "jakarta.inject:jakarta.inject-api:2.0.1", "jakarta.interceptor:jakarta.interceptor-api:2.2.0", "jakarta.json:jakarta.json-api:2.1.3", "jakarta.transaction:jakarta.transaction-api:2.0.1", "jakarta.ws.rs:jakarta.ws.rs-api:4.0.0", "jakarta.xml.bind:jakarta.xml.bind-api:4.0.5", "org.eclipse.microprofile.config:microprofile-config-api:3.1.3", "org.eclipse.microprofile.context-propagation:microprofile-context-propagation-api:1.3", "org.eclipse.parsson:parsson:1.1.9", "org.jboss.logging:commons-logging-jboss-logging:2.0.0.Final", "org.jboss.slf4j:slf4j-jboss-logmanager:2.0.2.Final", "org.jboss.threads:jboss-threads:3.11.1", "org.jctools:jctools-core:4.0.5", "org.jspecify:jspecify:1.0.0", "org.reactivestreams:reactive-streams:1.0.4", "org.slf4j:slf4j-api:2.0.20", "org.wildfly.common:wildfly-common:2.0.1", "tools.jackson.core:jackson-core:3.1.9", "tools.jackson.core:jackson-databind:3.1.9"],
+      "notes": "Quarkus 4.0.2 (quarkus-rest-jackson from the quarkus-bom): Jakarta REST resource classes served by Quarkus REST on Vert.x (event loop for I/O, handlers on worker threads), Jackson 3 for JSON. Built by Quarkus's Maven plugin into quarkus-app/quarkus-run.jar (fast-jar layout) and run with java -jar; JVM mode, not a native image. Port and host are runtime configuration set as system properties by the @QuarkusMain class. Unknown paths and other methods are mapped to the spec's 404 by an ExceptionMapper.",
+      "tools": { "java": { "windows": ["C:/Program Files/Microsoft/jdk-2*/bin/java.exe", "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe", "C:/Program Files/Java/jdk-2*/bin/java.exe", "$JAVA_HOME/bin/java.exe", "java"], "darwin": ["$JAVA_HOME/bin/java", "/opt/homebrew/opt/openjdk/bin/java", "/usr/local/opt/openjdk/bin/java", "java"], "default": ["$JAVA_HOME/bin/java", "java"] } },
+      "version": ["{java}", "-version"],
+      "build": [["{java}", "{langdir}/deps/Maven.java", "{root}/build/maven-dist", "-B", "-q", "-f", "{langdir}/src-web-quarkus/pom.xml", "-Dmaven.repo.local={root}/build/m2", "-Dbench.task={Task}", "-Dbench.out={out}", "package"]],
+      "run": ["{java}", "-jar", "{out}/quarkus-app/quarkus-run.jar"],
+      "artifact": "{out}/quarkus-app"
+    },
+    {
+      "//": "Third-party GUI variant: Eclipse SWT 3.136.0, the platform jar from Maven Central (deps/gui-swt.lock) copied into {out}/lib by deps/Fetch.java.",
+      "id": "gui-swt",
+      "label": "SWT 3.136 (Eclipse), OpenJDK HotSpot",
+      "platforms": ["windows", "linux"],
+      "default": true,
+      "tasks": ["ui-window", "ui-list", "photo-edit", "biz-desktop"],
+      "source": "src-gui-swt/{Task}.java",
+      "third_party": ["org.eclipse.platform:org.eclipse.swt.<platform>:3.136.0"],
+      "notes": "Eclipse SWT's native widgets (Shell, Label, Button, a virtual Table for the lists, Text, a Canvas drawing an Image) from one self-contained platform jar per OS on the class path. SWT is single-threaded: main() is the UI thread and runs the event loop itself (readAndDispatch/sleep). 'Painted' = the first SWT.Paint of the shell (ui-window), the table (ui-list, biz-desktop) or the canvas after it drew the image (photo-edit), then the events ready at that moment are handled. Licence EPL-2.0. biz-desktop keeps the JDK's HttpClient and a raw socket (SWT has no HTTP client). Linux: SWT's GTK 3 port (runtime libgtk-3-0t64, already approved for JavaFX).",
+      "tools": {
+        "javac": { "windows": ["C:/Program Files/Microsoft/jdk-2*/bin/javac.exe", "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/javac.exe", "C:/Program Files/Java/jdk-2*/bin/javac.exe", "$JAVA_HOME/bin/javac.exe", "javac"], "darwin": ["$JAVA_HOME/bin/javac", "/opt/homebrew/opt/openjdk/bin/javac", "/usr/local/opt/openjdk/bin/javac", "javac"], "default": ["$JAVA_HOME/bin/javac", "javac"] },
+        "java": { "windows": ["C:/Program Files/Microsoft/jdk-2*/bin/java.exe", "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe", "C:/Program Files/Java/jdk-2*/bin/java.exe", "$JAVA_HOME/bin/java.exe", "java"], "darwin": ["$JAVA_HOME/bin/java", "/opt/homebrew/opt/openjdk/bin/java", "/usr/local/opt/openjdk/bin/java", "java"], "default": ["$JAVA_HOME/bin/java", "java"] }
+      },
+      "version": ["{java}", "-version"],
+      "build": [["{java}", "{langdir}/deps/Fetch.java", "fetch", "{langdir}/deps/gui-swt.lock", "{root}/build/maven", "{out}/lib", "{os}", "{arch}"], ["{javac}", "-cp", "{out}/lib/*", "-d", "{out}/classes", "{src}"]],
+      "run": ["{java}", "--enable-native-access=ALL-UNNAMED", "-cp", "{out}/classes{pathsep}{out}/lib/*", "{Task}"],
+      "artifact": "{out}"
+    },
+    {
+      "//": "Third-party GUI variant: Eclipse SWT 3.136.0 for macOS (Cocoa needs -XstartOnFirstThread, so this row has its own run line).",
+      "id": "gui-swt",
+      "label": "SWT 3.136 (Eclipse), OpenJDK HotSpot",
+      "platforms": ["darwin"],
+      "default": true,
+      "tasks": ["ui-window", "ui-list", "photo-edit", "biz-desktop"],
+      "source": "src-gui-swt/{Task}.java",
+      "third_party": ["org.eclipse.platform:org.eclipse.swt.<platform>:3.136.0"],
+      "notes": "Eclipse SWT's native widgets (Shell, Label, Button, a virtual Table for the lists, Text, a Canvas drawing an Image) from one self-contained platform jar per OS on the class path. SWT is single-threaded: main() is the UI thread and runs the event loop itself (readAndDispatch/sleep). 'Painted' = the first SWT.Paint of the shell (ui-window), the table (ui-list, biz-desktop) or the canvas after it drew the image (photo-edit), then the events ready at that moment are handled. Licence EPL-2.0. biz-desktop keeps the JDK's HttpClient and a raw socket (SWT has no HTTP client). macOS: SWT's Cocoa port; the JVM runs main() on the first thread (-XstartOnFirstThread), as Cocoa requires.",
+      "tools": {
+        "javac": { "windows": ["C:/Program Files/Microsoft/jdk-2*/bin/javac.exe", "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/javac.exe", "C:/Program Files/Java/jdk-2*/bin/javac.exe", "$JAVA_HOME/bin/javac.exe", "javac"], "darwin": ["$JAVA_HOME/bin/javac", "/opt/homebrew/opt/openjdk/bin/javac", "/usr/local/opt/openjdk/bin/javac", "javac"], "default": ["$JAVA_HOME/bin/javac", "javac"] },
+        "java": { "windows": ["C:/Program Files/Microsoft/jdk-2*/bin/java.exe", "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe", "C:/Program Files/Java/jdk-2*/bin/java.exe", "$JAVA_HOME/bin/java.exe", "java"], "darwin": ["$JAVA_HOME/bin/java", "/opt/homebrew/opt/openjdk/bin/java", "/usr/local/opt/openjdk/bin/java", "java"], "default": ["$JAVA_HOME/bin/java", "java"] }
+      },
+      "version": ["{java}", "-version"],
+      "build": [["{java}", "{langdir}/deps/Fetch.java", "fetch", "{langdir}/deps/gui-swt.lock", "{root}/build/maven", "{out}/lib", "{os}", "{arch}"], ["{javac}", "-cp", "{out}/lib/*", "-d", "{out}/classes", "{src}"]],
+      "run": ["{java}", "-XstartOnFirstThread", "--enable-native-access=ALL-UNNAMED", "-cp", "{out}/classes{pathsep}{out}/lib/*", "{Task}"],
       "artifact": "{out}"
     }
   ],

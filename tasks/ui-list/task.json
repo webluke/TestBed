@@ -8,6 +8,11 @@
   "window_title": "Bench List",
   "windows_desktop": "private",
   "summary": "Fill the toolkit's standard list control with 100,000 lines from a file, select and scroll to the middle item, wait for the paint, read it back and exit.",
+  "about": {
+    "does": "Fills the toolkit's standard list control with 100,000 lines from a file, selects the middle item and scrolls to it, waits for the paint, then reads back the item count and the first, last and selected items.",
+    "measures": "How the toolkit's list control copes with a large data set: bulk insert, or virtualization where the toolkit has it.",
+    "checked": "The values read back from the control must match exactly. On Windows the measured run uses a desktop of its own, so other programs' accessibility hooks are kept out."
+  },
   "sizes": {
     "small":   { "args": ["{data}/list-small.txt"] },
     "default": { "args": ["{data}/list-default.txt"] }

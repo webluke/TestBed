@@ -151,6 +151,40 @@
       "build": [["sh", "-c", "GOMODCACHE='{root}/build/go-mod' exec '{go}' build -C '{srcdir}' -o '{out}/{task}' '{task}.go'"]],
       "run": ["{out}/{task}{exe}"],
       "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party variant (need group web): Echo v5, pinned in src-web-echo/go.mod + go.sum. The module cache is project-local (GOMODCACHE={root}/build/go-mod); cmd /c and sh -c are there only to set it, since set_env can't expand {root}. go build -C runs in the module folder, so the one task file builds against go.mod.",
+      "id": "web-echo",
+      "label": "Echo 5.4 (net/http server underneath), go build",
+      "platforms": ["windows"],
+      "default": true,
+      "tasks": ["http", "biz-web", "orders-api"],
+      "source": "src-web-echo/{task}.go",
+      "third_party": ["github.com/labstack/echo/v5@v5.4.7"],
+      "notes": "Echo v5 router on net/http's Server; exact path matching (no trailing-slash middleware), and the HTTPErrorHandler turns Echo's 404 and 405 into the contract's 404. Replies are marshalled first and sent with Content-Length (net/http would chunk bodies over 2 KiB). Templates (html/template), JSON (encoding/json) and orders-api's request checks are the stdlib row's code. Echo v5 has no dependencies outside the Go standard library.",
+      "set_env": { "GOTOOLCHAIN": "local", "GOFLAGS": "-modcacherw" },
+      "tools": { "go": { "windows": ["go", "~/scoop/apps/go/current/bin/go.exe", "C:/Program Files/Go/bin/go.exe"], "darwin": ["go", "/opt/homebrew/bin/go", "/usr/local/go/bin/go", "/usr/local/bin/go"], "default": ["go", "/usr/local/go/bin/go", "/usr/lib/go/bin/go", "/usr/bin/go"] } },
+      "version": ["{go}", "version"],
+      "build": [["cmd", "/c", "set GOMODCACHE={root}/build/go-mod&& {go} build -C {srcdir} -o {out}/{task}{exe} {task}.go"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party variant (need group web): Echo v5, pinned in src-web-echo/go.mod + go.sum. The module cache is project-local (GOMODCACHE={root}/build/go-mod); cmd /c and sh -c are there only to set it, since set_env can't expand {root}. go build -C runs in the module folder, so the one task file builds against go.mod.",
+      "id": "web-echo",
+      "label": "Echo 5.4 (net/http server underneath), go build",
+      "platforms": ["linux", "darwin"],
+      "default": true,
+      "tasks": ["http", "biz-web", "orders-api"],
+      "source": "src-web-echo/{task}.go",
+      "third_party": ["github.com/labstack/echo/v5@v5.4.7"],
+      "notes": "Echo v5 router on net/http's Server; exact path matching (no trailing-slash middleware), and the HTTPErrorHandler turns Echo's 404 and 405 into the contract's 404. Replies are marshalled first and sent with Content-Length (net/http would chunk bodies over 2 KiB). Templates (html/template), JSON (encoding/json) and orders-api's request checks are the stdlib row's code. Echo v5 has no dependencies outside the Go standard library.",
+      "set_env": { "GOTOOLCHAIN": "local", "GOFLAGS": "-modcacherw" },
+      "tools": { "go": { "windows": ["go", "~/scoop/apps/go/current/bin/go.exe", "C:/Program Files/Go/bin/go.exe"], "darwin": ["go", "/opt/homebrew/bin/go", "/usr/local/go/bin/go", "/usr/local/bin/go"], "default": ["go", "/usr/local/go/bin/go", "/usr/lib/go/bin/go", "/usr/bin/go"] } },
+      "version": ["{go}", "version"],
+      "build": [["sh", "-c", "GOMODCACHE='{root}/build/go-mod' exec '{go}' build -C '{srcdir}' -o '{out}/{task}' '{task}.go'"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
     }
   ],
   "tasks": {

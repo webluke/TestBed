@@ -63,6 +63,10 @@ section { margin-top: 40px; }
 section > h2 { font-size: 23px; margin: 0 0 2px; font-weight: 650; letter-spacing: -.015em; }
 .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 2px; }
 .lede { color: var(--ink-2); margin: 0 0 14px; max-width: 880px; }
+.about { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 18px; max-width: 1100px; margin: 0 0 16px; font-size: 13.5px; color: var(--ink-2); }
+.about h4 { margin: 0 0 3px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3, var(--ink-2)); font-weight: 600; }
+.about p { margin: 0; line-height: 1.45; }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); }
 .controls { display: flex; gap: 14px 18px; flex-wrap: wrap; align-items: end; margin-bottom: 12px; }
 .controls label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--ink-2); }
@@ -102,6 +106,9 @@ td.lbl { max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-spac
 .filterrow { display: flex; gap: 10px 24px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
 .chip { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--axis); color: var(--ink-2); white-space: nowrap; }
 .chip.dim { opacity: .6; border-style: solid; }
+#optTable .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+#optTable .chip.opt-first, #optTable .chip.opt-basic { border-color: var(--ink-2); color: var(--ink); }
+#optTable .chip.opt-raw { border-style: dashed; }
 .chip b { color: var(--ink); font-weight: 600; }
 .note { font-size: 13px; color: var(--ink-2); }
 .empty { padding: 32px 12px; text-align: center; color: var(--ink-2); }
@@ -325,6 +332,11 @@ table.caps td.lv0 { background: var(--muted-cell); color: var(--ink-2); }
       <p class="note" id="capsNote"></p>
     </div>
     <div class="card" style="margin-top:16px">
+      <p class="sub-h">GUI and web options: toolkits and frameworks with passing results on this machine</p>
+      <div class="scroll"><table class="caps" id="optTable"></table></div>
+      <p class="note" id="optNote"></p>
+    </div>
+    <div class="card" style="margin-top:16px">
       <p class="sub-h">What a language has first-party: in the standard distribution, or from a package published by the language's own organization</p>
       <div class="scroll"><table class="caps" id="stdTable"></table></div>
       <p class="note" id="stdNote"></p>
@@ -358,6 +370,7 @@ table.caps td.lv0 { background: var(--muted-cell); color: var(--ink-2); }
     <p class="eyebrow">The ten apps</p>
     <h2>Small but real applications</h2>
     <p class="lede" id="appLede"></p>
+    <div class="about" id="appAbout"></div>
     <div class="card">
       <div class="controls"><div><div class="ctl-label">App</div><div class="seg" id="appSeg" role="group" aria-label="App"></div></div></div>
       <div class="filterrow" style="margin-bottom:6px"><div class="klegend klegend-auto"></div></div>
@@ -385,6 +398,7 @@ table.caps td.lv0 { background: var(--muted-cell); color: var(--ink-2); }
     <p class="eyebrow">Details</p>
     <h2>Per task</h2>
     <p class="lede" id="taskLede"></p>
+    <div class="about" id="taskAbout"></div>
     <div class="card">
       <div class="controls"><div><div class="ctl-label">Task</div><div class="seg" id="taskSeg" role="group" aria-label="Task"></div></div></div>
       <div class="filterrow" style="margin-bottom:6px"><div class="klegend klegend-auto"></div></div>
@@ -586,7 +600,7 @@ const langCell = id => ({ lang: id, v: LANG[id]?.name ?? id });
 
 // ---- profiles ----
 const PART_LABEL = { speed: "speed", cpu: "CPU", memory: "memory", startup: "start-up", artifact: "disk size", code_size: "code size",
-  coverage: "coverage", capabilities: "capabilities", dependencies: "dependencies", ecosystem: "ecosystem" };
+  coverage: "coverage", capabilities: "capabilities", options: "GUI/web options", dependencies: "dependencies", ecosystem: "ecosystem" };
 const PART_KEYS = Object.keys(PART_LABEL);
 const pShort = p => RCFG.profile_labels?.[p.id] || String(p.name || p.id).split(/[\/(]/)[0].trim();
 function partWeight(p, k) {
@@ -617,7 +631,7 @@ function profileTipHtml(p, s, rank, n) {
   const picks = Object.entries(s.picks || {}).map(([t, v]) => `${esc(t)}: ${esc(variantLabel(s.lang, v))}`).join(" · ");
   return `<b>${Math.round(s.total)}</b> <span class="k">${esc(pShort(p))} · #${rank} of ${n}</span><br><b>${esc(L.name)}</b>` +
     `<table>${rowsH}</table>` + (picks ? `<span class="k">Toolchain per task:</span> ${picks}` : "") +
-    ((s.third_party || []).length ? `<br><span class="k">Third-party:</span> ${esc(((s.libs || []).length ? s.libs.join("; ") + ((s.third_party || []).length > s.libs.length ? ` (${s.third_party.length} packages)` : "") : (s.third_party || []).join(", ")))}` : "");
+    ((s.third_party || []).length ? `<br><span class="k">Third-party:</span> ${esc(((s.libs || []).length ? s.libs.join("; ") + ((s.third_party || []).length > s.libs.length ? ` (${s.third_party.length} packages)` : "") : (s.third_party || []).join(", ")))}` : "") + noOptionHtml(s.no_option);
 }
 function variantLabel(lang, vid) {
   const h = host();
@@ -939,7 +953,7 @@ function renderProfileDetail(p) {
   const okTasks = new Set((h?.results || []).filter(r => r.status === "ok").map(r => r.task));
   const req = (p.requires || []).map(id => (CAPS.areas || []).find(a => a.id === id)?.label || id);
   const perf = ["speed", "cpu", "memory", "startup", "artifact", "code_size"].filter(k => partWeight(p, k) > 0);
-  const lang = ["coverage", "capabilities", "dependencies", "ecosystem"].filter(k => partWeight(p, k) > 0);
+  const lang = ["coverage", "capabilities", "options", "dependencies", "ecosystem"].filter(k => partWeight(p, k) > 0 && (k !== "options" || optAreasFor(p.requires || []).length));
   const known = tw.filter(([t]) => taskOf(t));
   el.innerHTML = `<button type="button" class="closebtn" aria-label="Close the ranking">✕</button>
     <h3>${esc(p.name)}</h3>
@@ -1208,9 +1222,15 @@ function renderAppSeg() {
     return `<button type="button" data-t="${esc(t.id)}" aria-pressed="${t.id === S.app}" title="${esc(t.title)}">${esc(t.id)}${n ? `<span class="n">${n}</span>` : ""}</button>`; }).join("");
   $("appSeg").querySelectorAll("button").forEach(b => b.onclick = () => { S.app = b.dataset.t; store.set("app", S.app); renderAppSeg(); renderApp(); });
 }
+function aboutHtml(t) {
+  const a = t.about || {};
+  const part = (h, x) => x ? `<div><h4>${h}</h4><p>${esc(x)}</p></div>` : "";
+  return part("What the program does", a.does) + part("What it measures", a.measures) + part("How it is checked", a.checked);
+}
 function renderApp() {
   const t = taskOf(S.app);
   if (!t) { $("appLede").textContent = "No app tasks defined."; return; }
+  $("appAbout").innerHTML = aboutHtml(t);
   $("appLede").innerHTML = `Ten applications that look like real work: business forms over data, a web app, a REST API, chat, batch reports, a photo editor and more. They may use first-party frameworks that ship with the language. <b>${esc(t.title)}:</b> ${esc(t.summary || "")}`;
   const server = t.kind === "server";
   const items = rows().filter(row => row.res[t.id]?.status === "ok").map(row => ({ row, r: row.res[t.id] }));
@@ -1249,6 +1269,7 @@ function renderTaskSeg() {
 function renderTask() {
   const t = taskOf(S.task); if (!t) return;
   const server = t.kind === "server";
+  $("taskAbout").innerHTML = aboutHtml(t);
   $("taskLede").textContent = t.summary + (server ? " Higher throughput is better." : " Dots are medians; the thin line spans the fastest to slowest run.");
   const items = rows().filter(row => row.res[t.id]?.status === "ok").map(row => ({ row, r: row.res[t.id] }));
   const chart = $("taskChart");
@@ -1415,12 +1436,36 @@ function renderCode() {
 // ============================================================================================
 const LEVEL_TXT = ["—", "possible", "solid", "first-class"];
 const LEVEL_BIN = [null, 1, 3, 5];
+// Score 0..1 of a capability level (capabilities.json level_scores; level/3 without it).
+function levelScore(level) {
+  const at = x => { const v = CAPS.level_scores?.[String(x)]; return typeof v === "number" ? v / 100 : x / 3; };
+  const lo = Math.floor(level), hi = Math.ceil(level);
+  return lo === hi ? at(lo) : at(lo) + (level - lo) * (at(hi) - at(lo));
+}
 function capScore(langId) {
   const c = CAPS.languages?.[langId]; if (!c) return null;
   const need = [...S.needs], feats = CAPS.stdlib_features || [];
-  const areas = need.length ? need.reduce((a, id) => a + (c.areas?.[id] || 0) / 3, 0) / need.length : 0;
+  const areas = need.length ? need.reduce((a, id) => a + levelScore(c.areas?.[id] || 0), 0) / need.length : 0;
   const std = feats.length ? feats.reduce((a, f) => a + (c.stdlib?.[f.id] || 0), 0) / feats.length : 0;
   return 100 * (0.75 * areas + 0.25 * std);
+}
+// ---- GUI and web options (config/options.json; counts per machine in hosts[].options, Options.cs) ----
+const OPTS = D.options_config || { areas: {}, languages: {} };
+/** Option areas (gui, web) for capability area ids (desktop_gui, web_backend). */
+function optAreasFor(capIds) { return Object.entries(OPTS.areas || {}).filter(([, a]) => capIds.includes(a.capability)).map(([id]) => id); }
+/** Options sub-score of a language over the needed areas (the ticks in Capabilities), and the penalty
+ *  for needed areas with no option but raw ones. libs = third-party options count too. */
+function optScore(langId, libs) {
+  const areas = optAreasFor([...S.needs]), o = host()?.options?.[langId];
+  if (!areas.length || !o) return { score: null, penalty: 0, missing: [] };
+  const v = libs ? "libs" : "std";
+  const missing = areas.filter(a => !o[a]?.[v + "_real"]);
+  return { score: areas.reduce((acc, a) => acc + (o[a]?.[v + "_score"] ?? 0), 0) / areas.length, penalty: missing.length * (+OPTS.no_option_penalty || 0), missing };
+}
+/** "−15 points: no Desktop GUI option" for the areas without a real option. */
+function noOptionHtml(missing) {
+  if (!missing?.length) return "";
+  return `<br><span class="k">−${missing.length * (+OPTS.no_option_penalty || 0)} points: no ${esc(missing.map(a => OPTS.areas?.[a]?.label || a).join(" or "))} option (only the raw OS API or hand-written HTTP, or nothing)</span>`;
 }
 function capGapHours(langId) {
   const c = CAPS.languages?.[langId]; if (!c) return null;
@@ -1493,6 +1538,29 @@ function renderCaps() {
         return `<td class="lv${b == null ? " lv0" : ""}"${b == null ? "" : ` style="background:var(--h${b});color:var(--hk${b})"`}${tip ? ` title="${esc(tip)}"` : ""}>${part(v)}${pkg ? `<sup class="pkg">pkg</sup>` : ""}</td>`;
       }).join("") + `<td class="num">${+cov.toFixed(1)}/${feats.length}</td></tr>`;
     }).join("") + `</tbody>`;
+  renderOptions();
+}
+function renderOptions() {
+  const h = host(), areas = Object.entries(OPTS.areas || {});
+  if (!h?.options || !areas.length) { $("optTable").innerHTML = `<tr><td class="empty">No option data for this machine.</td></tr>`; $("optNote").textContent = ""; return; }
+  const KIND = { first: "first-party", basic: "first-party, basic server", third: "third-party", raw: "raw OS API / hand-written" };
+  const langs = LANGS.filter(l => h.options[l.id]).map(l => ({ l, o: h.options[l.id], s: optScore(l.id, true) }))
+    .sort((a, b) => (b.s.score ?? -1) - (a.s.score ?? -1) || a.l.name.localeCompare(b.l.name));
+  const chip = it => {
+    const st = it.ok === 0 ? (it.on_os ? "not measured here" : "not on this OS") : `${it.ok}/${it.total} tasks pass`;
+    return `<span class="chip opt-${esc(it.kind)}${it.ok ? "" : " dim"}" title="${esc(KIND[it.kind] || it.kind)} · ${esc(st)}">${esc(it.name)}${it.ok && it.ok < it.total ? ` <b>${it.ok}/${it.total}</b>` : ""}</span>`;
+  };
+  const cell = a => { const v = a?.libs_score ?? 0, b = scoreBin(v);
+    return `<td class="num" style="background:var(--h${b});color:var(--hk${b})" title="first-party ${a?.std ?? 0} + all ${a?.libs ?? 0} (weighted count)">${Math.round(v)}${a?.libs_real ? "" : " ⚠"}</td>`; };
+  $("optTable").innerHTML = `<thead><tr><th>Language</th>${areas.map(([, a]) => `<th class="num${S.needs.has(a.capability) ? "" : " off"}">${esc(a.label)}</th><th>${esc(a.label)} options</th>`).join("")}<th class="num">Options score</th></tr></thead><tbody>` +
+    langs.map(x => `<tr><td>${langBtn(x.l.id)}</td>` + areas.map(([id]) => cell(x.o[id]) +
+      `<td><div class="chips">${(x.o[id]?.items || []).filter(it => it.on_os || it.ok).map(chip).join("") || `<span class="k">none</span>`}</div></td>`).join("") +
+      `<td class="num"><b>${x.s.score == null ? "—" : Math.round(x.s.score)}</b>${x.s.penalty ? ` <span class="k">−${x.s.penalty}</span>` : ""}</td></tr>`).join("") + `</tbody>`;
+  const pts = Object.entries(OPTS.points || {}).map(([k, v]) => `${k} → ${v}`).join(", ");
+  $("optNote").innerHTML = `An option counts only through its own passing results on this machine: weight × the share of the area's tasks it passed. ` +
+    `Weights: first-party ${OPTS.kind_weight?.first}, first-party basic HTTP server ${OPTS.kind_weight?.basic}, third-party ${OPTS.kind_weight?.third}, raw OS API or hand-written HTTP ${OPTS.kind_weight?.raw}. ` +
+    `Score from the weighted count: ${esc(pts)} (linear in between). ⚠ = no option but raw ones: −${OPTS.no_option_penalty} points off the composite and the job scores for each ticked area like that. ` +
+    `Dimmed = built but not measured on this machine yet. The options score feeds the composite and the jobs that need a GUI or a web server; the first-party view counts only first-party and raw options.`;
 }
 function renderEco() {
   const items = LANGS.filter(l => ECO.languages?.[l.id]).map(l => ({ l, e: ECO.languages[l.id], s: ecoScores(l.id), dev: estDevs(l.id) }));
@@ -1637,6 +1705,10 @@ function renderScore() {
     const vals = R.map(row => row.res[t.id]).filter(r => r?.status === "ok").map(r => m.per(r, t.id, { lang: r.lang })).filter(v => v != null && v > 0);
     best[m.id + "/" + t.id] = vals.length ? Math.min(...vals) : null;
   }
+  // Task coverage is the language's, not the toolchain's: per task the best of its first-party rows
+  // (GUI toolkit variants such as .NET MAUI included); a third-party row may also use the language's
+  // third-party rows. Same rule as the job scores (Profiles.cs).
+  const covBest = (lang, third, taskId) => Math.max(0, ...R.filter(r => r.lang === lang && (third || !r.third.length)).map(r => coverageHere(r, taskId)));
   const all = R.filter(row => !row.partial).map(row => {
     // A row that implements a measured task without a passing result of its own gets no score
     // (it would otherwise be averaged over the tasks it happens to pass).
@@ -1647,13 +1719,15 @@ function renderScore() {
       s[m.id] = ratios.length ? 100 * geomean(ratios) : null;
     }
     const L = LANG[row.lang];
-    s.stdlib_coverage = 100 * TASKS.reduce((a, t) => a + coverageHere(row, t.id), 0) / TASKS.length;
+    s.stdlib_coverage = 100 * TASKS.reduce((a, t) => a + covBest(row.lang, row.third.length > 0, t.id), 0) / TASKS.length;
     s.dependencies = 100 / (1 + row.third.length);
     s.capabilities = capScore(row.lang);
     s.ecosystem = ecoScores(row.lang)?.total ?? null;
+    const op = optScore(row.lang, row.third.length > 0);
+    s.options = op.score;
     let wsum = 0, acc = 0;
     for (const [k, w] of Object.entries(S.weights)) if (w > 0 && s[k] != null) { acc += w * s[k]; wsum += w; }
-    return { row, s, incomplete, total: wsum ? acc / wsum : 0 };
+    return { row, s, incomplete, noOption: op.missing, total: wsum ? Math.max(0, acc / wsum - op.penalty) : 0 };
   });
   const scored = all.filter(x => !x.incomplete.length).sort((a, b) => b.total - a.total);
   const held = all.filter(x => x.incomplete.length);
@@ -1667,7 +1741,7 @@ function renderScore() {
       `Standard-library coverage still counts all ${TASKS.length} tasks.`) +
     (held.length ? ` Not ranked, incomplete (implements a measured task without a passing result here): ${held.map(x => `${esc(x.row.name)} ${esc(x.row.label)} (${codeList(x.incomplete)})`).join("; ")}.` : "");
   rankBars($("scoreChart"), scored.map(x => ({ lang: x.row.lang, name: x.row.name, sub: x.row.label, v: x.total,
-    tip: `<b>${esc(x.row.name)}</b> <span class="k">${esc(x.row.full || x.row.label)}</span><table>${Object.keys(S.weights).map(k => `<tr><td class="k">${esc(k.replace("_", " "))}</td><td>${x.s[k] == null ? "—" : x.s[k].toFixed(0)}</td></tr>`).join("")}</table>` })),
+    tip: `<b>${esc(x.row.name)}</b> <span class="k">${esc(x.row.full || x.row.label)}</span><table>${Object.keys(S.weights).map(k => `<tr><td class="k">${esc(k.replace("_", " "))}</td><td>${x.s[k] == null ? "—" : x.s[k].toFixed(0)}</td></tr>`).join("")}</table>${noOptionHtml(x.noOption)}` })),
     v => v.toFixed(0), { max: 100, ticks: [0, 25, 50, 75, 100], left: 300, label: name, empty: "No results on this machine yet." });
   const keys = Object.keys(S.weights);
   sortableTable($("scoreTable"), ["Language", "Variant", full ? "Composite" : `Score (${measured.length} tasks)`, ...keys.map(k => k.replace("_", " "))],
@@ -1681,7 +1755,7 @@ function renderScore() {
 // Overall: jobs mean + all-task composite, best toolchain per language
 // ============================================================================================
 const OV_PARTS = [["speed", "Speed"], ["cpu", "CPU"], ["memory", "Memory"], ["startup", "Start-up"], ["artifact", "Disk size"], ["code_size", "Code size"],
-  ["stdlib_coverage", "Std-lib coverage"], ["capabilities", "Capabilities"], ["ecosystem", "Ecosystem"]];
+  ["stdlib_coverage", "Task coverage"], ["capabilities", "Capabilities"], ["options", "GUI/web options"], ["ecosystem", "Ecosystem"]];
 function renderOverall() {
   const el = $("ovgrid"), h = host();
   if (!h) { el.innerHTML = `<tr><td class="empty">No results yet.</td></tr>`; $("ovRamp").innerHTML = ""; $("ovNote").textContent = ""; return; }

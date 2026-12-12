@@ -8,6 +8,11 @@
   "profiles": ["saas", "realtime"],
   "driver": "chat",
   "summary": "Line-protocol chat server over TCP: 500 concurrent clients in 20 rooms, every message broadcast to the room exactly once and in per-sender order; throughput, delivery latency and memory at peak connections.",
+  "about": {
+    "does": "A line-protocol chat server over TCP. 500 clients join 20 rooms and each sends 20 messages; every message goes to everyone in its room.",
+    "measures": "Many simultaneous connections and fan-out, with threads or asynchronous I/O: messages per second, delivery latency, and memory at the peak connection count.",
+    "checked": "Every client must receive every message of its room exactly once and in each sender's order. Join, quit and error replies and a clean shutdown are checked too."
+  },
   "sizes": {
     "small":   { "args": ["{port}"], "driver_args": { "clients": 20,  "rooms": 2,  "messages": 5 } },
     "default": { "args": ["{port}"], "driver_args": { "clients": 500, "rooms": 20, "messages": 20 } }

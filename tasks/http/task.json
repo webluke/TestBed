@@ -6,6 +6,11 @@
   "category": "network",
   "kind": "server",
   "summary": "Minimal HTTP/1.1 server on raw stdlib networking; the harness drives load and counts bytes, latency and CPU per request.",
+  "about": {
+    "does": "A minimal HTTP/1.1 server built from the standard library's networking. It answers / and /json?n=N (a generated JSON document) until it is asked to shut down.",
+    "measures": "Networking and concurrency under load: requests per second, p50/p99 latency, CPU per 1,000 requests, time until the port accepts connections, and memory.",
+    "checked": "The harness first checks exact bodies for /, two /json sizes and a 404, then drives concurrent load and checks the responses. The server must exit cleanly on /shutdown."
+  },
   "sizes": {
     "small":   { "args": ["{port}"], "requests": 200,  "concurrency": 4 },
     "default": { "args": ["{port}"], "requests": 4000, "concurrency": 8 }

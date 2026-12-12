@@ -127,11 +127,15 @@ moved out of `data-serde` into its own `data-regex` variant. The other variants 
 | `data-regex` (first-party) | regex 1.13.2 (+ regex-automata, regex-syntax, aho-corasick, memchr: 5 crates, all rust-lang) | `log-analyzer` | The Rust project's regex crate (391M downloads in the last 90 days) |
 | `data-serde` | serde_json 1.0.157 + serde 1.0.230, csv 1.4.0 ⚠, rust_decimal 1.43.0 | `json`, `csv`, `invoice` | The default crate for each job (crates.io, last 90 days: serde_json 519M, csv 75M, rust_decimal 51M downloads) |
 | `web-axum` | axum 0.8.9 + tokio 1.54.1 (54 crates on Windows, 55 on Linux/macOS) | `http`, `biz-web`, `orders-api` | The most-downloaded Rust web framework (200M in 90 days; actix-web 14.7M) |
+| `web-actix` | actix-web 4.22.0, default features off except `macros` (104 crates on Windows, 105 on Linux/macOS) | `http`, `biz-web`, `orders-api` | The second Rust web framework (14.8M in 90 days); added 2026-12-11 for the GUI/web options score |
 | `gui-egui` | eframe/egui 0.38.0, winit + wgpu (180 crates on Windows, 281 on Linux, 179 on macOS) | `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | The most-downloaded native GUI crate (12.7M in 90 days; Tauri is a webview framework, iced 1.1M) |
+| `gui-iced` | iced 0.14.0 ⚠, winit + wgpu with the tiny-skia fallback, `advanced` + `image-without-codecs` features (165 crates on Windows, 246 on Linux, 158 on macOS) | `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | The second native GUI crate (1.1M downloads in 90 days, 32k GitHub stars), and the retained-mode one: Elm-style state, update and view; added 2026-12-11 for the GUI/web options score |
 | `net-reqwest` | reqwest 0.13.5, `blocking` only (72 crates on Windows, 70 on macOS) | `biz-desktop` (customer A) | The default HTTP client (315M in 90 days; ureq 107M) |
 | `image-rs` | image 0.25.10 with only the `pnm` codec (7 crates) | `image`, `photo-edit` (decode, crop) | The default image crate (102M in 90 days) |
 
 ⚠ csv 1.4.0 is the newest release, from 2025-10-17: over a year old. The variant labels say so.
+⚠ iced 0.14.0 is the newest release, from 2025-12-07: just over a year old. The project is active
+(commits on master in December 2026); 0.15 is not released yet.
 
 **Install.** Nothing system-wide. `cargo install --locked --path src-<variant> --bin <task>
 --root <out>` builds the release profile from the lock file and copies the one binary;
@@ -139,7 +143,7 @@ moved out of `data-serde` into its own `data-regex` variant. The other variants 
 `build/cargo-target/<variant>`, both project-local. The harness's `set_env` can't expand
 `{root}`, so the build line is `cmd /c "set CARGO_HOME=...&& cargo install ..."` on Windows and
 `sh -c "CARGO_HOME=... exec cargo install ..."` elsewhere; that is why most variants appear twice
-in `lang.json` (and `gui-egui` three times: each OS links a different crate set). egui on Linux
+in `lang.json` (and `gui-egui` and `gui-iced` three times: each OS links a different crate set). egui on Linux
 needs `libxkbcommon-x11-0` and `libgl1` at run time, which WSLg already has.
 
 **What behaves differently.**
@@ -158,6 +162,14 @@ needs `libxkbcommon-x11-0` and `libgl1` at run time, which WSLg already has.
   parses bodies with `serde_json::Value` and calls a number an integer only when serde_json read
   it as one (`2.0` and `2e0` are floats there); one std `Mutex` covers a change and its journal
   `write_all`. `/shutdown` uses axum's graceful shutdown.
+* `web-actix` is the `web-axum` program on actix-web: the pages, validation, JSON handling and
+  locking are the same code. `HttpServer` runs one `App` per worker thread (one per CPU), each on
+  a single-threaded tokio runtime, and the state is shared through `web::Data`. Each path is a
+  `web::resource` with a 404 default service, so another method on a known path is the task's 404
+  (actix-web's default is 405); a default service on the `App` answers unknown paths. The form and
+  raw-body limits are raised from actix-web's 16 KiB and 256 KiB to 2 MiB, axum's default.
+  `/shutdown` wakes a task that calls the server handle's graceful `stop`. Default features are off
+  except `macros`: the compression codecs (zstd builds C code) and cookies are not used.
 * `gui-egui` is immediate mode: there are no retained widgets to ask, so the read-back goes through
   egui's AccessKit tree (switched on in the program), and text fields are set with AccessKit
   `SetValue` action requests that the `TextEdit`s apply themselves. The output is printed in the
@@ -167,6 +179,23 @@ needs `libxkbcommon-x11-0` and `libgl1` at run time, which WSLg already has.
   no readable copy of the GPU texture). These GUI tasks also run on Linux, where the stdlib rows
   have no list control. Under WSLg a run occasionally fails in winit ("Connection reset by peer");
   re-runs pass.
+* `gui-iced` follows the Elm architecture: `view()` rebuilds the widgets from the program state
+  on every update, and iced keeps the laid-out widget tree between frames. The read-back is a
+  widget `Operation` (`readback.rs`), the mechanism iced's own `focus` and `scroll_to` use: it
+  walks the tree and records what `Text` widgets, button contents and text inputs report, with the
+  ids of the containers and scrollables around them. iced has no getter for a window title, so the
+  title printed is the one the program gives iced (which iced sets on the OS window). The output is
+  printed on the second frame from `window::frames()`, after the first has been presented. iced has
+  no virtualized list: `ui-list` and `biz-desktop` use a `scrollable` `Column` of text-styled
+  button rows, and every row is laid out (100,000 in the default `ui-list`); `ui-list` also checks
+  that the selected row is inside the visible area. In `biz-desktop` values go in through the
+  handlers the widgets' own messages run; the check box state and the multi-line `text_editor`
+  text exist only in the program state (the check box has no state of its own, and
+  `text_editor::Content` is the editor's buffer), so those two are read from there. The
+  `photo-edit` centre pixel is read from the RGBA `image::Handle` the image widget shows. Startup
+  is slower than egui's: wgpu's device setup costs about half a second on Windows
+  (`ICED_BACKEND=tiny-skia` halves `ui-window`, but the default renderer is what is measured). Under
+  WSLg one `ui-list` run gave no output; re-runs pass (the same winit flake as egui).
 * `net-reqwest` sends customer A's `GET /customers` and `PUT` through `reqwest::blocking::Client`
   (one kept-alive connection); customer B stays the hand-written exchange over `TcpStream`. It is
   built with `default-features = false`, so there is no TLS stack: 70–72 crates instead of the

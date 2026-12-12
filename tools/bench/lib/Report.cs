@@ -131,6 +131,7 @@ static partial class Report
             ["tasks"] = new JsonArray(tasks.Select(t => (JsonNode)new JsonObject
             {
                 ["id"] = t.Id, ["title"] = t.Title, ["category"] = t.Category, ["group"] = t.Group, ["kind"] = t.Kind, ["summary"] = t.Summary, ["order"] = t.Order,
+                ["about"] = new JsonObject { ["does"] = t.Does, ["measures"] = t.Measures, ["checked"] = t.Checked },
                 ["profiles"] = new JsonArray(t.Profiles.Select(x => (JsonNode)x).ToArray()), ["driver"] = t.Driver,
             }).ToArray()),
             ["languages"] = new JsonArray(langs.Select(l => (JsonNode)new JsonObject
@@ -180,6 +181,7 @@ static partial class Report
             ["costs"] = costs.DeepClone(),
             ["scoring"] = scoring.DeepClone(),
             ["capabilities"] = caps.DeepClone(),
+            ["options_config"] = Options.Load(),
             ["ecosystem"] = eco.DeepClone(),
             // Use-case profiles (config/profiles.json); scores per machine are in hosts[].profile_scores.
             ["profiles"] = profiles.DeepClone(),
@@ -214,6 +216,7 @@ static partial class Report
                 }).ToArray()),
                 ["results"] = results,
                 ["profile_scores"] = Profiles.ToJson(profiles, h, tasks, langs, caps, eco),
+                ["options"] = Options.ToJson(Options.Load(), h, langs),
             });
         }
         o["hosts"] = hostArr;
@@ -239,6 +242,7 @@ static partial class Report
                       "**n/a** = the standard library can't do it, **fail** = build/run/verification failed, **—** = not run on this machine.");
         sb.AppendLine();
         ProfileDefinitions(sb, profileCfg, tasks);
+        TaskExplanations(sb, tasks);
 
         foreach (var h in hosts)
         {
@@ -424,6 +428,7 @@ static partial class Report
             sb.AppendLine();
         }
 
+        Options.AppendMarkdown(sb, Options.Load(), hosts, langs);
         Capabilities.AppendMarkdown(sb, langs, costs, caps, eco);
 
         // Toolchains
@@ -441,6 +446,27 @@ static partial class Report
     }
 
     /// <summary>What each use-case profile weighs (host independent).</summary>
+    /// <summary>One entry per task: what the program does, what it measures, and how the harness
+    /// checks it (task.json "about"), so a reader can tell what a number means.</summary>
+    static void TaskExplanations(StringBuilder sb, List<TaskDef> tasks)
+    {
+        sb.AppendLine("## The tasks: what each program does and how it is checked");
+        sb.AppendLine();
+        sb.AppendLine("Every language implements the same 24 programs from the specs in [`tasks/`](https://github.com/webluke/TestBed/tree/main/tasks). " +
+                      "A run counts only if its output passes the check below; a wrong answer is a failure, never a time.");
+        sb.AppendLine();
+        foreach (var t in tasks)
+        {
+            sb.AppendLine($"### `{t.Id}`: {t.Title}");
+            sb.AppendLine();
+            if (t.Does != "") sb.AppendLine($"- **What it does:** {t.Does}");
+            if (t.Measures != "") sb.AppendLine($"- **What it measures:** {t.Measures}");
+            if (t.Checked != "") sb.AppendLine($"- **How it is checked:** {t.Checked}");
+            if (t.Does == "" && t.Measures == "" && t.Checked == "") sb.AppendLine(t.Summary);
+            sb.AppendLine();
+        }
+    }
+
     static void ProfileDefinitions(StringBuilder sb, JsonObject profiles, List<TaskDef> tasks)
     {
         var list = Profiles.List(profiles).ToList();

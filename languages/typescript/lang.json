@@ -926,6 +926,70 @@
       ],
       "run": ["{bun}", "run", "{out}/{task}.ts"],
       "artifact": "{out}"
+    },
+    {
+      "id": "web-fastify-node",
+      "label": "Fastify 5.12.9, Node.js",
+      "default": true,
+      "tasks": ["http", "biz-web", "orders-api"],
+      "source": "src-web-fastify/{task}.ts",
+      "third_party": ["@fastify/ajv-compiler@4.0.9", "@fastify/deepmerge@3.2.4", "@fastify/error@4.3.0", "@fastify/fast-json-stringify-compiler@5.2.0", "@fastify/formbody@9.0.2", "@fastify/forwarded@3.1.2", "@fastify/merge-json-schemas@0.2.2", "@fastify/proxy-addr@5.1.3", "@pinojs/redact@0.4.0", "abstract-logging@2.0.1", "ajv-formats@3.0.1", "ajv@8.20.0", "atomic-sleep@1.0.0", "avvio@9.3.1", "cookie@2.0.2", "dequal@2.0.3", "fast-decode-uri-component@1.0.1", "fast-deep-equal@3.1.3", "fast-json-stringify@7.4.1", "fast-querystring@1.1.2", "fast-uri@3.1.9", "fast-uri@4.2.4", "fastify-plugin@6.0.1", "fastify@5.12.9", "fastq@1.20.3", "find-my-way@9.10.2", "ipaddr.js@2.5.0", "json-schema-ref-resolver@3.0.1", "json-schema-traverse@1.0.0", "light-my-request@6.8.4", "on-exit-leak-free@2.1.2", "pino-abstract-transport@3.0.0", "pino-std-serializers@7.1.0", "pino@10.4.0", "process-warning@5.1.1", "quick-format-unescaped@4.0.4", "real-require@1.0.0", "require-from-string@2.0.2", "ret@0.5.1", "reusify@1.1.0", "rfdc@1.4.1", "safe-regex2@5.1.2", "safe-stable-stringify@2.5.0", "secure-json-parse@4.1.1", "semver@7.8.6", "set-cookie-parser@4.0.0", "sonic-boom@4.2.1", "split2@4.2.0", "thread-stream@4.2.1", "toad-cache@3.7.4"],
+      "task_status": {
+        "http": { "notes": "Express app.get routes + res.json for /json (JSON.stringify gives the exact bytes); connection handling is node:http's" },
+        "biz-web": { "notes": "Express routes with :id parameters, req.query and express.urlencoded (extended: false, i.e. qs without nesting) for the forms, the standard-library source's template literals and escaper; a first middleware 404s every method other than GET and POST" },
+        "orders-api": { "notes": "Express routes, express.json for every content type with the source-text reviver that rejects 2.0 and 2e0; parse errors become bad_request in an error handler so the 404 checks keep their order; journal appended with fs.writeSync before res.json" }
+      },
+      "tools": { "node": { "windows": ["node", "C:/Program Files/nodejs/node.exe", "~/AppData/Local/Programs/nodejs/node.exe"], "darwin": ["node", "/opt/homebrew/bin/node", "/usr/local/bin/node"], "default": ["node", "~/.local/bin/node", "/usr/local/bin/node", "/usr/bin/node"] } },
+      "version": ["{node}", "--version"],
+      "build": [["{node}", "{langdir}/tp/setup.mjs", "{root}", "{srcdir}", "{out}", "{task}.ts"]],
+      "run": ["{node}", "{out}/{task}.ts"],
+      "artifact": "{out}",
+      "notes": "Fastify 5.12.9 (OpenJS Foundation) with @fastify/formbody 9.0.2 for the urlencoded form; 50 packages in node_modules, installed from the pinned package-lock.json by the build step (npm ci). find-my-way routing with its exact-path defaults, exposeHeadRoutes off, a not-found handler for the spec's 404; orders-api replaces Fastify's JSON body parser with a string parser so an unknown order is 404 before a bad body is 400."
+    },
+    {
+      "id": "web-fastify-deno",
+      "label": "Fastify 5.12.9, Deno",
+      "default": true,
+      "tasks": ["http", "biz-web", "orders-api"],
+      "source": "src-web-fastify/{task}.ts",
+      "third_party": ["@fastify/ajv-compiler@4.0.9", "@fastify/deepmerge@3.2.4", "@fastify/error@4.3.0", "@fastify/fast-json-stringify-compiler@5.2.0", "@fastify/formbody@9.0.2", "@fastify/forwarded@3.1.2", "@fastify/merge-json-schemas@0.2.2", "@fastify/proxy-addr@5.1.3", "@pinojs/redact@0.4.0", "abstract-logging@2.0.1", "ajv-formats@3.0.1", "ajv@8.20.0", "atomic-sleep@1.0.0", "avvio@9.3.1", "cookie@2.0.2", "dequal@2.0.3", "fast-decode-uri-component@1.0.1", "fast-deep-equal@3.1.3", "fast-json-stringify@7.4.1", "fast-querystring@1.1.2", "fast-uri@3.1.9", "fast-uri@4.2.4", "fastify-plugin@6.0.1", "fastify@5.12.9", "fastq@1.20.3", "find-my-way@9.10.2", "ipaddr.js@2.5.0", "json-schema-ref-resolver@3.0.1", "json-schema-traverse@1.0.0", "light-my-request@6.8.4", "on-exit-leak-free@2.1.2", "pino-abstract-transport@3.0.0", "pino-std-serializers@7.1.0", "pino@10.4.0", "process-warning@5.1.1", "quick-format-unescaped@4.0.4", "real-require@1.0.0", "require-from-string@2.0.2", "ret@0.5.1", "reusify@1.1.0", "rfdc@1.4.1", "safe-regex2@5.1.2", "safe-stable-stringify@2.5.0", "secure-json-parse@4.1.1", "semver@7.8.6", "set-cookie-parser@4.0.0", "sonic-boom@4.2.1", "split2@4.2.0", "thread-stream@4.2.1", "toad-cache@3.7.4"],
+      "task_status": {
+        "http": { "notes": "Express app.get routes + res.json for /json (JSON.stringify gives the exact bytes); connection handling is node:http's" },
+        "biz-web": { "notes": "Express routes with :id parameters, req.query and express.urlencoded (extended: false, i.e. qs without nesting) for the forms, the standard-library source's template literals and escaper; a first middleware 404s every method other than GET and POST" },
+        "orders-api": { "notes": "Express routes, express.json for every content type with the source-text reviver that rejects 2.0 and 2e0; parse errors become bad_request in an error handler so the 404 checks keep their order; journal appended with fs.writeSync before res.json" }
+      },
+      "set_env": { "DENO_NO_UPDATE_CHECK": "1", "NO_COLOR": "1" },
+      "tools": {
+        "node": { "windows": ["node", "C:/Program Files/nodejs/node.exe", "~/AppData/Local/Programs/nodejs/node.exe"], "darwin": ["node", "/opt/homebrew/bin/node", "/usr/local/bin/node"], "default": ["node", "~/.local/bin/node", "/usr/local/bin/node", "/usr/bin/node"] },
+        "deno": { "windows": ["deno", "~/.deno/bin/deno.exe", "~/AppData/Local/Microsoft/WinGet/Links/deno.exe", "~/scoop/shims/deno.exe"], "darwin": ["deno", "~/.deno/bin/deno", "/opt/homebrew/bin/deno", "/usr/local/bin/deno"], "default": ["deno", "~/.deno/bin/deno", "/usr/local/bin/deno"] }
+      },
+      "version": ["{deno}", "--version"],
+      "build": [["{node}", "{langdir}/tp/setup.mjs", "{root}", "{srcdir}", "{out}", "{task}.ts"]],
+      "run": ["{deno}", "run", "--no-config", "--no-lock", "--node-modules-dir=manual", "--allow-read", "--allow-write", "--allow-net", "--allow-env", "--allow-sys", "{out}/{task}.ts"],
+      "artifact": "{out}",
+      "notes": "Fastify 5.12.9 (OpenJS Foundation) with @fastify/formbody 9.0.2 for the urlencoded form; 50 packages in node_modules, installed from the pinned package-lock.json by the build step (npm ci). find-my-way routing with its exact-path defaults, exposeHeadRoutes off, a not-found handler for the spec's 404; orders-api replaces Fastify's JSON body parser with a string parser so an unknown order is 404 before a bad body is 400."
+    },
+    {
+      "id": "web-fastify-bun",
+      "label": "Fastify 5.12.9, Bun",
+      "default": true,
+      "tasks": ["http", "biz-web", "orders-api"],
+      "source": "src-web-fastify/{task}.ts",
+      "third_party": ["@fastify/ajv-compiler@4.0.9", "@fastify/deepmerge@3.2.4", "@fastify/error@4.3.0", "@fastify/fast-json-stringify-compiler@5.2.0", "@fastify/formbody@9.0.2", "@fastify/forwarded@3.1.2", "@fastify/merge-json-schemas@0.2.2", "@fastify/proxy-addr@5.1.3", "@pinojs/redact@0.4.0", "abstract-logging@2.0.1", "ajv-formats@3.0.1", "ajv@8.20.0", "atomic-sleep@1.0.0", "avvio@9.3.1", "cookie@2.0.2", "dequal@2.0.3", "fast-decode-uri-component@1.0.1", "fast-deep-equal@3.1.3", "fast-json-stringify@7.4.1", "fast-querystring@1.1.2", "fast-uri@3.1.9", "fast-uri@4.2.4", "fastify-plugin@6.0.1", "fastify@5.12.9", "fastq@1.20.3", "find-my-way@9.10.2", "ipaddr.js@2.5.0", "json-schema-ref-resolver@3.0.1", "json-schema-traverse@1.0.0", "light-my-request@6.8.4", "on-exit-leak-free@2.1.2", "pino-abstract-transport@3.0.0", "pino-std-serializers@7.1.0", "pino@10.4.0", "process-warning@5.1.1", "quick-format-unescaped@4.0.4", "real-require@1.0.0", "require-from-string@2.0.2", "ret@0.5.1", "reusify@1.1.0", "rfdc@1.4.1", "safe-regex2@5.1.2", "safe-stable-stringify@2.5.0", "secure-json-parse@4.1.1", "semver@7.8.6", "set-cookie-parser@4.0.0", "sonic-boom@4.2.1", "split2@4.2.0", "thread-stream@4.2.1", "toad-cache@3.7.4"],
+      "task_status": {
+        "http": { "notes": "Express app.get routes + res.json for /json (JSON.stringify gives the exact bytes); connection handling is node:http's" },
+        "biz-web": { "notes": "Express routes with :id parameters, req.query and express.urlencoded (extended: false, i.e. qs without nesting) for the forms, the standard-library source's template literals and escaper; a first middleware 404s every method other than GET and POST" },
+        "orders-api": { "notes": "Express routes, express.json for every content type with the source-text reviver that rejects 2.0 and 2e0; parse errors become bad_request in an error handler so the 404 checks keep their order; journal appended with fs.writeSync before res.json" }
+      },
+      "tools": {
+        "node": { "windows": ["node", "C:/Program Files/nodejs/node.exe", "~/AppData/Local/Programs/nodejs/node.exe"], "darwin": ["node", "/opt/homebrew/bin/node", "/usr/local/bin/node"], "default": ["node", "~/.local/bin/node", "/usr/local/bin/node", "/usr/bin/node"] },
+        "bun": { "windows": ["bun", "~/.bun/bin/bun.exe", "~/scoop/shims/bun.exe"], "darwin": ["bun", "~/.bun/bin/bun", "/opt/homebrew/bin/bun"], "default": ["bun", "~/.bun/bin/bun"] }
+      },
+      "version": ["{bun}", "--version"],
+      "build": [["{node}", "{langdir}/tp/setup.mjs", "{root}", "{srcdir}", "{out}", "{task}.ts"]],
+      "run": ["{bun}", "run", "{out}/{task}.ts"],
+      "artifact": "{out}",
+      "notes": "Fastify 5.12.9 (OpenJS Foundation) with @fastify/formbody 9.0.2 for the urlencoded form; 50 packages in node_modules, installed from the pinned package-lock.json by the build step (npm ci). find-my-way routing with its exact-path defaults, exposeHeadRoutes off, a not-found handler for the spec's 404; orders-api replaces Fastify's JSON body parser with a string parser so an unknown order is 404 before a bad body is 400."
     }
   ],
   "tasks": {

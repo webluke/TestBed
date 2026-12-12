@@ -720,6 +720,66 @@
       "version": ["{php}", "-v"],
       "build": [],
       "run": ["{php}", "-d", "memory_limit=-1", "-d", "extension=imagick", "-d", "opcache.enable_cli=0", "{src}"]
+    },
+    {
+      "id": "web-symfony",
+      "label": "Symfony 7.4.26 (php -S, OPcache, no JIT), PHP",
+      "platforms": ["windows"],
+      "default": true,
+      "tasks": ["http", "biz-web", "orders-api"],
+      "source": "src-web-symfony/{task}.php",
+      "third_party": ["psr/cache@3.0.0", "psr/container@2.0.2", "psr/event-dispatcher@1.0.0", "psr/log@3.0.2", "symfony/cache-contracts@3.8.1", "symfony/cache@7.4.26", "symfony/config@7.4.26", "symfony/dependency-injection@7.4.26", "symfony/deprecation-contracts@3.8.1", "symfony/error-handler@7.4.26", "symfony/event-dispatcher-contracts@3.8.1", "symfony/event-dispatcher@7.4.17", "symfony/filesystem@7.4.26", "symfony/finder@7.4.26", "symfony/framework-bundle@7.4.26", "symfony/http-foundation@7.4.26", "symfony/http-kernel@7.4.26", "symfony/polyfill-ctype@1.37.0", "symfony/polyfill-mbstring@1.44.1", "symfony/polyfill-php83@1.44.1", "symfony/polyfill-php85@1.44.0", "symfony/routing@7.4.26", "symfony/service-contracts@3.8.1", "symfony/var-dumper@7.4.26", "symfony/var-exporter@7.4.22"],
+      "notes": "Web-group third-party variant: Symfony 7.4.26 LTS (symfony/framework-bundle, Composer, MIT; 25 packages with its dependencies; 10.9M monthly installs). Symfony 8 needs PHP 8.4, and Ubuntu 24.04 has PHP 8.3, so the variant uses the 7.4 long-term-support line on every machine. The build copies a minimal Symfony application (src-web-symfony/app: kernel.php with MicroKernelTrait and FrameworkBundle only, public/index.php, serve.php) next to the task's controller file. `php serve.php <task> <args>` boots the kernel once (compiling the container and routes into var/cache/prod), runs the task's start-up step, then starts PHP's built-in web server with the front controller as router script (one process, one request at a time), and exits cleanly after /shutdown. Every request runs Symfony's HttpKernel in a fresh PHP request, so biz-web and orders-api keep their state in cache.app (Symfony's filesystem cache pool). OPcache is on for the server, JIT is off. Ubuntu: Composer checks ext-xml (required by framework-bundle); php8.3-xml is installed but disabled globally (phpdismod), so the build line loads it by name with -d extension=xml. Install: tp/setup.php copies the task source with composer.json and the pinned composer.lock into the build folder and runs `composer install --no-dev --classmap-authoritative` there with composer.phar 2.11.4 (downloaded once into build/composer and checked against its SHA-256), so the artifact is the program plus its vendor folder. composer.json pins the platform to PHP 8.3.6.",
+      "task_status": {
+        "http": { "notes": "Symfony attribute routes on an autowired controller with Content-Length set on each response; /shutdown stops php -S from a kernel.terminate listener" },
+        "biz-web": { "notes": "Symfony attribute routes, PHP's query/form decoding via the Request (read with all()), heredoc templates with htmlspecialchars; customers in cache.app, one item each" },
+        "orders-api": { "notes": "Symfony attribute routes, raw body + json_decode as in the standard-library source; orders in cache.app; journal line written and flushed (no fsync) before the response" }
+      },
+      "tools": { "php": ["php", "C:/Program Files/PHP/php*/php.exe", "C:/php*/php.exe", "C:/tools/php*/php.exe", "~/scoop/apps/php/current/php.exe", "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/php.exe"], "openssl": ["C:/Program Files/PHP/php*/ext/php_openssl.dll", "C:/php*/ext/php_openssl.dll", "C:/tools/php*/ext/php_openssl.dll", "~/scoop/apps/php/current/ext/php_openssl.dll", "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_openssl.dll"], "zip": ["C:/Program Files/PHP/php*/ext/php_zip.dll", "C:/php*/ext/php_zip.dll", "C:/tools/php*/ext/php_zip.dll", "~/scoop/apps/php/current/ext/php_zip.dll", "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_zip.dll"], "opcache": ["C:/Program Files/PHP/php*/ext/php_opcache.dll", "C:/php*/ext/php_opcache.dll", "C:/tools/php*/ext/php_opcache.dll", "~/scoop/apps/php/current/ext/php_opcache.dll", "%LOCALAPPDATA%/Microsoft/WinGet/Packages/PHP.PHP*/ext/php_opcache.dll"] },
+      "version": ["{php}", "-v"],
+      "build": [["{php}", "-d", "extension={openssl}", "-d", "extension={zip}", "{langdir}/tp/setup.php", "{root}", "{srcdir}", "{out}", "{task}.php", "app/*"]],
+      "run": ["{php}", "-d", "memory_limit=-1", "-d", "zend_extension={opcache}", "{out}/serve.php", "--ini=memory_limit=-1", "--ini=zend_extension={opcache}", "--ini=opcache.jit_buffer_size=0", "{task}"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "web-symfony",
+      "label": "Symfony 7.4.26 (php -S, OPcache, no JIT), PHP",
+      "platforms": ["linux"],
+      "default": true,
+      "tasks": ["http", "biz-web", "orders-api"],
+      "source": "src-web-symfony/{task}.php",
+      "third_party": ["psr/cache@3.0.0", "psr/container@2.0.2", "psr/event-dispatcher@1.0.0", "psr/log@3.0.2", "symfony/cache-contracts@3.8.1", "symfony/cache@7.4.26", "symfony/config@7.4.26", "symfony/dependency-injection@7.4.26", "symfony/deprecation-contracts@3.8.1", "symfony/error-handler@7.4.26", "symfony/event-dispatcher-contracts@3.8.1", "symfony/event-dispatcher@7.4.17", "symfony/filesystem@7.4.26", "symfony/finder@7.4.26", "symfony/framework-bundle@7.4.26", "symfony/http-foundation@7.4.26", "symfony/http-kernel@7.4.26", "symfony/polyfill-ctype@1.37.0", "symfony/polyfill-mbstring@1.44.1", "symfony/polyfill-php83@1.44.1", "symfony/polyfill-php85@1.44.0", "symfony/routing@7.4.26", "symfony/service-contracts@3.8.1", "symfony/var-dumper@7.4.26", "symfony/var-exporter@7.4.22"],
+      "notes": "Web-group third-party variant: Symfony 7.4.26 LTS (symfony/framework-bundle, Composer, MIT; 25 packages with its dependencies; 10.9M monthly installs). Symfony 8 needs PHP 8.4, and Ubuntu 24.04 has PHP 8.3, so the variant uses the 7.4 long-term-support line on every machine. The build copies a minimal Symfony application (src-web-symfony/app: kernel.php with MicroKernelTrait and FrameworkBundle only, public/index.php, serve.php) next to the task's controller file. `php serve.php <task> <args>` boots the kernel once (compiling the container and routes into var/cache/prod), runs the task's start-up step, then starts PHP's built-in web server with the front controller as router script (one process, one request at a time), and exits cleanly after /shutdown. Every request runs Symfony's HttpKernel in a fresh PHP request, so biz-web and orders-api keep their state in cache.app (Symfony's filesystem cache pool). OPcache is on for the server, JIT is off. Ubuntu: Composer checks ext-xml (required by framework-bundle); php8.3-xml is installed but disabled globally (phpdismod), so the build line loads it by name with -d extension=xml. Install: tp/setup.php copies the task source with composer.json and the pinned composer.lock into the build folder and runs `composer install --no-dev --classmap-authoritative` there with composer.phar 2.11.4 (downloaded once into build/composer and checked against its SHA-256), so the artifact is the program plus its vendor folder. composer.json pins the platform to PHP 8.3.6.",
+      "task_status": {
+        "http": { "notes": "Symfony attribute routes on an autowired controller with Content-Length set on each response; /shutdown stops php -S from a kernel.terminate listener" },
+        "biz-web": { "notes": "Symfony attribute routes, PHP's query/form decoding via the Request (read with all()), heredoc templates with htmlspecialchars; customers in cache.app, one item each" },
+        "orders-api": { "notes": "Symfony attribute routes, raw body + json_decode as in the standard-library source; orders in cache.app; journal line written and flushed (no fsync) before the response" }
+      },
+      "tools": { "php": { "darwin": ["php", "/opt/homebrew/bin/php", "/usr/local/bin/php"], "default": ["php", "/usr/bin/php", "/usr/local/bin/php"] } },
+      "version": ["{php}", "-v"],
+      "build": [["{php}", "-d", "extension=xml", "{langdir}/tp/setup.php", "{root}", "{srcdir}", "{out}", "{task}.php", "app/*"]],
+      "run": ["{php}", "-d", "memory_limit=-1", "{out}/serve.php", "--ini=memory_limit=-1", "--ini=opcache.jit_buffer_size=0", "{task}"],
+      "artifact": "{out}"
+    },
+    {
+      "id": "web-symfony",
+      "label": "Symfony 7.4.26 (php -S, OPcache, no JIT), PHP",
+      "platforms": ["darwin"],
+      "default": true,
+      "tasks": ["http", "biz-web", "orders-api"],
+      "source": "src-web-symfony/{task}.php",
+      "third_party": ["psr/cache@3.0.0", "psr/container@2.0.2", "psr/event-dispatcher@1.0.0", "psr/log@3.0.2", "symfony/cache-contracts@3.8.1", "symfony/cache@7.4.26", "symfony/config@7.4.26", "symfony/dependency-injection@7.4.26", "symfony/deprecation-contracts@3.8.1", "symfony/error-handler@7.4.26", "symfony/event-dispatcher-contracts@3.8.1", "symfony/event-dispatcher@7.4.17", "symfony/filesystem@7.4.26", "symfony/finder@7.4.26", "symfony/framework-bundle@7.4.26", "symfony/http-foundation@7.4.26", "symfony/http-kernel@7.4.26", "symfony/polyfill-ctype@1.37.0", "symfony/polyfill-mbstring@1.44.1", "symfony/polyfill-php83@1.44.1", "symfony/polyfill-php85@1.44.0", "symfony/routing@7.4.26", "symfony/service-contracts@3.8.1", "symfony/var-dumper@7.4.26", "symfony/var-exporter@7.4.22"],
+      "notes": "Web-group third-party variant: Symfony 7.4.26 LTS (symfony/framework-bundle, Composer, MIT; 25 packages with its dependencies; 10.9M monthly installs). Symfony 8 needs PHP 8.4, and Ubuntu 24.04 has PHP 8.3, so the variant uses the 7.4 long-term-support line on every machine. The build copies a minimal Symfony application (src-web-symfony/app: kernel.php with MicroKernelTrait and FrameworkBundle only, public/index.php, serve.php) next to the task's controller file. `php serve.php <task> <args>` boots the kernel once (compiling the container and routes into var/cache/prod), runs the task's start-up step, then starts PHP's built-in web server with the front controller as router script (one process, one request at a time), and exits cleanly after /shutdown. Every request runs Symfony's HttpKernel in a fresh PHP request, so biz-web and orders-api keep their state in cache.app (Symfony's filesystem cache pool). OPcache is on for the server, JIT is off. Ubuntu: Composer checks ext-xml (required by framework-bundle); php8.3-xml is installed but disabled globally (phpdismod), so the build line loads it by name with -d extension=xml. Install: tp/setup.php copies the task source with composer.json and the pinned composer.lock into the build folder and runs `composer install --no-dev --classmap-authoritative` there with composer.phar 2.11.4 (downloaded once into build/composer and checked against its SHA-256), so the artifact is the program plus its vendor folder. composer.json pins the platform to PHP 8.3.6.",
+      "task_status": {
+        "http": { "notes": "Symfony attribute routes on an autowired controller with Content-Length set on each response; /shutdown stops php -S from a kernel.terminate listener" },
+        "biz-web": { "notes": "Symfony attribute routes, PHP's query/form decoding via the Request (read with all()), heredoc templates with htmlspecialchars; customers in cache.app, one item each" },
+        "orders-api": { "notes": "Symfony attribute routes, raw body + json_decode as in the standard-library source; orders in cache.app; journal line written and flushed (no fsync) before the response" }
+      },
+      "tools": { "php": { "darwin": ["php", "/opt/homebrew/bin/php", "/usr/local/bin/php"], "default": ["php", "/usr/bin/php", "/usr/local/bin/php"] } },
+      "version": ["{php}", "-v"],
+      "build": [["{php}", "{langdir}/tp/setup.php", "{root}", "{srcdir}", "{out}", "{task}.php", "app/*"]],
+      "run": ["{php}", "-d", "memory_limit=-1", "{out}/serve.php", "--ini=memory_limit=-1", "--ini=opcache.jit_buffer_size=0", "{task}"],
+      "artifact": "{out}"
     }
   ],
   "tasks": {

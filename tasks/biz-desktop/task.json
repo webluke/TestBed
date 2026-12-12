@@ -9,6 +9,11 @@
   "profiles": ["business"],
   "driver": "records",
   "summary": "Load customers from the harness's records server with the HTTP client API, show them in a list and an edit form, validate and save two edits (one over the HTTP client, one over a hand-written HTTP/1.1 exchange on a raw socket), read the widgets back.",
+  "about": {
+    "does": "A line-of-business client. It loads 2,000 customers from the harness's records server with the HTTP client and shows them in a list and an edit form. It enters an invalid edit, which validation must reject, then saves a valid one with an HTTP PUT. It loads and saves a second customer over a raw TCP socket with a hand-written HTTP/1.1 exchange, then reads everything back from the widgets. Hostile text (emoji, Arabic, combining accents, <script>, quotes) must come through unchanged.",
+    "measures": "Everyday desktop business software: the HTTP client, JSON, GUI list and form widgets, multi-line text, Unicode round-trips, and a raw socket exchange.",
+    "checked": "stdout, the values read from the widgets, must match exactly. The records server checks that it received exactly the four expected requests, in order, and that both saved records equal the expected JSON."
+  },
   "sizes": {
     "small":   { "args": ["{port}", "{data}/biz-edits-small.json"],   "driver_args": { "customers": "customers-small.json" } },
     "default": { "args": ["{port}", "{data}/biz-edits-default.json"], "driver_args": { "customers": "customers-default.json" } }

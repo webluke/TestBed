@@ -1,0 +1,6 @@
+{
+  "name": "bench-web-fastify",
+  "private": true,
+  "type": "module",
+  "dependencies": { "fastify": "5.12.9", "@fastify/formbody": "9.0.2" }
+}

@@ -33,11 +33,12 @@ static class Selftest
             ["orders"] = Orders,
             ["chat"] = Chat,
             ["scoring"] = Scoring,
+            ["options"] = OptionsScoring,
         };
         var names = name == "all" ? tests.Keys.ToList() : [name];
         if (names.Any(n => !tests.ContainsKey(n)))
         {
-            Log.Error($"selftest: unknown name '{name}' (records, browser, orders, chat, scoring, all)");
+            Log.Error($"selftest: unknown name '{name}' (records, browser, orders, chat, scoring, options, all)");
             return 2;
         }
         var failures = new List<string>();
@@ -426,6 +427,79 @@ static class Selftest
             winOnly.Tasks["http"].Platforms = ["windows"];
             Check(fails, "(c) implemented only on windows: not covered on a linux machine", Profiles.Coverage(winOnly, winOnly.Variants[0], "http", h) == 0);
         }
+        return fails;
+    }
+
+    /// <summary>GUI/web options (Options.cs): only passing results count, first-party above third-party,
+    /// raw options do not avoid the no-option penalty, and the std view ignores third-party options.</summary>
+    static List<string> OptionsScoring()
+    {
+        var fails = new List<string>();
+        var cfg = JsonNode.Parse("""
+            { "kind_weight": { "first": 1.0, "basic": 0.5, "third": 0.6, "raw": 0.2 },
+              "points": { "0": 0, "1": 50, "2": 75, "3": 90, "4": 100 },
+              "no_option_penalty": 15,
+              "areas": { "gui": { "label": "Desktop GUI", "capability": "desktop_gui", "tasks": ["ui-window", "photo-edit"] } },
+              "languages": {
+                "a": { "gui": [ { "name": "Kit", "kind": "first", "variants": ["std"] }, { "name": "Lib", "kind": "third", "variants": ["tp"] } ] },
+                "r": { "gui": [ { "name": "OS API", "kind": "raw", "variants": ["std"] } ] } } }
+            """)!.AsObject();
+        LangDef Lang(string id)
+        {
+            var l = new LangDef { Id = id, Name = id, Dir = Path.Combine(Paths.Tmp, "selftest", "options-no-such-dir") };
+            l.Variants.Add(new VariantDef { Id = "std", Label = "std" });
+            l.Variants.Add(new VariantDef { Id = "tp", Label = "tp", ThirdParty = ["lib"], Tasks = ["ui-window", "photo-edit"] });
+            l.Tasks["ui-window"] = new LangTask { Status = "implemented" };
+            l.Tasks["photo-edit"] = new LangTask { Status = "implemented" };
+            return l;
+        }
+        var langs = new List<LangDef> { Lang("a"), Lang("r") };
+        var h = new HostResults { Label = "fixture", Host = new HostInfo { Os = "linux", Arch = "x86_64" } };
+        void Ok(string lang, string variant, string task, string status = "ok") => h.Results[$"{lang}/{variant}/{task}"] = new ResultEntry
+            { Lang = lang, Variant = variant, Task = task, Status = status, Summary = status == "ok" ? new() { ["wall_ms"] = new Stat { Median = 100 } } : new() };
+        Ok("a", "std", "ui-window"); Ok("a", "std", "photo-edit", "fail");
+        Ok("a", "tp", "ui-window"); Ok("a", "tp", "photo-edit");
+        Ok("r", "std", "ui-window"); Ok("r", "std", "photo-edit");
+        var c = Options.Compute(cfg, h, langs);
+        double Cnt(string l, bool libs) => c[l]["gui"].Count(cfg, libs);
+        Check(fails, "first-party credit = share of passing tasks (1 of 2 -> 0.5)", Math.Abs(Cnt("a", false) - 0.5) < 1e-9, $"{Cnt("a", false)}");
+        Check(fails, "libs view adds the third-party option at 0.6", Math.Abs(Cnt("a", true) - 1.1) < 1e-9, $"{Cnt("a", true)}");
+        Check(fails, "points interpolate (1.1 -> 52.5)", Math.Abs(Options.Points(cfg, 1.1) - 52.5) < 1e-9, $"{Options.Points(cfg, 1.1)}");
+        Check(fails, "points cap at the last entry", Options.Points(cfg, 9) == 100);
+        Check(fails, "a raw-only language has no real option", !c["r"]["gui"].HasReal(true) && c["a"]["gui"].HasReal(false));
+        var (_, pen, miss) = Options.Score(cfg, c, "r", ["gui"], true);
+        Check(fails, "raw-only: penalty 15 for the gui area", pen == 15 && miss.SequenceEqual(["gui"]), $"{pen}");
+        // An option with no saved result counts nothing (built but not measured).
+        h.Results.Remove("a/tp/ui-window"); h.Results.Remove("a/tp/photo-edit");
+        var c2 = Options.Compute(cfg, h, langs);
+        Check(fails, "an option without passing results counts 0", Math.Abs(c2["a"]["gui"].Count(cfg, true) - 0.5) < 1e-9);
+
+        // In a job that requires desktop_gui, the raw-only language loses the penalty.
+        var tasks = new List<TaskDef> { new() { Id = "ui-window", Order = 1 } };
+        var pcfg = JsonNode.Parse("""
+            { "defaults": { "coverage": 0, "capabilities": 0, "options": 0, "dependencies": 0 },
+              "profiles": [ { "id": "fx", "tasks": { "ui-window": 1 }, "metrics": { "speed": 100 }, "requires": ["desktop_gui"] } ] }
+            """)!.AsObject();
+        var caps = new JsonObject { ["languages"] = new JsonObject() };
+        var eco = new JsonObject { ["languages"] = new JsonObject(), ["weights"] = new JsonObject() };
+        var r = Profiles.Rank(pcfg, Profiles.List(pcfg).Single(), false, h, tasks, langs, caps, eco, cfg);
+        var sa = r.Single(s => s.Lang == "a"); var sr = r.Single(s => s.Lang == "r");
+        Check(fails, "job: equal speed, raw-only language is 15 points lower", sa.Total is double ta && sr.Total is double tr && Math.Abs(ta - tr - 15) < 1e-9 && sr.NoOption.SequenceEqual(["gui"]),
+            $"a {sa.Total} r {sr.Total}");
+
+        // config/options.json names only variants that exist in the languages' lang.json.
+        var real = Options.Load();
+        var all = Config.LoadLanguages().ToDictionary(l => l.Id);
+        var bad = new List<string>();
+        foreach (var (lid, node) in real["languages"] as JsonObject ?? new JsonObject())
+        {
+            if (!all.TryGetValue(lid, out var l)) { bad.Add($"{lid} (no such language)"); continue; }
+            foreach (var (area, list) in node!.AsObject())
+                foreach (var o in (list as JsonArray ?? new JsonArray()).OfType<JsonObject>())
+                    foreach (var v in (o["variants"] as JsonArray ?? new JsonArray()).Select(x => x!.GetValue<string>()))
+                        if (!l.Variants.Any(x => x.Id == v)) bad.Add($"{lid}/{area}/{o["name"]}: {v}");
+        }
+        Check(fails, "config/options.json variants exist in lang.json", bad.Count == 0, string.Join("; ", bad));
         return fails;
     }
 }

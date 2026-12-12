@@ -2,11 +2,12 @@
   "//": "What each language is practical for, beyond what the benchmark measures. Levels are editorial judgements (see 'levels'); change them if you disagree. The report turns them into a capability score and a 'gap cost': the extra work a project pays when its language is weak in an area it needs.",
   "as_of": "2026-12",
   "levels": {
-    "3": "first-class: standard library or the vendor's own SDK, and a mainstream choice for this area",
-    "2": "solid: mature, widely used third-party ecosystem",
+    "3": "first-class: one of the mainstream, first-choice languages for this kind of work, with mature tooling (first-party or not) and many production users",
+    "2": "solid: works well and is used in production, but a smaller or less standard choice for this kind of work",
     "1": "possible: FFI, small/niche libraries, or awkward workarounds",
     "0": "not practical"
   },
+  "level_scores": { "//": "Capability score of each level, 0-100. Steeper than level/3 so a first-choice language stands out from one that merely works.", "3": 100, "2": 60, "1": 25, "0": 0 },
   "gap_factor": { "3": 0, "2": 0.25, "1": 0.6, "0": 1 },
   "areas": [
     { "id": "desktop_gui",  "label": "Desktop GUI",        "gap_hours": 160, "needed": true,  "note": "native or cross-platform desktop applications" },
@@ -68,7 +69,8 @@
                     "stdlib_packages": { "csv": "@std/csv (Deno team, JSR): Deno only" },
                     "note": "Same runtimes and ecosystem as JavaScript, with static types." },
     "python":     { "areas": { "desktop_gui": 2, "web_backend": 3, "web_frontend": 1, "mobile": 1, "cli": 3, "systems": 0, "data_science": 3, "scripting": 3, "games": 1 },
-                    "stdlib": { "json": 1, "csv": 1, "regex": 1, "compression": 1, "http_client": 1, "http_server": 1, "tls": 1, "sqlite": 1, "threads": 1, "unicode": 1, "datetime": 1, "gui": 1 },
+                    "stdlib": { "json": 1, "csv": 1, "regex": 1, "compression": 1, "http_client": 1, "http_server": 0.5, "tls": 1, "sqlite": 1, "threads": 1, "unicode": 1, "datetime": 1, "gui": 1 },
+                    "stdlib_notes": { "http_server": "http.server: its documentation says it is not recommended for production (basic security checks only), like PHP's built-in server; production Python web servers are third-party" },
                     "note": "'Batteries included': tkinter, sqlite3, zlib, ssl all ship with CPython. The data/ML default." },
     "php":        { "areas": { "desktop_gui": 0, "web_backend": 3, "web_frontend": 1, "mobile": 0, "cli": 1, "systems": 0, "data_science": 0, "scripting": 1, "games": 0 },
                     "stdlib": { "json": 1, "csv": 1, "regex": 1, "compression": 1, "http_client": 1, "http_server": 0.5, "tls": 1, "sqlite": 1, "threads": 0, "unicode": 0.5, "datetime": 1, "gui": 0 },
@@ -83,7 +85,7 @@
     "objc":       { "areas": { "desktop_gui": 3, "web_backend": 1, "web_frontend": 0, "mobile": 2, "cli": 2, "systems": 1, "data_science": 0, "scripting": 0, "games": 1 },
                     "stdlib": { "json": 1, "csv": 0, "regex": 1, "compression": 0.5, "http_client": 1, "http_server": 0, "tls": 1, "sqlite": 0.5, "threads": 1, "unicode": 1, "datetime": 1, "gui": 0.5 },
                     "note": "Legacy Apple-platform language, superseded by Swift; GNUstep elsewhere." },
-    "rust":       { "areas": { "desktop_gui": 2, "web_backend": 3, "web_frontend": 2, "mobile": 1, "cli": 3, "systems": 3, "data_science": 1, "scripting": 1, "games": 2 },
+    "rust":       { "areas": { "desktop_gui": 2, "web_backend": 2, "web_frontend": 2, "mobile": 1, "cli": 3, "systems": 3, "data_science": 1, "scripting": 1, "games": 2 },
                     "stdlib": { "json": 0, "csv": 0, "regex": 1, "compression": 1, "http_client": 0, "http_server": 0.5, "tls": 0, "sqlite": 0, "threads": 1, "unicode": 1, "datetime": 0, "gui": 0 },
                     "stdlib_packages": { "regex": "regex (Rust project, crates.io)", "compression": "flate2 (Rust project, crates.io)" },
                     "note": "Deliberately small std, with crates.io (serde, regex, tokio, flate2) filling the gaps; Tauri/egui/Slint for GUI; strong WebAssembly support." },

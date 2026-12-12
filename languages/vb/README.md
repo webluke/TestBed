@@ -61,7 +61,7 @@ Variants:
 | `csv` | `Microsoft.VisualBasic.FileIO.TextFieldParser` (VB runtime library) | yes | yes | yes |
 | `fswalk` | `DirectoryInfo.EnumerateFileSystemInfos` + `EnumerationOptions` | yes | yes | yes |
 | `gunzip` | `System.IO.Compression.GZipStream` (zlib) | yes | yes | yes |
-| `ui-window`, `ui-list` | Windows Forms, **GUI tier 2** | yes | unsupported | unsupported |
+| `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | Windows Forms (the `jit` and `aot` rows), **GUI tier 2** | yes | unsupported | unsupported |
 
 * Same approach as the C# versions (see [../csharp/README.md](../csharp/README.md)) except where VB differs:
 * `csv`: VB has a CSV reader of its own: `TextFieldParser` in `Microsoft.VisualBasic.Core` (part of the
@@ -120,20 +120,24 @@ Where VB differs from C#:
 * `biz-desktop`: VB names are case-insensitive, so a local called `buffer` hides the
   `System.Buffer` class (`Buffer.BlockCopy` then fails to compile).
 * **Screenshot hold (`BENCH_HOLD_MS`):** every GUI program (`ui-window`, `ui-list`, `biz-desktop`,
-  `photo-edit`, and the `wpf` variant's two) keeps its window open for that many ms after printing,
+  `photo-edit`, and the `wpf` variant's four) keeps its window open for that many ms after printing,
   for `bench shots` (tasks/ui-window/README.md). WinForms uses a one-shot
   `System.Windows.Forms.Timer` and WPF a `DispatcherTimer`, so the message loop keeps running.
   Unset or empty changes nothing.
 
-## GUI toolkit variant: `wpf` (ui-window, ui-list only)
+## GUI toolkit variant: `wpf`
 
-The two GUI tasks also run with WPF as a separate variant, with its own project
+The four GUI tasks also run with WPF as a separate variant, with its own project
 [`Wpf.vbproj`](Wpf.vbproj) and sources in `src-wpf/` (`Bench.vbproj` and `src/` are untouched).
 WPF is in the `Microsoft.WindowsDesktop.App` shared framework (GUI tier 2, no NuGet), code-only (no
 XAML), with `MyType=Empty` and a `<STAThread> Sub Main`. Same approach as the C# `wpf` variant (see
 [../csharp/README.md](../csharp/README.md)): first paint = `ContentRendered` plus a dispatcher drain;
 `ui-list` sets `ListBox.ItemsSource`, and the WPF `ListBox` is UI-virtualized by default
-(`VirtualizingStackPanel`), so only the visible rows get containers.
+(`VirtualizingStackPanel`), so only the visible rows get containers. `photo-edit` uses a `WriteableBitmap` (`Bgr24`) in an
+`Image` and reads the centre pixel back with `CopyPixels`; `biz-desktop` binds a `ListBox` to an
+`ObservableCollection(Of String)` and has a `Label`, `TextBox`es, a `CheckBox` and a multi-line
+`TextBox` (keeps `\n`); `IsChecked.GetValueOrDefault()` because `Option Strict` will not narrow
+`Boolean?`. HTTP, JSON and validation are the WinForms row's code.
 
 There is **no `winui3` variant for VB**: WinUI 3 (Windows App SDK) supports C# and C++ only; its
 XAML compiler and project templates have no Visual Basic support.

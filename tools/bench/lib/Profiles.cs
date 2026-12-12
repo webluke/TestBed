@@ -23,7 +23,12 @@
 //                     a task that works on some OSes only (the best of the language's variants that
 //                     have results on the machine; libs: third-party variants included, so a task
 //                     only a third-party variant can do counts as covered)
-//      capabilities = 100 × mean(level ÷ 3) over the profile's required areas
+//      capabilities = 100 × mean(level score) over the profile's required areas (capabilities.json
+//                     level_scores: 0, 25, 60, 100 for levels 0-3)
+//      options      = mean over the required areas that have options (desktop_gui -> gui,
+//                     web_backend -> web) of the GUI/web options score (Options.cs; std view counts
+//                     first-party and raw options only); an area with no option but raw ones costs
+//                     options.json no_option_penalty points off the total (step 5)
 //      dependencies = 100 ÷ (1 + distinct third-party packages of the picked rows); 100 in std
 //      ecosystem    = the language's ecosystem score (config/ecosystem.json)
 //   5. Total = weighted average of the available sub-scores (profile weights; coverage,
@@ -73,6 +78,9 @@ static class Profiles
         /// <summary>not-measured: the profile's tasks without an ok result on the machine;
         /// incomplete: this language's claimed tasks without an ok row of its own.</summary>
         public List<string> Missing = new();
+        /// <summary>Required option areas (gui, web) with no passing option but raw ones in this view;
+        /// each costs options.json no_option_penalty points off the total.</summary>
+        public List<string> NoOption = new();
     }
 
     /// <summary>Tasks with an ok result on the machine (any language, any variant).</summary>
@@ -120,7 +128,7 @@ static class Profiles
     /// <summary>Scores every language with results on <paramref name="h"/>, best first (languages
     /// without a total last). <paramref name="libs"/> = the "with common libraries" view.</summary>
     public static List<Score> Rank(JsonObject cfg, JsonObject profile, bool libs, HostResults h, List<TaskDef> tasks,
-        List<LangDef> langs, JsonObject caps, JsonObject eco)
+        List<LangDef> langs, JsonObject caps, JsonObject eco, JsonObject? optionsCfg = null)
     {
         var tw = TaskWeights(profile, tasks);
         var unmeasured = Unmeasured(profile, h, tasks);
@@ -128,6 +136,8 @@ static class Profiles
         var defaults = cfg["defaults"] as JsonObject;
         double W(string key) => Num(profile[key], Num(defaults?[key]));
         var langById = langs.ToDictionary(l => l.Id);
+        var optCfg = optionsCfg ?? Options.Load();
+        var optComputed = Options.Compute(optCfg, h, langs);
 
         // Metric value of one result (lower is better), null when not available.
         double? Value(ResultEntry e, string metric)
@@ -202,7 +212,12 @@ static class Profiles
             s.Parts["coverage"] = twSum > 0 ? 100 * tw.Sum(x => x.w * Coverage(x.task)) / twSum : null;
             var req = (profile["requires"] as JsonArray ?? new JsonArray()).Select(a => a!.GetValue<string>()).ToList();
             var lc = caps["languages"]?[l.Id];
-            s.Parts["capabilities"] = req.Count > 0 && lc != null ? 100 * req.Average(a => Num(lc["areas"]?[a]) / 3) : null;
+            s.Parts["capabilities"] = req.Count > 0 && lc != null ? 100 * req.Average(a => Capabilities.LevelScore(caps, Num(lc["areas"]?[a]))) : null;
+            // GUI and web options (options.json) for the required areas that have one (desktop_gui, web_backend).
+            var optAreas = req.Select(a => Options.AreaForCapability(optCfg, a)).OfType<string>().ToList();
+            var (optScore, optPenalty, optMissing) = Options.Score(optCfg, optComputed, l.Id, optAreas, libs);
+            s.Parts["options"] = optScore;
+            s.NoOption = optMissing;
             s.ThirdParty = l.ThirdParty.Concat(picked.Values.SelectMany(e => l.Variants.Where(v => v.Id == e.Variant).SelectMany(v => v.ThirdParty)))
                 .Distinct().Order(StringComparer.Ordinal).ToList();
             s.Parts["dependencies"] = 100.0 / (1 + s.ThirdParty.Count);
@@ -226,10 +241,10 @@ static class Profiles
                 double acc = 0, wsum = 0;
                 foreach (var (k, v) in s.Parts)
                 {
-                    double w = k switch { "coverage" or "capabilities" or "dependencies" or "ecosystem" => W(k), _ => mw[k] };
+                    double w = k switch { "coverage" or "capabilities" or "options" or "dependencies" or "ecosystem" => W(k), _ => mw[k] };
                     if (w > 0 && v.HasValue) { acc += w * v.Value; wsum += w; }
                 }
-                s.Total = wsum > 0 ? acc / wsum : null;
+                s.Total = wsum > 0 ? Math.Max(0, acc / wsum - optPenalty) : null;
                 if (s.Total == null) s.Status = "no-results";
             }
             scores.Add(s);
@@ -268,6 +283,7 @@ static class Profiles
             ["libs"] = new JsonArray(s.Libs.Select(x => (JsonNode)x).ToArray()),
             ["status"] = s.Status,
             ["missing"] = new JsonArray(s.Missing.Select(x => (JsonNode)x).ToArray()),
+            ["no_option"] = new JsonArray(s.NoOption.Select(x => (JsonNode)x).ToArray()),
         }).ToArray());
         return new JsonObject(List(cfg).Select(p => new KeyValuePair<string, JsonNode?>(Id(p), new JsonObject
         {

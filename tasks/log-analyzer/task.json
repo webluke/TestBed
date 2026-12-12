@@ -7,6 +7,11 @@
   "kind": "batch",
   "profiles": ["data", "devtools"],
   "summary": "Stream a 1,000,000-line access log (combined format + response time), match every line with the standard regex engine, count malformed lines, and report requests per hour, status classes, top URLs by count and by p95 response time, unique clients.",
+  "about": {
+    "does": "Streams a 1,000,000-line web access log, matches every line with the standard regex engine, and counts malformed lines. It reports requests per hour, status classes, the top URLs by count and by p95 response time, and the number of unique clients.",
+    "measures": "The standard regular-expression engine, string handling, hash maps and percentiles.",
+    "checked": "stdout must match exactly."
+  },
   "sizes": {
     "small":   { "args": ["{data}/access-small.log"] },
     "default": { "args": ["{data}/access-default.log"] }

@@ -1,0 +1,4 @@
+# Eclipse SWT 3.136.0 (Eclipse 2026-12): one self-contained platform jar per OS (classes + native libraries).
+central org.eclipse.platform:org.eclipse.swt.win32.win32.x86_64:3.136.0 4554387606d8d63132495b7f08d1fd6476b7669ac65446a7bd5c866597cdca93 os=windows arch=x86_64
+central org.eclipse.platform:org.eclipse.swt.gtk.linux.x86_64:3.136.0 a73f7cad59709a06e86fe2f3352a341fd7199e7d2f76848c9629999389fb61c9 os=linux arch=x86_64
+central org.eclipse.platform:org.eclipse.swt.cocoa.macosx.aarch64:3.136.0 a9fe981f8d3dd6d39bab9a994011d7396a5ff8dc69c88cbaf126d162f6bf0dfc os=darwin arch=arm64

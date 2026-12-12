@@ -6,6 +6,11 @@
   "category": "data-formats",
   "kind": "batch",
   "summary": "Parse a 26 MB JSON document (escapes, surrogate pairs, exponent numbers), aggregate it, and write a filtered, sorted subset back out as JSON.",
+  "about": {
+    "does": "Parses a 26 MB JSON document (string escapes, surrogate pairs, exponent numbers), computes aggregates over it, and writes a filtered, sorted subset back out as JSON.",
+    "measures": "The standard JSON support, or a hand-written parser where there is none: parse speed, Unicode correctness, number handling and serialization.",
+    "checked": "The printed aggregates are compared numerically (to 1e-9). The written file is parsed and compared with the expected document; formatting does not matter."
+  },
   "sizes": {
     "small":   { "args": ["{data}/records-small.json", "{tmp}/json-out.json"] },
     "default": { "args": ["{data}/records-default.json", "{tmp}/json-out.json"] }

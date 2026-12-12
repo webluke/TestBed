@@ -137,12 +137,15 @@ rejects them (`-Werror=line-truncation` is its default), so keep lines within 13
 
 The `src/` rows use standard Fortran and C interoperability only. Of the pick list
 (`docs/superpowers/specs/2026-12-10-third-party-picks.md`), Fortran has one need group with a
-maintained, common library: data. There is no maintained Fortran web framework, GUI toolkit, HTTP
-client or image library, and the only regex library (fortran-regex) was last released in 2023.
+maintained, common library: data. There is no maintained Fortran web framework, HTTP client or
+image library, and the only regex library (fortran-regex) was last released in 2023. For the GUI
+group, gtk-fortran (the GTK binding, maintained since 2011) was added on 2026-12-11 for the GUI/web
+options score; it reuses GTK 4, which the C row already installs.
 
 | Variant | Library | Tasks | Why this one |
 |---|---|---|---|
 | `data-jsonfortran-csvfortran` | json-fortran 9.3.1 + csv-fortran 4.0.1 | `json`, `invoice` | The most used Fortran JSON and CSV libraries (fpm registry; 385 and 123 stars) |
+| `gui-gtk4` | gtk-fortran 4.9.1 + GTK 4 (system package) | `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | The Fortran GUI binding (289 stars, released 2026-11-25; GPL-3.0 with the GCC runtime library exception); GTK 4 is already approved for the C row |
 
 `csv` is not claimed: csv-fortran reads a file line by line, splits each line on every comma and
 only strips quotes around a whole cell. Quoted commas, doubled quotes and line breaks inside fields,
@@ -157,8 +160,26 @@ libraries and `.mod` files into `build/deps/fortran/<os>/{lib,include}`. The var
 task with `gfortran -O2 -I.../include ... -ljson-fortran -lcsv-fortran`, plus `-static` on Windows.
 Nothing is installed system-wide.
 
+`gui-gtk4` needs GTK 4 from the OS packages (MSYS2 UCRT64 on Windows, `brew install gtk4` on
+macOS, `libgtk-4-dev` on Ubuntu), the same install as the C `gui-gtk4` row. gtk-fortran itself is
+built by `languages/fortran/deps/gtk-fortran.sh`, which the variant's first build step runs with the
+gfortran the harness resolved: it fetches the 4.9.1 release tarball (SHA-256 pinned), compiles the
+core binding modules (interfaces only, no C code; not the optional `gtk-hl` layer) and writes the
+`.mod` files and `libgtk-4-fortran.a` to `build/gtk-fortran/4.9.1/<os>`. It returns at once when
+they are already built for that compiler version (`.mod` files belong to one gfortran version).
+Each task then compiles with `gfortran -O2 -I.../include ... -lgtk-4-fortran $(pkg-config --libs gtk4)`.
+
 **What behaves differently.**
 
+* `gui-gtk4` is the C `gui-gtk4` row written in Fortran: the same widgets and the same paint signal
+  (the first `after-paint` of the window's `GdkFrameClock`), with the list's factory callbacks and
+  the paint handlers as `bind(c)` procedures passed with `c_funloc`. Strings go to GTK as
+  `s // c_null_char` and come back through gtk-fortran's `c_f_string_copy_alloc`. `ui-list` splits
+  the file in place into NUL-terminated lines and hands GTK an array of `c_loc` pointers. The
+  `photo-edit` pixel maths and the `biz-desktop` flow, JSON parser and validation are the stdlib
+  rows' code; `biz-desktop` sends its four hand-written HTTP/1.1 requests over a GIO `GSocketClient`
+  (as the C GTK row does) instead of OS sockets. These GUI tasks also run on Linux, where the
+  stdlib rows have no list or edit controls.
 * `json` loads the file with `json_core%load` and walks the tree with `get_child` / `get_next`. The
   output is built as `json_value` objects and written with `json_core%print`. With its default
   character kind, json-fortran keeps `\uXXXX` escapes as text, so the variant decodes them to UTF-8

@@ -211,6 +211,44 @@
                  "-L{root}/build/deps/fortran/{os}/lib", "-ljson-fortran", "-lcsv-fortran"]],
       "run": ["{out}/{task}{exe}"],
       "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party GUI variant: GTK 4 through gtk-fortran 4.9.1 (GPL-3.0 with the GCC runtime library exception). GTK from MSYS2 UCRT64 (approved system install); the pkgconf tool puts C:/msys64/ucrt64/bin on PATH for the GTK DLLs at run time.",
+      "id": "gui-gtk4",
+      "label": "gtk-fortran 4.9.1 + GTK 4 (MSYS2 UCRT64), GNU Fortran -O2",
+      "platforms": ["windows"],
+      "default": true,
+      "tasks": ["biz-desktop", "photo-edit", "ui-window", "ui-list"],
+      "source": "src-gui-gtk4/{task}.f90",
+      "notes": "gtk-fortran 4.9.1 (ISO_C_BINDING interface modules for GTK 4, GLib/GIO, GDK, Pango, Cairo), built by deps/gtk-fortran.sh with the variant's own gfortran into build/gtk-fortran (first build step); GTK 4 from the OS packages (MSYS2 UCRT64 on Windows, Homebrew on macOS, the distro on Linux). The programs are the C GTK 4 row's in Fortran: gtk_init + a hand-run GLib main context; painted = first after-paint of the window's GdkFrameClock; ui-list: GtkListView over a GtkStringList with a GtkSignalListItemFactory (bind(c) callbacks), GtkSingleSelection + gtk_list_view_scroll_to; photo-edit: the stdlib row's pixel maths, a GdkMemoryTexture in a GtkPicture, the pixel read back with GdkTextureDownloader; biz-desktop: the stdlib row's flow, JSON and validation with GtkListView, GtkEntry, GtkCheckButton and GtkTextView; hand-written HTTP/1.1 over GIO (GSocketClient) for both customers",
+      "task_status": {
+        "ui-list": { "notes": "GtkListView over a GtkStringList: GTK has the list control that Xlib lacks, so this row covers Linux too" },
+        "biz-desktop": { "notes": "GtkListView, GtkEntry, GtkCheckButton, GtkTextView; hand-written HTTP/1.1 over GIO for both customers (GTK has no HTTP client). Covers Linux too" }
+      },
+      "tools": { "fc": ["~/scoop/apps/mingw-winlibs/current/bin/gfortran.exe", "gfortran"], "pkgconf": ["C:/msys64/ucrt64/bin/pkgconf.exe"] },
+      "version": ["{pkgconf}", "--modversion", "gtk4"],
+      "build": [["sh", "{root}/languages/fortran/deps/gtk-fortran.sh", "{fc}"], ["cmd", "/c", "{pkgconf}", "--libs", "gtk4", ">", "gtk.rsp"], ["{fc}", "-O2", "-J{out}", "-I{root}/build/gtk-fortran/4.9.1/windows/include", "-o", "{out}/{task}{exe}", "{src}", "-L{root}/build/gtk-fortran/4.9.1/windows/lib", "-lgtk-4-fortran", "@gtk.rsp"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party GUI variant (Linux: gfortran + libgtk-4-dev, macOS: Homebrew gcc + gtk4): gtk-fortran 4.9.1 built by deps/gtk-fortran.sh, GTK flags from pkg-config.",
+      "id": "gui-gtk4",
+      "label": "gtk-fortran 4.9.1 + GTK 4 (system package), GNU Fortran -O2",
+      "platforms": ["linux", "darwin"],
+      "default": true,
+      "tasks": ["biz-desktop", "photo-edit", "ui-window", "ui-list"],
+      "source": "src-gui-gtk4/{task}.f90",
+      "notes": "gtk-fortran 4.9.1 (ISO_C_BINDING interface modules for GTK 4, GLib/GIO, GDK, Pango, Cairo), built by deps/gtk-fortran.sh with the variant's own gfortran into build/gtk-fortran (first build step); GTK 4 from the OS packages (MSYS2 UCRT64 on Windows, Homebrew on macOS, the distro on Linux). The programs are the C GTK 4 row's in Fortran: gtk_init + a hand-run GLib main context; painted = first after-paint of the window's GdkFrameClock; ui-list: GtkListView over a GtkStringList with a GtkSignalListItemFactory (bind(c) callbacks), GtkSingleSelection + gtk_list_view_scroll_to; photo-edit: the stdlib row's pixel maths, a GdkMemoryTexture in a GtkPicture, the pixel read back with GdkTextureDownloader; biz-desktop: the stdlib row's flow, JSON and validation with GtkListView, GtkEntry, GtkCheckButton and GtkTextView; hand-written HTTP/1.1 over GIO (GSocketClient) for both customers",
+      "task_status": {
+        "ui-list": { "notes": "GtkListView over a GtkStringList: GTK has the list control that Xlib lacks, so this row covers Linux too" },
+        "biz-desktop": { "notes": "GtkListView, GtkEntry, GtkCheckButton, GtkTextView; hand-written HTTP/1.1 over GIO for both customers (GTK has no HTTP client). Covers Linux too" }
+      },
+      "tools": { "fc": ["gfortran", "/opt/homebrew/bin/gfortran", "/usr/local/bin/gfortran", "/opt/homebrew/bin/gfortran-*", "/usr/bin/gfortran-*"], "pkgconf": { "darwin": ["pkg-config", "/opt/homebrew/bin/pkg-config", "/usr/local/bin/pkg-config"], "default": ["pkg-config", "pkgconf"] } },
+      "version": ["{pkgconf}", "--modversion", "gtk4"],
+      "build": [["sh", "{root}/languages/fortran/deps/gtk-fortran.sh", "{fc}"], ["sh", "-c", "G=\"$1/build/gtk-fortran/4.9.1/$2\"; exec \"$3\" -O2 -J\"$4\" -I\"$G/include\" -o \"$4/$5\" \"$6\" -L\"$G/lib\" -lgtk-4-fortran $(\"$7\" --libs gtk4)", "sh", "{root}", "{os}", "{fc}", "{out}", "{task}{exe}", "{src}", "{pkgconf}"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
     }
   ],
   "tasks": {

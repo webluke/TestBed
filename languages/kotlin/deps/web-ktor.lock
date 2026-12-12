@@ -1,0 +1,22 @@
+# Ktor 3.6.2 server on its own CIO engine (JetBrains, first-party) + kotlinx-serialization-json 1.13.0, every transitive jar (resolved with Coursier 2.1.27, 2026-12-11).
+# kotlin-stdlib is not listed: the program jar carries kotlinc's own runtime. kotlin-reflect is pinned to 2.5.0 to match kotlinc (Ktor asks for 2.3.21).
+# com.typesafe:config (Lightbend) and slf4j-api are the only jars not published by JetBrains.
+central io.ktor:ktor-server-cio-jvm:3.6.2 5999dd6b60e0f788701dc879b4867258a195d7504549e8192605d15d357926da
+central io.ktor:ktor-server-core-jvm:3.6.2 5ce465fe4710d0802844dddc05a94b7675c8d42fc1d76905d2358893c5a45866
+central io.ktor:ktor-http-cio-jvm:3.6.2 ae0e277aabdd8457339b174228b8a2ee6600fce0331929ee490da21a3a81cd5a
+central io.ktor:ktor-http-jvm:3.6.2 aa2b6bc999db1621e6ecd1eb3a3c6c0318e7c3e559df7e97d64ac80f9a29f9b0
+central io.ktor:ktor-io-jvm:3.6.2 041be33ed29abe6fda729a79c1de580d78263df4d5b8d0f8b8695191679f289e
+central io.ktor:ktor-network-jvm:3.6.2 9a76e41ed3d1c239cb75d3f7e3fb8e7820c022e5123aedea6a53a67c7b843b7e
+central io.ktor:ktor-utils-jvm:3.6.2 3958f64c15fbb42fe89b9d1cc4497bc6d84c1c00ab6e4eed75c78f308c4f4d64
+central io.ktor:ktor-events-jvm:3.6.2 ab538dc1d775579098bba4616e9d13d131af582dd50d3fbcaa011ab4bc4d6815
+central io.ktor:ktor-websockets-jvm:3.6.2 39fbbc87b49595b2dbf061ebfe2c42657dffa0958d243a81f87e7a7f0c21087f
+central io.ktor:ktor-serialization-jvm:3.6.2 bb165cda3fd66a4fca26efbe81806f2cff75b20f83a645f785b29afc828efd05
+central org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0 d1d75aa01dffbb4d1c520e67e4c4e7f5f6174718e7cb4632412503f2f0e604fa
+central org.jetbrains.kotlinx:kotlinx-io-core-jvm:0.9.3 a10e0a56aa4f0b3a1381d6747f493cd0fe0f1089a66175790f268c468327816e
+central org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:0.9.3 1fbdd7ff70ea386a55846ce1fe3d8f6a80b315a9d75ab1098b5ee87e942b1a0c
+central org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0 389b0dd9b4b952db889c160a2478b1cbe54680804f5315756108389dbe9df251
+central org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0 db2eb98f585a408970ce726af9dfbaccbdfe5df498ccd9dba9918d208974302d
+central org.jetbrains.kotlin:kotlin-reflect:2.5.0 ab765c9368e133d98b6de21f90c629248733b1a844147d0631321e4a79d8ca75
+central org.jetbrains:annotations:23.0.0 7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05
+central com.typesafe:config:1.4.10 be03af55c9cba835e8afaf6eb0a39ba71ed3208d54b3919fb0bc95ce0bde0002
+central org.slf4j:slf4j-api:2.0.20 7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439

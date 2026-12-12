@@ -6,6 +6,11 @@
   "category": "collections",
   "kind": "batch",
   "summary": "Generate N LCG integers into a growable list, sort with the standard library, print statistics.",
+  "about": {
+    "does": "Generates 2,000,000 pseudo-random integers into the language's growable list, sorts them with the standard library's sort, and prints min, max, median and a checksum.",
+    "measures": "Allocation and growth of a dynamic array, and the speed of the built-in sort (introsort, Timsort, merge sort, ...).",
+    "checked": "The four values must match exactly."
+  },
   "sizes": {
     "small":   { "args": ["1000"] },
     "default": { "args": ["2000000"] }

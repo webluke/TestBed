@@ -7,6 +7,11 @@
   "kind": "gui",
   "window_title": "Bench",
   "summary": "Open a native window with a label and a button, wait until it has been painted, read the widgets back and exit: GUI start-up time and memory.",
+  "about": {
+    "does": "Opens a native window with a label and a button, waits until it has really been painted, reads the title and the widget texts back from the toolkit, and closes.",
+    "measures": "The cost of bringing up a GUI: time to the first painted window, memory, and the size of what ships. It is the desktop counterpart of hello.",
+    "checked": "The texts read back from the widgets must match exactly."
+  },
   "sizes": {
     "small":   { "args": [] },
     "default": { "args": [] }

@@ -62,8 +62,9 @@
     {
       "id": "awt",
       "label": "AWT, Kotlin/JVM (HotSpot)",
+      "notes": "AWT heavyweight components only (java.awt.Frame, Label, Button, java.awt.List, TextField, Checkbox, TextArea, Canvas), no Swing. photo-edit: the BufferedImage painted by a Canvas, centre pixel read back with getRGB. biz-desktop: java.awt.List + GridBagLayout form (TextArea folds \\r\\n on read); java.net.http.HttpClient for A, Socket for B, as the Swing row",
       "default": true,
-      "tasks": ["ui-window", "ui-list"],
+      "tasks": ["ui-window", "ui-list", "photo-edit", "biz-desktop"],
       "source": "src-awt/{task}.kt",
       "third_party": [],
       "set_env": { "AWT_FORCE_HEADFUL": "true" },
@@ -753,6 +754,24 @@
         "{out}/{task}.jar{pathsep}{out}/lib/*",
         "Main"
       ],
+      "artifact": "{out}"
+    },
+    {
+      "//": "First-party package variant (web group): Ktor, published by JetBrains, the developer of Kotlin, on its own CIO engine. Build step 1 copies the pinned jars of deps/web-ktor.lock (19 jars, all JetBrains except com.typesafe:config and slf4j-api) into {out}/lib with the shared fetcher in languages/java/deps/Fetch.java. Classes are in package bench.",
+      "id": "web-ktor",
+      "label": "Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot)",
+      "default": true,
+      "tasks": ["http", "biz-web", "orders-api"],
+      "source": "src-web-ktor/{task}.kt",
+      "first_party": ["io.ktor:ktor-server-cio-jvm:3.6.2", "io.ktor:ktor-server-core-jvm:3.6.2", "io.ktor:ktor-http-cio-jvm:3.6.2", "io.ktor:ktor-http-jvm:3.6.2", "io.ktor:ktor-io-jvm:3.6.2", "io.ktor:ktor-network-jvm:3.6.2", "io.ktor:ktor-utils-jvm:3.6.2", "io.ktor:ktor-events-jvm:3.6.2", "io.ktor:ktor-websockets-jvm:3.6.2", "io.ktor:ktor-serialization-jvm:3.6.2", "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0", "org.jetbrains.kotlinx:kotlinx-io-core-jvm:0.9.3", "org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:0.9.3", "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0", "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0", "org.jetbrains.kotlin:kotlin-reflect:2.5.0", "org.jetbrains:annotations:23.0.0", "com.typesafe:config:1.4.10", "org.slf4j:slf4j-api:2.0.20"],
+      "notes": "Ktor 3.6.2 server with embeddedServer(CIO): Ktor's own coroutine engine (no Netty), routing DSL, receiveParameters for the urlencoded form, kotlinx.serialization's JsonElement tree for request bodies, responses and the journal (no @Serializable classes, so no compiler plugin). No SLF4J provider is on the classpath, so Ktor logs nothing (slf4j prints one warning at start). Unknown paths and other methods go to a tailcard route that answers the spec's 404; an intercept rejects a raw path starting with \"//\", which Ktor's router would match as \"/\".",
+      "tools": {
+        "kotlinc": { "windows": ["kotlinc", "~/scoop/apps/kotlin/current/bin/kotlinc.bat", "C:/Program Files/Kotlin/kotlinc/bin/kotlinc.bat"], "darwin": ["kotlinc", "/opt/homebrew/bin/kotlinc", "/usr/local/bin/kotlinc", "~/.sdkman/candidates/kotlin/current/bin/kotlinc"], "default": ["kotlinc", "~/.sdkman/candidates/kotlin/current/bin/kotlinc", "/snap/bin/kotlinc"] },
+        "java": { "windows": ["C:/Program Files/Microsoft/jdk-2*/bin/java.exe", "C:/Program Files/Eclipse Adoptium/jdk-2*/bin/java.exe", "C:/Program Files/Java/jdk-2*/bin/java.exe", "$JAVA_HOME/bin/java.exe", "java"], "darwin": ["$JAVA_HOME/bin/java", "/opt/homebrew/opt/openjdk/bin/java", "/usr/local/opt/openjdk/bin/java", "java"], "default": ["$JAVA_HOME/bin/java", "java"] }
+      },
+      "version": ["{kotlinc}", "-version"],
+      "build": [["{java}", "{root}/languages/java/deps/Fetch.java", "fetch", "{langdir}/deps/web-ktor.lock", "{root}/build/maven", "{out}/lib", "{os}", "{arch}"], ["{kotlinc}", "@{out}/lib.args", "-jvm-target", "21", "{src}", "-include-runtime", "-d", "{out}/{task}.jar"]],
+      "run": ["{java}", "-cp", "{out}/{task}.jar{pathsep}{out}/lib/*", "bench.Main"],
       "artifact": "{out}"
     }
   ],

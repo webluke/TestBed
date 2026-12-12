@@ -9,6 +9,11 @@
   "shots_size": "shots",
   "profiles": ["creative"],
   "summary": "Brightness, contrast and a 5x5 Gaussian blur over a 1920x1080 PPM in exact integer maths, crop, show the result in a window with the toolkit's image facility, read a pixel back from it, save a PPM.",
+  "about": {
+    "does": "Applies brightness +20, contrast x1.2 and a 5 x 5 Gaussian blur to a 1920 x 1080 photo in exact integer maths, then crops it to 1600 x 900. It shows the result 1:1 in a window titled Photo with the toolkit's own image object, reads the centre pixel back from that object, and saves the result.",
+    "measures": "Pixel-loop speed plus the GUI toolkit's bitmap handling.",
+    "checked": "stdout (size, per-channel sums and the centre pixel read from the toolkit) must match exactly, and so must the SHA-256 of the saved image."
+  },
   "sizes": {
     "small":   { "args": ["{data}/photo-small.ppm",   "{tmp}/photo-out.ppm", "16",  "12", "128",  "96"] },
     "default": { "args": ["{data}/photo-default.ppm", "{tmp}/photo-out.ppm", "160", "90", "1600", "900"] },

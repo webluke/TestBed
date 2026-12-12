@@ -1,0 +1,26 @@
+# Third-party variant "gui-iced": iced (winit + wgpu, with the tiny-skia software fallback). Exact
+# version (=) and the committed Cargo.lock pin the whole tree.
+[package]
+name = "bench-gui-iced"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+iced = { version = "=0.14.0", features = ["advanced", "image-without-codecs"] }
+
+[[bin]]
+name = "ui-window"
+path = "ui-window.rs"
+
+[[bin]]
+name = "ui-list"
+path = "ui-list.rs"
+
+[[bin]]
+name = "photo-edit"
+path = "photo-edit.rs"
+
+[[bin]]
+name = "biz-desktop"
+path = "biz-desktop.rs"

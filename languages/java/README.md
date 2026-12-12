@@ -70,7 +70,7 @@ first, then Homebrew's `openjdk`, then `java` on `PATH`. Pin a specific JDK in `
 
 ### `awt` variant: plain AWT (GUI tier 1)
 
-A second, default variant runs only `ui-window` and `ui-list`, from `src-awt/`, with **AWT**
+A second, default variant runs the four GUI tasks from `src-awt/` with **AWT**
 (`java.awt`), the JDK's original toolkit that Swing sits on. Same JDK, same build and run commands.
 Every AWT component has a heavyweight peer: on Windows the `Frame` is a Win32 window, `Button` a
 native `BUTTON` and `java.awt.List` a native `LISTBOX`; on Linux (XToolkit) each component is its own
@@ -84,11 +84,17 @@ X11 window drawn by the JDK; on macOS (LWAWT) the components are drawn by the JD
   Windows one `WListPeer.addItems` call), so all lines are added before packing.
 * **Windows:** 100,000 items into the native `LISTBOX` took 21-26 s here (13 s CPU), against about 0.5 s
   on macOS and Linux: the Win32 `LISTBOX` slowdown described in the [ui-list task](../../tasks/ui-list/README.md#note-on-windows).
+* **photo-edit:** the Swing program's pixel maths; the `BufferedImage` is drawn 1:1 by a `Canvas` whose
+  `paint` releases the latch, and the centre pixel is read back with `getRGB`.
+* **biz-desktop:** the Swing program's flow, HTTP and JSON with AWT widgets: `java.awt.List` (filled
+  before `pack`, updated with `replaceItem`), `Label`, `TextField`, `Checkbox` (`setState`/`getState`),
+  a `TextArea` for the notes (`\r\n` folded to `\n` on reading, to be safe) and a `Button`, laid out
+  with `GridBagLayout`; the frame is sized from its insets to an 800x600 client area.
 
 ## App tasks (biz-desktop … sensor-decode)
 
 All ten use the JDK only (no Maven dependency) and run on Windows, Linux and macOS in the
-`hotspot` variant (the `awt` variant covers `ui-window` and `ui-list` only).
+`hotspot` variant (the `awt` variant also runs `photo-edit` and `biz-desktop`).
 
 | Task | JDK facility | Notes |
 |------|--------------|-------|
@@ -113,7 +119,7 @@ All ten use the JDK only (no Maven dependency) and run on Windows, Linux and mac
 ## Screenshot hold (`BENCH_HOLD_MS`)
 
 Every GUI program (`ui-window`, `ui-list`, `biz-desktop`, `photo-edit`, and the `awt` variant's
-two) keeps its window open for `BENCH_HOLD_MS` ms after printing its output, for `bench shots`
+four) keeps its window open for `BENCH_HOLD_MS` ms after printing its output, for `bench shots`
 (tasks/ui-window/README.md, "Screenshot hold"). Swing uses a one-shot `javax.swing.Timer` on the
 EDT while the main thread waits on a latch, so the window keeps repainting. AWT has no timer class:
 the `awt` programs sleep on the **main** thread while the EDT runs and repaints as usual. Unset or
@@ -121,19 +127,21 @@ empty changes nothing.
 
 ## Library variants (first-party and third-party)
 
-Five more variants, each running only the tasks its library changes, from its own `src-<variant>/`
+Seven more variants, each running only the tasks its library changes, from its own `src-<variant>/`
 folder (`source` in `lang.json`). The `hotspot` sources stay JDK-only. All picks come from the
 third-party pick list (`docs/superpowers/specs/2026-12-10-third-party-picks.md`). `gui-javafx` is
 first-party (`first_party` in `lang.json`): OpenJFX is an OpenJDK project, so it stays in the
 report's "first-party only" view with a full dependency score, although it is downloaded on its own
-since JavaFX left the JDK. The other four are third-party.
+since JavaFX left the JDK. The other six are third-party.
 
 | Variant | Library (version) | Tasks | Why this library |
 |---|---|---|---|
 | `data-jackson` | Jackson databind 2.23.0 + Apache Commons CSV 1.14.1 ⚠ | `json`, `csv`, `invoice` | Jackson is the standard Java JSON library; Commons CSV the most used CSV reader. ⚠ Commons CSV: last release over a year ago. |
 | `net-okhttp` | OkHttp 5.5.1 (+ Okio, kotlin-stdlib) | `biz-desktop` | The most used Java HTTP client outside the JDK. |
 | `web-spring` | Spring Boot 4.2.0 (Spring MVC 7, embedded Tomcat 11, Jackson 3) | `biz-web`, `orders-api`, `http` | The de facto Java web framework. |
+| `web-quarkus` | Quarkus 4.0.2 (Quarkus REST with Jackson, on Vert.x; 103 jars) | `biz-web`, `orders-api`, `http` | The second common Java web framework, built for fast start-up; added 2026-12-11 for the GUI/web options score. |
 | `gui-javafx` (first-party) | OpenJFX 27.0.1.1 (base, graphics, controls) | `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | The Java UI after Swing. Licence: GPL-2.0 with Classpath Exception. |
+| `gui-swt` | Eclipse SWT 3.136.0 (one platform jar: Win32, GTK 3 or Cocoa) | `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | The main Java toolkit outside OpenJDK, and the one with native widgets (Eclipse IDE's own); added 2026-12-11 for the GUI/web options score. Licence: EPL-2.0. |
 | `image-twelvemonkeys` | TwelveMonkeys imageio-pnm 3.15.3 (decode only) | `image`, `photo-edit` | The standard ImageIO plugin set; the JDK's ImageIO has no PNM reader. |
 
 **Install (project-local, reproducible).** No Maven or Gradle is needed to build. Each variant's
@@ -145,6 +153,15 @@ and writes `{out}/lib.args`, a `-cp` @argfile for compilers that do not expand `
 lockfiles list every transitive jar, so `third_party` in `lang.json` matches them line for line.
 They were generated once with Coursier 2.1.27 (`java Fetch.java lock <coords> build/maven` writes
 the hashes). `javac`/`java` use `-cp {out}/lib/*`; JavaFX uses `--module-path {out}/lib`.
+
+**Quarkus is built with Maven.** Quarkus does its work at build time (its Maven plugin generates
+the application's bootstrap and indexes), so `web-quarkus` cannot be compiled with `javac` and a
+classpath. Its build step runs `deps/Maven.java` (JDK only), which downloads Apache Maven 3.9.16
+from Maven Central once into `build/maven-dist/`, checks its published SHA-512, and runs it in the
+same JDK. Maven then builds `src-web-quarkus/pom.xml` for one task (`-Dbench.task`), with its
+local repository in `build/m2/`; the pom pins the Quarkus BOM and every plugin version, so the
+build is reproducible. The artifact is Quarkus's `fast-jar` layout, `{out}/quarkus-app/`, run
+with `java -jar quarkus-run.jar`. `third_party` lists the 103 jars in `quarkus-app/lib/main`.
 
 **Differences from the stdlib row:**
 
@@ -162,11 +179,32 @@ the hashes). `javac`/`java` use `-cp {out}/lib/*`; JavaFX uses `--module-path {o
   `SpringApplication.exit` from a separate thread, so the in-flight response completes first.
   `orders-api` keeps one lock and an unbuffered `FileOutputStream` journal (flush without fsync, as
   in the stdlib row).
+* **`web-quarkus`:** each task is one `@QuarkusMain` class with a nested JAX-RS resource
+  (`@Path("/")`), in package `bench`. The port, `127.0.0.1`, no banner and `WARN` logging are set
+  as system properties before `Quarkus.run`. An `ExceptionMapper` turns JAX-RS's not-found and
+  method-not-allowed errors into the spec's 404. Bodies are returned as `byte[]` (JSON through the
+  injected Jackson 3 `ObjectMapper`), so `Content-Length` is set rather than chunked; the
+  `Location` header is set as given, because `Response.seeOther` would make it absolute.
+  `/shutdown` calls `Quarkus.asyncExit` from the response's end handler, after the reply is sent.
+  `orders-api` keeps the stdlib row's lock and flush-without-fsync journal. Start-up is about
+  2 s on Windows, most of it the JVM loading Quarkus's runtime classes.
 * **`gui-javafx`:** started with `Platform.startup`. "Painted" is the second `AnimationTimer` pulse
   after `show()`. `ListView` over an `ObservableList` uses `select` + `scrollTo`. `photo-edit` uses
   a `WritableImage` (byte RGB) in an `ImageView`, read back with `PixelReader.getArgb`. The hold is
   a `PauseTransition`. The run line adds `--enable-native-access=javafx.graphics`. On Windows the
   first start after boot spends about 3 s initialising Direct3D; later starts take about 0.7 s.
+* **`gui-swt`:** SWT is single-threaded, so `main()` is the UI thread and runs the event loop
+  itself (`readAndDispatch`/`sleep`); macOS needs `-XstartOnFirstThread`, so the macOS row has its
+  own run line. "Painted" is the first `SWT.Paint` of the shell (`ui-window`), the table
+  (`ui-list`, `biz-desktop`) or the canvas after it drew the image (`photo-edit`), then the events
+  ready at that moment are handled too. The lists are virtual `Table`s (`SWT.VIRTUAL`, one
+  column, rows filled by an `SWT.SetData` listener), SWT's control for many items; a replaced
+  row is redrawn with `Table.clear`. `photo-edit` builds a 24-bit `ImageData`, draws the `Image`
+  1:1 on a `Canvas` and reads the pixel back from it. `biz-desktop` keeps the JDK's `HttpClient`
+  and the raw socket (SWT has no HTTP client) and makes the calls on the UI thread between event
+  loop runs. The multi-line `Text` uses the platform's line delimiter (`\r\n` on Windows), so the
+  notes are read back with it turned into `\n`. Linux uses SWT's GTK 3 port with the runtime
+  `libgtk-3-0t64` already approved for JavaFX.
 * **`image-twelvemonkeys`:** `ImageIO.read` decodes the PPM; `Raster.getPixels` gives the RGB
   samples. Grayscale, both blurs, the tone curve, the crop and the output header stay
   hand-written: TwelveMonkeys' PNM writer always adds a `# CREATOR` comment line, so it cannot

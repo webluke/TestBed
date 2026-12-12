@@ -151,6 +151,7 @@ variant per runtime (`-node`, `-deno`, `-bun`), with the stdlib rows' run comman
 | Variant | Library | Tasks | Why this one |
 |---|---|---|---|
 | `web-express-{node,deno,bun}` | Express 5.3.0 (65 packages) | `http`, `biz-web`, `orders-api` | The Node.js web framework (225M npm downloads a week; Hono 123M, Fastify 25M) |
+| `web-fastify-{node,deno,bun}` | Fastify 5.12.9 + @fastify/formbody 9.0.2 (50 packages) | `http`, `biz-web`, `orders-api` | The throughput-focused Node.js framework (25M npm downloads a week); added 2026-12-11 for the GUI/web options score |
 | `gui-electron` | Electron 45.7.0 ⚑ (13 packages + the runtime: Chromium 156, Node.js 24.23) | `ui-window`, `ui-list`, `biz-desktop`, `photo-edit` | The JavaScript desktop toolkit (14.4M a week). Node.js only: it is its own runtime |
 | `data-csv-parse-{node,deno,bun}` | csv-parse 7.0.3 ⚑ (no dependencies) | `csv`, `invoice` | The CSV parser of the `csv` project (30.8M a week). JSON and BigInt are built in, so only the CSV tasks change |
 | `net-axios-{node,deno,bun}` | axios 1.22.0 ⚑ (26 packages) | `biz-desktop` (customer A's HTTP client only) | The HTTP client (155.7M a week) |
@@ -181,6 +182,13 @@ Electron needs the runtime libraries the pick list approves (installed by the ow
   `orders-api` parses every body with `express.json` and a reviver that reads the number's source
   text, so `2.0` and `2e0` are not integers; parse errors become `bad_request` in an error
   handler, after the 404 checks.
+* `web-fastify`: `Fastify({ exposeHeadRoutes: false })`, so HEAD is not routed; a not-found
+  handler answers every unknown path or method with the spec's 404. `biz-web` decodes forms
+  with `@fastify/formbody` (Node's `querystring`), taking the last value of a repeated key.
+  `orders-api` removes Fastify's content-type parsers and reads every body as a string, then
+  runs `JSON.parse` with the same source-text reviver as `web-express`, so parse errors come
+  after the 404 checks. Fastify sets `Content-Length` on string and buffer replies. `/shutdown`
+  exits when the reply's `finish` event fires (with a 200 ms fallback).
 * `gui-electron`: each window is an inline HTML page (standard HTML controls; `<select size>`
   for the lists, a `<canvas>` for photo-edit) driven from the main process with
   `executeJavaScript`, with Electron's secure defaults (no Node.js integration in the page). On

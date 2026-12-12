@@ -105,6 +105,7 @@ sources in `src-<variant>/` and only the tasks that library changes:
 |---|---|---|---|
 | `data-xs` | Text::CSV_XS 1.65 | `csv`, `invoice` | The most used CSV parser (MetaCPAN river 369). `json` is not claimed: the pick, JSON::XS 4.06 (river 1,002), does not convert numbers exactly (below). `log-analyzer` is not claimed: Perl's own regex engine already is the library |
 | `web-mojolicious` | Mojolicious 9.55 (no non-core dependencies) | `http`, `biz-web`, `orders-api` | The most used Perl web framework (river 1,306; Catalyst 711, Dancer2 204) |
+| `web-dancer2` | Dancer2 2.3.0 on Plack 1.0057 (72 more distributions, Moo and Type::Tiny among them) | `http`, `biz-web`, `orders-api` | The third most used Perl web framework by river (after Mojolicious and Catalyst), a light Sinatra-style one; added 2026-12-11 for the GUI/web options score |
 | `gui-prima` | Prima 1.78 | `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | Maintained native-drawing toolkit for Win32 and X11 (Perl/Tk's last release was 2021) |
 | `net-lwp` | libwww-perl 6.83 (LWP::UserAgent, 18 more distributions) + Prima 1.78 | `biz-desktop` (HTTP-client path only) | The HTTP client (river 7,111). It needs a GUI as well, so it carries Prima |
 | `image-imager` | Imager 1.041 | `image` | The image library with a built-in PNM codec (river 121; GD has no PNM, Image::Magick needs a system ImageMagick). `photo-edit` is not claimed: core Perl has no photo-edit row (no GUI), and the display would need Prima |
@@ -134,6 +135,16 @@ socket works).
 * `web-mojolicious`: Mojolicious::Lite on Mojo::Server::Daemon bound to 127.0.0.1, one process
   with Mojo's event loop (no prefork; Windows has no fork). `orders-api` keeps the hand-written
   JSON parser, because Mojo::JSON cannot tell `2` from `2.0`.
+* `web-dancer2`: Dancer2 routes compiled to a PSGI app and served by Plack's HTTP::Server::PSGI
+  on 127.0.0.1: one process, one connection at a time, closed after each response (no prefork;
+  Windows has no fork). Dancer2 answers HEAD on every GET route, so a `before`
+  hook answers HEAD and paths with an empty segment or a trailing `/`, and an `after_error` hook
+  replaces Dancer2's HTML 404 page with the spec's body. The default middleware is off (it would
+  give the empty 303 an HTML body); Plack::Middleware::Head is wrapped by hand. `/shutdown` sets
+  `psgix.harakiri.commit`, so the server leaves its accept loop after writing that response. A
+  request with a method Dancer2 does not know (not GET/POST/PUT/PATCH/DELETE/OPTIONS/HEAD) gets
+  Dancer2's own 405; the harness sends none. `orders-api` keeps the hand-written JSON parser for
+  the same reason as Mojolicious (JSON::MaybeXS cannot tell `2` from `2.0`).
 * `gui-prima`: Prima's own widgets (no native controls). `ui-list` is a Prima::ListBox given all
   items in one call (it measures every item's width, then draws only the visible rows).
   `photo-edit` keeps the integer maths in Perl and shows a Prima::Image painted 1:1, read back

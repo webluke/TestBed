@@ -1,0 +1,14 @@
+{
+    "name": "bench/php-web-symfony",
+    "description": "Third-party variant of the PHP benchmark sources (see languages/php/README.md).",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.3",
+        "symfony/framework-bundle": "7.4.26"
+    },
+    "config": {
+        "platform": { "php": "8.3.6" },
+        "sort-packages": true
+    }
+}

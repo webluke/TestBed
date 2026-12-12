@@ -27,6 +27,7 @@ sealed class TaskDef
     public string? WindowTitle;              // gui tasks: the title of the program's window (`bench shots` finds it by it)
     public string? ShotsSize;                // gui tasks: the size `bench shots` runs at (default "small")
     public string? WindowsDesktop;           // gui tasks: "private" = measured runs on Windows use a desktop of their own (ProcessRun.cs)
+    public string Does = "", Measures = "", Checked = "";   // "about": plain-language explanation for the report
     public string Dir = "";
 
     public string ExpectedPath(string size) => Path.Combine(Dir, "expected", size + ".txt");
@@ -146,6 +147,9 @@ static class Config
                 WindowTitle = Str(j, "window_title"),
                 ShotsSize = Str(j, "shots_size"),
                 WindowsDesktop = Str(j, "windows_desktop"),
+                Does = (j["about"] as JsonObject) is { } ab1 ? Str(ab1, "does") ?? "" : "",
+                Measures = (j["about"] as JsonObject) is { } ab2 ? Str(ab2, "measures") ?? "" : "",
+                Checked = (j["about"] as JsonObject) is { } ab3 ? Str(ab3, "checked") ?? "" : "",
                 Dir = dir,
             };
             foreach (var (name, node) in j["sizes"]!.AsObject())

@@ -1,0 +1,27 @@
+# Third-party variant "web-actix": actix-web (with serde/serde_json, which its Json, Query and Form
+# use, and tokio's Notify for the shutdown signal). Default features are off except `macros`
+# (#[actix_web::main]): the compression codecs (zstd is C code) and cookies are not used.
+# Exact versions (=) and the committed Cargo.lock pin the whole tree.
+[package]
+name = "bench-web-actix"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+actix-web = { version = "=4.22.0", default-features = false, features = ["macros"] }
+tokio = { version = "=1.54.1", features = ["sync"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+
+[[bin]]
+name = "http"
+path = "http.rs"
+
+[[bin]]
+name = "biz-web"
+path = "biz-web.rs"
+
+[[bin]]
+name = "orders-api"
+path = "orders-api.rs"

@@ -6,6 +6,11 @@
   "category": "image",
   "kind": "batch",
   "summary": "Parse a binary PPM, convert to grayscale, 3x3 box blur with edge clamping, write a PGM.",
+  "about": {
+    "does": "Parses a binary colour image (PPM), converts it to grayscale with integer weights, applies a 3 x 3 box blur with edge clamping, and writes a grayscale image (PGM).",
+    "measures": "Binary parsing and pixel loops over flat arrays, in integer maths only. No image library.",
+    "checked": "stdout must match exactly, and the SHA-256 of the written image must match."
+  },
   "sizes": {
     "small":   { "args": ["{data}/image-small.ppm", "{tmp}/image-out.pgm"] },
     "default": { "args": ["{data}/image-default.ppm", "{tmp}/image-out.pgm"] }

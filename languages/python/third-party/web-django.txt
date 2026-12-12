@@ -1,0 +1,10 @@
+# web-django: Django (no database, no ORM use) served by waitress (pure-Python WSGI server).
+# Every package, transitive ones included, pinned exactly; installed with --no-deps.
+# Resolved 2026-12-11 with `pip install --dry-run --report` on Windows (3.14). tzdata is a
+# Windows-only dependency of Django; it is installed everywhere so the set is the same.
+# waitress rather than gunicorn: gunicorn does not run on Windows.
+Django==6.1.4
+asgiref==3.13.0
+sqlparse==0.6.1
+tzdata==2026.6
+waitress==3.0.2

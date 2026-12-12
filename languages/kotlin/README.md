@@ -68,13 +68,15 @@ as they do for Java. Libraries such as kotlinx.serialization or kotlinx-io are s
 
 ### `awt` variant: plain AWT (GUI tier 1)
 
-A second, default variant runs only `ui-window` and `ui-list`, from `src-awt/`, with **AWT** (`java.awt`,
+A second, default variant runs the four GUI tasks from `src-awt/` with **AWT** (`java.awt`,
 the JDK's original toolkit with heavyweight peers: native controls on Windows, X11 windows on Linux).
 Same kotlinc/JDK, same build and run commands, same approach as the [Java `awt` variant](../java/README.md#awt-variant-plain-awt-gui-tier-1):
 the `Frame`/`List` overrides `paint` to signal the first paint, and all lines go into the `java.awt.List`
 before its peer is created, since AWT has no `addAll` or redraw switch. `java.awt.List` is imported as
 `AwtList` so it does not shadow Kotlin's `List`. On Windows the native `LISTBOX` makes 100,000 items take
-about 21 s (see the Java README).
+about 21 s (see the Java README). `photo-edit` and `biz-desktop` are the Swing programs with AWT
+widgets, as in Java: a `Canvas` paints the image, and the form is `java.awt.List`, `Label`, `TextField`,
+`Checkbox`, `TextArea` and `Button` in a `GridBagLayout`; `CustomersWindow` keeps a `painted` latch.
 
 ## App tasks (biz-desktop … sensor-decode)
 
@@ -107,13 +109,13 @@ the EDT keeps running and repainting. Unset or empty changes nothing.
 
 ## Library variants (first-party and third-party)
 
-Six more variants, each running only the tasks its library changes, from its own `src-<variant>/`
+Seven more variants, each running only the tasks its library changes, from its own `src-<variant>/`
 folder (`source` in `lang.json`). The `jvm` sources stay library-free. The picks come from the
 third-party pick list (`docs/superpowers/specs/2026-12-10-third-party-picks.md`).
 
 **First-party** (`first_party` in `lang.json`): packages JetBrains, the developer of Kotlin,
 publishes. They count in the report's "first-party only" view and keep a full dependency score:
-`data-kotlinx` (kotlinx.serialization) and `gui-compose` (Compose Multiplatform). Compose's
+`data-kotlinx` (kotlinx.serialization), `web-ktor` (Ktor) and `gui-compose` (Compose Multiplatform). Compose's
 transitive jars include 17 Google `androidx` libraries (Compose's runtime is shared with Jetpack
 Compose) and `org.jspecify`; they come in with JetBrains' package and are counted with it. The
 others are third-party.
@@ -124,6 +126,7 @@ others are third-party.
 | `data-kotlin-csv` | kotlin-csv 2.1.0 (+ kotlinx-coroutines, kotlinx-io) | `csv`, `invoice` | The common Kotlin CSV reader (by a third party, so the JSON variant is split from it). |
 | `net-okhttp` | OkHttp 5.5.1 (+ Okio) | `biz-desktop` | Written in Kotlin; the most used JVM HTTP client outside the JDK. |
 | `web-spring` | Spring Boot 4.2.0 + kotlin-reflect 2.5.0 | `biz-web`, `orders-api`, `http` | The de facto JVM web framework, with first-class Kotlin support. |
+| `web-ktor` (first-party) | Ktor 3.6.2 (CIO engine; 19 jars with kotlinx-coroutines, kotlinx-io, kotlinx-serialization) | `biz-web`, `orders-api`, `http` | JetBrains' own Kotlin web framework; added 2026-12-11 for the GUI/web options score. |
 | `gui-compose` (first-party) | Compose Multiplatform 1.13.0 (desktop; Skia through skiko 0.156.1) | `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | The standard Kotlin desktop UI. |
 | `image-twelvemonkeys` | TwelveMonkeys imageio-pnm 3.15.3 (decode only) | `image`, `photo-edit` | No Kotlin-native image library is common; this is the standard ImageIO plugin set. |
 
@@ -160,6 +163,15 @@ Compose compiler plugin is the one shipped with the Kotlin compiler
   controllers are registered with `@Import(Routes::class, NotFoundAdvice::class)`. Jackson 3's
   `JsonNode` has member `map`/`any` functions that shadow Kotlin's extensions, so nodes are cast
   to `Iterable<JsonNode>` first.
+* **`web-ktor`:** `embeddedServer(CIO, ...)` on `127.0.0.1`, built with `kotlinc` from
+  `deps/web-ktor.lock` like the other variants (kotlin-reflect pinned to the compiler's 2.5.0).
+  An interceptor in the `Plugins` phase answers a path that starts with `//` with 404 (Ktor
+  would otherwise match it to `/`), and a catch-all `route("{...}")` answers every other unknown
+  path or method with the spec's 404. JSON is built and read as kotlinx `JsonElement`s; an
+  integer is a non-string primitive whose text matches `-?(0|[1-9][0-9]*)`, so `2.0` and `2e0`
+  are rejected as in the stdlib row. Form values come from `receiveParameters()`, taking the last
+  of a repeated key. `/shutdown` stops the server from a new thread (`stop(100, 2000)`), so the
+  reply is sent first.
 * **`gui-compose`:** `application(exitProcessOnExit = false) { Window { ... } }`; the window wraps
   its content (480x320 dp and so on). "Painted" is the second `withFrameNanos` callback in a
   `LaunchedEffect`, and the hold is `delay()` on Compose's UI dispatcher. Compose widgets keep no

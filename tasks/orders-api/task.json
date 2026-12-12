@@ -9,6 +9,11 @@
   "driver": "orders",
   "restart": true,
   "summary": "JSON REST service: create, read, list and transition orders under a concurrent mixed read/write load, every change appended to a journal; restarted and checked against the replayed state.",
+  "about": {
+    "does": "A JSON REST service that creates, reads, lists and moves orders through their states. Every change is appended to a journal file before the reply. It runs under 8 clients sending 6,000 requests, 30% of them writes, then is restarted and must rebuild its state from the journal.",
+    "measures": "JSON over HTTP, shared state under concurrent requests (locking), and an append-only file: requests per second, latency, CPU per 1,000 requests, and restart time.",
+    "checked": "Every response is checked: status, headers, and the JSON field names, order, types and values. Order ids must be 1..N with no gaps, and the journal must have one line per change. After the restart every order must be exactly as before."
+  },
   "sizes": {
     "small":   { "args": ["{port}", "{data}/customers-small.json",   "{tmp}/orders-journal.jsonl"], "driver_args": { "clients": 4, "requests": 300,  "write_pct": 30, "customers": "customers-small.json" } },
     "default": { "args": ["{port}", "{data}/customers-default.json", "{tmp}/orders-journal.jsonl"], "driver_args": { "clients": 8, "requests": 6000, "write_pct": 30, "customers": "customers-default.json" } }

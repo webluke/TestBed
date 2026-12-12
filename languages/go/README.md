@@ -104,6 +104,7 @@ tasks that library changes:
 | Variant | Module | Tasks | Why this one |
 |---|---|---|---|
 | `web-gin` | github.com/gin-gonic/gin v1.12.0 (19 modules linked) | `http`, `biz-web`, `orders-api` | The most-starred Go web framework (89.8k, ahead of Fiber and Echo) |
+| `web-echo` | github.com/labstack/echo/v5 v5.4.7 (1 module linked: Echo has no dependencies outside the standard library) | `http`, `biz-web`, `orders-api` | The next common Go web framework after Gin that runs on net/http (Fiber runs on fasthttp); added 2026-12-11 for the GUI/web options score |
 | `gui-fyne` | fyne.io/fyne/v2 v2.8.4 (25 modules linked; 26 on Linux, which adds github.com/rymdport/portal) | `ui-window`, `ui-list`, `photo-edit`, `biz-desktop` | The common native-widget Go GUI toolkit (28.9k stars; Wails is a webview framework) |
 | `data-decimal` | github.com/shopspring/decimal v1.6.0 | `invoice` | The common Go decimal type. JSON, CSV and regex stay the standard library in Go |
 
@@ -130,6 +131,13 @@ build cache makes later ones fast.
   Form and query values come from Gin's context, taking the last of a repeated key.
   `orders-api` keeps the stdlib row's raw-JSON checks: `ShouldBindJSON` into `int64` can't tell
   `2` from `2.0` the way the contract's error codes need.
+* `web-echo` is the `web-gin` program ported to Echo v5 (handlers take `*echo.Context` and return
+  an error). It also runs on a `net/http` `Server` with `Server.Shutdown`. One
+  `HTTPErrorHandler` answers every error Echo raises (unknown path, other method) with the spec's
+  404, so no not-found route is needed. Replies are sent with `c.Blob` after an explicit
+  `Content-Length`; query and form values come from `c.QueryParams()` and `c.FormValues()`,
+  taking the last of a repeated key. `orders-api` reads the raw body and keeps the stdlib row's
+  JSON checks, as `web-gin` does.
 * `gui-fyne` builds the four GUI tasks for Windows, Linux and macOS from one source; the stdlib
   rows are Windows-only. Fyne has no paint-complete event, so the first paint is detected by a
   transparent `canvas.Raster` stacked over the content: the GL painter calls its generator only

@@ -6,6 +6,11 @@
   "category": "text",
   "kind": "batch",
   "summary": "Read a text file, split into lower-cased ASCII words, count with a hash map, print top 10.",
+  "about": {
+    "does": "Reads a text file, splits it into lower-cased ASCII words, counts them in a hash map, and prints the total, the number of distinct words and the top 10.",
+    "measures": "File reading, string slicing and the standard hash map: the typical scripting workload.",
+    "checked": "stdout must match exactly, including the tie order."
+  },
   "sizes": {
     "small":   { "args": ["{data}/text-small.txt"] },
     "default": { "args": ["{data}/text-default.txt"] }

@@ -6,6 +6,11 @@
   "category": "startup",
   "kind": "batch",
   "summary": "Print one line. Measures process start-up time, baseline memory and minimum artifact size.",
+  "about": {
+    "does": "Prints one fixed line (Hello, World!) and exits. Nothing else.",
+    "measures": "Start-up cost: how long the runtime takes to launch (interpreter, virtual machine or native binary), the smallest memory footprint, and the size of what has to ship. It feeds the start-up metric.",
+    "checked": "stdout must be exactly the expected line."
+  },
   "sizes": {
     "small":   { "args": [] },
     "default": { "args": [] }

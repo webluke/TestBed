@@ -99,6 +99,7 @@ each pick and the differences (including the **Windows Electron empty first line
 | Variant | Library | Tasks |
 |---|---|---|
 | `web-express-{node,deno,bun}` | Express 5.3.0 (65 packages) | `http`, `biz-web`, `orders-api` |
+| `web-fastify-{node,deno,bun}` | Fastify 5.12.9 + @fastify/formbody 9.0.2 (50 packages) | `http`, `biz-web`, `orders-api` |
 | `gui-electron` (Node.js only) | Electron 45.7.0 ⚑ | `ui-window`, `ui-list`, `biz-desktop`, `photo-edit` |
 | `data-csv-parse-{node,deno,bun}` | csv-parse 7.0.3 ⚑ | `csv`, `invoice` |
 | `net-axios-{node,deno,bun}` | axios 1.22.0 ⚑ (26 packages) | `biz-desktop` (customer A's HTTP client only) |
@@ -110,6 +111,9 @@ TypeScript specifics:
   `@types/express` packages (10 more) are not installed, since all three runtimes only erase
   types. The Express sources import its types (`type Request`, `type Response`) all the same, so
   they read as typed code.
+* Fastify ships its own types; the Fastify sources type their handlers with `FastifyRequest`
+  and `FastifyReply` and pass `tsc --noEmit --strict` (checked outside the
+  build).
 * The Electron main process is a `.ts` file run directly: Electron 45's Node.js 24 strips the
   types at load time (`process.features.typescript` is `"strip"`), so there is no build step.
 * Type-checking is not part of the run here either. `deno check --node-modules-dir=manual` passes

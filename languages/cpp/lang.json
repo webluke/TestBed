@@ -101,7 +101,7 @@
       "label": "MFC, MSVC /O2 (static)",
       "platforms": ["windows"],
       "default": true,
-      "tasks": ["ui-window", "ui-list"],
+      "tasks": ["ui-window", "ui-list", "photo-edit", "biz-desktop"],
       "source": "src-mfc/{task}.cpp",
       "third_party": [],
       "env": "msvc",
@@ -114,7 +114,7 @@
       ]],
       "run": ["{out}/{task}{exe}"],
       "artifact": "{out}/{task}{exe}",
-      "notes": "GUI tier 2: MFC (Microsoft Foundation Classes), the C++ class library over Win32 that ships with Visual Studio as the optional 'C++ MFC for latest build tools' component (Microsoft.VisualStudio.Component.VC.ATLMFC), not with the 'Desktop development with C++' defaults. Code only (no .rc file): CWinApp + CFrameWnd with CStatic/CButton; ui-list uses CListBox with InitStorage + SetRedraw(FALSE) + AddString, as the Win32 version. MFC is linked statically (static CRT, uafxcw.lib), so the .exe is self-contained and its size is what ships; the shared-MFC alternative (_AFXDLL /MD) gives a small .exe that needs mfc140u.dll and the VC++ runtime from the redistributable. Console subsystem with entry wWinMainCRTStartup, so MFC's own wWinMain runs the app and stdout works."
+      "notes": "GUI tier 2: MFC (Microsoft Foundation Classes), the C++ class library over Win32 that ships with Visual Studio as the optional 'C++ MFC for latest build tools' component (Microsoft.VisualStudio.Component.VC.ATLMFC), not with the 'Desktop development with C++' defaults. Code only (no .rc file): CWinApp + CFrameWnd with CStatic/CButton; ui-list uses CListBox with InitStorage + SetRedraw(FALSE) + AddString, as the Win32 version. MFC is linked statically (static CRT, uafxcw.lib), so the .exe is self-contained and its size is what ships; the shared-MFC alternative (_AFXDLL /MD) gives a small .exe that needs mfc140u.dll and the VC++ runtime from the redistributable. Console subsystem with entry wWinMainCRTStartup, so MFC's own wWinMain runs the app and stdout works. photo-edit: a CImage DIB section BitBlt'd in OnPaint, centre pixel read back with CImage::GetPixel. biz-desktop: CListBox, CStatic, CEdit (the multi-line notes edit converts \\n <-> \\r\\n), CButton check box and Save button; WinHTTP for A, Winsock for B, as the Win32 row."
     },
     {
       "//": "Third-party data variant. The headers are vendored into build/deps/cpp/include by languages/cpp/deps/install.sh (pinned versions and sha256).",
@@ -404,6 +404,79 @@
       "run": [
         "{out}/{task}{exe}"
       ],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party web variant: Drogon 1.9.14 built from source with CMake (winlibs MinGW, static) into build/drogon/windows by languages/cpp/deps/drogon.sh.",
+      "id": "web-drogon",
+      "label": "Drogon 1.9.14, g++ -O2 (MinGW-w64, static)",
+      "platforms": ["windows"],
+      "default": true,
+      "tasks": ["biz-web", "orders-api", "http"],
+      "source": "src-web-drogon/{task}.cpp",
+      "third_party": ["drogon 1.9.14", "trantor 1.5.29", "jsoncpp 1.9.8", "zlib 1.4"],
+      "notes": "Drogon's HttpAppFramework: registerHandler for exact paths and registerHandlerViaRegex for the id paths (the id is the handler's argument), query/form decoding into the request's parameters (one map; the last value of a repeated key wins), one event loop per I/O thread (setThreadNum(0): one per CPU). Drogon matches paths case-insensitively, answers HEAD with the GET handler and falls back to serving files from the working directory, so a pre-routing advice answers HEAD, a trailing slash and upper-case letters with 404, setFileTypes({}) serves no files, and the default handler and custom error handler turn the remaining 403/404/405 into the spec's 404. /shutdown calls app().quit() after the response is written. The app code (JSON parser, pages, validation, order store and its flush-without-fsync journal) is the stdlib version's. Drogon 1.9.14 + trantor 1.5.29 + jsoncpp 1.9.8 + zlib 1.4 are built from source as static libraries into build/drogon/<os> by languages/cpp/deps/drogon.sh (HTTP server only: no ORM, drogon_ctl, Brotli, YAML, c-ares or TLS)",
+      "tools": { "cxx": ["g++", "~/scoop/apps/mingw-winlibs/current/bin/g++.exe"] },
+      "version": ["{cxx}", "--version"],
+      "build": [["{cxx}", "-O2", "-std=c++20", "-static", "-I{root}/build/drogon/windows/include", "-o", "{out}/{task}{exe}", "{src}", "-L{root}/build/drogon/windows/lib", "-ldrogon", "-ltrantor", "-ljsoncpp", "-lzs", "-lws2_32", "-lrpcrt4", "-lmswsock"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party web variant (Linux: g++, macOS: Apple clang++): Drogon 1.9.14 built from source with CMake (cmake from PyPI, project-local) into build/drogon/<os>.",
+      "id": "web-drogon",
+      "label": "Drogon 1.9.14, -O2",
+      "platforms": ["linux", "darwin"],
+      "default": true,
+      "tasks": ["biz-web", "orders-api", "http"],
+      "source": "src-web-drogon/{task}.cpp",
+      "third_party": ["drogon 1.9.14", "trantor 1.5.29", "jsoncpp 1.9.8", "zlib 1.4"],
+      "notes": "Drogon's HttpAppFramework: registerHandler for exact paths and registerHandlerViaRegex for the id paths (the id is the handler's argument), query/form decoding into the request's parameters (one map; the last value of a repeated key wins), one event loop per I/O thread (setThreadNum(0): one per CPU). Drogon matches paths case-insensitively, answers HEAD with the GET handler and falls back to serving files from the working directory, so a pre-routing advice answers HEAD, a trailing slash and upper-case letters with 404, setFileTypes({}) serves no files, and the default handler and custom error handler turn the remaining 403/404/405 into the spec's 404. /shutdown calls app().quit() after the response is written. The app code (JSON parser, pages, validation, order store and its flush-without-fsync journal) is the stdlib version's. Drogon 1.9.14 + trantor 1.5.29 + jsoncpp 1.9.8 + zlib 1.4 are built from source as static libraries into build/drogon/<os> by languages/cpp/deps/drogon.sh (HTTP server only: no ORM, drogon_ctl, Brotli, YAML, c-ares or TLS)",
+      "tools": { "cxx": { "darwin": ["clang++"], "default": ["g++"] } },
+      "version": ["{cxx}", "--version"],
+      "build": [["sh", "-c", "case \"$(uname -s)\" in Darwin) ;; *) set -- \"$@\" -luuid -ldl;; esac; exec \"$@\"", "sh", "{cxx}", "-O2", "-std=c++20", "-pthread", "-I{root}/build/drogon/{os}/include", "-o", "{out}/{task}{exe}", "{src}", "-L{root}/build/drogon/{os}/lib", "-ldrogon", "-ltrantor", "-ljsoncpp", "-lz"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}/{task}{exe}"
+    },
+    {
+      "//": "Third-party GUI variant: wxWidgets 3.3.4 prebuilt by the wxWidgets project (vc14x_x64 DLLs) in build/wx/3.3.4/windows, installed by languages/cpp/deps/wxwidgets.sh.",
+      "id": "gui-wx",
+      "label": "wxWidgets 3.3.4 (wxMSW), MSVC /O2",
+      "platforms": ["windows"],
+      "default": true,
+      "tasks": ["ui-window", "ui-list", "biz-desktop", "photo-edit"],
+      "source": "src-gui-wx/{task}.cpp",
+      "third_party": ["wxWidgets 3.3.4 (base, net, core)"],
+      "task_status": {
+        "ui-list": { "notes": "virtual wxListCtrl (wxLC_REPORT | wxLC_VIRTUAL, one column): the list asks for the text of the visible rows only" },
+        "biz-desktop": { "notes": "wxWidgets form; wxWebRequest for customer A, raw HTTP/1.1 over wxSocketClient for customer B" }
+      },
+      "notes": "wxWidgets' own widgets API over each platform's native controls; wxEntry runs the app; from its main loop the task runs once with a nested wxGUIEventLoop of its own (Dispatch until the paint, as the Qt row does with processEvents). Painted = the first wxEVT_PAINT of the label (ui-window), of the list's row window (ui-list, biz-desktop) or of the image window (photo-edit), then the events ready at that moment are handled too. ui-list and biz-desktop: a virtual wxListCtrl (wxLC_REPORT | wxLC_VIRTUAL, one column); photo-edit: wxImage -> wxBitmap drawn 1:1 by a paint handler, the pixel read back from that bitmap; biz-desktop: wxTextCtrl/wxCheckBox in a wxFlexGridSizer, customer A over wxWebRequest (proxy disabled), customer B hand-written HTTP/1.1 over a blocking wxSocketClient. Windows: the wxWidgets project's prebuilt vc14x_x64 DLLs (base, net, core) copied next to each program (counted in the artifact); wxWebRequest uses WinHTTP; the resource script is wxWidgets' wx.rc with the common-controls 6 and per-monitor-v2 DPI manifest. The MSVC runtime is the system's.",
+      "env": "msvc",
+      "tools": { "cl": ["cl"], "rc": ["rc"], "cmake": ["cmake"] },
+      "version": ["cmd", "/c", "cd /d {root}/build/wx/3.3.4/windows/include/wx && findstr wxVERSION_STRING version.h"],
+      "build": [["{rc}", "/nologo", "/I{root}/build/wx/3.3.4/windows/include", "/I{root}/build/wx/3.3.4/windows/lib/vc14x_x64_dll/mswu", "/d", "wxUSE_RC_MANIFEST=1", "/d", "wxUSE_DPI_AWARE_MANIFEST=2", "/fo{out}/{task}.res", "{srcdir}/wx.rc"], ["{cl}", "/nologo", "/O2", "/std:c++20", "/EHsc", "/permissive-", "/Zc:__cplusplus", "/MD", "/utf-8", "/DWXUSINGDLL", "/D_UNICODE", "/DUNICODE", "/D__WXMSW__", "/DNDEBUG", "/I{root}/build/wx/3.3.4/windows/lib/vc14x_x64_dll/mswu", "/I{root}/build/wx/3.3.4/windows/include", "/Fo{out}/{task}{obj}", "/Fe{out}/{task}{exe}", "{src}", "{out}/{task}.res", "/link", "/LIBPATH:{root}/build/wx/3.3.4/windows/lib/vc14x_x64_dll", "wxmsw33u_core.lib", "wxbase33u_net.lib", "wxbase33u.lib", "/SUBSYSTEM:CONSOLE", "/MANIFEST:NO"], ["{cmake}", "-E", "copy", "{root}/build/wx/3.3.4/windows/lib/vc14x_x64_dll/wxbase334u_vc14x_x64.dll", "{root}/build/wx/3.3.4/windows/lib/vc14x_x64_dll/wxbase334u_net_vc14x_x64.dll", "{root}/build/wx/3.3.4/windows/lib/vc14x_x64_dll/wxmsw334u_core_vc14x_x64.dll", "{out}"]],
+      "run": ["{out}/{task}{exe}"],
+      "artifact": "{out}"
+    },
+    {
+      "//": "Third-party GUI variant: wxWidgets 3.3.4 (wxOSX/Cocoa) built from source as static libraries into build/wx/3.3.4/darwin by languages/cpp/deps/wxwidgets.sh.",
+      "id": "gui-wx",
+      "label": "wxWidgets 3.3.4 (wxOSX/Cocoa, static), clang++ -O2",
+      "platforms": ["darwin"],
+      "default": true,
+      "tasks": ["ui-window", "ui-list", "biz-desktop", "photo-edit"],
+      "source": "src-gui-wx/{task}.cpp",
+      "third_party": ["wxWidgets 3.3.4 (base, net, core; static, with its bundled libpng, libjpeg, libtiff, zlib, expat, PCRE2)"],
+      "task_status": {
+        "ui-list": { "notes": "virtual wxListCtrl (wxLC_REPORT | wxLC_VIRTUAL, one column): the list asks for the text of the visible rows only" },
+        "biz-desktop": { "notes": "wxWidgets form; wxWebRequest for customer A, raw HTTP/1.1 over wxSocketClient for customer B" }
+      },
+      "notes": "wxWidgets' own widgets API over each platform's native controls; wxEntry runs the app; from its main loop the task runs once with a nested wxGUIEventLoop of its own (Dispatch until the paint, as the Qt row does with processEvents). Painted = the first wxEVT_PAINT of the label (ui-window), of the list's row window (ui-list, biz-desktop) or of the image window (photo-edit), then the events ready at that moment are handled too. ui-list and biz-desktop: a virtual wxListCtrl (wxLC_REPORT | wxLC_VIRTUAL, one column); photo-edit: wxImage -> wxBitmap drawn 1:1 by a paint handler, the pixel read back from that bitmap; biz-desktop: wxTextCtrl/wxCheckBox in a wxFlexGridSizer, customer A over wxWebRequest (proxy disabled), customer B hand-written HTTP/1.1 over a blocking wxSocketClient. macOS: wxOSX/Cocoa built from the source release as static libraries (deps/wxwidgets.sh); wx-config gives the flags; wxWebRequest uses NSURLSession; the list control is wxWidgets' generic one.",
+      "tools": { "cxx": ["clang++"] },
+      "version": ["{root}/build/wx/3.3.4/{os}/bin/wx-config", "--version"],
+      "build": [["sh", "-c", "W=\"$1\"; O=\"$2\"; S=\"$3\"; shift 3; exec \"$@\" $(\"$W\" --cxxflags core,net) -o \"$O\" \"$S\" $(\"$W\" --libs core,net)", "sh", "{root}/build/wx/3.3.4/{os}/bin/wx-config", "{out}/{task}{exe}", "{src}", "{cxx}", "-O2", "-std=c++20"]],
+      "run": ["{out}/{task}{exe}"],
       "artifact": "{out}/{task}{exe}"
     }
   ],

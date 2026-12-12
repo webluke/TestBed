@@ -7,6 +7,11 @@
   "kind": "batch",
   "profiles": ["embedded"],
   "summary": "Decode a 150 MB binary stream of sensor packets (sync byte, type, length, payload, CRC-16/CCITT) in 64 KiB chunks, resynchronise after corrupt, truncated and garbage regions, and report per-type statistics in integer maths.",
+  "about": {
+    "does": "Decodes a 150 MB binary stream of sensor packets (sync byte, type, length, payload, CRC-16) in 64 KiB chunks. It resynchronises after corrupt, truncated and garbage regions and reports per-type statistics in integer maths.",
+    "measures": "Byte-level parsing across buffer boundaries, CRC bit arithmetic and streaming, the kind of code that runs on device gateways.",
+    "checked": "stdout must match exactly."
+  },
   "sizes": {
     "small":   { "args": ["{data}/sensor-small.bin"] },
     "default": { "args": ["{data}/sensor-default.bin"] }

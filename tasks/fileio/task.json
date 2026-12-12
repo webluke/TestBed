@@ -6,6 +6,11 @@
   "category": "file-io",
   "kind": "batch",
   "summary": "Stream a binary file in 64 KiB chunks to a new file while computing a table-driven CRC-32.",
+  "about": {
+    "does": "Copies a binary file to a new file in 64 KiB chunks while computing a CRC-32 with a hand-written lookup table, then prints the size and the CRC.",
+    "measures": "Buffered binary I/O and a byte-by-byte loop.",
+    "checked": "stdout must match exactly, and the copy must be byte-identical to the original."
+  },
   "sizes": {
     "small":   { "args": ["{data}/blob-small.bin", "{tmp}/fileio-out.bin"] },
     "default": { "args": ["{data}/blob-default.bin", "{tmp}/fileio-out.bin"] }

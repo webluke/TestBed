@@ -6,6 +6,11 @@
   "category": "cpu-float",
   "kind": "batch",
   "summary": "Naive O(n^3) multiply of two LCG-filled n x n double matrices; trace and sum.",
+  "about": {
+    "does": "Fills two 300 x 300 matrices of doubles from a fixed pseudo-random generator, multiplies them with the textbook triple loop, and prints the trace and the sum of the result.",
+    "measures": "Floating-point arithmetic and nested loops over 2-D data (cache-friendly i-k-j order). No BLAS, SIMD or matrix library.",
+    "checked": "Numbers are compared with a relative tolerance of 1e-9, because the order of floating-point additions may differ slightly."
+  },
   "sizes": {
     "small":   { "args": ["40"] },
     "default": { "args": ["300"] }

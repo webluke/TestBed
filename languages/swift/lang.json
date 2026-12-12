@@ -54,10 +54,10 @@
       "label": "SwiftUI, swiftc -O",
       "platforms": ["darwin"],
       "default": true,
-      "tasks": ["ui-window", "ui-list"],
+      "tasks": ["ui-window", "ui-list", "photo-edit", "biz-desktop"],
       "source": "src-swiftui/{task}.swift",
       "third_party": [],
-      "notes": "SwiftUI (macOS SDK, GUI tier 2) instead of AppKit: a SwiftUI App with one Window scene, built with plain swiftc (-parse-as-library for @main) and run unbundled, no .app bundle. Texts are read back through SwiftUI's accessibility tree; ui-list uses a lazy SwiftUI List (backed by an NSTableView).",
+      "notes": "SwiftUI (macOS SDK, GUI tier 2) instead of AppKit: a SwiftUI App with one Window scene, built with plain swiftc (-parse-as-library for @main) and run unbundled, no .app bundle. Texts are read back through SwiftUI's accessibility tree; ui-list uses a lazy SwiftUI List (backed by an NSTableView). photo-edit: Image(nsImage:) over an NSBitmapImageRep, shown 1:1; centre pixel read back from the rep. biz-desktop: List with a selection, TextField/Toggle(.checkbox)/TextEditor form bound to an @Observable model; every value is read back from the accessibility tree (accessibilityIdentifier per widget); URLSession for A, a POSIX socket for B.",
       "tools": {
         "swiftc": ["swiftc"]
       },
@@ -220,6 +220,22 @@
       "run": [
         "{out}/{task}"
       ],
+      "artifact": "{out}/{task}"
+    },
+    {
+      "//": "Third-party web framework (SwiftPM). Hummingbird (SwiftNIO) has no Windows support. Checkouts and the build live in build/swiftpm/web-hummingbird, the SwiftPM cache in build/swiftpm/cache; --force-resolved-versions builds exactly the committed Package.resolved. The product is copied into {out}.",
+      "id": "web-hummingbird",
+      "label": "Hummingbird 2.29.0 (SwiftNIO), swift build -c release",
+      "platforms": ["linux", "darwin"],
+      "default": true,
+      "tasks": ["biz-web", "orders-api", "http"],
+      "source": "src-web-hummingbird/{task}.swift",
+      "third_party": ["async-http-client@1.37.1", "hummingbird@2.29.0", "swift-algorithms@1.2.1", "swift-asn1@1.7.6", "swift-async-algorithms@1.1.7", "swift-atomics@1.3.1", "swift-certificates@1.22.0", "swift-collections@1.7.7", "swift-configuration@1.6.0", "swift-crypto@5.2.0", "swift-distributed-tracing@1.8.0", "swift-http-structured-headers@1.7.0", "swift-http-types@1.8.0", "swift-log@1.18.0", "swift-metrics@2.13.1", "swift-nio-extras@1.35.4", "swift-nio-http2@1.46.1", "swift-nio-ssl@2.38.1", "swift-nio-transport-services@1.28.0", "swift-nio@2.106.0", "swift-numerics@1.1.1", "swift-service-context@1.5.1", "swift-service-lifecycle@2.13.0", "swift-system@1.9.1"],
+      "notes": "Hummingbird routes on SwiftNIO event loops (one per core), run in a ServiceLifecycle ServiceGroup; a small middleware refuses HEAD and paths the router would normalise ('//', a trailing '/'), read from the raw request target, and turns every router or handler error into the task's 404. Query strings and form bodies are decoded by hand from the raw target and the collected body (the last repeated key wins), as in web-vapor; orders-api keeps the std row's hand-written JSON parser (integers checked on the number's text). /shutdown triggers the group's graceful shutdown after the response.",
+      "tools": { "swift": { "linux": ["swift", "/usr/share/swift/usr/bin/swift", "~/.local/share/swiftly/bin/swift"], "default": ["swift"] } },
+      "version": ["{swift}", "--version"],
+      "build": [["sh", "-c", "'{swift}' build -c release --force-resolved-versions --package-path '{langdir}/src-web-hummingbird' --scratch-path '{root}/build/swiftpm/web-hummingbird' --cache-path '{root}/build/swiftpm/cache' --product {task} && cp '{root}/build/swiftpm/web-hummingbird/release/{task}' '{out}/{task}'"]],
+      "run": ["{out}/{task}"],
       "artifact": "{out}/{task}"
     }
   ],

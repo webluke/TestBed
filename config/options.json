@@ -1,0 +1,152 @@
+{
+  "//": "GUI toolkits and web frameworks per language: how many real options a developer has. An option counts on a machine only through its own passing results there: credit = share of the area's tasks that one of its variants passed on that machine (0 = not built, not run or failing). Each option has a kind: 'first' = a first-party toolkit or framework (the standard distribution, or the platform/language vendor's own: WinForms, Swing, AppKit, ASP.NET Core, Go net/http, Ktor); 'basic' = a first-party HTTP server with no framework on top (JDK HttpServer, Python http.server, node:http); 'third' = a common third-party one; 'raw' = the raw OS API or hand-written HTTP on sockets, which works but is not how anyone would choose to build the app. Weighted count = sum of credit x kind_weight. Area score = 'points' at that count (linear in between; 4 or more = the last entry). See docs/METHODOLOGY.md ('GUI and web options').",
+  "kind_weight": { "first": 1.0, "basic": 0.5, "third": 0.6, "raw": 0.2 },
+  "points": { "0": 0, "1": 50, "2": 75, "3": 90, "4": 100 },
+  "no_option_penalty": 15,
+  "no_option_note": "Points taken off the total (composite and job scores) for each needed area (Desktop GUI, Web / API server) in which the language has no passing option other than 'raw' ones.",
+  "areas": {
+    "gui": { "label": "Desktop GUI", "capability": "desktop_gui", "tasks": ["ui-window", "ui-list", "photo-edit", "biz-desktop"] },
+    "web": { "label": "Web / API server", "capability": "web_backend", "tasks": ["http", "biz-web", "orders-api"] }
+  },
+  "languages": {
+    "asm": {
+      "gui": [ { "name": "Win32 / Xlib (OS API)", "kind": "raw", "variants": ["nasm-win64", "nasm-elf64"] } ],
+      "web": [ { "name": "HTTP on sockets", "kind": "raw", "variants": ["nasm-win64", "nasm-elf64"] } ]
+    },
+    "c": {
+      "gui": [ { "name": "Win32 / AppKit / Xlib (OS API)", "kind": "raw", "variants": ["gcc", "clang", "msvc"] },
+               { "name": "GTK 4", "kind": "third", "variants": ["gui-gtk4"] } ],
+      "web": [ { "name": "HTTP on sockets", "kind": "raw", "variants": ["gcc", "clang", "msvc"] },
+               { "name": "libmicrohttpd", "kind": "third", "variants": ["web-libmicrohttpd"] } ]
+    },
+    "cpp": {
+      "gui": [ { "name": "Win32 / AppKit / Xlib (OS API)", "kind": "raw", "variants": ["gcc", "clang", "msvc"] },
+               { "name": "MFC", "kind": "first", "variants": ["mfc"] },
+               { "name": "Qt", "kind": "third", "variants": ["gui-qt"] },
+               { "name": "wxWidgets", "kind": "third", "variants": ["gui-wx"] } ],
+      "web": [ { "name": "HTTP on sockets", "kind": "raw", "variants": ["gcc", "clang", "msvc"] },
+               { "name": "cpp-httplib", "kind": "third", "variants": ["web-cpp-httplib"] },
+               { "name": "Drogon", "kind": "third", "variants": ["web-drogon"] } ]
+    },
+    "csharp": {
+      "gui": [ { "name": "Windows Forms", "kind": "first", "variants": ["jit", "aot"] },
+               { "name": "WPF", "kind": "first", "variants": ["wpf"] },
+               { "name": "WinUI 3", "kind": "first", "variants": ["winui3"] },
+               { "name": ".NET MAUI", "kind": "first", "variants": ["gui-maui"] },
+               { "name": "Avalonia", "kind": "third", "variants": ["gui-avalonia"] } ],
+      "web": [ { "name": "ASP.NET Core", "kind": "first", "variants": ["jit", "aot"] } ]
+    },
+    "fortran": {
+      "gui": [ { "name": "Win32 / AppKit / Xlib (OS API)", "kind": "raw", "variants": ["gfortran", "ifx"] },
+               { "name": "GTK 4 (gtk-fortran)", "kind": "third", "variants": ["gui-gtk4"] } ],
+      "web": [ { "name": "HTTP on sockets", "kind": "raw", "variants": ["gfortran", "ifx"] } ]
+    },
+    "go": {
+      "gui": [ { "name": "Win32 (OS API)", "kind": "raw", "variants": ["gc", "gc-small"] },
+               { "name": "Fyne", "kind": "third", "variants": ["gui-fyne"] } ],
+      "web": [ { "name": "net/http + html/template", "kind": "first", "variants": ["gc", "gc-small"] },
+               { "name": "Gin", "kind": "third", "variants": ["web-gin"] },
+               { "name": "Echo", "kind": "third", "variants": ["web-echo"] } ]
+    },
+    "haskell": {
+      "gui": [ { "name": "Win32 / AppKit / Xlib (OS API)", "kind": "raw", "variants": ["ghc"] },
+               { "name": "GTK 4 (gi-gtk4)", "kind": "third", "variants": ["gui-gi-gtk4"] } ],
+      "web": [ { "name": "HTTP on sockets", "kind": "raw", "variants": ["ghc"] },
+               { "name": "Servant + Warp", "kind": "third", "variants": ["web-servant"] } ]
+    },
+    "java": {
+      "gui": [ { "name": "Swing", "kind": "first", "variants": ["hotspot"] },
+               { "name": "AWT", "kind": "first", "variants": ["awt"] },
+               { "name": "JavaFX", "kind": "first", "variants": ["gui-javafx"] },
+               { "name": "SWT", "kind": "third", "variants": ["gui-swt"] } ],
+      "web": [ { "name": "JDK HttpServer", "kind": "basic", "variants": ["hotspot"] },
+               { "name": "Spring Boot", "kind": "third", "variants": ["web-spring"] },
+               { "name": "Quarkus", "kind": "third", "variants": ["web-quarkus"] } ]
+    },
+    "javascript": {
+      "gui": [ { "name": "Win32 / AppKit / Xlib (FFI)", "kind": "raw", "variants": ["node", "deno", "bun"] },
+               { "name": "Electron", "kind": "third", "variants": ["gui-electron"] } ],
+      "web": [ { "name": "node:http / Deno.serve / Bun.serve", "kind": "basic", "variants": ["node", "deno", "bun"] },
+               { "name": "Express", "kind": "third", "variants": ["web-express-node", "web-express-deno", "web-express-bun"] },
+               { "name": "Fastify", "kind": "third", "variants": ["web-fastify-node", "web-fastify-deno", "web-fastify-bun"] } ]
+    },
+    "kotlin": {
+      "gui": [ { "name": "Swing", "kind": "first", "variants": ["jvm"] },
+               { "name": "AWT", "kind": "first", "variants": ["awt"] },
+               { "name": "Compose Multiplatform", "kind": "first", "variants": ["gui-compose"] } ],
+      "web": [ { "name": "JDK HttpServer", "kind": "basic", "variants": ["jvm"] },
+               { "name": "Ktor", "kind": "first", "variants": ["web-ktor"] },
+               { "name": "Spring Boot", "kind": "third", "variants": ["web-spring"] } ]
+    },
+    "lisp": {
+      "gui": [ { "name": "Win32 / AppKit / Xlib (SB-ALIEN)", "kind": "raw", "variants": ["sbcl-script", "sbcl-image"] },
+               { "name": "McCLIM", "kind": "third", "variants": ["gui-mcclim"] } ],
+      "web": [ { "name": "HTTP on sockets", "kind": "raw", "variants": ["sbcl-script", "sbcl-image"] },
+               { "name": "Hunchentoot", "kind": "third", "variants": ["web-hunchentoot"] } ]
+    },
+    "lua": {
+      "gui": [],
+      "web": [ { "name": "Pegasus", "kind": "third", "variants": ["web-pegasus"] } ]
+    },
+    "objc": {
+      "gui": [ { "name": "AppKit", "kind": "first", "variants": ["clang"] },
+               { "name": "GNUstep GUI", "kind": "third", "variants": ["gnustep"] } ],
+      "web": [ { "name": "HTTP on sockets", "kind": "raw", "variants": ["clang", "gnustep"] } ]
+    },
+    "perl": {
+      "gui": [ { "name": "Prima", "kind": "third", "variants": ["gui-prima"] } ],
+      "web": [ { "name": "HTTP on sockets", "kind": "raw", "variants": ["perl"] },
+               { "name": "Mojolicious", "kind": "third", "variants": ["web-mojolicious"] },
+               { "name": "Dancer2", "kind": "third", "variants": ["web-dancer2"] } ]
+    },
+    "php": {
+      "gui": [ { "name": "Win32 / AppKit / Xlib (FFI)", "kind": "raw", "variants": ["php", "php-jit"] } ],
+      "web": [ { "name": "HTTP on sockets", "kind": "raw", "variants": ["php", "php-jit"] },
+               { "name": "Laravel", "kind": "third", "variants": ["web-laravel"] },
+               { "name": "Symfony", "kind": "third", "variants": ["web-symfony"] } ]
+    },
+    "python": {
+      "gui": [ { "name": "tkinter", "kind": "first", "variants": ["cpython"] },
+               { "name": "Win32 / AppKit / Xlib (ctypes)", "kind": "raw", "variants": ["ctypes"] },
+               { "name": "PySide6 (Qt)", "kind": "third", "variants": ["gui-pyside6"] } ],
+      "web": [ { "name": "http.server", "kind": "basic", "variants": ["cpython"] },
+               { "name": "FastAPI", "kind": "third", "variants": ["web-fastapi"] },
+               { "name": "Django", "kind": "third", "variants": ["web-django"] },
+               { "name": "Flask", "kind": "third", "variants": ["web-flask"] } ]
+    },
+    "r": {
+      "gui": [ { "name": "tcltk", "kind": "first", "variants": ["rscript"] } ],
+      "web": [ { "name": "HTTP on sockets", "kind": "raw", "variants": ["rscript"] },
+               { "name": "plumber", "kind": "third", "variants": ["web-plumber"] } ]
+    },
+    "rust": {
+      "gui": [ { "name": "Win32 / AppKit / Xlib (FFI)", "kind": "raw", "variants": ["rustc", "rustc-lto"] },
+               { "name": "egui", "kind": "third", "variants": ["gui-egui"] },
+               { "name": "iced", "kind": "third", "variants": ["gui-iced"] } ],
+      "web": [ { "name": "HTTP on std::net", "kind": "raw", "variants": ["rustc", "rustc-lto"] },
+               { "name": "axum", "kind": "third", "variants": ["web-axum"] },
+               { "name": "actix-web", "kind": "third", "variants": ["web-actix"] } ]
+    },
+    "swift": {
+      "gui": [ { "name": "AppKit", "kind": "first", "variants": ["swiftc", "swiftc-static"], "platforms": ["darwin"] },
+               { "name": "SwiftUI", "kind": "first", "variants": ["swiftui"] },
+               { "name": "Win32 / Xlib (OS API)", "kind": "raw", "variants": ["swiftc", "swiftc-static"], "platforms": ["windows", "linux"] } ],
+      "web": [ { "name": "HTTP on sockets", "kind": "raw", "variants": ["swiftc", "swiftc-static"] },
+               { "name": "Vapor", "kind": "third", "variants": ["web-vapor"] },
+               { "name": "Hummingbird", "kind": "third", "variants": ["web-hummingbird"] } ]
+    },
+    "typescript": {
+      "gui": [ { "name": "Win32 / AppKit / Xlib (FFI)", "kind": "raw", "variants": ["node", "deno", "bun"] },
+               { "name": "Electron", "kind": "third", "variants": ["gui-electron"] } ],
+      "web": [ { "name": "node:http / Deno.serve / Bun.serve", "kind": "basic", "variants": ["node", "deno", "bun"] },
+               { "name": "Express", "kind": "third", "variants": ["web-express-node", "web-express-deno", "web-express-bun"] },
+               { "name": "Fastify", "kind": "third", "variants": ["web-fastify-node", "web-fastify-deno", "web-fastify-bun"] } ]
+    },
+    "vb": {
+      "gui": [ { "name": "Windows Forms", "kind": "first", "variants": ["jit", "aot"] },
+               { "name": "WPF", "kind": "first", "variants": ["wpf"] },
+               { "name": "Avalonia", "kind": "third", "variants": ["gui-avalonia"] } ],
+      "web": [ { "name": "ASP.NET Core", "kind": "first", "variants": ["jit", "aot"] } ]
+    }
+  }
+}

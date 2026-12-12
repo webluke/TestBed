@@ -142,28 +142,31 @@ The `src/` rows use PHP's bundled extensions only. These variants use one common
 library per need group (the pick list is `docs/superpowers/specs/2026-12-10-third-party-picks.md`),
 each with its own sources in `src-<variant>/` and only the tasks that library changes. All of them
 run on the plain Zend VM without the JIT (`opcache.enable_cli=0`, like the `php` row), except the
-Laravel web server, which runs with OPcache (see below).
+Laravel and Symfony web servers, which run with OPcache (see below).
 
 | Variant | Library | Tasks | Why this one |
 |---|---|---|---|
 | `web-laravel` | Laravel 13.46.0 ⚑ (`laravel/framework`, 75 Composer packages) | `http`, `biz-web`, `orders-api` | The PHP web framework (32.0M Packagist installs a month, 35.4k ★) |
+| `web-symfony` | Symfony 7.4.26 LTS (`symfony/framework-bundle`, 25 Composer packages) | `http`, `biz-web`, `orders-api` | The second PHP web framework (10.9M installs a month); added 2026-12-11 for the GUI/web options score |
 | `data-league-csv` | league/csv 9.31.1 (no dependencies) | `csv`, `invoice` | The PHP CSV library (13.2M a month). JSON, PCRE and 64-bit ints are built in, so only the CSV tasks change |
 | `net-guzzle` | Guzzle 8.7.0 (9 packages) | `biz-desktop` (customer A's HTTP client only) | The PHP HTTP client (43.3M a month) |
 | `image-imagick` | Imagick 3.8.1 ⚠ (PECL; Ubuntu: 3.7.0) over ImageMagick | `image`, `photo-edit` | The PHP ImageMagick binding; the bundled GD has no PNM codec |
 
 There is no GUI pick for PHP. ⚠ Imagick's last release (3.8.1) is from 2025-11-26, over a year
 before the pick list (owner decision 34); ⚑ Laravel is served by PHP's built-in server as `php artisan serve`
-does, not php-fpm or Octane, so it understates production Laravel (owner decision 15).
+does, not php-fpm or Octane, so it understates production Laravel (owner decision 15); Symfony is
+served the same way for the same reason. Symfony is the 7.4 long-term-support line because
+Symfony 8 needs PHP 8.4 and Ubuntu 24.04 has PHP 8.3; 7.4.26 is from 2026-12-10.
 
 **Install.** The Composer variants' build step runs `tp/setup.php`: it copies the task source
-(and, for Laravel, the application skeleton in `src-web-laravel/app/`), `composer.json` and the
+(and, for Laravel and Symfony, the application skeleton in `src-web-<framework>/app/`), `composer.json` and the
 pinned `composer.lock` into the build folder and runs `composer install --no-dev
 --classmap-authoritative` there, inside the same PHP process, with composer.phar 2.11.4
 (downloaded once into `build/composer/`, SHA-256 checked; Composer's cache and home are under
 `build/composer/` too). `composer.json` pins the platform to PHP 8.3.6, so one lock file serves
 8.3 (WSL), 8.4 (Windows) and 8.6 (macOS). The artifact is the program plus `vendor/`. On Windows
 the build line loads openssl and zip (and for Laravel mbstring and fileinfo, which Composer's
-platform check requires) with `-d extension=...`, as the run lines load FFI. Composer installs
+platform check requires; on Ubuntu, for Symfony, xml) with `-d extension=...`, as the run lines load FFI. Composer installs
 take about 80-100 s for Laravel's 75 packages on Windows (unpacking the zips), 2-3 s on the Mac.
 
 Imagick is never enabled in a php.ini, so the stdlib rows do not load it: the variant's run line
@@ -204,6 +207,25 @@ undeclared identifier 'zo'" in `php_imagick_defs.h`).
   `php8.3-xml` are installed but disabled globally (`phpdismod`), so the Linux build and run lines
   load only those two by name (`-d extension=mbstring -d extension=dom`, passed on to the server
   with `--ini`), as the Imagick variant loads `imagick`; the stdlib rows never see them.
+* `web-symfony` is built the same way as `web-laravel`, with the Symfony equivalents. The
+  application (`src-web-symfony/app/`) is a `MicroKernelTrait` kernel with FrameworkBundle only
+  (`kernel.php`, configured in code, no `config/` folder), Symfony's pre-runtime front controller
+  (`public/index.php`) and a launcher, `serve.php`, in place of the artisan command: it boots the
+  kernel once (compiling the container and the routes into `var/cache/prod`), runs the task's
+  `boot_state()`, then starts `php -S` with `public/index.php` as the router script, passes the
+  `--ini` settings on, and exits with 0 after `/shutdown`. The task file is a controller class
+  with attribute routes (`#[Route]`), registered as an autowired service so it gets `cache.app`,
+  the filesystem cache pool that holds `biz-web`'s and `orders-api`'s state between requests (one
+  item per customer or order, as in the Laravel row). `/shutdown` creates the stop file from a
+  `kernel.terminate` listener, after the response is sent. Contract details: one request
+  listener answers HEAD and a trailing `/` with 404 (Symfony routes HEAD to GET routes and
+  redirects a trailing slash), and one exception listener turns Symfony's 404 and 405 into the
+  task's `not_found()`. Query and form values are read with `all()`, because `InputBag::get()`
+  throws on an array value such as `page[]=1`; Symfony leaves form values untrimmed. Pages are
+  the same heredoc templates as the Laravel row, escaped with `htmlspecialchars` (Twig is not
+  installed). **Ubuntu:** Composer's platform check needs `ext-xml` (required by
+  framework-bundle), so the build line loads it with `-d extension=xml`; the mbstring polyfill
+  covers `ext-mbstring`, so the run line loads nothing.
 * `data-league-csv`: `Reader::from()` with the header row as keys and escaping off (strict RFC
   4180), records streamed from `getRecords()`; money stays integer, as in the stdlib row.
 * `net-guzzle`: a Guzzle `Client` (base URI = the records server) does customer A's

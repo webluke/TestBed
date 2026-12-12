@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "run_id": "20261211-222600",
+  "label": "linux-wsl2-x86-64-intel-core-i9-14900kf",
+  "started": "2026-12-11T22:26:00.4756588-07:00",
+  "finished": "2026-12-11T22:26:18.789164-07:00",
+  "host": {
+    "label": "linux-wsl2-x86-64-intel-core-i9-14900kf",
+    "os": "linux",
+    "os_version": "Ubuntu 24.04.2 LTS",
+    "arch": "x86_64",
+    "cpu": "Intel(R) Core(TM) i9-14900KF",
+    "cores": 4,
+    "memory_gb": 37.2,
+    "dotnet": ".NET 11.0.1"
+  },
+  "settings": {
+    "size": "default",
+    "runs": 5,
+    "warmup": 1,
+    "timeout_sec": 300,
+    "excluded_cpus": [],
+    "private_desktop_tasks": []
+  },
+  "toolchains": [
+    {
+      "lang": "kotlin",
+      "variant": "awt",
+      "label": "AWT, Kotlin/JVM (HotSpot)",
+      "version": "info: kotlinc-jvm 2.5.0 (JRE 25.0.5.1\u002B2-1-24.04.1-Ubuntu)",
+      "tools": {
+        "kotlinc": "/home/webluke/.sdkman/candidates/kotlin/current/bin/kotlinc",
+        "java": "/usr/bin/java"
+      },
+      "missing": []
+    }
+  ],
+  "results": [
+    {
+      "lang": "kotlin",
+      "variant": "awt",
+      "task": "biz-desktop",
+      "status": "ok",
+      "at": "2026-12-11T22:26:11.1893268-07:00",
+      "build_ms": 4450.1,
+      "artifact_bytes": 5968336,
+      "samples": [
+        {
+          "wall_ms": 787.06,
+          "cpu_ms": 1144.072,
+          "user_ms": 1058.374,
+          "sys_ms": 85.698,
+          "cpu_util": 1.454,
+          "peak_rss_kb": 151184,
+          "server_requests": 4,
+          "bytes_sent": 318601,
+          "bytes_received": 910
+        },
+        {
+          "wall_ms": 822.865,
+          "cpu_ms": 1217.302,
+          "user_ms": 1139.047,
+          "sys_ms": 78.255,
+          "cpu_util": 1.479,
+          "peak_rss_kb": 155944,
+          "server_requests": 4,
+          "bytes_sent": 318601,
+          "bytes_received": 910
+        },
+        {
+          "wall_ms": 848.333,
+          "cpu_ms": 1190.286,
+          "user_ms": 1085.38,
+          "sys_ms": 104.906,
+          "cpu_util": 1.403,
+          "peak_rss_kb": 153548,
+          "server_requests": 4,
+          "bytes_sent": 318601,
+          "bytes_received": 910
+        },
+        {
+          "wall_ms": 839.042,
+          "cpu_ms": 1140.311,
+          "user_ms": 1043.264,
+          "sys_ms": 97.047,
+          "cpu_util": 1.359,
+          "peak_rss_kb": 139872,
+          "server_requests": 4,
+          "bytes_sent": 318601,
+          "bytes_received": 910
+        },
+        {
+          "wall_ms": 836.099,
+          "cpu_ms": 1190.032,
+          "user_ms": 1086.551,
+          "sys_ms": 103.481,
+          "cpu_util": 1.423,
+          "peak_rss_kb": 149164,
+          "server_requests": 4,
+          "bytes_sent": 318601,
+          "bytes_received": 910
+        }
+      ],
+      "summary": {
+        "wall_ms": {
+          "median": 836.099,
+          "min": 787.06,
+          "max": 848.333,
+          "mean": 826.68,
+          "stdev": 23.951
+        },
+        "cpu_ms": {
+          "median": 1190.032,
+          "min": 1140.311,
+          "max": 1217.302,
+          "mean": 1176.401,
+          "stdev": 33.163
+        },
+        "user_ms": {
+          "median": 1085.38,
+          "min": 1043.264,
+          "max": 1139.047,
+          "mean": 1082.523,
+          "stdev": 36.551
+        },
+        "sys_ms": {
+          "median": 97.047,
+          "min": 78.255,
+          "max": 104.906,
+          "mean": 93.877,
+          "stdev": 11.564
+        },
+        "cpu_util": {
+          "median": 1.423,
+          "min": 1.359,
+          "max": 1.479,
+          "mean": 1.424,
+          "stdev": 0.046
+        },
+        "peak_rss_kb": {
+          "median": 151184,
+          "min": 139872,
+          "max": 155944,
+          "mean": 149942.4,
+          "stdev": 6176.164
+        },
+        "server_requests": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "mean": 4,
+          "stdev": 0
+        },
+        "bytes_sent": {
+          "median": 318601,
+          "min": 318601,
+          "max": 318601,
+          "mean": 318601,
+          "stdev": 0
+        },
+        "bytes_received": {
+          "median": 910,
+          "min": 910,
+          "max": 910,
+          "mean": 910,
+          "stdev": 0
+        }
+      }
+    },
+    {
+      "lang": "kotlin",
+      "variant": "awt",
+      "task": "photo-edit",
+      "status": "ok",
+      "at": "2026-12-11T22:26:18.7888346-07:00",
+      "build_ms": 3830.1,
+      "artifact_bytes": 5950406,
+      "samples": [
+        {
+          "wall_ms": 311.357,
+          "cpu_ms": 400.06,
+          "user_ms": 325.049,
+          "sys_ms": 75.011,
+          "cpu_util": 1.285,
+          "peak_rss_kb": 142432
+        },
+        {
+          "wall_ms": 329.522,
+          "cpu_ms": 465.872,
+          "user_ms": 418.858,
+          "sys_ms": 47.014,
+          "cpu_util": 1.414,
+          "peak_rss_kb": 146632
+        },
+        {
+          "wall_ms": 306.293,
+          "cpu_ms": 448.688,
+          "user_ms": 379.346,
+          "sys_ms": 69.342,
+          "cpu_util": 1.465,
+          "peak_rss_kb": 147984
+        },
+        {
+          "wall_ms": 326.8,
+          "cpu_ms": 456.129,
+          "user_ms": 381.49,
+          "sys_ms": 74.639,
+          "cpu_util": 1.396,
+          "peak_rss_kb": 146076
+        },
+        {
+          "wall_ms": 314.763,
+          "cpu_ms": 386.094,
+          "user_ms": 338.375,
+          "sys_ms": 47.719,
+          "cpu_util": 1.227,
+          "peak_rss_kb": 142812
+        }
+      ],
+      "summary": {
+        "wall_ms": {
+          "median": 314.763,
+          "min": 306.293,
+          "max": 329.522,
+          "mean": 317.747,
+          "stdev": 10.019
+        },
+        "cpu_ms": {
+          "median": 448.688,
+          "min": 386.094,
+          "max": 465.872,
+          "mean": 431.369,
+          "stdev": 35.824
+        },
+        "user_ms": {
+          "median": 379.346,
+          "min": 325.049,
+          "max": 418.858,
+          "mean": 368.624,
+          "stdev": 37.476
+        },
+        "sys_ms": {
+          "median": 69.342,
+          "min": 47.014,
+          "max": 75.011,
+          "mean": 62.745,
+          "stdev": 14.219
+        },
+        "cpu_util": {
+          "median": 1.396,
+          "min": 1.227,
+          "max": 1.465,
+          "mean": 1.357,
+          "stdev": 0.098
+        },
+        "peak_rss_kb": {
+          "median": 146076,
+          "min": 142432,
+          "max": 147984,
+          "mean": 145187.2,
+          "stdev": 2446.028
+        }
+      }
+    }
+  ]
+}
