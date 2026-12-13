@@ -1,4 +1,9 @@
-# Language Benchmarks
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo/logo-dark.svg">
+  <img src="docs/logo/logo.svg" alt="Logo: a bed whose quilt has one patch per language, coloured by how the language runs" width="160">
+</picture>
+
+# Language Test Bed
 
 The same everyday programming tasks, written in 21 languages using **only each language's standard library**. They are measured for speed, CPU, memory, disk I/O, network throughput, artifact size, code size and cost, and published as a static web page plus Markdown that GitHub Pages can host with no server.
 
