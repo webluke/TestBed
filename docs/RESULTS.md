@@ -1,10 +1,26 @@
 # Benchmark results
 
-_Generated 2026-12-12 01:47 -07:00 by `bench report`. Interactive version: [testbed.webluke.net](https://testbed.webluke.net/). Source and raw results: [github.com/webluke/TestBed](https://github.com/webluke/TestBed). Method: [METHODOLOGY.md](METHODOLOGY.md)._
+_Generated 2026-12-13 21:56 -07:00 by `bench report`._
+
+[Interactive scores](https://testbed.webluke.net/#overall) · [Methodology](METHODOLOGY.md) · [Source and raw results](https://github.com/webluke/TestBed)
+
+| Machine | Job rankings | Measurements |
+|---|---|---|
+| Ubuntu 24.04.2 LTS (x86_64) | [Top languages](#linux-wsl2-x86-64-intel-core-i9-14900kf) | [Timings and costs](#machine-linux-wsl2-x86-64-intel-core-i9-14900kf) |
+| Microsoft Windows 10.0.26300 (x86_64) | [Top languages](#windows-x86-64-intel-core-i9-14900kf) | [Timings and costs](#machine-windows-x86-64-intel-core-i9-14900kf) |
+| macOS 26.7.2 (arm64) | [Top languages](#darwin-arm64-apple-m4) | [Timings and costs](#machine-darwin-arm64-apple-m4) |
+
+[Profiles](#use-case-profiles) · [Tasks](#the-tasks-what-each-program-does-and-how-it-is-checked) · [Code size](#code-size-dependencies-and-cost-to-write) · [GUI and web options](#gui-and-web-options) · [Screenshots](#gui-screenshots)
 
 ## At a glance
 
-Which language fits which kind of job? Each use-case profile scores every language 0–100 (higher is better) on the tasks that matter for that job. **First-party only** counts the rows that use the standard library and packages published by the language's own organization (Microsoft for C#, JetBrains for Kotlin, the Rust project, ...); **with common libraries** also counts third-party variants. What each profile weighs is under [Use-case profiles](#use-case-profiles); the method is in [METHODOLOGY.md](METHODOLOGY.md#use-case-profiles). Scores compare languages on one machine; don't compare them across machines. A job is **not measured** on a machine until every task it weights has results there, and then a language that implements one of those tasks without a passing result of its own is **incomplete** and not ranked.
+Each job scores languages from **0 to 100** on the tasks that matter for that job. Higher is better. Compare scores **within one machine**.
+
+- **First-party only** includes the standard library and packages from the language’s own organization.
+- **With common libraries** also includes third-party variants.
+- **Not measured** means a required task has no results on this machine. **Incomplete** means a language lacks a passing result for a task it implements and cannot rank for that job.
+
+See the [profile weights](#use-case-profiles) and [scoring method](METHODOLOGY.md#use-case-profiles).
 
 ### `linux-wsl2-x86-64-intel-core-i9-14900kf`
 
@@ -12,17 +28,19 @@ Intel(R) Core(TM) i9-14900KF · Ubuntu 24.04.2 LTS (x86_64) · updated 2026-12-1
 
 | Job | Top 3, first-party only | Top 3, with common libraries |
 |---|---|---|
-| **Business / line-of-business apps** | 1. Python **60** · 2. Java **54** · 3. Kotlin **52** | 1. Python **63** · 2. C++ **61** (with Qt Widgets; cpp-httplib; nlohmann/json + csv-parser) · 3. C# **58** (with Avalonia; CsvHelper) |
-| **SaaS / web back end** | 1. Go **61** · 2. C# **60** · 3. JavaScript **59** | 1. PHP **67** · 2. Go **63** · 3. C **63** (with GNU libmicrohttpd) |
-| **Data processing / ETL / reporting** | 1. Python **59** · 2. C **57** · 3. C# **54** | 1. Python **59** · 2. Rust **55** (with serde_json + csv + rust_decimal) · 3. C **55** (with cJSON + PCRE2) |
-| **Creative and media tools** | 1. Java **56** · 2. Python **49** · 3. C++ **49** | 1. C++ **71** (with Qt Widgets) · 2. Rust **66** · 3. C **64**<br>_incomplete, not ranked:_ Perl (`photo-edit`) |
-| **Developer tools / CLI / DevOps** | 1. C **67** · 2. Rust **65** · 3. Python **61** | 1. C **67** · 2. Rust **65** · 3. Python **61** |
-| **Scientific and engineering** | 1. C++ **72** · 2. Fortran **71** · 3. Rust **66** | 1. C++ **72** · 2. Fortran **71** · 3. Rust **66** |
-| **Real-time and messaging** | 1. Go **64** · 2. C# **60** · 3. JavaScript **56** | 1. PHP **71** · 2. Go **67** · 3. C **62** (with GNU libmicrohttpd) |
-| **Embedded / systems / IoT** | 1. Rust **73** · 2. x86-64 Assembly **72** · 3. C **72** | 1. Rust **73** · 2. x86-64 Assembly **72** · 3. C **72** |
+| **Business / line-of-business apps** | 1. Python **60**<br>2. Java **54**<br>3. Kotlin **52** | 1. Python **63**<br>2. C++ **61** (with Qt Widgets; cpp-httplib; nlohmann/json + csv-parser)<br>3. C# **58** (with Avalonia; CsvHelper) |
+| **SaaS / web back end** | 1. Go **61**<br>2. C# **60**<br>3. JavaScript **59** | 1. PHP **67**<br>2. Go **63**<br>3. C **63** (with GNU libmicrohttpd) |
+| **Data processing / ETL / reporting** | 1. Python **59**<br>2. C **57**<br>3. C# **54** | 1. Python **59**<br>2. Rust **55** (with serde_json + csv + rust_decimal)<br>3. C **55** (with cJSON + PCRE2) |
+| **Creative and media tools** | 1. Java **56**<br>2. Python **49**<br>3. C++ **49** | 1. C++ **71** (with Qt Widgets)<br>2. Rust **66**<br>3. C **64**<br>_incomplete, not ranked:_ Perl (`photo-edit`) |
+| **Developer tools / CLI / DevOps** | 1. C **67**<br>2. Rust **65**<br>3. Python **61** | 1. C **67**<br>2. Rust **65**<br>3. Python **61** |
+| **Scientific and engineering** | 1. C++ **72**<br>2. Fortran **71**<br>3. Rust **66** | 1. C++ **72**<br>2. Fortran **71**<br>3. Rust **66** |
+| **Real-time and messaging** | 1. Go **64**<br>2. C# **60**<br>3. JavaScript **56** | 1. PHP **71**<br>2. Go **67**<br>3. C **62** (with GNU libmicrohttpd) |
+| **Embedded / systems / IoT** | 1. Rust **73**<br>2. x86-64 Assembly **72**<br>3. C **72** | 1. Rust **73**<br>2. x86-64 Assembly **72**<br>3. C **72** |
 
 
-Languages × jobs, first-party only (score 0–100; **★** = best in the column; **n/m** = job not measured here; **inc.** = incomplete, see above; **—** = no passing task of that profile here):
+#### Job scores · first-party only
+
+**★** Column leader · **n/m** Not measured · **inc.** Incomplete · **—** No passing task for this job
 
 | Language | Runs as | Business | SaaS | Data / ETL | Creative | Dev tools | Science | Real-time | Embedded |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -48,7 +66,9 @@ Languages × jobs, first-party only (score 0–100; **★** = best in the column
 | Common Lisp | Native code | 3 | 19 | 37 | 18 | 40 | 38 | 20 | 32 |
 | Haskell | Native code | 4 | 29 | 32 | 17 | 31 | 37 | 31 | 24 |
 
-Languages × jobs, with common libraries (score 0–100; **★** = best in the column; **n/m** = job not measured here; **inc.** = incomplete, see above; **—** = no passing task of that profile here):
+#### Job scores · with common libraries
+
+**★** Column leader · **n/m** Not measured · **inc.** Incomplete · **—** No passing task for this job
 
 | Language | Runs as | Business | SaaS | Data / ETL | Creative | Dev tools | Science | Real-time | Embedded |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -80,17 +100,19 @@ Intel(R) Core(TM) i9-14900KF · Microsoft Windows 10.0.26300 (x86_64) · updated
 
 | Job | Top 3, first-party only | Top 3, with common libraries |
 |---|---|---|
-| **Business / line-of-business apps** | 1. C# **69** · 2. Python **65** · 3. Java **57** | 1. C# **69** (with CsvHelper) · 2. Python **69** · 3. JavaScript **66** |
-| **SaaS / web back end** | 1. C# **70** · 2. Go **69** · 3. JavaScript **68** | 1. JavaScript **72** · 2. Go **70** (with Echo) · 3. C# **70** |
-| **Data processing / ETL / reporting** | 1. Python **60** · 2. C **60** · 3. C# **57** | 1. Python **60** · 2. C **60** · 3. Rust **57** (with serde_json + csv + rust_decimal) |
-| **Creative and media tools** | 1. C++ **74** · 2. C# **67** · 3. Java **59** | 1. C++ **77** · 2. Rust **72** · 3. C# **69** |
-| **Developer tools / CLI / DevOps** | 1. Python **74** · 2. Rust **71** · 3. JavaScript **70** | 1. Python **74** · 2. Rust **71** · 3. JavaScript **70** |
-| **Scientific and engineering** | 1. Fortran **76** · 2. C++ **73** · 3. C **68** | 1. Fortran **76** · 2. C++ **73** · 3. C **68** |
-| **Real-time and messaging** | 1. Go **73** · 2. C# **70** · 3. Visual Basic .NET **60** | 1. Go **75** · 2. C# **70** · 3. PHP **69** |
-| **Embedded / systems / IoT** | 1. Rust **77** · 2. x86-64 Assembly **74** · 3. C++ **74** | 1. Rust **77** · 2. x86-64 Assembly **74** · 3. C++ **74** |
+| **Business / line-of-business apps** | 1. C# **69**<br>2. Python **65**<br>3. Java **57** | 1. C# **69** (with CsvHelper)<br>2. Python **69**<br>3. JavaScript **66** |
+| **SaaS / web back end** | 1. C# **70**<br>2. Go **69**<br>3. JavaScript **68** | 1. JavaScript **72**<br>2. Go **70** (with Echo)<br>3. C# **70** |
+| **Data processing / ETL / reporting** | 1. Python **60**<br>2. C **60**<br>3. C# **57** | 1. Python **60**<br>2. C **60**<br>3. Rust **57** (with serde_json + csv + rust_decimal) |
+| **Creative and media tools** | 1. C++ **74**<br>2. C# **67**<br>3. Java **59** | 1. C++ **77**<br>2. Rust **72**<br>3. C# **69** |
+| **Developer tools / CLI / DevOps** | 1. Python **74**<br>2. Rust **71**<br>3. JavaScript **70** | 1. Python **74**<br>2. Rust **71**<br>3. JavaScript **70** |
+| **Scientific and engineering** | 1. Fortran **76**<br>2. C++ **73**<br>3. C **68** | 1. Fortran **76**<br>2. C++ **73**<br>3. C **68** |
+| **Real-time and messaging** | 1. Go **73**<br>2. C# **70**<br>3. Visual Basic .NET **60** | 1. Go **75**<br>2. C# **70**<br>3. PHP **69** |
+| **Embedded / systems / IoT** | 1. Rust **77**<br>2. x86-64 Assembly **74**<br>3. C++ **74** | 1. Rust **77**<br>2. x86-64 Assembly **74**<br>3. C++ **74** |
 
 
-Languages × jobs, first-party only (score 0–100; **★** = best in the column; **n/m** = job not measured here; **inc.** = incomplete, see above; **—** = no passing task of that profile here):
+#### Job scores · first-party only
+
+**★** Column leader · **n/m** Not measured · **inc.** Incomplete · **—** No passing task for this job
 
 | Language | Runs as | Business | SaaS | Data / ETL | Creative | Dev tools | Science | Real-time | Embedded |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -115,7 +137,9 @@ Languages × jobs, first-party only (score 0–100; **★** = best in the column
 | Lua | Interpreted | 7 | 8 | 36 | 23 | 53 | 31 | — | 56 |
 | Common Lisp | Native code | 9 | 25 | 39 | 24 | 45 | 42 | 24 | 37 |
 
-Languages × jobs, with common libraries (score 0–100; **★** = best in the column; **n/m** = job not measured here; **inc.** = incomplete, see above; **—** = no passing task of that profile here):
+#### Job scores · with common libraries
+
+**★** Column leader · **n/m** Not measured · **inc.** Incomplete · **—** No passing task for this job
 
 | Language | Runs as | Business | SaaS | Data / ETL | Creative | Dev tools | Science | Real-time | Embedded |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -146,17 +170,19 @@ Apple M4 · macOS 26.7.2 (arm64) · updated 2026-12-11
 
 | Job | Top 3, first-party only | Top 3, with common libraries |
 |---|---|---|
-| **Business / line-of-business apps** | 1. C# **63** · 2. Python **61** · 3. Java **55** | 1. Python **65** · 2. C# **63** (with CsvHelper) · 3. JavaScript **62** |
-| **SaaS / web back end** | 1. JavaScript **63** · 2. TypeScript **62** · 3. Go **60** | 1. JavaScript **67** · 2. PHP **67** · 3. TypeScript **66** |
-| **Data processing / ETL / reporting** | 1. C **59** · 2. Python **58** · 3. C# **54** | 1. C **59** · 2. Python **58** · 3. Rust **54** (with serde_json + csv + rust_decimal) |
-| **Creative and media tools** | 1. Objective-C **72** · 2. Swift **66** · 3. C# **59** | 1. Objective-C **72** · 2. C++ **69** · 3. C **66** |
-| **Developer tools / CLI / DevOps** | 1. C **68** · 2. Perl **64** · 3. Python **63** | 1. C **68** · 2. Perl **64** · 3. Python **63** |
-| **Scientific and engineering** | 1. C++ **74** · 2. Fortran **73** · 3. Rust **69** | 1. C++ **74** · 2. Fortran **73** · 3. Rust **69** |
-| **Real-time and messaging** | 1. Go **61** · 2. JavaScript **60** · 3. TypeScript **58** | 1. PHP **67** · 2. JavaScript **64** · 3. C **63** |
-| **Embedded / systems / IoT** | 1. C **76** · 2. C++ **70** · 3. Rust **68** | 1. C **76** · 2. C++ **70** · 3. Rust **68** |
+| **Business / line-of-business apps** | 1. C# **63**<br>2. Python **61**<br>3. Java **55** | 1. Python **65**<br>2. C# **63** (with CsvHelper)<br>3. JavaScript **62** |
+| **SaaS / web back end** | 1. JavaScript **63**<br>2. TypeScript **62**<br>3. Go **60** | 1. JavaScript **67**<br>2. PHP **67**<br>3. TypeScript **66** |
+| **Data processing / ETL / reporting** | 1. C **59**<br>2. Python **58**<br>3. C# **54** | 1. C **59**<br>2. Python **58**<br>3. Rust **54** (with serde_json + csv + rust_decimal) |
+| **Creative and media tools** | 1. Objective-C **72**<br>2. Swift **66**<br>3. C# **59** | 1. Objective-C **72**<br>2. C++ **69**<br>3. C **66** |
+| **Developer tools / CLI / DevOps** | 1. C **68**<br>2. Perl **64**<br>3. Python **63** | 1. C **68**<br>2. Perl **64**<br>3. Python **63** |
+| **Scientific and engineering** | 1. C++ **74**<br>2. Fortran **73**<br>3. Rust **69** | 1. C++ **74**<br>2. Fortran **73**<br>3. Rust **69** |
+| **Real-time and messaging** | 1. Go **61**<br>2. JavaScript **60**<br>3. TypeScript **58** | 1. PHP **67**<br>2. JavaScript **64**<br>3. C **63** |
+| **Embedded / systems / IoT** | 1. C **76**<br>2. C++ **70**<br>3. Rust **68** | 1. C **76**<br>2. C++ **70**<br>3. Rust **68** |
 
 
-Languages × jobs, first-party only (score 0–100; **★** = best in the column; **n/m** = job not measured here; **inc.** = incomplete, see above; **—** = no passing task of that profile here):
+#### Job scores · first-party only
+
+**★** Column leader · **n/m** Not measured · **inc.** Incomplete · **—** No passing task for this job
 
 | Language | Runs as | Business | SaaS | Data / ETL | Creative | Dev tools | Science | Real-time | Embedded |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -181,7 +207,9 @@ Languages × jobs, first-party only (score 0–100; **★** = best in the column
 | Haskell | Native code | 7 | 33 | 32 | 23 | 32 | 37 | 35 | 23 |
 | Common Lisp | Native code | 4 | 19 | 37 | 21 | 39 | 39 | 19 | 31 |
 
-Languages × jobs, with common libraries (score 0–100; **★** = best in the column; **n/m** = job not measured here; **inc.** = incomplete, see above; **—** = no passing task of that profile here):
+#### Job scores · with common libraries
+
+**★** Column leader · **n/m** Not measured · **inc.** Incomplete · **—** No passing task for this job
 
 | Language | Runs as | Business | SaaS | Data / ETL | Creative | Dev tools | Science | Real-time | Embedded |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -383,146 +411,851 @@ Intel(R) Core(TM) i9-14900KF · 4 logical cores · 37.2 GB RAM · Ubuntu 24.04.2
 
 geo-mean × = geometric mean over all 24 tasks of the row's time ÷ the fastest time.
 
-| Language | Variant | hello | primes | matmul | sort | wordfreq | fileio | image | http | json | csv | fswalk | gunzip | ui-window | ui-list | biz-desktop | biz-web | photo-edit | orders-api | invoice | log-analyzer | spreadsheet | chat-server | backup-sync | sensor-decode | geo-mean × (all tasks) |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| C | Clang -O2 | 0.4 ms ×1.0 | 45 ms ×1.0 | 4.2 ms ×1.0 | 162 ms ×5.4 | 91 ms ×1.2 | 52 ms ×1.0 | 9.7 ms ×1.1 | 63 ms ×1.2 | 72 ms ×1.0 | 49 ms ×1.0 | 8.0 ms ×1.0 | 153 ms ×1.9 | 2.1 ms ×1.1 | n/a | n/a | 204 ms ×1.0 | 185 ms ×2.7 | 125 ms ×1.1 | 175 ms ×1.0 | 219 ms ×1.0 | 141 ms ×1.0 | 224 ms ×1.4 | 237 ms ×1.9 | 143 ms ×1.0 | ×1.3 |
-| x86-64 Assembly | NASM elf64 + gcc link | 0.4 ms ×1.1 | 65 ms ×1.5 | 7.7 ms ×1.8 | 95 ms ×3.2 | 74 ms ×1.0 | 57 ms ×1.1 | 10 ms ×1.2 | 66 ms ×1.2 | 69 ms ×1.0 | 70 ms ×1.4 | 12 ms ×1.5 | 152 ms ×1.9 | 2.0 ms ×1.0 | n/a | n/a | 287 ms ×1.4 | 197 ms ×2.9 | 147 ms ×1.3 | 172 ms ×1.0 | 233 ms ×1.1 | 161 ms ×1.1 | 229 ms ×1.4 | 280 ms ×2.2 | 143 ms ×1.0 | ×1.4 |
-| C | GCC -O2 | 0.3 ms ×1.0 | 54 ms ×1.2 | 8.4 ms ×2.0 | 176 ms ×5.9 | 97 ms ×1.3 | 56 ms ×1.1 | 9.7 ms ×1.1 | 66 ms ×1.2 | 90 ms ×1.3 | 53 ms ×1.1 | 8.5 ms ×1.1 | 162 ms ×2.1 | 2.5 ms ×1.3 | n/a | n/a | 240 ms ×1.2 | 197 ms ×2.9 | 136 ms ×1.2 | 207 ms ×1.2 | 243 ms ×1.1 | 148 ms ×1.1 | 225 ms ×1.4 | 234 ms ×1.9 | 156 ms ×1.1 | ×1.4 |
-| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 0.4 ms ×1.1 | 57 ms ×1.3 | 5.0 ms ×1.2 | 30 ms ×1.0 | 104 ms ×1.4 | 51 ms ×1.0 | 9.2 ms ×1.1 | 54 ms ×1.0 | 167 ms ×2.4 | 78 ms ×1.6 | 9.1 ms ×1.1 | 191 ms ×2.4 | 2.1 ms ×1.1 | n/a | n/a | 389 ms ×1.9 | 175 ms ×2.6 | 236 ms ×2.1 | 414 ms ×2.4 | 227 ms ×1.1 | 215 ms ×1.5 | 298 ms ×1.8 | 257 ms ×2.0 | 143 ms ×1.0 | ×1.5 |
-| Rust | rustc -C opt-level=3 (= cargo --release) | 0.4 ms ×1.1 | 57 ms ×1.3 | 4.8 ms ×1.1 | 31 ms ×1.0 | 103 ms ×1.4 | 51 ms ×1.0 | 8.7 ms ×1.0 | 59 ms ×1.1 | 164 ms ×2.4 | 79 ms ×1.6 | 9.4 ms ×1.2 | 178 ms ×2.3 | 2.0 ms ×1.0 | n/a | n/a | 383 ms ×1.9 | 182 ms ×2.6 | 248 ms ×2.2 | 397 ms ×2.3 | 233 ms ×1.1 | 232 ms ×1.6 | 312 ms ×1.9 | 241 ms ×1.9 | 145 ms ×1.0 | ×1.5 |
-| Fortran | GNU Fortran -O2 | 0.4 ms ×1.2 | 56 ms ×1.3 | 7.3 ms ×1.8 | 95 ms ×3.2 | 93 ms ×1.2 | 52 ms ×1.0 | 10 ms ×1.2 | 69 ms ×1.3 | 102 ms ×1.5 | 55 ms ×1.1 | 16 ms ×2.0 | 219 ms ×2.8 | 2.5 ms ×1.3 | n/a | n/a | 234 ms ×1.1 | 183 ms ×2.7 | 127 ms ×1.1 | 279 ms ×1.6 | 419 ms ×1.9 | 217 ms ×1.5 | 247 ms ×1.5 | 332 ms ×2.6 | 189 ms ×1.3 | ×1.6 |
-| C++ | clang++ -O2 | 0.5 ms ×1.6 | 44 ms ×1.0 | 4.2 ms ×1.0 | 89 ms ×3.0 | 119 ms ×1.6 | 52 ms ×1.0 | 13 ms ×1.5 | 65 ms ×1.2 | 251 ms ×3.6 | 135 ms ×2.7 | 17 ms ×2.1 | 232 ms ×2.9 | 2.6 ms ×1.3 | n/a | n/a | 326 ms ×1.6 | 173 ms ×2.5 | 207 ms ×1.9 | 337 ms ×2.0 | 2.63 s ×12 | 255 ms ×1.8 | 312 ms ×1.9 | 361 ms ×2.9 | 149 ms ×1.0 | ×1.9 |
-| Go | Go (gc) -ldflags="-s -w" -trimpath | 0.7 ms ×2.2 | 51 ms ×1.1 | 7.5 ms ×1.8 | 108 ms ×3.6 | 143 ms ×1.9 | 52 ms ×1.0 | 27 ms ×3.1 | 66 ms ×1.2 | 167 ms ×2.4 | 78 ms ×1.6 | 21 ms ×2.6 | 159 ms ×2.0 | n/a | n/a | n/a | 486 ms ×2.4 | n/a | 172 ms ×1.5 | 348 ms ×2.0 | 1.31 s ×6.1 | 512 ms ×3.6 | 205 ms ×1.3 | 138 ms ×1.1 | 195 ms ×1.4 | ×2.0 |
-| C++ | g++ -O2 | 0.6 ms ×1.7 | 57 ms ×1.3 | 9.4 ms ×2.2 | 91 ms ×3.0 | 132 ms ×1.8 | 53 ms ×1.0 | 13 ms ×1.5 | 61 ms ×1.1 | 197 ms ×2.8 | 94 ms ×1.9 | 17 ms ×2.1 | 195 ms ×2.5 | 2.9 ms ×1.5 | n/a | n/a | 333 ms ×1.6 | 171 ms ×2.5 | 198 ms ×1.8 | 308 ms ×1.8 | 3.25 s ×15 | 244 ms ×1.7 | 288 ms ×1.8 | 292 ms ×2.3 | 170 ms ×1.2 | ×2.0 |
-| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 0.8 ms ×2.3 | 55 ms ×1.2 | 9.6 ms ×2.3 | 129 ms ×4.3 | 135 ms ×1.8 | 52 ms ×1.0 | 12 ms ×1.4 | 104 ms ×1.9 | 135 ms ×1.9 | 137 ms ×2.8 | 17 ms ×2.1 | 79 ms ×1.0 | n/a | n/a | n/a | 437 ms ×2.1 | n/a | 230 ms ×2.1 | 1.36 s ×7.9 | 853 ms ×3.9 | 448 ms ×3.2 | 192 ms ×1.2 | 126 ms ×1.0 | 188 ms ×1.3 | ×2.0 |
-| Go | Go (gc) go build | 0.8 ms ×2.2 | 58 ms ×1.3 | 9.4 ms ×2.3 | 111 ms ×3.7 | 147 ms ×2.0 | 52 ms ×1.0 | 27 ms ×3.1 | 73 ms ×1.4 | 167 ms ×2.4 | 80 ms ×1.6 | 20 ms ×2.5 | 161 ms ×2.0 | n/a | n/a | n/a | 496 ms ×2.4 | n/a | 178 ms ×1.6 | 368 ms ×2.1 | 1.32 s ×6.1 | 577 ms ×4.1 | 200 ms ×1.2 | 141 ms ×1.1 | 196 ms ×1.4 | ×2.0 |
-| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 0.8 ms ×2.4 | 67 ms ×1.5 | 17 ms ×4.1 | 135 ms ×4.5 | 264 ms ×3.6 | 53 ms ×1.0 | 15 ms ×1.8 | 126 ms ×2.3 | 135 ms ×1.9 | 1.31 s ×26 | 18 ms ×2.2 | 90 ms ×1.1 | n/a | n/a | n/a | 436 ms ×2.1 | n/a | 223 ms ×2.0 | 1.44 s ×8.4 | 1.26 s ×5.8 | 573 ms ×4.1 | 224 ms ×1.4 | 129 ms ×1.0 | 224 ms ×1.6 | ×2.6 |
-| TypeScript | Bun | 2.3 ms ×6.7 | 67 ms ×1.5 | 24 ms ×5.7 | 350 ms ×12 | 350 ms ×4.7 | 57 ms ×1.1 | 24 ms ×2.7 | 152 ms ×2.8 | 115 ms ×1.7 | 189 ms ×3.8 | 22 ms ×2.7 | 124 ms ×1.6 | 8.7 ms ×4.5 | n/a | n/a | 480 ms ×2.4 | 191 ms ×2.8 | 267 ms ×2.4 | 1.03 s ×6.0 | 714 ms ×3.3 | 617 ms ×4.4 | 710 ms ×4.3 | 130 ms ×1.0 | 215 ms ×1.5 | ×3.0 |
-| JavaScript | Bun | 2.3 ms ×6.6 | 67 ms ×1.5 | 25 ms ×5.9 | 346 ms ×12 | 329 ms ×4.4 | 58 ms ×1.1 | 27 ms ×3.1 | 150 ms ×2.8 | 120 ms ×1.7 | 187 ms ×3.8 | 23 ms ×2.8 | 122 ms ×1.5 | 8.9 ms ×4.5 | n/a | n/a | 478 ms ×2.3 | 189 ms ×2.7 | 256 ms ×2.3 | 1.06 s ×6.2 | 713 ms ×3.3 | 568 ms ×4.0 | 709 ms ×4.3 | 136 ms ×1.1 | 216 ms ×1.5 | ×3.0 |
-| Swift | swiftc -O -static-stdlib | 0.7 ms ×2.2 | 84 ms ×1.9 | 34 ms ×8.2 | 167 ms ×5.6 | 239 ms ×3.2 | 53 ms ×1.0 | 27 ms ×3.1 | 116 ms ×2.2 | 379 ms ×5.5 | 280 ms ×5.7 | 95 ms ×12 | 219 ms ×2.8 | 3.1 ms ×1.6 | n/a | n/a | 472 ms ×2.3 | 184 ms ×2.7 | 237 ms ×2.1 | 798 ms ×4.7 | 5.10 s ×24 | 410 ms ×2.9 | 254 ms ×1.5 | 356 ms ×2.8 | 311 ms ×2.2 | ×3.3 |
-| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | 11 ms ×33 | 71 ms ×1.6 | 27 ms ×6.4 | 111 ms ×3.7 | 161 ms ×2.2 | 71 ms ×1.4 | 37 ms ×4.2 | 205 ms ×3.8 | 277 ms ×4.0 | 196 ms ×4.0 | 49 ms ×6.1 | 91 ms ×1.2 | n/a | n/a | n/a | 645 ms ×3.2 | n/a | 421 ms ×3.8 | 1.63 s ×9.5 | 1.10 s ×5.1 | 803 ms ×5.7 | 278 ms ×1.7 | 150 ms ×1.2 | 188 ms ×1.3 | ×3.5 |
-| Objective-C | clang -O2 + GNUstep Base | 7.4 ms ×22 | 53 ms ×1.2 | 12 ms ×2.8 | 849 ms ×28 | 549 ms ×7.4 | 62 ms ×1.2 | 19 ms ×2.2 | 109 ms ×2.0 | n/a | 190 ms ×3.8 | 61 ms ×7.6 | 194 ms ×2.5 | 55 ms ×28 | 107 ms ×4.1 | 95 ms ×3.2 | 577 ms ×2.8 | 87 ms ×1.3 | 300 ms ×2.7 | 800 ms ×4.7 | 2.82 s ×13 | 178 ms ×1.3 | 290 ms ×1.8 | 339 ms ×2.7 | 144 ms ×1.0 | ×3.6 |
-| Swift | swiftc -O | 1.2 ms ×3.5 | 96 ms ×2.2 | 40 ms ×9.5 | 169 ms ×5.6 | 242 ms ×3.2 | 56 ms ×1.1 | 29 ms ×3.4 | 122 ms ×2.3 | 424 ms ×6.1 | 318 ms ×6.4 | 98 ms ×12 | 225 ms ×2.8 | 4.6 ms ×2.4 | n/a | n/a | 490 ms ×2.4 | 186 ms ×2.7 | 253 ms ×2.3 | 825 ms ×4.8 | 5.23 s ×24 | 458 ms ×3.2 | 280 ms ×1.7 | 363 ms ×2.9 | 517 ms ×3.6 | ×3.7 |
-| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | 12 ms ×36 | 73 ms ×1.6 | 31 ms ×7.4 | 108 ms ×3.6 | 276 ms ×3.7 | 69 ms ×1.3 | 39 ms ×4.5 | 205 ms ×3.8 | 279 ms ×4.0 | 1.71 s ×35 | 49 ms ×6.1 | 108 ms ×1.4 | n/a | n/a | n/a | 640 ms ×3.1 | n/a | 421 ms ×3.8 | 1.71 s ×9.9 | 1.35 s ×6.2 | 916 ms ×6.5 | 249 ms ×1.5 | 178 ms ×1.4 | 251 ms ×1.8 | ×4.2 |
-| Common Lisp | SBCL executable image | 1.5 ms ×4.3 | 89 ms ×2.0 | 34 ms ×8.2 | 763 ms ×25 | 342 ms ×4.6 | 64 ms ×1.3 | 25 ms ×2.9 | 152 ms ×2.8 | 512 ms ×7.4 | 380 ms ×7.7 | 93 ms ×12 | 387 ms ×4.9 | 3.7 ms ×1.9 | n/a | n/a | 622 ms ×3.0 | 200 ms ×2.9 | 309 ms ×2.8 | 1.46 s ×8.5 | 1.82 s ×8.4 | 880 ms ×6.2 | 311 ms ×1.9 | 884 ms ×7.0 | 330 ms ×2.3 | ×4.4 |
-| JavaScript | Node.js | 16 ms ×45 | 90 ms ×2.0 | 45 ms ×11 | 549 ms ×18 | 380 ms ×5.1 | 75 ms ×1.5 | 45 ms ×5.1 | 242 ms ×4.5 | 177 ms ×2.6 | 239 ms ×4.8 | 41 ms ×5.1 | 142 ms ×1.8 | 52 ms ×26 | n/a | n/a | 811 ms ×4.0 | 221 ms ×3.2 | 438 ms ×3.9 | 1.13 s ×6.6 | 819 ms ×3.8 | 647 ms ×4.6 | 428 ms ×2.6 | 167 ms ×1.3 | 289 ms ×2.0 | ×4.6 |
-| TypeScript | Deno | 11 ms ×33 | 95 ms ×2.1 | 44 ms ×10 | 576 ms ×19 | 400 ms ×5.4 | 78 ms ×1.5 | 43 ms ×4.9 | 417 ms ×7.8 | 212 ms ×3.1 | 259 ms ×5.2 | 90 ms ×11 | 170 ms ×2.2 | 34 ms ×17 | n/a | n/a | 621 ms ×3.0 | 184 ms ×2.7 | 351 ms ×3.2 | 1.03 s ×6.0 | 788 ms ×3.6 | 598 ms ×4.2 | 457 ms ×2.8 | 248 ms ×2.0 | 271 ms ×1.9 | ×4.7 |
-| JavaScript | Deno | 13 ms ×37 | 85 ms ×1.9 | 42 ms ×9.9 | 555 ms ×19 | 396 ms ×5.3 | 79 ms ×1.5 | 44 ms ×5.0 | 413 ms ×7.7 | 205 ms ×3.0 | 251 ms ×5.1 | 89 ms ×11 | 168 ms ×2.1 | 57 ms ×29 | n/a | n/a | 630 ms ×3.1 | 183 ms ×2.7 | 373 ms ×3.4 | 1.14 s ×6.7 | 801 ms ×3.7 | 595 ms ×4.2 | 506 ms ×3.1 | 248 ms ×2.0 | 272 ms ×1.9 | ×4.9 |
-| TypeScript | Node.js (type stripping) | 32 ms ×92 | 111 ms ×2.5 | 68 ms ×16 | 572 ms ×19 | 395 ms ×5.3 | 92 ms ×1.8 | 61 ms ×7.0 | 260 ms ×4.8 | 206 ms ×3.0 | 264 ms ×5.3 | 68 ms ×8.4 | 162 ms ×2.1 | 57 ms ×29 | n/a | n/a | 720 ms ×3.5 | 188 ms ×2.7 | 441 ms ×4.0 | 1.06 s ×6.2 | 837 ms ×3.9 | 685 ms ×4.9 | 422 ms ×2.6 | 189 ms ×1.5 | 318 ms ×2.2 | ×5.3 |
-| Common Lisp | SBCL --script | 2.8 ms ×8.2 | 98 ms ×2.2 | 46 ms ×11 | 784 ms ×26 | 356 ms ×4.8 | 71 ms ×1.4 | 47 ms ×5.3 | 184 ms ×3.4 | 557 ms ×8.0 | 406 ms ×8.2 | 106 ms ×13 | 431 ms ×5.5 | 23 ms ×12 | n/a | n/a | 681 ms ×3.3 | 199 ms ×2.9 | 380 ms ×3.4 | 1.50 s ×8.8 | 1.90 s ×8.8 | 1.02 s ×7.2 | 340 ms ×2.1 | 943 ms ×7.5 | 378 ms ×2.6 | ×5.6 |
-| PHP | PHP + OPcache tracing JIT | 7.2 ms ×21 | 191 ms ×4.3 | 55 ms ×13 | 482 ms ×16 | 298 ms ×4.0 | 723 ms ×14 | 276 ms ×32 | 79 ms ×1.5 | 314 ms ×4.5 | 917 ms ×19 | 25 ms ×3.2 | 885 ms ×11 | 11 ms ×5.5 | n/a | n/a | 268 ms ×1.3 | 535 ms ×7.8 | 141 ms ×1.3 | 962 ms ×5.6 | 755 ms ×3.5 | 1.47 s ×10 | 164 ms ×1.0 | 302 ms ×2.4 | 1.38 s ×9.7 | ×5.7 |
-| Haskell | GHC -O2 | 11 ms ×32 | 61 ms ×1.4 | 31 ms ×7.4 | 3.68 s ×123 | 1.23 s ×17 | 71 ms ×1.4 | 62 ms ×7.1 | 91 ms ×1.7 | 600 ms ×8.6 | 181 ms ×3.7 | 51 ms ×6.4 | 292 ms ×3.7 | 21 ms ×11 | n/a | n/a | 422 ms ×2.1 | 202 ms ×2.9 | 181 ms ×1.6 | 2.00 s ×12 | 2.37 s ×11 | 2.17 s ×15 | 351 ms ×2.1 | 954 ms ×7.6 | 311 ms ×2.2 | ×5.8 |
-| Java | OpenJDK HotSpot | 15 ms ×44 | 77 ms ×1.7 | 47 ms ×11 | 470 ms ×16 | 299 ms ×4.0 | 72 ms ×1.4 | 58 ms ×6.6 | 351 ms ×6.5 | 401 ms ×5.8 | 362 ms ×7.3 | 64 ms ×8.0 | 147 ms ×1.9 | 144 ms ×73 | 211 ms ×8.0 | 781 ms ×26 | 876 ms ×4.3 | 311 ms ×4.5 | 557 ms ×5.0 | 747 ms ×4.4 | 1.31 s ×6.1 | 992 ms ×7.0 | 652 ms ×4.0 | 265 ms ×2.1 | 256 ms ×1.8 | ×6.2 |
-| Kotlin | Kotlin/JVM (HotSpot) | 29 ms ×85 | 84 ms ×1.9 | 53 ms ×13 | 473 ms ×16 | 293 ms ×3.9 | 74 ms ×1.4 | 59 ms ×6.8 | 365 ms ×6.8 | 622 ms ×9.0 | 399 ms ×8.1 | 87 ms ×11 | 163 ms ×2.1 | 163 ms ×83 | 237 ms ×9.1 | 794 ms ×26 | 834 ms ×4.1 | 325 ms ×4.7 | 565 ms ×5.1 | 794 ms ×4.6 | 1.36 s ×6.3 | 1.01 s ×7.2 | 653 ms ×4.0 | 314 ms ×2.5 | 266 ms ×1.9 | ×6.8 |
-| PHP | PHP (Zend VM, no JIT) | 6.4 ms ×19 | 283 ms ×6.4 | 200 ms ×48 | 484 ms ×16 | 329 ms ×4.4 | 895 ms ×18 | 348 ms ×40 | 92 ms ×1.7 | 310 ms ×4.5 | 937 ms ×19 | 24 ms ×3.0 | 1.07 s ×14 | 8.7 ms ×4.4 | n/a | n/a | 302 ms ×1.5 | 768 ms ×11 | 148 ms ×1.3 | 1.15 s ×6.7 | 847 ms ×3.9 | 1.96 s ×14 | 164 ms ×1.0 | 301 ms ×2.4 | 4.24 s ×30 | ×7.0 |
-| Perl | perl | 1.9 ms ×5.5 | 1.23 s ×28 | 578 ms ×138 | 553 ms ×18 | 625 ms ×8.4 | 1.37 s ×27 | 538 ms ×61 | 144 ms ×2.7 | 2.08 s ×30 | 1.46 s ×30 | 21 ms ×2.6 | 119 ms ×1.5 | n/a | n/a | n/a | 721 ms ×3.5 | n/a | 288 ms ×2.6 | 2.50 s ×15 | 1.96 s ×9.1 | 5.48 s ×39 | 248 ms ×1.5 | 305 ms ×2.4 | 18.8 s ×132 | ×11 |
-| Python | CPython | 8.8 ms ×26 | 269 ms ×6.0 | 326 ms ×78 | 764 ms ×26 | 699 ms ×9.4 | 1.65 s ×32 | 362 ms ×41 | 1.05 s ×20 | 431 ms ×6.2 | 449 ms ×9.1 | 33 ms ×4.1 | 1.85 s ×23 | 57 ms ×29 | 121 ms ×4.6 | 124 ms ×4.1 | 3.16 s ×15 | 1.06 s ×15 | 1.88 s ×17 | 1.64 s ×9.5 | 1.71 s ×7.9 | 3.87 s ×27 | 3.03 s ×18 | 175 ms ×1.4 | 13.6 s ×95 | ×14 |
-| Lua | Lua (PUC-Rio) | 0.5 ms ×1.5 | 917 ms ×21 | 223 ms ×53 | 483 ms ×16 | 412 ms ×5.5 | 445 ms ×8.7 | 190 ms ×22 | n/a | 1.68 s ×24 | 1.10 s ×22 | n/a | 2.95 s ×37 | n/a | n/a | n/a | n/a | n/a | n/a | 4.65 s ×27 | 1.76 s ×8.1 | 3.02 s ×21 | n/a | n/a | 5.13 s ×36 | ×16 |
-| R | Rscript | 76 ms ×223 | 397 ms ×8.9 | 239 ms ×57 | 724 ms ×24 | 1.56 s ×21 | 29.7 s ×582 | 343 ms ×39 | 498 ms ×9.3 | 7.62 s ×110 | 900 ms ×18 | 207 ms ×26 | 340 ms ×4.3 | 145 ms ×74 | 794 ms ×30 | 529 ms ×18 | 4.26 s ×21 | 1.20 s ×17 | 1.56 s ×14 | 3.54 s ×21 | 3.52 s ×16 | 13.6 s ×96 | 534 ms ×3.3 | 404 ms ×3.2 | 3.93 s ×28 | ×25 |
-| C | GTK 4 (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | 121 ms ×61 | 210 ms ×8.0 | 154 ms ×5.1 | — | 165 ms ×2.4 | — | — | — | — | — | — | — | — |
-| C | GNU libmicrohttpd (third-party, 1 package) | — | — | — | — | — | — | — | 85 ms ×1.6 | — | — | — | — | — | — | — | 211 ms ×1.0 | — | 111 ms ×1.0 | — | — | — | — | — | — | — |
-| C | cJSON + PCRE2 (third-party, 2 packages) | — | — | — | — | — | — | — | — | 179 ms ×2.6 | — | — | — | — | — | — | — | — | — | — | 216 ms ×1.0 | — | — | — | — | — |
-| C | libvips (third-party, 1 package) | — | — | — | — | — | — | 32 ms ×3.7 | — | — | — | — | — | — | — | — | — | 185 ms ×2.7 | — | — | — | — | — | — | — | — |
-| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | — | — | — | — | — | — | — | — | 318 ms ×4.6 | 85 ms ×1.7 | — | — | — | — | — | — | — | — | 370 ms ×2.2 | — | — | — | — | — | — |
-| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — | — | — | 59 ms ×1.1 | — | — | — | — | — | — | — | 255 ms ×1.3 | — | 149 ms ×1.3 | — | — | — | — | — | — | — |
-| C++ | Qt Widgets (third-party, 2 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 14 ms ×7.3 | 26 ms ×1.0 | 30 ms ×1.0 | — | 69 ms ×1.0 | — | — | — | — | — | — | — | — |
-| C++ | OpenCV (third-party, 3 packages) | — | — | — | — | — | — | 10 ms ×1.2 | — | — | — | — | — | — | — | — | — | 181 ms ×2.6 | — | — | — | — | — | — | — | — |
-| C++ | Drogon (third-party, 4 packages) | — | — | — | — | — | — | — | 83 ms ×1.5 | — | — | — | — | — | — | — | 368 ms ×1.8 | — | 181 ms ×1.6 | — | — | — | — | — | — | — |
-| C++ | wxWidgets (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | 37 ms ×19 | 63 ms ×2.4 | 56 ms ×1.9 | — | 110 ms ×1.6 | — | — | — | — | — | — | — | — |
-| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | — | — | — | — | — | — | 77 ms ×1.1 | 85 ms ×1.7 | — | — | — | — | — | — | — | — | 621 ms ×3.6 | — | — | — | — | — | — |
-| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1.19 s ×5.5 | — | — | — | — | — |
-| Rust | axum + tokio (third-party, 55 packages) | — | — | — | — | — | — | — | 80 ms ×1.5 | — | — | — | — | — | — | — | 311 ms ×1.5 | — | 169 ms ×1.5 | — | — | — | — | — | — | — |
-| Rust | eframe/egui (third-party, 281 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 378 ms ×193 | 368 ms ×14 | 440 ms ×15 | — | 521 ms ×7.6 | — | — | — | — | — | — | — | — |
-| Rust | image-rs (third-party, 7 packages) | — | — | — | — | — | — | 12 ms ×1.4 | — | — | — | — | — | — | — | — | — | 187 ms ×2.7 | — | — | — | — | — | — | — | — |
-| Rust | actix-web (third-party, 105 packages) | — | — | — | — | — | — | — | 79 ms ×1.5 | — | — | — | — | — | — | — | 322 ms ×1.6 | — | 168 ms ×1.5 | — | — | — | — | — | — | — |
-| Rust | iced (third-party, 246 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 446 ms ×228 | 1.50 s ×57 | 452 ms ×15 | — | 430 ms ×6.3 | — | — | — | — | — | — | — | — |
-| Go | Gin (third-party, 19 packages) | — | — | — | — | — | — | — | 69 ms ×1.3 | — | — | — | — | — | — | — | 481 ms ×2.4 | — | 175 ms ×1.6 | — | — | — | — | — | — | — |
-| Go | shopspring/decimal (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 947 ms ×5.5 | — | — | — | — | — | — |
-| Go | Fyne (third-party, 26 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 133 ms ×68 | 131 ms ×5.0 | 182 ms ×6.0 | — | 273 ms ×4.0 | — | — | — | — | — | — | — | — |
-| Go | Echo (third-party, 1 package) | — | — | — | — | — | — | — | 79 ms ×1.5 | — | — | — | — | — | — | — | 627 ms ×3.1 | — | 211 ms ×1.9 | — | — | — | — | — | — | — |
-| Swift | Vapor (third-party, 29 packages) | — | — | — | — | — | — | — | 231 ms ×4.3 | — | — | — | — | — | — | — | n/a | — | 401 ms ×3.6 | — | — | — | — | — | — | — |
-| Swift | Hummingbird (third-party, 24 packages) | — | — | — | — | — | — | — | 274 ms ×5.1 | — | — | — | — | — | — | — | 940 ms ×4.6 | — | 483 ms ×4.3 | — | — | — | — | — | — | — |
-| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | — | — | — | — | — | — | — | — | 633 ms ×9.1 | — | — | — | — | — | — | — | — | — | 1.29 s ×7.5 | — | — | — | — | — | — |
-| Fortran | gtk-fortran 4.9.1 + GTK 4 (system package), GNU Fortran -O2 | — | — | — | — | — | — | — | — | — | — | — | — | 147 ms ×75 | 218 ms ×8.3 | 165 ms ×5.5 | — | 172 ms ×2.5 | — | — | — | — | — | — | — | — |
-| C# | CsvHelper (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 146 ms ×3.0 | — | — | — | — | — | — | — | — | 1.57 s ×9.2 | — | — | — | — | — | — |
-| C# | Avalonia (third-party, 25 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 452 ms ×231 | 544 ms ×21 | 654 ms ×22 | — | 500 ms ×7.3 | — | — | — | — | — | — | — | — |
-| C# | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — | — | 66 ms ×7.6 | — | — | — | — | — | — | — | — | — | n/a | — | — | — | — | — | — | — | — |
-| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 139 ms ×2.8 | — | — | — | — | — | — | — | — | 1.56 s ×9.1 | — | — | — | — | — | — |
-| Visual Basic .NET | Avalonia (third-party, 25 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 434 ms ×221 | 554 ms ×21 | 670 ms ×22 | — | 505 ms ×7.4 | — | — | — | — | — | — | — | — |
-| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — | — | 67 ms ×7.7 | — | — | — | — | — | — | — | — | — | n/a | — | — | — | — | — | — | — | — |
-| Java | AWT, OpenJDK HotSpot | — | — | — | — | — | — | — | — | — | — | — | — | 113 ms ×58 | 210 ms ×8.0 | 826 ms ×27 | — | 303 ms ×4.4 | — | — | — | — | — | — | — | — |
-| Java | Jackson + Commons CSV (third-party, 6 packages) | — | — | — | — | — | — | — | — | 414 ms ×6.0 | 360 ms ×7.3 | — | — | — | — | — | — | — | — | 858 ms ×5.0 | — | — | — | — | — | — |
-| Java | OkHttp (third-party, 4 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 540 ms ×18 | — | — | — | — | — | — | — | — | — | — |
-| Java | Spring Boot (third-party, 39 packages) | — | — | — | — | — | — | — | 1.89 s ×35 | — | — | — | — | — | — | — | 2.74 s ×13 | — | 2.26 s ×20 | — | — | — | — | — | — | — |
-| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 421 ms ×215 | 534 ms ×20 | 1.16 s ×38 | — | 430 ms ×6.2 | — | — | — | — | — | — | — | — |
-| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — | — | 126 ms ×14 | — | — | — | — | — | — | — | — | — | 363 ms ×5.3 | — | — | — | — | — | — | — | — |
-| Java | Quarkus (third-party, 103 packages) | — | — | — | — | — | — | — | 1.41 s ×26 | — | — | — | — | — | — | — | 2.43 s ×12 | — | 1.89 s ×17 | — | — | — | — | — | — | — |
-| Java | SWT (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | 222 ms ×113 | 344 ms ×13 | 743 ms ×25 | — | 376 ms ×5.5 | — | — | — | — | — | — | — | — |
-| Kotlin | AWT, Kotlin/JVM (HotSpot) | — | — | — | — | — | — | — | — | — | — | — | — | 118 ms ×60 | 219 ms ×8.3 | 836 ms ×28 | — | 315 ms ×4.6 | — | — | — | — | — | — | — | — |
-| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | — | — | — | — | — | — | — | — | 749 ms ×11 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Kotlin | kotlin-csv (third-party, 5 packages) | — | — | — | — | — | — | — | — | — | 382 ms ×7.7 | — | — | — | — | — | — | — | — | 1.08 s ×6.3 | — | — | — | — | — | — |
-| Kotlin | OkHttp (third-party, 3 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 567 ms ×19 | — | — | — | — | — | — | — | — | — | — |
-| Kotlin | Spring Boot (third-party, 40 packages) | — | — | — | — | — | — | — | 1.87 s ×35 | — | — | — | — | — | — | — | 2.73 s ×13 | — | 2.63 s ×24 | — | — | — | — | — | — | — |
-| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 619 ms ×316 | 766 ms ×29 | 1.54 s ×51 | — | 678 ms ×9.9 | — | — | — | — | — | — | — | — |
-| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — | — | 126 ms ×14 | — | — | — | — | — | — | — | — | — | 373 ms ×5.4 | — | — | — | — | — | — | — | — |
-| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | — | — | — | — | — | — | 1.37 s ×26 | — | — | — | — | — | — | — | 2.52 s ×12 | — | 1.76 s ×16 | — | — | — | — | — | — | — |
-| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — | — | — | 307 ms ×5.7 | — | — | — | — | — | — | — | 923 ms ×4.5 | — | 519 ms ×4.7 | — | — | — | — | — | — | — |
-| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — | — | — | 486 ms ×9.0 | — | — | — | — | — | — | — | 1.01 s ×5.0 | — | 671 ms ×6.0 | — | — | — | — | — | — | — |
-| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — | — | — | 206 ms ×3.8 | — | — | — | — | — | — | — | 679 ms ×3.3 | — | 374 ms ×3.4 | — | — | — | — | — | — | — |
-| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 645 ms ×13 | — | — | — | — | — | — | — | — | 1.72 s ×10 | — | — | — | — | — | — |
-| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 636 ms ×13 | — | — | — | — | — | — | — | — | 1.78 s ×10 | — | — | — | — | — | — |
-| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 619 ms ×13 | — | — | — | — | — | — | — | — | 1.81 s ×11 | — | — | — | — | — | — |
-| JavaScript | Electron (third-party, 13 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 163 ms ×83 | 1.16 s ×44 | 185 ms ×6.1 | — | 257 ms ×3.7 | — | — | — | — | — | — | — | — |
-| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 241 ms ×3.5 | — | — | — | — | — | — | — | — |
-| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 259 ms ×3.8 | — | — | — | — | — | — | — | — |
-| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 291 ms ×4.2 | — | — | — | — | — | — | — | — |
-| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — | — | — | 306 ms ×5.7 | — | — | — | — | — | — | — | 821 ms ×4.0 | — | 474 ms ×4.3 | — | — | — | — | — | — | — |
-| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — | — | — | 270 ms ×5.0 | — | — | — | — | — | — | — | 953 ms ×4.7 | — | 486 ms ×4.4 | — | — | — | — | — | — | — |
-| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — | — | — | 247 ms ×4.6 | — | — | — | — | — | — | — | 665 ms ×3.3 | — | 391 ms ×3.5 | — | — | — | — | — | — | — |
-| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — | — | — | 317 ms ×5.9 | — | — | — | — | — | — | — | 913 ms ×4.5 | — | 601 ms ×5.4 | — | — | — | — | — | — | — |
-| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — | — | — | 481 ms ×8.9 | — | — | — | — | — | — | — | 1.04 s ×5.1 | — | 671 ms ×6.0 | — | — | — | — | — | — | — |
-| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — | — | — | 210 ms ×3.9 | — | — | — | — | — | — | — | 692 ms ×3.4 | — | 369 ms ×3.3 | — | — | — | — | — | — | — |
-| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 729 ms ×15 | — | — | — | — | — | — | — | — | 1.82 s ×11 | — | — | — | — | — | — |
-| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 631 ms ×13 | — | — | — | — | — | — | — | — | 2.01 s ×12 | — | — | — | — | — | — |
-| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 669 ms ×14 | — | — | — | — | — | — | — | — | 1.99 s ×12 | — | — | — | — | — | — |
-| TypeScript | Electron (third-party, 13 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 187 ms ×95 | 1.32 s ×50 | 212 ms ×7.0 | — | 306 ms ×4.4 | — | — | — | — | — | — | — | — |
-| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 298 ms ×4.3 | — | — | — | — | — | — | — | — |
-| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 286 ms ×4.2 | — | — | — | — | — | — | — | — |
-| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 304 ms ×4.4 | — | — | — | — | — | — | — | — |
-| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — | — | — | 318 ms ×5.9 | — | — | — | — | — | — | — | 906 ms ×4.4 | — | 548 ms ×4.9 | — | — | — | — | — | — | — |
-| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — | — | — | 292 ms ×5.4 | — | — | — | — | — | — | — | 1.00 s ×4.9 | — | 447 ms ×4.0 | — | — | — | — | — | — | — |
-| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — | — | — | 240 ms ×4.5 | — | — | — | — | — | — | — | 660 ms ×3.2 | — | 413 ms ×3.7 | — | — | — | — | — | — | — |
-| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | — | — | — | — | — | — | — | — | 1.69 s ×24 | 5.68 s ×115 | — | — | — | — | — | — | — | — | 7.24 s ×42 | 2.48 s ×11 | — | — | — | — | — |
-| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | — | — | — | — | — | — | 255 ms ×4.7 | — | — | — | — | — | — | — | 772 ms ×3.8 | — | 433 ms ×3.9 | — | — | — | — | — | — | — |
-| Common Lisp | McCLIM (third-party, 45 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 197 ms ×101 | 414 ms ×16 | 386 ms ×13 | — | 419 ms ×6.1 | — | — | — | — | — | — | — | — |
-| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | — | — | — | — | — | — | 63 ms ×7.2 | — | — | — | — | — | — | — | — | — | 199 ms ×2.9 | — | — | — | — | — | — | — | — |
-| Haskell | aeson + cassava + regex-tdfa (third-party, 55 packages) | — | — | — | — | — | — | — | — | 571 ms ×8.2 | 471 ms ×9.5 | — | — | — | — | — | — | — | — | 2.91 s ×17 | 18.6 s ×86 | — | — | — | — | — |
-| Haskell | servant-server + Warp + lucid (third-party, 125 packages) | — | — | — | — | — | — | — | 172 ms ×3.2 | — | — | — | — | — | — | — | 682 ms ×3.3 | — | 302 ms ×2.7 | — | — | — | — | — | — | — |
-| Haskell | GTK 4 via gi-gtk4 (third-party, 69 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 152 ms ×77 | 193 ms ×7.4 | 234 ms ×7.8 | — | 202 ms ×2.9 | — | — | — | — | — | — | — | — |
-| Python | CPython + ctypes (OS GUI API) | — | — | — | — | — | — | — | — | — | — | — | — | 62 ms ×32 | n/a | n/a | — | 1.35 s ×20 | — | — | — | — | — | — | — | — |
-| Python | FastAPI + uvicorn (third-party, 17 packages) | — | — | — | — | — | — | — | 1.11 s ×21 | — | — | — | — | — | — | — | 3.05 s ×15 | — | 1.53 s ×14 | — | — | — | — | — | — | — |
-| Python | Flask on waitress (third-party, 8 packages) | — | — | — | — | — | — | — | 1.38 s ×26 | — | — | — | — | — | — | — | 4.19 s ×21 | — | 2.18 s ×20 | — | — | — | — | — | — | — |
-| Python | Django on waitress (third-party, 5 packages) | — | — | — | — | — | — | — | 1.34 s ×25 | — | — | — | — | — | — | — | 5.05 s ×25 | — | 2.18 s ×20 | — | — | — | — | — | — | — |
-| Python | requests + tkinter (third-party, 5 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 127 ms ×4.2 | — | — | — | — | — | — | — | — | — | — |
-| Python | PySide6 (third-party, 2 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 82 ms ×42 | 129 ms ×4.9 | 142 ms ×4.7 | — | 1.06 s ×15 | — | — | — | — | — | — | — | — |
-| Python | pandas (third-party, 4 packages) | — | — | — | — | — | — | — | — | — | 553 ms ×11 | — | — | — | — | — | — | — | — | 3.07 s ×18 | 4.37 s ×20 | — | — | — | — | — |
-| Python | Pillow (third-party, 1 package) | — | — | — | — | — | — | 409 ms ×47 | — | — | — | — | — | — | — | — | — | 1.10 s ×16 | — | — | — | — | — | — | — | — |
-| PHP | Laravel (third-party, 75 packages) | — | — | — | — | — | — | — | 6.08 s ×113 | — | — | — | — | — | — | — | 17.5 s ×86 | — | 10.4 s ×93 | — | — | — | — | — | — | — |
-| PHP | league/csv (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 1.31 s ×26 | — | — | — | — | — | — | — | — | 3.17 s ×18 | — | — | — | — | — | — |
-| PHP | Imagick ⚠ (third-party, 2 packages) | — | — | — | — | — | — | 376 ms ×43 | — | — | — | — | — | — | — | — | — | fail | — | — | — | — | — | — | — | — |
-| PHP | Symfony (third-party, 25 packages) | — | — | — | — | — | — | — | 1.44 s ×27 | — | — | — | — | — | — | — | 5.25 s ×26 | — | 3.13 s ×28 | — | — | — | — | — | — | — |
-| Perl | Text::CSV_XS (third-party, 1 package) | — | — | — | — | — | — | — | — | n/a | 454 ms ×9.2 | — | — | — | — | — | — | — | — | 2.79 s ×16 | — | — | — | — | — | — |
-| Perl | Mojolicious (third-party, 1 package) | — | — | — | — | — | — | — | 1.36 s ×25 | — | — | — | — | — | — | — | 4.23 s ×21 | — | 2.50 s ×22 | — | — | — | — | — | — | — |
-| Perl | Prima (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | 165 ms ×84 | 225 ms ×8.6 | 278 ms ×9.2 | — | fail | — | — | — | — | — | — | — | — |
-| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 254 ms ×8.5 | — | — | — | — | — | — | — | — | — | — |
-| Perl | Imager (third-party, 1 package) | — | — | — | — | — | — | 566 ms ×65 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Perl | Dancer2 (third-party, 2 packages) | — | — | — | — | — | — | — | 1.39 s ×26 | — | — | — | — | — | — | — | 4.29 s ×21 | — | 2.30 s ×21 | — | — | — | — | — | — | — |
-| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | — | — | — | — | — | — | — | — | 374 ms ×5.4 | 1.81 s ×37 | — | — | — | — | — | — | — | — | 4.30 s ×25 | 1.44 s ×6.7 | — | — | — | — | — |
-| Lua | Pegasus (third-party, 6 packages) | — | — | — | — | — | — | — | 164 ms ×3.0 | — | — | — | — | — | — | — | 726 ms ×3.6 | — | 315 ms ×2.8 | — | — | — | — | — | — | — |
-| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | — | — | — | — | — | — | — | — | 12.9 s ×186 | 911 ms ×18 | — | — | — | — | — | — | — | — | 3.80 s ×22 | 3.00 s ×14 | — | — | — | — | — |
-| R | plumber (third-party, 20 packages) | — | — | — | — | — | — | — | 3.19 s ×59 | — | — | — | — | — | — | — | 11.4 s ×56 | — | 5.85 s ×53 | — | — | — | — | — | — | — |
-| R | httr2 + tcltk (third-party, 13 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 883 ms ×29 | — | — | — | — | — | — | — | — | — | — |
-| R | magick + tcltk (third-party, 4 packages) | — | — | — | — | — | — | 402 ms ×46 | — | — | — | — | — | — | — | — | — | 1.06 s ×15 | — | — | — | — | — | — | — | — |
+| Language | Variant | hello | primes | matmul | sort | geo-mean × (all tasks) |
+|---|---|---:|---:|---:|---:|---:|
+| C | Clang -O2 | 0.4 ms ×1.0 | 45 ms ×1.0 | 4.2 ms ×1.0 | 162 ms ×5.4 | ×1.3 |
+| x86-64 Assembly | NASM elf64 + gcc link | 0.4 ms ×1.1 | 65 ms ×1.5 | 7.7 ms ×1.8 | 95 ms ×3.2 | ×1.4 |
+| C | GCC -O2 | 0.3 ms ×1.0 | 54 ms ×1.2 | 8.4 ms ×2.0 | 176 ms ×5.9 | ×1.4 |
+| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 0.4 ms ×1.1 | 57 ms ×1.3 | 5.0 ms ×1.2 | 30 ms ×1.0 | ×1.5 |
+| Rust | rustc -C opt-level=3 (= cargo --release) | 0.4 ms ×1.1 | 57 ms ×1.3 | 4.8 ms ×1.1 | 31 ms ×1.0 | ×1.5 |
+| Fortran | GNU Fortran -O2 | 0.4 ms ×1.2 | 56 ms ×1.3 | 7.3 ms ×1.8 | 95 ms ×3.2 | ×1.6 |
+| C++ | clang++ -O2 | 0.5 ms ×1.6 | 44 ms ×1.0 | 4.2 ms ×1.0 | 89 ms ×3.0 | ×1.9 |
+| Go | Go (gc) -ldflags="-s -w" -trimpath | 0.7 ms ×2.2 | 51 ms ×1.1 | 7.5 ms ×1.8 | 108 ms ×3.6 | ×2.0 |
+| C++ | g++ -O2 | 0.6 ms ×1.7 | 57 ms ×1.3 | 9.4 ms ×2.2 | 91 ms ×3.0 | ×2.0 |
+| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 0.8 ms ×2.3 | 55 ms ×1.2 | 9.6 ms ×2.3 | 129 ms ×4.3 | ×2.0 |
+| Go | Go (gc) go build | 0.8 ms ×2.2 | 58 ms ×1.3 | 9.4 ms ×2.3 | 111 ms ×3.7 | ×2.0 |
+| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 0.8 ms ×2.4 | 67 ms ×1.5 | 17 ms ×4.1 | 135 ms ×4.5 | ×2.6 |
+| TypeScript | Bun | 2.3 ms ×6.7 | 67 ms ×1.5 | 24 ms ×5.7 | 350 ms ×12 | ×3.0 |
+| JavaScript | Bun | 2.3 ms ×6.6 | 67 ms ×1.5 | 25 ms ×5.9 | 346 ms ×12 | ×3.0 |
+| Swift | swiftc -O -static-stdlib | 0.7 ms ×2.2 | 84 ms ×1.9 | 34 ms ×8.2 | 167 ms ×5.6 | ×3.3 |
+| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | 11 ms ×33 | 71 ms ×1.6 | 27 ms ×6.4 | 111 ms ×3.7 | ×3.5 |
+| Objective-C | clang -O2 + GNUstep Base | 7.4 ms ×22 | 53 ms ×1.2 | 12 ms ×2.8 | 849 ms ×28 | ×3.6 |
+| Swift | swiftc -O | 1.2 ms ×3.5 | 96 ms ×2.2 | 40 ms ×9.5 | 169 ms ×5.6 | ×3.7 |
+| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | 12 ms ×36 | 73 ms ×1.6 | 31 ms ×7.4 | 108 ms ×3.6 | ×4.2 |
+| Common Lisp | SBCL executable image | 1.5 ms ×4.3 | 89 ms ×2.0 | 34 ms ×8.2 | 763 ms ×25 | ×4.4 |
+| JavaScript | Node.js | 16 ms ×45 | 90 ms ×2.0 | 45 ms ×11 | 549 ms ×18 | ×4.6 |
+| TypeScript | Deno | 11 ms ×33 | 95 ms ×2.1 | 44 ms ×10 | 576 ms ×19 | ×4.7 |
+| JavaScript | Deno | 13 ms ×37 | 85 ms ×1.9 | 42 ms ×9.9 | 555 ms ×19 | ×4.9 |
+| TypeScript | Node.js (type stripping) | 32 ms ×92 | 111 ms ×2.5 | 68 ms ×16 | 572 ms ×19 | ×5.3 |
+| Common Lisp | SBCL --script | 2.8 ms ×8.2 | 98 ms ×2.2 | 46 ms ×11 | 784 ms ×26 | ×5.6 |
+| PHP | PHP + OPcache tracing JIT | 7.2 ms ×21 | 191 ms ×4.3 | 55 ms ×13 | 482 ms ×16 | ×5.7 |
+| Haskell | GHC -O2 | 11 ms ×32 | 61 ms ×1.4 | 31 ms ×7.4 | 3.68 s ×123 | ×5.8 |
+| Java | OpenJDK HotSpot | 15 ms ×44 | 77 ms ×1.7 | 47 ms ×11 | 470 ms ×16 | ×6.2 |
+| Kotlin | Kotlin/JVM (HotSpot) | 29 ms ×85 | 84 ms ×1.9 | 53 ms ×13 | 473 ms ×16 | ×6.8 |
+| PHP | PHP (Zend VM, no JIT) | 6.4 ms ×19 | 283 ms ×6.4 | 200 ms ×48 | 484 ms ×16 | ×7.0 |
+| Perl | perl | 1.9 ms ×5.5 | 1.23 s ×28 | 578 ms ×138 | 553 ms ×18 | ×11 |
+| Python | CPython | 8.8 ms ×26 | 269 ms ×6.0 | 326 ms ×78 | 764 ms ×26 | ×14 |
+| Lua | Lua (PUC-Rio) | 0.5 ms ×1.5 | 917 ms ×21 | 223 ms ×53 | 483 ms ×16 | ×16 |
+| R | Rscript | 76 ms ×223 | 397 ms ×8.9 | 239 ms ×57 | 724 ms ×24 | ×25 |
+| C | GTK 4 (third-party, 1 package) | — | — | — | — | — |
+| C | GNU libmicrohttpd (third-party, 1 package) | — | — | — | — | — |
+| C | cJSON + PCRE2 (third-party, 2 packages) | — | — | — | — | — |
+| C | libvips (third-party, 1 package) | — | — | — | — | — |
+| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | — | — | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — |
+| C++ | Qt Widgets (third-party, 2 packages) | — | — | — | — | — |
+| C++ | OpenCV (third-party, 3 packages) | — | — | — | — | — |
+| C++ | Drogon (third-party, 4 packages) | — | — | — | — | — |
+| C++ | wxWidgets (third-party, 1 package) | — | — | — | — | — |
+| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | — | — | — |
+| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | — | — |
+| Rust | axum + tokio (third-party, 55 packages) | — | — | — | — | — |
+| Rust | eframe/egui (third-party, 281 packages) | — | — | — | — | — |
+| Rust | image-rs (third-party, 7 packages) | — | — | — | — | — |
+| Rust | actix-web (third-party, 105 packages) | — | — | — | — | — |
+| Rust | iced (third-party, 246 packages) | — | — | — | — | — |
+| Go | Gin (third-party, 19 packages) | — | — | — | — | — |
+| Go | shopspring/decimal (third-party, 1 package) | — | — | — | — | — |
+| Go | Fyne (third-party, 26 packages) | — | — | — | — | — |
+| Go | Echo (third-party, 1 package) | — | — | — | — | — |
+| Swift | Vapor (third-party, 29 packages) | — | — | — | — | — |
+| Swift | Hummingbird (third-party, 24 packages) | — | — | — | — | — |
+| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | — | — | — | — | — |
+| Fortran | gtk-fortran 4.9.1 + GTK 4 (system package), GNU Fortran -O2 | — | — | — | — | — |
+| C# | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| C# | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| C# | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| Visual Basic .NET | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Java | AWT, OpenJDK HotSpot | — | — | — | — | — |
+| Java | Jackson + Commons CSV (third-party, 6 packages) | — | — | — | — | — |
+| Java | OkHttp (third-party, 4 packages) | — | — | — | — | — |
+| Java | Spring Boot (third-party, 39 packages) | — | — | — | — | — |
+| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | — | — | — | — | — |
+| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Java | Quarkus (third-party, 103 packages) | — | — | — | — | — |
+| Java | SWT (third-party, 1 package) | — | — | — | — | — |
+| Kotlin | AWT, Kotlin/JVM (HotSpot) | — | — | — | — | — |
+| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | — | — | — | — | — |
+| Kotlin | kotlin-csv (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | OkHttp (third-party, 3 packages) | — | — | — | — | — |
+| Kotlin | Spring Boot (third-party, 40 packages) | — | — | — | — | — |
+| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | — | — | — | — | — |
+| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | — | — | — | — | — |
+| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | — | — | — | — |
+| Common Lisp | McCLIM (third-party, 45 packages) | — | — | — | — | — |
+| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | — | — | — | — | — |
+| Haskell | aeson + cassava + regex-tdfa (third-party, 55 packages) | — | — | — | — | — |
+| Haskell | servant-server + Warp + lucid (third-party, 125 packages) | — | — | — | — | — |
+| Haskell | GTK 4 via gi-gtk4 (third-party, 69 packages) | — | — | — | — | — |
+| Python | CPython + ctypes (OS GUI API) | — | — | — | — | — |
+| Python | FastAPI + uvicorn (third-party, 17 packages) | — | — | — | — | — |
+| Python | Flask on waitress (third-party, 8 packages) | — | — | — | — | — |
+| Python | Django on waitress (third-party, 5 packages) | — | — | — | — | — |
+| Python | requests + tkinter (third-party, 5 packages) | — | — | — | — | — |
+| Python | PySide6 (third-party, 2 packages) | — | — | — | — | — |
+| Python | pandas (third-party, 4 packages) | — | — | — | — | — |
+| Python | Pillow (third-party, 1 package) | — | — | — | — | — |
+| PHP | Laravel (third-party, 75 packages) | — | — | — | — | — |
+| PHP | league/csv (third-party, 1 package) | — | — | — | — | — |
+| PHP | Imagick ⚠ (third-party, 2 packages) | — | — | — | — | — |
+| PHP | Symfony (third-party, 25 packages) | — | — | — | — | — |
+| Perl | Text::CSV_XS (third-party, 1 package) | — | — | — | — | — |
+| Perl | Mojolicious (third-party, 1 package) | — | — | — | — | — |
+| Perl | Prima (third-party, 1 package) | — | — | — | — | — |
+| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | — | — | — |
+| Perl | Imager (third-party, 1 package) | — | — | — | — | — |
+| Perl | Dancer2 (third-party, 2 packages) | — | — | — | — | — |
+| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | — | — | — | — | — |
+| Lua | Pegasus (third-party, 6 packages) | — | — | — | — | — |
+| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | — | — | — | — | — |
+| R | plumber (third-party, 20 packages) | — | — | — | — | — |
+| R | httr2 + tcltk (third-party, 13 packages) | — | — | — | — | — |
+| R | magick + tcltk (third-party, 4 packages) | — | — | — | — | — |
+
+| Language | Variant | wordfreq | fileio | image | http | geo-mean × (all tasks) |
+|---|---|---:|---:|---:|---:|---:|
+| C | Clang -O2 | 91 ms ×1.2 | 52 ms ×1.0 | 9.7 ms ×1.1 | 63 ms ×1.2 | ×1.3 |
+| x86-64 Assembly | NASM elf64 + gcc link | 74 ms ×1.0 | 57 ms ×1.1 | 10 ms ×1.2 | 66 ms ×1.2 | ×1.4 |
+| C | GCC -O2 | 97 ms ×1.3 | 56 ms ×1.1 | 9.7 ms ×1.1 | 66 ms ×1.2 | ×1.4 |
+| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 104 ms ×1.4 | 51 ms ×1.0 | 9.2 ms ×1.1 | 54 ms ×1.0 | ×1.5 |
+| Rust | rustc -C opt-level=3 (= cargo --release) | 103 ms ×1.4 | 51 ms ×1.0 | 8.7 ms ×1.0 | 59 ms ×1.1 | ×1.5 |
+| Fortran | GNU Fortran -O2 | 93 ms ×1.2 | 52 ms ×1.0 | 10 ms ×1.2 | 69 ms ×1.3 | ×1.6 |
+| C++ | clang++ -O2 | 119 ms ×1.6 | 52 ms ×1.0 | 13 ms ×1.5 | 65 ms ×1.2 | ×1.9 |
+| Go | Go (gc) -ldflags="-s -w" -trimpath | 143 ms ×1.9 | 52 ms ×1.0 | 27 ms ×3.1 | 66 ms ×1.2 | ×2.0 |
+| C++ | g++ -O2 | 132 ms ×1.8 | 53 ms ×1.0 | 13 ms ×1.5 | 61 ms ×1.1 | ×2.0 |
+| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 135 ms ×1.8 | 52 ms ×1.0 | 12 ms ×1.4 | 104 ms ×1.9 | ×2.0 |
+| Go | Go (gc) go build | 147 ms ×2.0 | 52 ms ×1.0 | 27 ms ×3.1 | 73 ms ×1.4 | ×2.0 |
+| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 264 ms ×3.6 | 53 ms ×1.0 | 15 ms ×1.8 | 126 ms ×2.3 | ×2.6 |
+| TypeScript | Bun | 350 ms ×4.7 | 57 ms ×1.1 | 24 ms ×2.7 | 152 ms ×2.8 | ×3.0 |
+| JavaScript | Bun | 329 ms ×4.4 | 58 ms ×1.1 | 27 ms ×3.1 | 150 ms ×2.8 | ×3.0 |
+| Swift | swiftc -O -static-stdlib | 239 ms ×3.2 | 53 ms ×1.0 | 27 ms ×3.1 | 116 ms ×2.2 | ×3.3 |
+| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | 161 ms ×2.2 | 71 ms ×1.4 | 37 ms ×4.2 | 205 ms ×3.8 | ×3.5 |
+| Objective-C | clang -O2 + GNUstep Base | 549 ms ×7.4 | 62 ms ×1.2 | 19 ms ×2.2 | 109 ms ×2.0 | ×3.6 |
+| Swift | swiftc -O | 242 ms ×3.2 | 56 ms ×1.1 | 29 ms ×3.4 | 122 ms ×2.3 | ×3.7 |
+| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | 276 ms ×3.7 | 69 ms ×1.3 | 39 ms ×4.5 | 205 ms ×3.8 | ×4.2 |
+| Common Lisp | SBCL executable image | 342 ms ×4.6 | 64 ms ×1.3 | 25 ms ×2.9 | 152 ms ×2.8 | ×4.4 |
+| JavaScript | Node.js | 380 ms ×5.1 | 75 ms ×1.5 | 45 ms ×5.1 | 242 ms ×4.5 | ×4.6 |
+| TypeScript | Deno | 400 ms ×5.4 | 78 ms ×1.5 | 43 ms ×4.9 | 417 ms ×7.8 | ×4.7 |
+| JavaScript | Deno | 396 ms ×5.3 | 79 ms ×1.5 | 44 ms ×5.0 | 413 ms ×7.7 | ×4.9 |
+| TypeScript | Node.js (type stripping) | 395 ms ×5.3 | 92 ms ×1.8 | 61 ms ×7.0 | 260 ms ×4.8 | ×5.3 |
+| Common Lisp | SBCL --script | 356 ms ×4.8 | 71 ms ×1.4 | 47 ms ×5.3 | 184 ms ×3.4 | ×5.6 |
+| PHP | PHP + OPcache tracing JIT | 298 ms ×4.0 | 723 ms ×14 | 276 ms ×32 | 79 ms ×1.5 | ×5.7 |
+| Haskell | GHC -O2 | 1.23 s ×17 | 71 ms ×1.4 | 62 ms ×7.1 | 91 ms ×1.7 | ×5.8 |
+| Java | OpenJDK HotSpot | 299 ms ×4.0 | 72 ms ×1.4 | 58 ms ×6.6 | 351 ms ×6.5 | ×6.2 |
+| Kotlin | Kotlin/JVM (HotSpot) | 293 ms ×3.9 | 74 ms ×1.4 | 59 ms ×6.8 | 365 ms ×6.8 | ×6.8 |
+| PHP | PHP (Zend VM, no JIT) | 329 ms ×4.4 | 895 ms ×18 | 348 ms ×40 | 92 ms ×1.7 | ×7.0 |
+| Perl | perl | 625 ms ×8.4 | 1.37 s ×27 | 538 ms ×61 | 144 ms ×2.7 | ×11 |
+| Python | CPython | 699 ms ×9.4 | 1.65 s ×32 | 362 ms ×41 | 1.05 s ×20 | ×14 |
+| Lua | Lua (PUC-Rio) | 412 ms ×5.5 | 445 ms ×8.7 | 190 ms ×22 | n/a | ×16 |
+| R | Rscript | 1.56 s ×21 | 29.7 s ×582 | 343 ms ×39 | 498 ms ×9.3 | ×25 |
+| C | GTK 4 (third-party, 1 package) | — | — | — | — | — |
+| C | GNU libmicrohttpd (third-party, 1 package) | — | — | — | 85 ms ×1.6 | — |
+| C | cJSON + PCRE2 (third-party, 2 packages) | — | — | — | — | — |
+| C | libvips (third-party, 1 package) | — | — | 32 ms ×3.7 | — | — |
+| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | — | — | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | 59 ms ×1.1 | — |
+| C++ | Qt Widgets (third-party, 2 packages) | — | — | — | — | — |
+| C++ | OpenCV (third-party, 3 packages) | — | — | 10 ms ×1.2 | — | — |
+| C++ | Drogon (third-party, 4 packages) | — | — | — | 83 ms ×1.5 | — |
+| C++ | wxWidgets (third-party, 1 package) | — | — | — | — | — |
+| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | — | — | — |
+| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | — | — |
+| Rust | axum + tokio (third-party, 55 packages) | — | — | — | 80 ms ×1.5 | — |
+| Rust | eframe/egui (third-party, 281 packages) | — | — | — | — | — |
+| Rust | image-rs (third-party, 7 packages) | — | — | 12 ms ×1.4 | — | — |
+| Rust | actix-web (third-party, 105 packages) | — | — | — | 79 ms ×1.5 | — |
+| Rust | iced (third-party, 246 packages) | — | — | — | — | — |
+| Go | Gin (third-party, 19 packages) | — | — | — | 69 ms ×1.3 | — |
+| Go | shopspring/decimal (third-party, 1 package) | — | — | — | — | — |
+| Go | Fyne (third-party, 26 packages) | — | — | — | — | — |
+| Go | Echo (third-party, 1 package) | — | — | — | 79 ms ×1.5 | — |
+| Swift | Vapor (third-party, 29 packages) | — | — | — | 231 ms ×4.3 | — |
+| Swift | Hummingbird (third-party, 24 packages) | — | — | — | 274 ms ×5.1 | — |
+| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | — | — | — | — | — |
+| Fortran | gtk-fortran 4.9.1 + GTK 4 (system package), GNU Fortran -O2 | — | — | — | — | — |
+| C# | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| C# | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| C# | Magick.NET-Q8 (third-party, 2 packages) | — | — | 66 ms ×7.6 | — | — |
+| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| Visual Basic .NET | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | — | — | 67 ms ×7.7 | — | — |
+| Java | AWT, OpenJDK HotSpot | — | — | — | — | — |
+| Java | Jackson + Commons CSV (third-party, 6 packages) | — | — | — | — | — |
+| Java | OkHttp (third-party, 4 packages) | — | — | — | — | — |
+| Java | Spring Boot (third-party, 39 packages) | — | — | — | 1.89 s ×35 | — |
+| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | — | — | — | — | — |
+| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | 126 ms ×14 | — | — |
+| Java | Quarkus (third-party, 103 packages) | — | — | — | 1.41 s ×26 | — |
+| Java | SWT (third-party, 1 package) | — | — | — | — | — |
+| Kotlin | AWT, Kotlin/JVM (HotSpot) | — | — | — | — | — |
+| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | — | — | — | — | — |
+| Kotlin | kotlin-csv (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | OkHttp (third-party, 3 packages) | — | — | — | — | — |
+| Kotlin | Spring Boot (third-party, 40 packages) | — | — | — | 1.87 s ×35 | — |
+| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | — | — | — | — | — |
+| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | 126 ms ×14 | — | — |
+| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | — | — | 1.37 s ×26 | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | 307 ms ×5.7 | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | 486 ms ×9.0 | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | 206 ms ×3.8 | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | 306 ms ×5.7 | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | 270 ms ×5.0 | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | 247 ms ×4.6 | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | 317 ms ×5.9 | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | 481 ms ×8.9 | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | 210 ms ×3.9 | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | 318 ms ×5.9 | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | 292 ms ×5.4 | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | 240 ms ×4.5 | — |
+| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | — | — | — | — | — |
+| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | — | — | 255 ms ×4.7 | — |
+| Common Lisp | McCLIM (third-party, 45 packages) | — | — | — | — | — |
+| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | — | — | 63 ms ×7.2 | — | — |
+| Haskell | aeson + cassava + regex-tdfa (third-party, 55 packages) | — | — | — | — | — |
+| Haskell | servant-server + Warp + lucid (third-party, 125 packages) | — | — | — | 172 ms ×3.2 | — |
+| Haskell | GTK 4 via gi-gtk4 (third-party, 69 packages) | — | — | — | — | — |
+| Python | CPython + ctypes (OS GUI API) | — | — | — | — | — |
+| Python | FastAPI + uvicorn (third-party, 17 packages) | — | — | — | 1.11 s ×21 | — |
+| Python | Flask on waitress (third-party, 8 packages) | — | — | — | 1.38 s ×26 | — |
+| Python | Django on waitress (third-party, 5 packages) | — | — | — | 1.34 s ×25 | — |
+| Python | requests + tkinter (third-party, 5 packages) | — | — | — | — | — |
+| Python | PySide6 (third-party, 2 packages) | — | — | — | — | — |
+| Python | pandas (third-party, 4 packages) | — | — | — | — | — |
+| Python | Pillow (third-party, 1 package) | — | — | 409 ms ×47 | — | — |
+| PHP | Laravel (third-party, 75 packages) | — | — | — | 6.08 s ×113 | — |
+| PHP | league/csv (third-party, 1 package) | — | — | — | — | — |
+| PHP | Imagick ⚠ (third-party, 2 packages) | — | — | 376 ms ×43 | — | — |
+| PHP | Symfony (third-party, 25 packages) | — | — | — | 1.44 s ×27 | — |
+| Perl | Text::CSV_XS (third-party, 1 package) | — | — | — | — | — |
+| Perl | Mojolicious (third-party, 1 package) | — | — | — | 1.36 s ×25 | — |
+| Perl | Prima (third-party, 1 package) | — | — | — | — | — |
+| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | — | — | — |
+| Perl | Imager (third-party, 1 package) | — | — | 566 ms ×65 | — | — |
+| Perl | Dancer2 (third-party, 2 packages) | — | — | — | 1.39 s ×26 | — |
+| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | — | — | — | — | — |
+| Lua | Pegasus (third-party, 6 packages) | — | — | — | 164 ms ×3.0 | — |
+| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | — | — | — | — | — |
+| R | plumber (third-party, 20 packages) | — | — | — | 3.19 s ×59 | — |
+| R | httr2 + tcltk (third-party, 13 packages) | — | — | — | — | — |
+| R | magick + tcltk (third-party, 4 packages) | — | — | 402 ms ×46 | — | — |
+
+| Language | Variant | json | csv | fswalk | gunzip | geo-mean × (all tasks) |
+|---|---|---:|---:|---:|---:|---:|
+| C | Clang -O2 | 72 ms ×1.0 | 49 ms ×1.0 | 8.0 ms ×1.0 | 153 ms ×1.9 | ×1.3 |
+| x86-64 Assembly | NASM elf64 + gcc link | 69 ms ×1.0 | 70 ms ×1.4 | 12 ms ×1.5 | 152 ms ×1.9 | ×1.4 |
+| C | GCC -O2 | 90 ms ×1.3 | 53 ms ×1.1 | 8.5 ms ×1.1 | 162 ms ×2.1 | ×1.4 |
+| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 167 ms ×2.4 | 78 ms ×1.6 | 9.1 ms ×1.1 | 191 ms ×2.4 | ×1.5 |
+| Rust | rustc -C opt-level=3 (= cargo --release) | 164 ms ×2.4 | 79 ms ×1.6 | 9.4 ms ×1.2 | 178 ms ×2.3 | ×1.5 |
+| Fortran | GNU Fortran -O2 | 102 ms ×1.5 | 55 ms ×1.1 | 16 ms ×2.0 | 219 ms ×2.8 | ×1.6 |
+| C++ | clang++ -O2 | 251 ms ×3.6 | 135 ms ×2.7 | 17 ms ×2.1 | 232 ms ×2.9 | ×1.9 |
+| Go | Go (gc) -ldflags="-s -w" -trimpath | 167 ms ×2.4 | 78 ms ×1.6 | 21 ms ×2.6 | 159 ms ×2.0 | ×2.0 |
+| C++ | g++ -O2 | 197 ms ×2.8 | 94 ms ×1.9 | 17 ms ×2.1 | 195 ms ×2.5 | ×2.0 |
+| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 135 ms ×1.9 | 137 ms ×2.8 | 17 ms ×2.1 | 79 ms ×1.0 | ×2.0 |
+| Go | Go (gc) go build | 167 ms ×2.4 | 80 ms ×1.6 | 20 ms ×2.5 | 161 ms ×2.0 | ×2.0 |
+| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 135 ms ×1.9 | 1.31 s ×26 | 18 ms ×2.2 | 90 ms ×1.1 | ×2.6 |
+| TypeScript | Bun | 115 ms ×1.7 | 189 ms ×3.8 | 22 ms ×2.7 | 124 ms ×1.6 | ×3.0 |
+| JavaScript | Bun | 120 ms ×1.7 | 187 ms ×3.8 | 23 ms ×2.8 | 122 ms ×1.5 | ×3.0 |
+| Swift | swiftc -O -static-stdlib | 379 ms ×5.5 | 280 ms ×5.7 | 95 ms ×12 | 219 ms ×2.8 | ×3.3 |
+| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | 277 ms ×4.0 | 196 ms ×4.0 | 49 ms ×6.1 | 91 ms ×1.2 | ×3.5 |
+| Objective-C | clang -O2 + GNUstep Base | n/a | 190 ms ×3.8 | 61 ms ×7.6 | 194 ms ×2.5 | ×3.6 |
+| Swift | swiftc -O | 424 ms ×6.1 | 318 ms ×6.4 | 98 ms ×12 | 225 ms ×2.8 | ×3.7 |
+| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | 279 ms ×4.0 | 1.71 s ×35 | 49 ms ×6.1 | 108 ms ×1.4 | ×4.2 |
+| Common Lisp | SBCL executable image | 512 ms ×7.4 | 380 ms ×7.7 | 93 ms ×12 | 387 ms ×4.9 | ×4.4 |
+| JavaScript | Node.js | 177 ms ×2.6 | 239 ms ×4.8 | 41 ms ×5.1 | 142 ms ×1.8 | ×4.6 |
+| TypeScript | Deno | 212 ms ×3.1 | 259 ms ×5.2 | 90 ms ×11 | 170 ms ×2.2 | ×4.7 |
+| JavaScript | Deno | 205 ms ×3.0 | 251 ms ×5.1 | 89 ms ×11 | 168 ms ×2.1 | ×4.9 |
+| TypeScript | Node.js (type stripping) | 206 ms ×3.0 | 264 ms ×5.3 | 68 ms ×8.4 | 162 ms ×2.1 | ×5.3 |
+| Common Lisp | SBCL --script | 557 ms ×8.0 | 406 ms ×8.2 | 106 ms ×13 | 431 ms ×5.5 | ×5.6 |
+| PHP | PHP + OPcache tracing JIT | 314 ms ×4.5 | 917 ms ×19 | 25 ms ×3.2 | 885 ms ×11 | ×5.7 |
+| Haskell | GHC -O2 | 600 ms ×8.6 | 181 ms ×3.7 | 51 ms ×6.4 | 292 ms ×3.7 | ×5.8 |
+| Java | OpenJDK HotSpot | 401 ms ×5.8 | 362 ms ×7.3 | 64 ms ×8.0 | 147 ms ×1.9 | ×6.2 |
+| Kotlin | Kotlin/JVM (HotSpot) | 622 ms ×9.0 | 399 ms ×8.1 | 87 ms ×11 | 163 ms ×2.1 | ×6.8 |
+| PHP | PHP (Zend VM, no JIT) | 310 ms ×4.5 | 937 ms ×19 | 24 ms ×3.0 | 1.07 s ×14 | ×7.0 |
+| Perl | perl | 2.08 s ×30 | 1.46 s ×30 | 21 ms ×2.6 | 119 ms ×1.5 | ×11 |
+| Python | CPython | 431 ms ×6.2 | 449 ms ×9.1 | 33 ms ×4.1 | 1.85 s ×23 | ×14 |
+| Lua | Lua (PUC-Rio) | 1.68 s ×24 | 1.10 s ×22 | n/a | 2.95 s ×37 | ×16 |
+| R | Rscript | 7.62 s ×110 | 900 ms ×18 | 207 ms ×26 | 340 ms ×4.3 | ×25 |
+| C | GTK 4 (third-party, 1 package) | — | — | — | — | — |
+| C | GNU libmicrohttpd (third-party, 1 package) | — | — | — | — | — |
+| C | cJSON + PCRE2 (third-party, 2 packages) | 179 ms ×2.6 | — | — | — | — |
+| C | libvips (third-party, 1 package) | — | — | — | — | — |
+| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | 318 ms ×4.6 | 85 ms ×1.7 | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — |
+| C++ | Qt Widgets (third-party, 2 packages) | — | — | — | — | — |
+| C++ | OpenCV (third-party, 3 packages) | — | — | — | — | — |
+| C++ | Drogon (third-party, 4 packages) | — | — | — | — | — |
+| C++ | wxWidgets (third-party, 1 package) | — | — | — | — | — |
+| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | 77 ms ×1.1 | 85 ms ×1.7 | — | — | — |
+| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | — | — |
+| Rust | axum + tokio (third-party, 55 packages) | — | — | — | — | — |
+| Rust | eframe/egui (third-party, 281 packages) | — | — | — | — | — |
+| Rust | image-rs (third-party, 7 packages) | — | — | — | — | — |
+| Rust | actix-web (third-party, 105 packages) | — | — | — | — | — |
+| Rust | iced (third-party, 246 packages) | — | — | — | — | — |
+| Go | Gin (third-party, 19 packages) | — | — | — | — | — |
+| Go | shopspring/decimal (third-party, 1 package) | — | — | — | — | — |
+| Go | Fyne (third-party, 26 packages) | — | — | — | — | — |
+| Go | Echo (third-party, 1 package) | — | — | — | — | — |
+| Swift | Vapor (third-party, 29 packages) | — | — | — | — | — |
+| Swift | Hummingbird (third-party, 24 packages) | — | — | — | — | — |
+| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | 633 ms ×9.1 | — | — | — | — |
+| Fortran | gtk-fortran 4.9.1 + GTK 4 (system package), GNU Fortran -O2 | — | — | — | — | — |
+| C# | CsvHelper (third-party, 1 package) | — | 146 ms ×3.0 | — | — | — |
+| C# | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| C# | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | 139 ms ×2.8 | — | — | — |
+| Visual Basic .NET | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Java | AWT, OpenJDK HotSpot | — | — | — | — | — |
+| Java | Jackson + Commons CSV (third-party, 6 packages) | 414 ms ×6.0 | 360 ms ×7.3 | — | — | — |
+| Java | OkHttp (third-party, 4 packages) | — | — | — | — | — |
+| Java | Spring Boot (third-party, 39 packages) | — | — | — | — | — |
+| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | — | — | — | — | — |
+| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Java | Quarkus (third-party, 103 packages) | — | — | — | — | — |
+| Java | SWT (third-party, 1 package) | — | — | — | — | — |
+| Kotlin | AWT, Kotlin/JVM (HotSpot) | — | — | — | — | — |
+| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | 749 ms ×11 | — | — | — | — |
+| Kotlin | kotlin-csv (third-party, 5 packages) | — | 382 ms ×7.7 | — | — | — |
+| Kotlin | OkHttp (third-party, 3 packages) | — | — | — | — | — |
+| Kotlin | Spring Boot (third-party, 40 packages) | — | — | — | — | — |
+| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | — | — | — | — | — |
+| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | 645 ms ×13 | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | 636 ms ×13 | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | 619 ms ×13 | — | — | — |
+| JavaScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | 729 ms ×15 | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | 631 ms ×13 | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | 669 ms ×14 | — | — | — |
+| TypeScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | 1.69 s ×24 | 5.68 s ×115 | — | — | — |
+| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | — | — | — | — |
+| Common Lisp | McCLIM (third-party, 45 packages) | — | — | — | — | — |
+| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | — | — | — | — | — |
+| Haskell | aeson + cassava + regex-tdfa (third-party, 55 packages) | 571 ms ×8.2 | 471 ms ×9.5 | — | — | — |
+| Haskell | servant-server + Warp + lucid (third-party, 125 packages) | — | — | — | — | — |
+| Haskell | GTK 4 via gi-gtk4 (third-party, 69 packages) | — | — | — | — | — |
+| Python | CPython + ctypes (OS GUI API) | — | — | — | — | — |
+| Python | FastAPI + uvicorn (third-party, 17 packages) | — | — | — | — | — |
+| Python | Flask on waitress (third-party, 8 packages) | — | — | — | — | — |
+| Python | Django on waitress (third-party, 5 packages) | — | — | — | — | — |
+| Python | requests + tkinter (third-party, 5 packages) | — | — | — | — | — |
+| Python | PySide6 (third-party, 2 packages) | — | — | — | — | — |
+| Python | pandas (third-party, 4 packages) | — | 553 ms ×11 | — | — | — |
+| Python | Pillow (third-party, 1 package) | — | — | — | — | — |
+| PHP | Laravel (third-party, 75 packages) | — | — | — | — | — |
+| PHP | league/csv (third-party, 1 package) | — | 1.31 s ×26 | — | — | — |
+| PHP | Imagick ⚠ (third-party, 2 packages) | — | — | — | — | — |
+| PHP | Symfony (third-party, 25 packages) | — | — | — | — | — |
+| Perl | Text::CSV_XS (third-party, 1 package) | n/a | 454 ms ×9.2 | — | — | — |
+| Perl | Mojolicious (third-party, 1 package) | — | — | — | — | — |
+| Perl | Prima (third-party, 1 package) | — | — | — | — | — |
+| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | — | — | — |
+| Perl | Imager (third-party, 1 package) | — | — | — | — | — |
+| Perl | Dancer2 (third-party, 2 packages) | — | — | — | — | — |
+| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | 374 ms ×5.4 | 1.81 s ×37 | — | — | — |
+| Lua | Pegasus (third-party, 6 packages) | — | — | — | — | — |
+| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | 12.9 s ×186 | 911 ms ×18 | — | — | — |
+| R | plumber (third-party, 20 packages) | — | — | — | — | — |
+| R | httr2 + tcltk (third-party, 13 packages) | — | — | — | — | — |
+| R | magick + tcltk (third-party, 4 packages) | — | — | — | — | — |
+
+| Language | Variant | ui-window | ui-list | biz-desktop | biz-web | geo-mean × (all tasks) |
+|---|---|---:|---:|---:|---:|---:|
+| C | Clang -O2 | 2.1 ms ×1.1 | n/a | n/a | 204 ms ×1.0 | ×1.3 |
+| x86-64 Assembly | NASM elf64 + gcc link | 2.0 ms ×1.0 | n/a | n/a | 287 ms ×1.4 | ×1.4 |
+| C | GCC -O2 | 2.5 ms ×1.3 | n/a | n/a | 240 ms ×1.2 | ×1.4 |
+| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 2.1 ms ×1.1 | n/a | n/a | 389 ms ×1.9 | ×1.5 |
+| Rust | rustc -C opt-level=3 (= cargo --release) | 2.0 ms ×1.0 | n/a | n/a | 383 ms ×1.9 | ×1.5 |
+| Fortran | GNU Fortran -O2 | 2.5 ms ×1.3 | n/a | n/a | 234 ms ×1.1 | ×1.6 |
+| C++ | clang++ -O2 | 2.6 ms ×1.3 | n/a | n/a | 326 ms ×1.6 | ×1.9 |
+| Go | Go (gc) -ldflags="-s -w" -trimpath | n/a | n/a | n/a | 486 ms ×2.4 | ×2.0 |
+| C++ | g++ -O2 | 2.9 ms ×1.5 | n/a | n/a | 333 ms ×1.6 | ×2.0 |
+| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | n/a | n/a | n/a | 437 ms ×2.1 | ×2.0 |
+| Go | Go (gc) go build | n/a | n/a | n/a | 496 ms ×2.4 | ×2.0 |
+| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | n/a | n/a | n/a | 436 ms ×2.1 | ×2.6 |
+| TypeScript | Bun | 8.7 ms ×4.5 | n/a | n/a | 480 ms ×2.4 | ×3.0 |
+| JavaScript | Bun | 8.9 ms ×4.5 | n/a | n/a | 478 ms ×2.3 | ×3.0 |
+| Swift | swiftc -O -static-stdlib | 3.1 ms ×1.6 | n/a | n/a | 472 ms ×2.3 | ×3.3 |
+| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | n/a | n/a | n/a | 645 ms ×3.2 | ×3.5 |
+| Objective-C | clang -O2 + GNUstep Base | 55 ms ×28 | 107 ms ×4.1 | 95 ms ×3.2 | 577 ms ×2.8 | ×3.6 |
+| Swift | swiftc -O | 4.6 ms ×2.4 | n/a | n/a | 490 ms ×2.4 | ×3.7 |
+| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | n/a | n/a | n/a | 640 ms ×3.1 | ×4.2 |
+| Common Lisp | SBCL executable image | 3.7 ms ×1.9 | n/a | n/a | 622 ms ×3.0 | ×4.4 |
+| JavaScript | Node.js | 52 ms ×26 | n/a | n/a | 811 ms ×4.0 | ×4.6 |
+| TypeScript | Deno | 34 ms ×17 | n/a | n/a | 621 ms ×3.0 | ×4.7 |
+| JavaScript | Deno | 57 ms ×29 | n/a | n/a | 630 ms ×3.1 | ×4.9 |
+| TypeScript | Node.js (type stripping) | 57 ms ×29 | n/a | n/a | 720 ms ×3.5 | ×5.3 |
+| Common Lisp | SBCL --script | 23 ms ×12 | n/a | n/a | 681 ms ×3.3 | ×5.6 |
+| PHP | PHP + OPcache tracing JIT | 11 ms ×5.5 | n/a | n/a | 268 ms ×1.3 | ×5.7 |
+| Haskell | GHC -O2 | 21 ms ×11 | n/a | n/a | 422 ms ×2.1 | ×5.8 |
+| Java | OpenJDK HotSpot | 144 ms ×73 | 211 ms ×8.0 | 781 ms ×26 | 876 ms ×4.3 | ×6.2 |
+| Kotlin | Kotlin/JVM (HotSpot) | 163 ms ×83 | 237 ms ×9.1 | 794 ms ×26 | 834 ms ×4.1 | ×6.8 |
+| PHP | PHP (Zend VM, no JIT) | 8.7 ms ×4.4 | n/a | n/a | 302 ms ×1.5 | ×7.0 |
+| Perl | perl | n/a | n/a | n/a | 721 ms ×3.5 | ×11 |
+| Python | CPython | 57 ms ×29 | 121 ms ×4.6 | 124 ms ×4.1 | 3.16 s ×15 | ×14 |
+| Lua | Lua (PUC-Rio) | n/a | n/a | n/a | n/a | ×16 |
+| R | Rscript | 145 ms ×74 | 794 ms ×30 | 529 ms ×18 | 4.26 s ×21 | ×25 |
+| C | GTK 4 (third-party, 1 package) | 121 ms ×61 | 210 ms ×8.0 | 154 ms ×5.1 | — | — |
+| C | GNU libmicrohttpd (third-party, 1 package) | — | — | — | 211 ms ×1.0 | — |
+| C | cJSON + PCRE2 (third-party, 2 packages) | — | — | — | — | — |
+| C | libvips (third-party, 1 package) | — | — | — | — | — |
+| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | — | — | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | 255 ms ×1.3 | — |
+| C++ | Qt Widgets (third-party, 2 packages) | 14 ms ×7.3 | 26 ms ×1.0 | 30 ms ×1.0 | — | — |
+| C++ | OpenCV (third-party, 3 packages) | — | — | — | — | — |
+| C++ | Drogon (third-party, 4 packages) | — | — | — | 368 ms ×1.8 | — |
+| C++ | wxWidgets (third-party, 1 package) | 37 ms ×19 | 63 ms ×2.4 | 56 ms ×1.9 | — | — |
+| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | — | — | — |
+| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | — | — |
+| Rust | axum + tokio (third-party, 55 packages) | — | — | — | 311 ms ×1.5 | — |
+| Rust | eframe/egui (third-party, 281 packages) | 378 ms ×193 | 368 ms ×14 | 440 ms ×15 | — | — |
+| Rust | image-rs (third-party, 7 packages) | — | — | — | — | — |
+| Rust | actix-web (third-party, 105 packages) | — | — | — | 322 ms ×1.6 | — |
+| Rust | iced (third-party, 246 packages) | 446 ms ×228 | 1.50 s ×57 | 452 ms ×15 | — | — |
+| Go | Gin (third-party, 19 packages) | — | — | — | 481 ms ×2.4 | — |
+| Go | shopspring/decimal (third-party, 1 package) | — | — | — | — | — |
+| Go | Fyne (third-party, 26 packages) | 133 ms ×68 | 131 ms ×5.0 | 182 ms ×6.0 | — | — |
+| Go | Echo (third-party, 1 package) | — | — | — | 627 ms ×3.1 | — |
+| Swift | Vapor (third-party, 29 packages) | — | — | — | n/a | — |
+| Swift | Hummingbird (third-party, 24 packages) | — | — | — | 940 ms ×4.6 | — |
+| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | — | — | — | — | — |
+| Fortran | gtk-fortran 4.9.1 + GTK 4 (system package), GNU Fortran -O2 | 147 ms ×75 | 218 ms ×8.3 | 165 ms ×5.5 | — | — |
+| C# | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| C# | Avalonia (third-party, 25 packages) | 452 ms ×231 | 544 ms ×21 | 654 ms ×22 | — | — |
+| C# | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| Visual Basic .NET | Avalonia (third-party, 25 packages) | 434 ms ×221 | 554 ms ×21 | 670 ms ×22 | — | — |
+| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Java | AWT, OpenJDK HotSpot | 113 ms ×58 | 210 ms ×8.0 | 826 ms ×27 | — | — |
+| Java | Jackson + Commons CSV (third-party, 6 packages) | — | — | — | — | — |
+| Java | OkHttp (third-party, 4 packages) | — | — | 540 ms ×18 | — | — |
+| Java | Spring Boot (third-party, 39 packages) | — | — | — | 2.74 s ×13 | — |
+| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | 421 ms ×215 | 534 ms ×20 | 1.16 s ×38 | — | — |
+| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Java | Quarkus (third-party, 103 packages) | — | — | — | 2.43 s ×12 | — |
+| Java | SWT (third-party, 1 package) | 222 ms ×113 | 344 ms ×13 | 743 ms ×25 | — | — |
+| Kotlin | AWT, Kotlin/JVM (HotSpot) | 118 ms ×60 | 219 ms ×8.3 | 836 ms ×28 | — | — |
+| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | — | — | — | — | — |
+| Kotlin | kotlin-csv (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | OkHttp (third-party, 3 packages) | — | — | 567 ms ×19 | — | — |
+| Kotlin | Spring Boot (third-party, 40 packages) | — | — | — | 2.73 s ×13 | — |
+| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | 619 ms ×316 | 766 ms ×29 | 1.54 s ×51 | — | — |
+| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | — | — | 2.52 s ×12 | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | 923 ms ×4.5 | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | 1.01 s ×5.0 | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | 679 ms ×3.3 | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | Electron (third-party, 13 packages) | 163 ms ×83 | 1.16 s ×44 | 185 ms ×6.1 | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | 821 ms ×4.0 | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | 953 ms ×4.7 | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | 665 ms ×3.3 | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | 913 ms ×4.5 | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | 1.04 s ×5.1 | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | 692 ms ×3.4 | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | Electron (third-party, 13 packages) | 187 ms ×95 | 1.32 s ×50 | 212 ms ×7.0 | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | 906 ms ×4.4 | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | 1.00 s ×4.9 | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | 660 ms ×3.2 | — |
+| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | — | — | — | — | — |
+| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | — | — | 772 ms ×3.8 | — |
+| Common Lisp | McCLIM (third-party, 45 packages) | 197 ms ×101 | 414 ms ×16 | 386 ms ×13 | — | — |
+| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | — | — | — | — | — |
+| Haskell | aeson + cassava + regex-tdfa (third-party, 55 packages) | — | — | — | — | — |
+| Haskell | servant-server + Warp + lucid (third-party, 125 packages) | — | — | — | 682 ms ×3.3 | — |
+| Haskell | GTK 4 via gi-gtk4 (third-party, 69 packages) | 152 ms ×77 | 193 ms ×7.4 | 234 ms ×7.8 | — | — |
+| Python | CPython + ctypes (OS GUI API) | 62 ms ×32 | n/a | n/a | — | — |
+| Python | FastAPI + uvicorn (third-party, 17 packages) | — | — | — | 3.05 s ×15 | — |
+| Python | Flask on waitress (third-party, 8 packages) | — | — | — | 4.19 s ×21 | — |
+| Python | Django on waitress (third-party, 5 packages) | — | — | — | 5.05 s ×25 | — |
+| Python | requests + tkinter (third-party, 5 packages) | — | — | 127 ms ×4.2 | — | — |
+| Python | PySide6 (third-party, 2 packages) | 82 ms ×42 | 129 ms ×4.9 | 142 ms ×4.7 | — | — |
+| Python | pandas (third-party, 4 packages) | — | — | — | — | — |
+| Python | Pillow (third-party, 1 package) | — | — | — | — | — |
+| PHP | Laravel (third-party, 75 packages) | — | — | — | 17.5 s ×86 | — |
+| PHP | league/csv (third-party, 1 package) | — | — | — | — | — |
+| PHP | Imagick ⚠ (third-party, 2 packages) | — | — | — | — | — |
+| PHP | Symfony (third-party, 25 packages) | — | — | — | 5.25 s ×26 | — |
+| Perl | Text::CSV_XS (third-party, 1 package) | — | — | — | — | — |
+| Perl | Mojolicious (third-party, 1 package) | — | — | — | 4.23 s ×21 | — |
+| Perl | Prima (third-party, 1 package) | 165 ms ×84 | 225 ms ×8.6 | 278 ms ×9.2 | — | — |
+| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | 254 ms ×8.5 | — | — |
+| Perl | Imager (third-party, 1 package) | — | — | — | — | — |
+| Perl | Dancer2 (third-party, 2 packages) | — | — | — | 4.29 s ×21 | — |
+| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | — | — | — | — | — |
+| Lua | Pegasus (third-party, 6 packages) | — | — | — | 726 ms ×3.6 | — |
+| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | — | — | — | — | — |
+| R | plumber (third-party, 20 packages) | — | — | — | 11.4 s ×56 | — |
+| R | httr2 + tcltk (third-party, 13 packages) | — | — | 883 ms ×29 | — | — |
+| R | magick + tcltk (third-party, 4 packages) | — | — | — | — | — |
+
+| Language | Variant | photo-edit | orders-api | invoice | log-analyzer | geo-mean × (all tasks) |
+|---|---|---:|---:|---:|---:|---:|
+| C | Clang -O2 | 185 ms ×2.7 | 125 ms ×1.1 | 175 ms ×1.0 | 219 ms ×1.0 | ×1.3 |
+| x86-64 Assembly | NASM elf64 + gcc link | 197 ms ×2.9 | 147 ms ×1.3 | 172 ms ×1.0 | 233 ms ×1.1 | ×1.4 |
+| C | GCC -O2 | 197 ms ×2.9 | 136 ms ×1.2 | 207 ms ×1.2 | 243 ms ×1.1 | ×1.4 |
+| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 175 ms ×2.6 | 236 ms ×2.1 | 414 ms ×2.4 | 227 ms ×1.1 | ×1.5 |
+| Rust | rustc -C opt-level=3 (= cargo --release) | 182 ms ×2.6 | 248 ms ×2.2 | 397 ms ×2.3 | 233 ms ×1.1 | ×1.5 |
+| Fortran | GNU Fortran -O2 | 183 ms ×2.7 | 127 ms ×1.1 | 279 ms ×1.6 | 419 ms ×1.9 | ×1.6 |
+| C++ | clang++ -O2 | 173 ms ×2.5 | 207 ms ×1.9 | 337 ms ×2.0 | 2.63 s ×12 | ×1.9 |
+| Go | Go (gc) -ldflags="-s -w" -trimpath | n/a | 172 ms ×1.5 | 348 ms ×2.0 | 1.31 s ×6.1 | ×2.0 |
+| C++ | g++ -O2 | 171 ms ×2.5 | 198 ms ×1.8 | 308 ms ×1.8 | 3.25 s ×15 | ×2.0 |
+| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | n/a | 230 ms ×2.1 | 1.36 s ×7.9 | 853 ms ×3.9 | ×2.0 |
+| Go | Go (gc) go build | n/a | 178 ms ×1.6 | 368 ms ×2.1 | 1.32 s ×6.1 | ×2.0 |
+| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | n/a | 223 ms ×2.0 | 1.44 s ×8.4 | 1.26 s ×5.8 | ×2.6 |
+| TypeScript | Bun | 191 ms ×2.8 | 267 ms ×2.4 | 1.03 s ×6.0 | 714 ms ×3.3 | ×3.0 |
+| JavaScript | Bun | 189 ms ×2.7 | 256 ms ×2.3 | 1.06 s ×6.2 | 713 ms ×3.3 | ×3.0 |
+| Swift | swiftc -O -static-stdlib | 184 ms ×2.7 | 237 ms ×2.1 | 798 ms ×4.7 | 5.10 s ×24 | ×3.3 |
+| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | n/a | 421 ms ×3.8 | 1.63 s ×9.5 | 1.10 s ×5.1 | ×3.5 |
+| Objective-C | clang -O2 + GNUstep Base | 87 ms ×1.3 | 300 ms ×2.7 | 800 ms ×4.7 | 2.82 s ×13 | ×3.6 |
+| Swift | swiftc -O | 186 ms ×2.7 | 253 ms ×2.3 | 825 ms ×4.8 | 5.23 s ×24 | ×3.7 |
+| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | n/a | 421 ms ×3.8 | 1.71 s ×9.9 | 1.35 s ×6.2 | ×4.2 |
+| Common Lisp | SBCL executable image | 200 ms ×2.9 | 309 ms ×2.8 | 1.46 s ×8.5 | 1.82 s ×8.4 | ×4.4 |
+| JavaScript | Node.js | 221 ms ×3.2 | 438 ms ×3.9 | 1.13 s ×6.6 | 819 ms ×3.8 | ×4.6 |
+| TypeScript | Deno | 184 ms ×2.7 | 351 ms ×3.2 | 1.03 s ×6.0 | 788 ms ×3.6 | ×4.7 |
+| JavaScript | Deno | 183 ms ×2.7 | 373 ms ×3.4 | 1.14 s ×6.7 | 801 ms ×3.7 | ×4.9 |
+| TypeScript | Node.js (type stripping) | 188 ms ×2.7 | 441 ms ×4.0 | 1.06 s ×6.2 | 837 ms ×3.9 | ×5.3 |
+| Common Lisp | SBCL --script | 199 ms ×2.9 | 380 ms ×3.4 | 1.50 s ×8.8 | 1.90 s ×8.8 | ×5.6 |
+| PHP | PHP + OPcache tracing JIT | 535 ms ×7.8 | 141 ms ×1.3 | 962 ms ×5.6 | 755 ms ×3.5 | ×5.7 |
+| Haskell | GHC -O2 | 202 ms ×2.9 | 181 ms ×1.6 | 2.00 s ×12 | 2.37 s ×11 | ×5.8 |
+| Java | OpenJDK HotSpot | 311 ms ×4.5 | 557 ms ×5.0 | 747 ms ×4.4 | 1.31 s ×6.1 | ×6.2 |
+| Kotlin | Kotlin/JVM (HotSpot) | 325 ms ×4.7 | 565 ms ×5.1 | 794 ms ×4.6 | 1.36 s ×6.3 | ×6.8 |
+| PHP | PHP (Zend VM, no JIT) | 768 ms ×11 | 148 ms ×1.3 | 1.15 s ×6.7 | 847 ms ×3.9 | ×7.0 |
+| Perl | perl | n/a | 288 ms ×2.6 | 2.50 s ×15 | 1.96 s ×9.1 | ×11 |
+| Python | CPython | 1.06 s ×15 | 1.88 s ×17 | 1.64 s ×9.5 | 1.71 s ×7.9 | ×14 |
+| Lua | Lua (PUC-Rio) | n/a | n/a | 4.65 s ×27 | 1.76 s ×8.1 | ×16 |
+| R | Rscript | 1.20 s ×17 | 1.56 s ×14 | 3.54 s ×21 | 3.52 s ×16 | ×25 |
+| C | GTK 4 (third-party, 1 package) | 165 ms ×2.4 | — | — | — | — |
+| C | GNU libmicrohttpd (third-party, 1 package) | — | 111 ms ×1.0 | — | — | — |
+| C | cJSON + PCRE2 (third-party, 2 packages) | — | — | — | 216 ms ×1.0 | — |
+| C | libvips (third-party, 1 package) | 185 ms ×2.7 | — | — | — | — |
+| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | — | — | 370 ms ×2.2 | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | 149 ms ×1.3 | — | — | — |
+| C++ | Qt Widgets (third-party, 2 packages) | 69 ms ×1.0 | — | — | — | — |
+| C++ | OpenCV (third-party, 3 packages) | 181 ms ×2.6 | — | — | — | — |
+| C++ | Drogon (third-party, 4 packages) | — | 181 ms ×1.6 | — | — | — |
+| C++ | wxWidgets (third-party, 1 package) | 110 ms ×1.6 | — | — | — | — |
+| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | 621 ms ×3.6 | — | — |
+| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | 1.19 s ×5.5 | — |
+| Rust | axum + tokio (third-party, 55 packages) | — | 169 ms ×1.5 | — | — | — |
+| Rust | eframe/egui (third-party, 281 packages) | 521 ms ×7.6 | — | — | — | — |
+| Rust | image-rs (third-party, 7 packages) | 187 ms ×2.7 | — | — | — | — |
+| Rust | actix-web (third-party, 105 packages) | — | 168 ms ×1.5 | — | — | — |
+| Rust | iced (third-party, 246 packages) | 430 ms ×6.3 | — | — | — | — |
+| Go | Gin (third-party, 19 packages) | — | 175 ms ×1.6 | — | — | — |
+| Go | shopspring/decimal (third-party, 1 package) | — | — | 947 ms ×5.5 | — | — |
+| Go | Fyne (third-party, 26 packages) | 273 ms ×4.0 | — | — | — | — |
+| Go | Echo (third-party, 1 package) | — | 211 ms ×1.9 | — | — | — |
+| Swift | Vapor (third-party, 29 packages) | — | 401 ms ×3.6 | — | — | — |
+| Swift | Hummingbird (third-party, 24 packages) | — | 483 ms ×4.3 | — | — | — |
+| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | — | — | 1.29 s ×7.5 | — | — |
+| Fortran | gtk-fortran 4.9.1 + GTK 4 (system package), GNU Fortran -O2 | 172 ms ×2.5 | — | — | — | — |
+| C# | CsvHelper (third-party, 1 package) | — | — | 1.57 s ×9.2 | — | — |
+| C# | Avalonia (third-party, 25 packages) | 500 ms ×7.3 | — | — | — | — |
+| C# | Magick.NET-Q8 (third-party, 2 packages) | n/a | — | — | — | — |
+| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | — | 1.56 s ×9.1 | — | — |
+| Visual Basic .NET | Avalonia (third-party, 25 packages) | 505 ms ×7.4 | — | — | — | — |
+| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | n/a | — | — | — | — |
+| Java | AWT, OpenJDK HotSpot | 303 ms ×4.4 | — | — | — | — |
+| Java | Jackson + Commons CSV (third-party, 6 packages) | — | — | 858 ms ×5.0 | — | — |
+| Java | OkHttp (third-party, 4 packages) | — | — | — | — | — |
+| Java | Spring Boot (third-party, 39 packages) | — | 2.26 s ×20 | — | — | — |
+| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | 430 ms ×6.2 | — | — | — | — |
+| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | 363 ms ×5.3 | — | — | — | — |
+| Java | Quarkus (third-party, 103 packages) | — | 1.89 s ×17 | — | — | — |
+| Java | SWT (third-party, 1 package) | 376 ms ×5.5 | — | — | — | — |
+| Kotlin | AWT, Kotlin/JVM (HotSpot) | 315 ms ×4.6 | — | — | — | — |
+| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | — | — | — | — | — |
+| Kotlin | kotlin-csv (third-party, 5 packages) | — | — | 1.08 s ×6.3 | — | — |
+| Kotlin | OkHttp (third-party, 3 packages) | — | — | — | — | — |
+| Kotlin | Spring Boot (third-party, 40 packages) | — | 2.63 s ×24 | — | — | — |
+| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | 678 ms ×9.9 | — | — | — | — |
+| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | 373 ms ×5.4 | — | — | — | — |
+| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | 1.76 s ×16 | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | 519 ms ×4.7 | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | 671 ms ×6.0 | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | 374 ms ×3.4 | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | 1.72 s ×10 | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | 1.78 s ×10 | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | 1.81 s ×11 | — | — |
+| JavaScript | Electron (third-party, 13 packages) | 257 ms ×3.7 | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | 241 ms ×3.5 | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | 259 ms ×3.8 | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | 291 ms ×4.2 | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | 474 ms ×4.3 | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | 486 ms ×4.4 | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | 391 ms ×3.5 | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | 601 ms ×5.4 | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | 671 ms ×6.0 | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | 369 ms ×3.3 | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | 1.82 s ×11 | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | 2.01 s ×12 | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | 1.99 s ×12 | — | — |
+| TypeScript | Electron (third-party, 13 packages) | 306 ms ×4.4 | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | 298 ms ×4.3 | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | 286 ms ×4.2 | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | 304 ms ×4.4 | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | 548 ms ×4.9 | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | 447 ms ×4.0 | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | 413 ms ×3.7 | — | — | — |
+| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | — | — | 7.24 s ×42 | 2.48 s ×11 | — |
+| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | 433 ms ×3.9 | — | — | — |
+| Common Lisp | McCLIM (third-party, 45 packages) | 419 ms ×6.1 | — | — | — | — |
+| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | 199 ms ×2.9 | — | — | — | — |
+| Haskell | aeson + cassava + regex-tdfa (third-party, 55 packages) | — | — | 2.91 s ×17 | 18.6 s ×86 | — |
+| Haskell | servant-server + Warp + lucid (third-party, 125 packages) | — | 302 ms ×2.7 | — | — | — |
+| Haskell | GTK 4 via gi-gtk4 (third-party, 69 packages) | 202 ms ×2.9 | — | — | — | — |
+| Python | CPython + ctypes (OS GUI API) | 1.35 s ×20 | — | — | — | — |
+| Python | FastAPI + uvicorn (third-party, 17 packages) | — | 1.53 s ×14 | — | — | — |
+| Python | Flask on waitress (third-party, 8 packages) | — | 2.18 s ×20 | — | — | — |
+| Python | Django on waitress (third-party, 5 packages) | — | 2.18 s ×20 | — | — | — |
+| Python | requests + tkinter (third-party, 5 packages) | — | — | — | — | — |
+| Python | PySide6 (third-party, 2 packages) | 1.06 s ×15 | — | — | — | — |
+| Python | pandas (third-party, 4 packages) | — | — | 3.07 s ×18 | 4.37 s ×20 | — |
+| Python | Pillow (third-party, 1 package) | 1.10 s ×16 | — | — | — | — |
+| PHP | Laravel (third-party, 75 packages) | — | 10.4 s ×93 | — | — | — |
+| PHP | league/csv (third-party, 1 package) | — | — | 3.17 s ×18 | — | — |
+| PHP | Imagick ⚠ (third-party, 2 packages) | fail | — | — | — | — |
+| PHP | Symfony (third-party, 25 packages) | — | 3.13 s ×28 | — | — | — |
+| Perl | Text::CSV_XS (third-party, 1 package) | — | — | 2.79 s ×16 | — | — |
+| Perl | Mojolicious (third-party, 1 package) | — | 2.50 s ×22 | — | — | — |
+| Perl | Prima (third-party, 1 package) | fail | — | — | — | — |
+| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | — | — | — |
+| Perl | Imager (third-party, 1 package) | — | — | — | — | — |
+| Perl | Dancer2 (third-party, 2 packages) | — | 2.30 s ×21 | — | — | — |
+| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | — | — | 4.30 s ×25 | 1.44 s ×6.7 | — |
+| Lua | Pegasus (third-party, 6 packages) | — | 315 ms ×2.8 | — | — | — |
+| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | — | — | 3.80 s ×22 | 3.00 s ×14 | — |
+| R | plumber (third-party, 20 packages) | — | 5.85 s ×53 | — | — | — |
+| R | httr2 + tcltk (third-party, 13 packages) | — | — | — | — | — |
+| R | magick + tcltk (third-party, 4 packages) | 1.06 s ×15 | — | — | — | — |
+
+| Language | Variant | spreadsheet | chat-server | backup-sync | sensor-decode | geo-mean × (all tasks) |
+|---|---|---:|---:|---:|---:|---:|
+| C | Clang -O2 | 141 ms ×1.0 | 224 ms ×1.4 | 237 ms ×1.9 | 143 ms ×1.0 | ×1.3 |
+| x86-64 Assembly | NASM elf64 + gcc link | 161 ms ×1.1 | 229 ms ×1.4 | 280 ms ×2.2 | 143 ms ×1.0 | ×1.4 |
+| C | GCC -O2 | 148 ms ×1.1 | 225 ms ×1.4 | 234 ms ×1.9 | 156 ms ×1.1 | ×1.4 |
+| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 215 ms ×1.5 | 298 ms ×1.8 | 257 ms ×2.0 | 143 ms ×1.0 | ×1.5 |
+| Rust | rustc -C opt-level=3 (= cargo --release) | 232 ms ×1.6 | 312 ms ×1.9 | 241 ms ×1.9 | 145 ms ×1.0 | ×1.5 |
+| Fortran | GNU Fortran -O2 | 217 ms ×1.5 | 247 ms ×1.5 | 332 ms ×2.6 | 189 ms ×1.3 | ×1.6 |
+| C++ | clang++ -O2 | 255 ms ×1.8 | 312 ms ×1.9 | 361 ms ×2.9 | 149 ms ×1.0 | ×1.9 |
+| Go | Go (gc) -ldflags="-s -w" -trimpath | 512 ms ×3.6 | 205 ms ×1.3 | 138 ms ×1.1 | 195 ms ×1.4 | ×2.0 |
+| C++ | g++ -O2 | 244 ms ×1.7 | 288 ms ×1.8 | 292 ms ×2.3 | 170 ms ×1.2 | ×2.0 |
+| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 448 ms ×3.2 | 192 ms ×1.2 | 126 ms ×1.0 | 188 ms ×1.3 | ×2.0 |
+| Go | Go (gc) go build | 577 ms ×4.1 | 200 ms ×1.2 | 141 ms ×1.1 | 196 ms ×1.4 | ×2.0 |
+| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 573 ms ×4.1 | 224 ms ×1.4 | 129 ms ×1.0 | 224 ms ×1.6 | ×2.6 |
+| TypeScript | Bun | 617 ms ×4.4 | 710 ms ×4.3 | 130 ms ×1.0 | 215 ms ×1.5 | ×3.0 |
+| JavaScript | Bun | 568 ms ×4.0 | 709 ms ×4.3 | 136 ms ×1.1 | 216 ms ×1.5 | ×3.0 |
+| Swift | swiftc -O -static-stdlib | 410 ms ×2.9 | 254 ms ×1.5 | 356 ms ×2.8 | 311 ms ×2.2 | ×3.3 |
+| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | 803 ms ×5.7 | 278 ms ×1.7 | 150 ms ×1.2 | 188 ms ×1.3 | ×3.5 |
+| Objective-C | clang -O2 + GNUstep Base | 178 ms ×1.3 | 290 ms ×1.8 | 339 ms ×2.7 | 144 ms ×1.0 | ×3.6 |
+| Swift | swiftc -O | 458 ms ×3.2 | 280 ms ×1.7 | 363 ms ×2.9 | 517 ms ×3.6 | ×3.7 |
+| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | 916 ms ×6.5 | 249 ms ×1.5 | 178 ms ×1.4 | 251 ms ×1.8 | ×4.2 |
+| Common Lisp | SBCL executable image | 880 ms ×6.2 | 311 ms ×1.9 | 884 ms ×7.0 | 330 ms ×2.3 | ×4.4 |
+| JavaScript | Node.js | 647 ms ×4.6 | 428 ms ×2.6 | 167 ms ×1.3 | 289 ms ×2.0 | ×4.6 |
+| TypeScript | Deno | 598 ms ×4.2 | 457 ms ×2.8 | 248 ms ×2.0 | 271 ms ×1.9 | ×4.7 |
+| JavaScript | Deno | 595 ms ×4.2 | 506 ms ×3.1 | 248 ms ×2.0 | 272 ms ×1.9 | ×4.9 |
+| TypeScript | Node.js (type stripping) | 685 ms ×4.9 | 422 ms ×2.6 | 189 ms ×1.5 | 318 ms ×2.2 | ×5.3 |
+| Common Lisp | SBCL --script | 1.02 s ×7.2 | 340 ms ×2.1 | 943 ms ×7.5 | 378 ms ×2.6 | ×5.6 |
+| PHP | PHP + OPcache tracing JIT | 1.47 s ×10 | 164 ms ×1.0 | 302 ms ×2.4 | 1.38 s ×9.7 | ×5.7 |
+| Haskell | GHC -O2 | 2.17 s ×15 | 351 ms ×2.1 | 954 ms ×7.6 | 311 ms ×2.2 | ×5.8 |
+| Java | OpenJDK HotSpot | 992 ms ×7.0 | 652 ms ×4.0 | 265 ms ×2.1 | 256 ms ×1.8 | ×6.2 |
+| Kotlin | Kotlin/JVM (HotSpot) | 1.01 s ×7.2 | 653 ms ×4.0 | 314 ms ×2.5 | 266 ms ×1.9 | ×6.8 |
+| PHP | PHP (Zend VM, no JIT) | 1.96 s ×14 | 164 ms ×1.0 | 301 ms ×2.4 | 4.24 s ×30 | ×7.0 |
+| Perl | perl | 5.48 s ×39 | 248 ms ×1.5 | 305 ms ×2.4 | 18.8 s ×132 | ×11 |
+| Python | CPython | 3.87 s ×27 | 3.03 s ×18 | 175 ms ×1.4 | 13.6 s ×95 | ×14 |
+| Lua | Lua (PUC-Rio) | 3.02 s ×21 | n/a | n/a | 5.13 s ×36 | ×16 |
+| R | Rscript | 13.6 s ×96 | 534 ms ×3.3 | 404 ms ×3.2 | 3.93 s ×28 | ×25 |
+| C | GTK 4 (third-party, 1 package) | — | — | — | — | — |
+| C | GNU libmicrohttpd (third-party, 1 package) | — | — | — | — | — |
+| C | cJSON + PCRE2 (third-party, 2 packages) | — | — | — | — | — |
+| C | libvips (third-party, 1 package) | — | — | — | — | — |
+| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | — | — | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — |
+| C++ | Qt Widgets (third-party, 2 packages) | — | — | — | — | — |
+| C++ | OpenCV (third-party, 3 packages) | — | — | — | — | — |
+| C++ | Drogon (third-party, 4 packages) | — | — | — | — | — |
+| C++ | wxWidgets (third-party, 1 package) | — | — | — | — | — |
+| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | — | — | — |
+| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | — | — |
+| Rust | axum + tokio (third-party, 55 packages) | — | — | — | — | — |
+| Rust | eframe/egui (third-party, 281 packages) | — | — | — | — | — |
+| Rust | image-rs (third-party, 7 packages) | — | — | — | — | — |
+| Rust | actix-web (third-party, 105 packages) | — | — | — | — | — |
+| Rust | iced (third-party, 246 packages) | — | — | — | — | — |
+| Go | Gin (third-party, 19 packages) | — | — | — | — | — |
+| Go | shopspring/decimal (third-party, 1 package) | — | — | — | — | — |
+| Go | Fyne (third-party, 26 packages) | — | — | — | — | — |
+| Go | Echo (third-party, 1 package) | — | — | — | — | — |
+| Swift | Vapor (third-party, 29 packages) | — | — | — | — | — |
+| Swift | Hummingbird (third-party, 24 packages) | — | — | — | — | — |
+| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | — | — | — | — | — |
+| Fortran | gtk-fortran 4.9.1 + GTK 4 (system package), GNU Fortran -O2 | — | — | — | — | — |
+| C# | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| C# | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| C# | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| Visual Basic .NET | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Java | AWT, OpenJDK HotSpot | — | — | — | — | — |
+| Java | Jackson + Commons CSV (third-party, 6 packages) | — | — | — | — | — |
+| Java | OkHttp (third-party, 4 packages) | — | — | — | — | — |
+| Java | Spring Boot (third-party, 39 packages) | — | — | — | — | — |
+| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | — | — | — | — | — |
+| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Java | Quarkus (third-party, 103 packages) | — | — | — | — | — |
+| Java | SWT (third-party, 1 package) | — | — | — | — | — |
+| Kotlin | AWT, Kotlin/JVM (HotSpot) | — | — | — | — | — |
+| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | — | — | — | — | — |
+| Kotlin | kotlin-csv (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | OkHttp (third-party, 3 packages) | — | — | — | — | — |
+| Kotlin | Spring Boot (third-party, 40 packages) | — | — | — | — | — |
+| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | — | — | — | — | — |
+| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | — | — | — | — | — |
+| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | — | — | — | — |
+| Common Lisp | McCLIM (third-party, 45 packages) | — | — | — | — | — |
+| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | — | — | — | — | — |
+| Haskell | aeson + cassava + regex-tdfa (third-party, 55 packages) | — | — | — | — | — |
+| Haskell | servant-server + Warp + lucid (third-party, 125 packages) | — | — | — | — | — |
+| Haskell | GTK 4 via gi-gtk4 (third-party, 69 packages) | — | — | — | — | — |
+| Python | CPython + ctypes (OS GUI API) | — | — | — | — | — |
+| Python | FastAPI + uvicorn (third-party, 17 packages) | — | — | — | — | — |
+| Python | Flask on waitress (third-party, 8 packages) | — | — | — | — | — |
+| Python | Django on waitress (third-party, 5 packages) | — | — | — | — | — |
+| Python | requests + tkinter (third-party, 5 packages) | — | — | — | — | — |
+| Python | PySide6 (third-party, 2 packages) | — | — | — | — | — |
+| Python | pandas (third-party, 4 packages) | — | — | — | — | — |
+| Python | Pillow (third-party, 1 package) | — | — | — | — | — |
+| PHP | Laravel (third-party, 75 packages) | — | — | — | — | — |
+| PHP | league/csv (third-party, 1 package) | — | — | — | — | — |
+| PHP | Imagick ⚠ (third-party, 2 packages) | — | — | — | — | — |
+| PHP | Symfony (third-party, 25 packages) | — | — | — | — | — |
+| Perl | Text::CSV_XS (third-party, 1 package) | — | — | — | — | — |
+| Perl | Mojolicious (third-party, 1 package) | — | — | — | — | — |
+| Perl | Prima (third-party, 1 package) | — | — | — | — | — |
+| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | — | — | — |
+| Perl | Imager (third-party, 1 package) | — | — | — | — | — |
+| Perl | Dancer2 (third-party, 2 packages) | — | — | — | — | — |
+| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | — | — | — | — | — |
+| Lua | Pegasus (third-party, 6 packages) | — | — | — | — | — |
+| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | — | — | — | — | — |
+| R | plumber (third-party, 20 packages) | — | — | — | — | — |
+| R | httr2 + tcltk (third-party, 13 packages) | — | — | — | — | — |
+| R | magick + tcltk (third-party, 4 packages) | — | — | — | — | — |
 
 ### `hello` — Hello, World! (start-up)
 
@@ -1813,161 +2546,941 @@ Intel(R) Core(TM) i9-14900KF · 32 logical cores · 63.8 GB RAM · Microsoft Win
 
 geo-mean × = geometric mean over all 24 tasks of the row's time ÷ the fastest time.
 
-| Language | Variant | hello | primes | matmul | sort | wordfreq | fileio | image | http | json | csv | fswalk | gunzip | ui-window | ui-list | biz-desktop | biz-web | photo-edit | orders-api | invoice | log-analyzer | spreadsheet | chat-server | backup-sync | sensor-decode | geo-mean × (all tasks) |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 17 ms ×1.0 | 90 ms ×1.4 | 23 ms ×1.1 | 47 ms ×1.0 | 143 ms ×1.2 | 81 ms ×1.1 | 26 ms ×1.1 | 410 ms ×1.0 | 239 ms ×2.3 | 110 ms ×1.3 | 49 ms ×1.0 | 217 ms ×2.0 | 81 ms ×1.5 | 536 ms ×4.0 | 162 ms ×1.1 | 1.08 s ×1.1 | 90 ms ×1.2 | 678 ms ×1.0 | 475 ms ×2.5 | 292 ms ×1.3 | 264 ms ×1.5 | 639 ms ×2.2 | 1.03 s ×1.2 | 190 ms ×1.1 | ×1.4 |
-| C | MSVC /O2 | 18 ms ×1.0 | 69 ms ×1.1 | 22 ms ×1.0 | 173 ms ×3.7 | 136 ms ×1.1 | 74 ms ×1.0 | 26 ms ×1.0 | 427 ms ×1.1 | 111 ms ×1.1 | 87 ms ×1.0 | 60 ms ×1.2 | 194 ms ×1.8 | 82 ms ×1.5 | 568 ms ×4.2 | 179 ms ×1.2 | 1.02 s ×1.0 | 97 ms ×1.3 | 671 ms ×1.0 | 229 ms ×1.2 | 225 ms ×1.0 | 182 ms ×1.0 | 2.19 s ×7.6 | 1.04 s ×1.2 | 192 ms ×1.1 | ×1.4 |
-| Rust | rustc -C opt-level=3 (= cargo --release) | 18 ms ×1.0 | 90 ms ×1.4 | 23 ms ×1.1 | 47 ms ×1.0 | 141 ms ×1.2 | 81 ms ×1.1 | 26 ms ×1.1 | 405 ms ×1.0 | 241 ms ×2.3 | 109 ms ×1.3 | 50 ms ×1.0 | 219 ms ×2.0 | 70 ms ×1.3 | 561 ms ×4.2 | 183 ms ×1.2 | 1.11 s ×1.1 | 86 ms ×1.2 | 703 ms ×1.1 | 469 ms ×2.5 | 303 ms ×1.3 | 273 ms ×1.6 | 590 ms ×2.1 | 1.03 s ×1.2 | 183 ms ×1.1 | ×1.4 |
-| C | Clang -O2 (MSVC target) | 17 ms ×1.0 | 65 ms ×1.0 | 22 ms ×1.0 | 182 ms ×3.9 | 138 ms ×1.1 | 81 ms ×1.1 | 26 ms ×1.0 | 429 ms ×1.1 | 107 ms ×1.0 | 83 ms ×1.0 | 60 ms ×1.2 | 189 ms ×1.8 | 77 ms ×1.4 | 517 ms ×3.8 | 207 ms ×1.4 | 1.03 s ×1.0 | 93 ms ×1.2 | 669 ms ×1.0 | 228 ms ×1.2 | 287 ms ×1.3 | 176 ms ×1.0 | 2.23 s ×7.7 | 1.04 s ×1.2 | 179 ms ×1.1 | ×1.4 |
-| C | GCC -O2 (MinGW-w64, static) | 17 ms ×1.0 | 72 ms ×1.1 | 21 ms ×1.0 | 205 ms ×4.4 | 138 ms ×1.1 | 81 ms ×1.1 | 25 ms ×1.0 | 408 ms ×1.0 | 108 ms ×1.0 | 83 ms ×1.0 | 58 ms ×1.2 | 189 ms ×1.7 | 97 ms ×1.8 | 545 ms ×4.0 | 185 ms ×1.3 | 1.00 s ×1.0 | 99 ms ×1.3 | 685 ms ×1.1 | 227 ms ×1.2 | 283 ms ×1.3 | 191 ms ×1.1 | 2.22 s ×7.7 | 1.04 s ×1.2 | 203 ms ×1.2 | ×1.4 |
-| x86-64 Assembly | NASM win64 + gcc link | 18 ms ×1.0 | 78 ms ×1.2 | 28 ms ×1.3 | 111 ms ×2.3 | 121 ms ×1.0 | 83 ms ×1.1 | 33 ms ×1.3 | 409 ms ×1.0 | 103 ms ×1.0 | 92 ms ×1.1 | 52 ms ×1.0 | 179 ms ×1.7 | 80 ms ×1.5 | 680 ms ×5.0 | 235 ms ×1.6 | 1.34 s ×1.4 | 96 ms ×1.3 | 753 ms ×1.2 | 190 ms ×1.0 | 278 ms ×1.2 | 191 ms ×1.1 | 2.24 s ×7.8 | 1.06 s ×1.2 | 168 ms ×1.0 | ×1.4 |
-| Fortran | GNU Fortran -O2 | 19 ms ×1.1 | 72 ms ×1.1 | 26 ms ×1.2 | 121 ms ×2.6 | 142 ms ×1.2 | 83 ms ×1.1 | 29 ms ×1.1 | 455 ms ×1.1 | 123 ms ×1.2 | 84 ms ×1.0 | 57 ms ×1.2 | 262 ms ×2.4 | 72 ms ×1.3 | 627 ms ×4.6 | 147 ms ×1.0 | 1.07 s ×1.1 | 74 ms ×1.0 | 649 ms ×1.0 | 290 ms ×1.5 | 485 ms ×2.2 | 336 ms ×1.9 | 2.30 s ×8.0 | 1.11 s ×1.3 | 234 ms ×1.4 | ×1.5 |
-| Go | Go (gc) -ldflags="-s -w" -trimpath | 20 ms ×1.1 | 66 ms ×1.0 | 26 ms ×1.2 | 135 ms ×2.9 | 178 ms ×1.5 | 84 ms ×1.1 | 47 ms ×1.9 | 425 ms ×1.1 | 191 ms ×1.8 | 109 ms ×1.3 | 66 ms ×1.3 | 198 ms ×1.8 | 58 ms ×1.0 | 583 ms ×4.3 | 157 ms ×1.1 | 1.27 s ×1.3 | 98 ms ×1.3 | 717 ms ×1.1 | 391 ms ×2.1 | 1.46 s ×6.5 | 529 ms ×3.0 | 298 ms ×1.0 | 885 ms ×1.0 | 242 ms ×1.4 | ×1.6 |
-| Go | Go (gc) go build | 20 ms ×1.2 | 69 ms ×1.1 | 27 ms ×1.3 | 134 ms ×2.9 | 180 ms ×1.5 | 83 ms ×1.1 | 47 ms ×1.9 | 453 ms ×1.1 | 190 ms ×1.8 | 108 ms ×1.3 | 65 ms ×1.3 | 196 ms ×1.8 | 81 ms ×1.5 | 565 ms ×4.2 | 183 ms ×1.2 | 1.29 s ×1.3 | 136 ms ×1.8 | 790 ms ×1.2 | 398 ms ×2.1 | 1.47 s ×6.5 | 521 ms ×3.0 | 309 ms ×1.1 | 920 ms ×1.0 | 242 ms ×1.4 | ×1.6 |
-| C++ | g++ -O2 (MinGW-w64, static) | 17 ms ×1.0 | 72 ms ×1.1 | 21 ms ×1.0 | 111 ms ×2.4 | 154 ms ×1.3 | 80 ms ×1.1 | 28 ms ×1.1 | 405 ms ×1.0 | 338 ms ×3.3 | 122 ms ×1.5 | 233 ms ×4.7 | 213 ms ×2.0 | 73 ms ×1.3 | 528 ms ×3.9 | 199 ms ×1.4 | 1.13 s ×1.1 | 114 ms ×1.5 | 696 ms ×1.1 | 350 ms ×1.8 | 3.49 s ×16 | 360 ms ×2.0 | 334 ms ×1.2 | 1.16 s ×1.3 | 178 ms ×1.1 | ×1.7 |
-| C++ | clang++ -O2 (MSVC target) | 18 ms ×1.1 | 66 ms ×1.0 | 23 ms ×1.1 | 132 ms ×2.8 | 150 ms ×1.2 | 90 ms ×1.2 | 30 ms ×1.2 | 396 ms ×1.0 | 266 ms ×2.6 | 169 ms ×2.0 | 75 ms ×1.5 | 241 ms ×2.2 | 78 ms ×1.4 | 536 ms ×4.0 | 208 ms ×1.4 | 1.11 s ×1.1 | 123 ms ×1.7 | 759 ms ×1.2 | 393 ms ×2.1 | 8.28 s ×37 | 493 ms ×2.8 | 355 ms ×1.2 | 1.42 s ×1.6 | 225 ms ×1.3 | ×1.8 |
-| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 25 ms ×1.5 | 76 ms ×1.2 | 32 ms ×1.5 | 158 ms ×3.4 | 184 ms ×1.5 | 88 ms ×1.2 | 34 ms ×1.4 | 426 ms ×1.1 | 160 ms ×1.5 | 174 ms ×2.1 | 50 ms ×1.0 | 108 ms ×1.0 | 110 ms ×2.0 | 1.35 s ×10 | 420 ms ×2.9 | 1.14 s ×1.2 | 148 ms ×2.0 | 753 ms ×1.2 | 1.38 s ×7.3 | 969 ms ×4.3 | 514 ms ×2.9 | 287 ms ×1.0 | 952 ms ×1.1 | 241 ms ×1.4 | ×1.8 |
-| C++ | MSVC /O2 | 17 ms ×1.0 | 71 ms ×1.1 | 25 ms ×1.2 | 135 ms ×2.9 | 198 ms ×1.6 | 84 ms ×1.1 | 30 ms ×1.2 | 409 ms ×1.0 | 293 ms ×2.8 | 188 ms ×2.3 | 75 ms ×1.5 | 231 ms ×2.1 | 84 ms ×1.5 | 549 ms ×4.1 | 191 ms ×1.3 | 1.21 s ×1.2 | 123 ms ×1.7 | 728 ms ×1.1 | 433 ms ×2.3 | 9.04 s ×40 | 448 ms ×2.5 | 333 ms ×1.2 | 1.48 s ×1.7 | 251 ms ×1.5 | ×1.8 |
-| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 27 ms ×1.6 | 86 ms ×1.3 | 45 ms ×2.1 | 161 ms ×3.4 | 312 ms ×2.6 | 89 ms ×1.2 | 42 ms ×1.7 | 405 ms ×1.0 | 164 ms ×1.6 | 1.41 s ×17 | 56 ms ×1.1 | 126 ms ×1.2 | 96 ms ×1.7 | 1.36 s ×10 | 445 ms ×3.0 | 1.14 s ×1.1 | 186 ms ×2.5 | 759 ms ×1.2 | 1.48 s ×7.8 | 1.37 s ×6.1 | 615 ms ×3.5 | 303 ms ×1.1 | 969 ms ×1.1 | 291 ms ×1.7 | ×2.2 |
-| TypeScript | Bun | 28 ms ×1.6 | 99 ms ×1.5 | 50 ms ×2.3 | 377 ms ×8.0 | 401 ms ×3.3 | 94 ms ×1.3 | 53 ms ×2.1 | 506 ms ×1.3 | 147 ms ×1.4 | 232 ms ×2.8 | 99 ms ×2.0 | 154 ms ×1.4 | 81 ms ×1.5 | 618 ms ×4.6 | 185 ms ×1.3 | 1.35 s ×1.4 | 140 ms ×1.9 | 818 ms ×1.3 | 1.11 s ×5.8 | 817 ms ×3.6 | 688 ms ×3.9 | 2.43 s ×8.4 | 979 ms ×1.1 | 293 ms ×1.7 | ×2.2 |
-| JavaScript | Bun | 28 ms ×1.6 | 101 ms ×1.6 | 55 ms ×2.6 | 375 ms ×8.0 | 393 ms ×3.2 | 96 ms ×1.3 | 95 ms ×3.8 | 542 ms ×1.4 | 153 ms ×1.5 | 235 ms ×2.8 | 99 ms ×2.0 | 153 ms ×1.4 | 73 ms ×1.3 | 627 ms ×4.6 | 175 ms ×1.2 | 1.34 s ×1.3 | 126 ms ×1.7 | 800 ms ×1.2 | 1.13 s ×6.0 | 840 ms ×3.7 | 701 ms ×4.0 | 2.40 s ×8.4 | 986 ms ×1.1 | 289 ms ×1.7 | ×2.3 |
-| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | 47 ms ×2.8 | 117 ms ×1.8 | 65 ms ×3.0 | 159 ms ×3.4 | 224 ms ×1.8 | 133 ms ×1.8 | 75 ms ×3.0 | 453 ms ×1.1 | 415 ms ×4.0 | 283 ms ×3.4 | 109 ms ×2.2 | 138 ms ×1.3 | 163 ms ×2.9 | 1.41 s ×10 | 588 ms ×4.0 | 1.53 s ×1.5 | 254 ms ×3.4 | 1.01 s ×1.6 | 1.68 s ×8.9 | 1.16 s ×5.2 | 851 ms ×4.8 | 371 ms ×1.3 | 1.05 s ×1.2 | 262 ms ×1.6 | ×2.6 |
-| JavaScript | Node.js | 49 ms ×2.9 | 123 ms ×1.9 | 115 ms ×5.4 | 579 ms ×12 | 427 ms ×3.5 | 127 ms ×1.7 | 77 ms ×3.1 | 458 ms ×1.2 | 209 ms ×2.0 | 287 ms ×3.4 | 139 ms ×2.8 | 180 ms ×1.7 | 102 ms ×1.8 | 723 ms ×5.4 | 228 ms ×1.6 | 1.11 s ×1.1 | 136 ms ×1.8 | 720 ms ×1.1 | 1.02 s ×5.4 | 968 ms ×4.3 | 651 ms ×3.7 | 2.42 s ×8.4 | 1.10 s ×1.2 | 366 ms ×2.2 | ×2.7 |
-| Swift | swiftc -O -static-stdlib | 33 ms ×2.0 | 113 ms ×1.7 | 63 ms ×3.0 | 193 ms ×4.1 | 277 ms ×2.3 | 114 ms ×1.5 | 50 ms ×2.0 | 458 ms ×1.2 | 1.18 s ×11 | 356 ms ×4.3 | 566 ms ×11 | 261 ms ×2.4 | 55 ms ×1.0 | 620 ms ×4.6 | 170 ms ×1.2 | 1.32 s ×1.3 | 99 ms ×1.3 | 777 ms ×1.2 | 982 ms ×5.2 | 10.9 s ×48 | 546 ms ×3.1 | 630 ms ×2.2 | 3.08 s ×3.5 | 438 ms ×2.6 | ×2.8 |
-| Swift | swiftc -O | 25 ms ×1.5 | 140 ms ×2.2 | 88 ms ×4.1 | 194 ms ×4.1 | 277 ms ×2.3 | 105 ms ×1.4 | 57 ms ×2.3 | 464 ms ×1.2 | 1.27 s ×12 | 362 ms ×4.3 | 574 ms ×12 | 269 ms ×2.5 | 56 ms ×1.0 | 609 ms ×4.5 | 176 ms ×1.2 | 1.29 s ×1.3 | 106 ms ×1.4 | 774 ms ×1.2 | 992 ms ×5.2 | 10.9 s ×49 | 563 ms ×3.2 | 625 ms ×2.2 | 3.07 s ×3.5 | 524 ms ×3.1 | ×2.9 |
-| Common Lisp | SBCL executable image | 38 ms ×2.2 | 98 ms ×1.5 | 70 ms ×3.3 | 944 ms ×20 | 302 ms ×2.5 | 117 ms ×1.6 | 63 ms ×2.5 | 473 ms ×1.2 | 495 ms ×4.8 | 381 ms ×4.6 | 602 ms ×12 | 394 ms ×3.7 | 74 ms ×1.3 | 645 ms ×4.8 | 187 ms ×1.3 | 1.37 s ×1.4 | 114 ms ×1.5 | 850 ms ×1.3 | 1.25 s ×6.6 | 1.73 s ×7.7 | 842 ms ×4.8 | 682 ms ×2.4 | 3.91 s ×4.4 | 343 ms ×2.0 | ×3.0 |
-| TypeScript | Node.js (type stripping) | 77 ms ×4.5 | 153 ms ×2.4 | 112 ms ×5.3 | 632 ms ×13 | 458 ms ×3.8 | 147 ms ×2.0 | 101 ms ×4.0 | 517 ms ×1.3 | 253 ms ×2.4 | 317 ms ×3.8 | 166 ms ×3.4 | 208 ms ×1.9 | 127 ms ×2.3 | 713 ms ×5.3 | 256 ms ×1.7 | 1.24 s ×1.2 | 190 ms ×2.6 | 800 ms ×1.2 | 1.03 s ×5.5 | 1000 ms ×4.4 | 717 ms ×4.1 | 2.48 s ×8.6 | 1.14 s ×1.3 | 404 ms ×2.4 | ×3.0 |
-| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | 56 ms ×3.3 | 119 ms ×1.8 | 77 ms ×3.6 | 159 ms ×3.4 | 371 ms ×3.1 | 124 ms ×1.7 | 84 ms ×3.3 | 464 ms ×1.2 | 420 ms ×4.1 | 1.72 s ×21 | 119 ms ×2.4 | 163 ms ×1.5 | 162 ms ×2.9 | 1.37 s ×10 | 545 ms ×3.7 | 1.47 s ×1.5 | 269 ms ×3.6 | 958 ms ×1.5 | 1.81 s ×9.6 | 1.48 s ×6.6 | 1.01 s ×5.7 | 349 ms ×1.2 | 1.06 s ×1.2 | 340 ms ×2.0 | ×3.0 |
-| Common Lisp | SBCL --script | 40 ms ×2.3 | 142 ms ×2.2 | 81 ms ×3.8 | 974 ms ×21 | 307 ms ×2.5 | 122 ms ×1.6 | 73 ms ×2.9 | 493 ms ×1.2 | 519 ms ×5.0 | 406 ms ×4.9 | 631 ms ×13 | 442 ms ×4.1 | 98 ms ×1.8 | 661 ms ×4.9 | 283 ms ×1.9 | 1.49 s ×1.5 | 164 ms ×2.2 | 915 ms ×1.4 | 1.32 s ×7.0 | 1.81 s ×8.0 | 930 ms ×5.3 | 732 ms ×2.5 | 3.86 s ×4.4 | 378 ms ×2.3 | ×3.4 |
-| JavaScript | Deno | 56 ms ×3.3 | 160 ms ×2.5 | 116 ms ×5.4 | 638 ms ×14 | 482 ms ×4.0 | 162 ms ×2.2 | 117 ms ×4.6 | 847 ms ×2.1 | 282 ms ×2.7 | 332 ms ×4.0 | 534 ms ×11 | 294 ms ×2.7 | 144 ms ×2.6 | 659 ms ×4.9 | 232 ms ×1.6 | 1.49 s ×1.5 | 191 ms ×2.6 | 938 ms ×1.4 | 1.09 s ×5.7 | 961 ms ×4.3 | 684 ms ×3.9 | 2.59 s ×9.0 | 1.86 s ×2.1 | 412 ms ×2.4 | ×3.5 |
-| TypeScript | Deno | 60 ms ×3.5 | 156 ms ×2.4 | 116 ms ×5.4 | 632 ms ×13 | 488 ms ×4.0 | 160 ms ×2.2 | 117 ms ×4.7 | 844 ms ×2.1 | 290 ms ×2.8 | 349 ms ×4.2 | 526 ms ×11 | 305 ms ×2.8 | 141 ms ×2.5 | 660 ms ×4.9 | 247 ms ×1.7 | 1.57 s ×1.6 | 205 ms ×2.8 | 951 ms ×1.5 | 1.08 s ×5.7 | 964 ms ×4.3 | 690 ms ×3.9 | 2.56 s ×8.9 | 1.84 s ×2.1 | 409 ms ×2.4 | ×3.5 |
-| Java | OpenJDK HotSpot | 58 ms ×3.4 | 123 ms ×1.9 | 90 ms ×4.2 | 587 ms ×12 | 305 ms ×2.5 | 122 ms ×1.7 | 95 ms ×3.8 | 651 ms ×1.6 | 390 ms ×3.8 | 369 ms ×4.4 | 128 ms ×2.6 | 210 ms ×2.0 | 890 ms ×16 | 902 ms ×6.7 | 1.29 s ×8.8 | 1.45 s ×1.5 | 1.00 s ×14 | 1.02 s ×1.6 | 815 ms ×4.3 | 1.42 s ×6.3 | 910 ms ×5.2 | 762 ms ×2.7 | 1.29 s ×1.5 | 339 ms ×2.0 | ×3.6 |
-| Haskell | GHC -O2 | 25 ms ×1.5 | 73 ms ×1.1 | 46 ms ×2.2 | 3.50 s ×74 | 1.24 s ×10 | 115 ms ×1.6 | 59 ms ×2.3 | 453 ms ×1.1 | 610 ms ×5.9 | 218 ms ×2.6 | 833 ms ×17 | 302 ms ×2.8 | 73 ms ×1.3 | 713 ms ×5.3 | 189 ms ×1.3 | 1.15 s ×1.2 | 100 ms ×1.3 | 751 ms ×1.2 | 1.89 s ×10.0 | 2.95 s ×13 | 1.93 s ×11 | 2.30 s ×8.0 | 7.84 s ×8.9 | 377 ms ×2.2 | ×3.6 |
-| Kotlin | Kotlin/JVM (HotSpot) | 83 ms ×4.9 | 125 ms ×1.9 | 101 ms ×4.7 | 602 ms ×13 | 303 ms ×2.5 | 132 ms ×1.8 | 107 ms ×4.3 | 700 ms ×1.8 | 589 ms ×5.7 | 430 ms ×5.2 | 146 ms ×3.0 | 205 ms ×1.9 | 897 ms ×16 | 920 ms ×6.8 | 1.31 s ×8.9 | 1.54 s ×1.6 | 1.02 s ×14 | 1.07 s ×1.6 | 850 ms ×4.5 | 1.56 s ×6.9 | 1.05 s ×6.0 | 774 ms ×2.7 | 1.59 s ×1.8 | 335 ms ×2.0 | ×3.9 |
-| PHP | PHP + OPcache tracing JIT | 48 ms ×2.8 | 302 ms ×4.6 | 86 ms ×4.0 | 473 ms ×10 | 446 ms ×3.7 | 718 ms ×9.7 | 262 ms ×10 | 938 ms ×2.4 | 397 ms ×3.8 | 734 ms ×8.8 | 735 ms ×15 | 848 ms ×7.9 | 96 ms ×1.7 | 721 ms ×5.3 | 217 ms ×1.5 | 1.72 s ×1.7 | 412 ms ×5.5 | 1.27 s ×2.0 | 1.11 s ×5.8 | 1.07 s ×4.8 | 1.86 s ×11 | 1.03 s ×3.6 | 1.82 s ×2.1 | 3.19 s ×19 | ×4.8 |
-| PHP | PHP (Zend VM, no JIT) | 41 ms ×2.4 | 559 ms ×8.6 | 378 ms ×18 | 507 ms ×11 | 491 ms ×4.0 | 1.18 s ×16 | 464 ms ×18 | 963 ms ×2.4 | 362 ms ×3.5 | 772 ms ×9.3 | 725 ms ×15 | 1.34 s ×12 | 94 ms ×1.7 | 684 ms ×5.1 | 201 ms ×1.4 | 1.67 s ×1.7 | 872 ms ×12 | 1.23 s ×1.9 | 1.44 s ×7.6 | 1.20 s ×5.3 | 2.41 s ×14 | 1.01 s ×3.5 | 1.79 s ×2.0 | 8.14 s ×48 | ×6.0 |
-| Python | CPython | 33 ms ×1.9 | 265 ms ×4.1 | 454 ms ×21 | 948 ms ×20 | 694 ms ×5.7 | 2.30 s ×31 | 450 ms ×18 | 911 ms ×2.3 | 408 ms ×4.0 | 572 ms ×6.9 | 73 ms ×1.5 | 2.43 s ×23 | 169 ms ×3.0 | 1.16 s ×8.6 | 732 ms ×5.0 | 2.72 s ×2.7 | 1.25 s ×17 | 1.64 s ×2.5 | 1.79 s ×9.4 | 2.08 s ×9.2 | 3.73 s ×21 | 1.62 s ×5.6 | 1.18 s ×1.3 | 16.4 s ×97 | ×7.3 |
-| Lua | Lua (PUC-Rio) | 18 ms ×1.0 | 536 ms ×8.2 | 239 ms ×11 | 626 ms ×13 | 506 ms ×4.2 | 456 ms ×6.2 | 193 ms ×7.7 | n/a | 1.93 s ×19 | 1.22 s ×15 | n/a | 2.81 s ×26 | n/a | n/a | n/a | n/a | n/a | n/a | 4.28 s ×23 | 4.03 s ×18 | 2.95 s ×17 | n/a | n/a | 6.21 s ×37 | ×11 |
-| R | Rscript | 116 ms ×6.8 | 395 ms ×6.1 | 284 ms ×13 | 441 ms ×9.4 | 2.03 s ×17 | 24.7 s ×336 | 303 ms ×12 | 1.26 s ×3.2 | 8.21 s ×79 | 963 ms ×12 | 689 ms ×14 | 339 ms ×3.1 | 255 ms ×4.6 | 1.49 s ×11 | 1.01 s ×6.9 | 6.05 s ×6.1 | 1.37 s ×18 | 2.78 s ×4.3 | 4.23 s ×22 | 5.48 s ×24 | 12.8 s ×73 | 881 ms ×3.1 | 1.60 s ×1.8 | 4.61 s ×27 | ×12 |
-| Perl | perl | 29 ms ×1.7 | 2.28 s ×35 | 1.11 s ×52 | 777 ms ×17 | 1.11 s ×9.1 | 2.94 s ×40 | 954 ms ×38 | 615 ms ×1.6 | 2.92 s ×28 | 2.24 s ×27 | n/a | 215 ms ×2.0 | n/a | n/a | n/a | 1.55 s ×1.6 | n/a | 861 ms ×1.3 | 3.64 s ×19 | 2.80 s ×12 | 6.37 s ×36 | 1.31 s ×4.6 | n/a | 29.5 s ×175 | ×12 |
-| C | GTK 4 (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | 1.20 s ×22 | 1.13 s ×8.4 | 1.27 s ×8.6 | — | 1.21 s ×16 | — | — | — | — | — | — | — | — |
-| C | libcurl (third-party, 10 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 174 ms ×1.2 | — | — | — | — | — | — | — | — | — | — |
-| C | GNU libmicrohttpd (third-party, 1 package) | — | — | — | — | — | — | — | 457 ms ×1.2 | — | — | — | — | — | — | — | 1.08 s ×1.1 | — | 689 ms ×1.1 | — | — | — | — | — | — | — |
-| C | cJSON + PCRE2 (third-party, 2 packages) | — | — | — | — | — | — | — | — | 301 ms ×2.9 | — | — | — | — | — | — | — | — | — | — | 272 ms ×1.2 | — | — | — | — | — |
-| C | libvips (third-party, 36 packages) | — | — | — | — | — | — | 59 ms ×2.4 | — | — | — | — | — | — | — | — | — | 188 ms ×2.5 | — | — | — | — | — | — | — | — |
-| C++ | MFC, MSVC /O2 (static) | — | — | — | — | — | — | — | — | — | — | — | — | 88 ms ×1.6 | 549 ms ×4.1 | 194 ms ×1.3 | — | 130 ms ×1.7 | — | — | — | — | — | — | — | — |
-| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | — | — | — | — | — | — | — | — | 503 ms ×4.9 | 127 ms ×1.5 | — | — | — | — | — | — | — | — | 401 ms ×2.1 | — | — | — | — | — | — |
-| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — | — | — | 419 ms ×1.1 | — | — | — | — | — | — | — | 993 ms ×1.0 | — | 672 ms ×1.0 | — | — | — | — | — | — | — |
-| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 175 ms ×1.2 | — | — | — | — | — | — | — | — | — | — |
-| C++ | Qt Widgets (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | 229 ms ×4.1 | 206 ms ×1.5 | 691 ms ×4.7 | — | 277 ms ×3.7 | — | — | — | — | — | — | — | — |
-| C++ | OpenCV (third-party, 3 packages) | — | — | — | — | — | — | 36 ms ×1.4 | — | — | — | — | — | — | — | — | — | 102 ms ×1.4 | — | — | — | — | — | — | — | — |
-| C++ | Drogon (third-party, 4 packages) | — | — | — | — | — | — | — | 451 ms ×1.1 | — | — | — | — | — | — | — | 1.08 s ×1.1 | — | 684 ms ×1.1 | — | — | — | — | — | — | — |
-| C++ | wxWidgets (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | 105 ms ×1.9 | 135 ms ×1.0 | 253 ms ×1.7 | — | 165 ms ×2.2 | — | — | — | — | — | — | — | — |
-| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | — | — | — | — | — | — | 109 ms ×1.1 | 122 ms ×1.5 | — | — | — | — | — | — | — | — | 696 ms ×3.7 | — | — | — | — | — | — |
-| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1.14 s ×5.1 | — | — | — | — | — |
-| Rust | axum + tokio (third-party, 54 packages) | — | — | — | — | — | — | — | 423 ms ×1.1 | — | — | — | — | — | — | — | 1.06 s ×1.1 | — | 714 ms ×1.1 | — | — | — | — | — | — | — |
-| Rust | eframe/egui (third-party, 180 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 632 ms ×11 | 587 ms ×4.3 | 655 ms ×4.5 | — | 647 ms ×8.7 | — | — | — | — | — | — | — | — |
-| Rust | reqwest for customer A + the std row's Win32/AppKit GUI (third-party, 72 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 192 ms ×1.3 | — | — | — | — | — | — | — | — | — | — |
-| Rust | image-rs (third-party, 7 packages) | — | — | — | — | — | — | 29 ms ×1.2 | — | — | — | — | — | — | — | — | — | 88 ms ×1.2 | — | — | — | — | — | — | — | — |
-| Rust | actix-web (third-party, 104 packages) | — | — | — | — | — | — | — | 426 ms ×1.1 | — | — | — | — | — | — | — | 1.06 s ×1.1 | — | 681 ms ×1.1 | — | — | — | — | — | — | — |
-| Rust | iced (third-party, 165 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 976 ms ×18 | 3.83 s ×28 | 1.07 s ×7.3 | — | 873 ms ×12 | — | — | — | — | — | — | — | — |
-| Go | Gin (third-party, 19 packages) | — | — | — | — | — | — | — | 449 ms ×1.1 | — | — | — | — | — | — | — | 1.22 s ×1.2 | — | 727 ms ×1.1 | — | — | — | — | — | — | — |
-| Go | shopspring/decimal (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 975 ms ×5.1 | — | — | — | — | — | — |
-| Go | Fyne (third-party, 25 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 484 ms ×8.7 | 484 ms ×3.6 | 542 ms ×3.7 | — | 354 ms ×4.8 | — | — | — | — | — | — | — | — |
-| Go | Echo (third-party, 1 package) | — | — | — | — | — | — | — | 427 ms ×1.1 | — | — | — | — | — | — | — | 1.18 s ×1.2 | — | 687 ms ×1.1 | — | — | — | — | — | — | — |
-| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | — | — | — | — | — | — | — | — | 1.20 s ×12 | — | — | — | — | — | — | — | — | — | 5.48 s ×29 | — | — | — | — | — | — |
-| Fortran | gtk-fortran 4.9.1 + GTK 4 (MSYS2 UCRT64), GNU Fortran -O2 | — | — | — | — | — | — | — | — | — | — | — | — | 1.32 s ×24 | 1.20 s ×8.9 | 1.41 s ×9.6 | — | 1.38 s ×19 | — | — | — | — | — | — | — | — |
-| C# | WPF, .NET 11 (CoreCLR JIT) | — | — | — | — | — | — | — | — | — | — | — | — | 490 ms ×8.8 | 518 ms ×3.8 | 756 ms ×5.2 | — | 659 ms ×8.9 | — | — | — | — | — | — | — | — |
-| C# | WinUI 3 (Windows App SDK 2.4, unpackaged, framework-dependent), .NET 11 (CoreCLR JIT) (first-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | 359 ms ×6.5 | 377 ms ×2.8 | 592 ms ×4.0 | — | 495 ms ×6.7 | — | — | — | — | — | — | — | — |
-| C# | .NET MAUI 11 (WinUI 3, unpackaged), .NET 11 (CoreCLR JIT) (first-party, 10 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 804 ms ×14 | 833 ms ×6.2 | 1.09 s ×7.4 | — | 876 ms ×12 | — | — | — | — | — | — | — | — |
-| C# | CsvHelper (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 212 ms ×2.5 | — | — | — | — | — | — | — | — | 1.59 s ×8.4 | — | — | — | — | — | — |
-| C# | Avalonia (third-party, 25 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 720 ms ×13 | 824 ms ×6.1 | 1.01 s ×6.9 | — | 716 ms ×9.6 | — | — | — | — | — | — | — | — |
-| C# | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — | — | 113 ms ×4.5 | — | — | — | — | — | — | — | — | — | 276 ms ×3.7 | — | — | — | — | — | — | — | — |
-| Visual Basic .NET | WPF, .NET 11 (CoreCLR JIT) | — | — | — | — | — | — | — | — | — | — | — | — | 509 ms ×9.2 | 536 ms ×4.0 | 753 ms ×5.1 | — | 688 ms ×9.3 | — | — | — | — | — | — | — | — |
-| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 221 ms ×2.7 | — | — | — | — | — | — | — | — | 1.67 s ×8.8 | — | — | — | — | — | — |
-| Visual Basic .NET | Avalonia (third-party, 25 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 745 ms ×13 | 818 ms ×6.1 | 996 ms ×6.8 | — | 761 ms ×10 | — | — | — | — | — | — | — | — |
-| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — | — | 127 ms ×5.0 | — | — | — | — | — | — | — | — | — | 324 ms ×4.4 | — | — | — | — | — | — | — | — |
-| Java | AWT, OpenJDK HotSpot | — | — | — | — | — | — | — | — | — | — | — | — | 535 ms ×9.6 | 11.1 s ×82 | 2.01 s ×14 | — | 765 ms ×10 | — | — | — | — | — | — | — | — |
-| Java | Jackson + Commons CSV (third-party, 6 packages) | — | — | — | — | — | — | — | — | 435 ms ×4.2 | 401 ms ×4.8 | — | — | — | — | — | — | — | — | 937 ms ×4.9 | — | — | — | — | — | — |
-| Java | OkHttp (third-party, 4 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1.33 s ×9.1 | — | — | — | — | — | — | — | — | — | — |
-| Java | Spring Boot (third-party, 39 packages) | — | — | — | — | — | — | — | 1.80 s ×4.5 | — | — | — | — | — | — | — | 2.88 s ×2.9 | — | 2.43 s ×3.7 | — | — | — | — | — | — | — |
-| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 1.13 s ×20 | 1.21 s ×9.0 | 1.56 s ×11 | — | 1.17 s ×16 | — | — | — | — | — | — | — | — |
-| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — | — | 178 ms ×7.1 | — | — | — | — | — | — | — | — | — | 1.06 s ×14 | — | — | — | — | — | — | — | — |
-| Java | Quarkus (third-party, 103 packages) | — | — | — | — | — | — | — | 1.45 s ×3.7 | — | — | — | — | — | — | — | 2.68 s ×2.7 | — | 2.03 s ×3.1 | — | — | — | — | — | — | — |
-| Java | SWT (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | 327 ms ×5.9 | 325 ms ×2.4 | 924 ms ×6.3 | — | 500 ms ×6.7 | — | — | — | — | — | — | — | — |
-| Kotlin | AWT, Kotlin/JVM (HotSpot) | — | — | — | — | — | — | — | — | — | — | — | — | 546 ms ×9.8 | 11.3 s ×84 | 2.08 s ×14 | — | 846 ms ×11 | — | — | — | — | — | — | — | — |
-| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | — | — | — | — | — | — | — | — | 698 ms ×6.8 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Kotlin | kotlin-csv (third-party, 5 packages) | — | — | — | — | — | — | — | — | — | 437 ms ×5.2 | — | — | — | — | — | — | — | — | 1.05 s ×5.6 | — | — | — | — | — | — |
-| Kotlin | OkHttp (third-party, 3 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1.31 s ×8.9 | — | — | — | — | — | — | — | — | — | — |
-| Kotlin | Spring Boot (third-party, 40 packages) | — | — | — | — | — | — | — | 1.92 s ×4.8 | — | — | — | — | — | — | — | 2.94 s ×3.0 | — | 2.47 s ×3.8 | — | — | — | — | — | — | — |
-| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 1.19 s ×21 | 1.23 s ×9.1 | 2.02 s ×14 | — | 1.27 s ×17 | — | — | — | — | — | — | — | — |
-| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — | — | 182 ms ×7.2 | — | — | — | — | — | — | — | — | — | 1.08 s ×15 | — | — | — | — | — | — | — | — |
-| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | — | — | — | — | — | — | 1.07 s ×2.7 | — | — | — | — | — | — | — | 2.46 s ×2.5 | — | 1.67 s ×2.6 | — | — | — | — | — | — | — |
-| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — | — | — | 563 ms ×1.4 | — | — | — | — | — | — | — | 1.30 s ×1.3 | — | 844 ms ×1.3 | — | — | — | — | — | — | — |
-| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — | — | — | 978 ms ×2.5 | — | — | — | — | — | — | — | 1.93 s ×1.9 | — | 1.30 s ×2.0 | — | — | — | — | — | — | — |
-| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — | — | — | 583 ms ×1.5 | — | — | — | — | — | — | — | 1.51 s ×1.5 | — | 925 ms ×1.4 | — | — | — | — | — | — | — |
-| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 728 ms ×8.7 | — | — | — | — | — | — | — | — | 1.64 s ×8.6 | — | — | — | — | — | — |
-| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 794 ms ×9.5 | — | — | — | — | — | — | — | — | 1.83 s ×9.6 | — | — | — | — | — | — |
-| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 758 ms ×9.1 | — | — | — | — | — | — | — | — | 2.11 s ×11 | — | — | — | — | — | — |
-| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 294 ms ×2.0 | — | — | — | — | — | — | — | — | — | — |
-| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 295 ms ×2.0 | — | — | — | — | — | — | — | — | — | — |
-| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 229 ms ×1.6 | — | — | — | — | — | — | — | — | — | — |
-| JavaScript | Electron (third-party, 13 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 427 ms ×7.7 | 1.18 s ×8.8 | 486 ms ×3.3 | — | 476 ms ×6.4 | — | — | — | — | — | — | — | — |
-| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 218 ms ×2.9 | — | — | — | — | — | — | — | — |
-| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 251 ms ×3.4 | — | — | — | — | — | — | — | — |
-| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 175 ms ×2.4 | — | — | — | — | — | — | — | — |
-| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — | — | — | 798 ms ×2.0 | — | — | — | — | — | — | — | 1.67 s ×1.7 | — | 1.09 s ×1.7 | — | — | — | — | — | — | — |
-| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — | — | — | 1.02 s ×2.6 | — | — | — | — | — | — | — | 2.35 s ×2.4 | — | 1.47 s ×2.3 | — | — | — | — | — | — | — |
-| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — | — | — | 746 ms ×1.9 | — | — | — | — | — | — | — | 1.91 s ×1.9 | — | 1.21 s ×1.9 | — | — | — | — | — | — | — |
-| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — | — | — | 601 ms ×1.5 | — | — | — | — | — | — | — | 1.32 s ×1.3 | — | 852 ms ×1.3 | — | — | — | — | — | — | — |
-| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — | — | — | 996 ms ×2.5 | — | — | — | — | — | — | — | 2.02 s ×2.0 | — | 1.33 s ×2.0 | — | — | — | — | — | — | — |
-| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — | — | — | 601 ms ×1.5 | — | — | — | — | — | — | — | 1.60 s ×1.6 | — | 933 ms ×1.4 | — | — | — | — | — | — | — |
-| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 809 ms ×9.7 | — | — | — | — | — | — | — | — | 1.78 s ×9.4 | — | — | — | — | — | — |
-| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 805 ms ×9.7 | — | — | — | — | — | — | — | — | 1.86 s ×9.8 | — | — | — | — | — | — |
-| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 789 ms ×9.5 | — | — | — | — | — | — | — | — | 2.11 s ×11 | — | — | — | — | — | — |
-| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 329 ms ×2.2 | — | — | — | — | — | — | — | — | — | — |
-| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 295 ms ×2.0 | — | — | — | — | — | — | — | — | — | — |
-| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 223 ms ×1.5 | — | — | — | — | — | — | — | — | — | — |
-| TypeScript | Electron (third-party, 13 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 431 ms ×7.8 | 1.20 s ×8.9 | 493 ms ×3.4 | — | 561 ms ×7.6 | — | — | — | — | — | — | — | — |
-| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 247 ms ×3.3 | — | — | — | — | — | — | — | — |
-| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 243 ms ×3.3 | — | — | — | — | — | — | — | — |
-| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 171 ms ×2.3 | — | — | — | — | — | — | — | — |
-| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — | — | — | 835 ms ×2.1 | — | — | — | — | — | — | — | 1.73 s ×1.7 | — | 1.18 s ×1.8 | — | — | — | — | — | — | — |
-| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — | — | — | 1.01 s ×2.6 | — | — | — | — | — | — | — | 2.19 s ×2.2 | — | 1.17 s ×1.8 | — | — | — | — | — | — | — |
-| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — | — | — | 697 ms ×1.8 | — | — | — | — | — | — | — | 1.72 s ×1.7 | — | 1.01 s ×1.6 | — | — | — | — | — | — | — |
-| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | — | — | — | — | — | — | — | — | 1.29 s ×13 | 5.49 s ×66 | — | — | — | — | — | — | — | — | 6.41 s ×34 | 2.42 s ×11 | — | — | — | — | — |
-| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | — | — | — | — | — | — | 707 ms ×1.8 | — | — | — | — | — | — | — | 1.72 s ×1.7 | — | 1.08 s ×1.7 | — | — | — | — | — | — | — |
-| Common Lisp | Dexador + SB-ALIEN GUI (third-party, 30 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 228 ms ×1.6 | — | — | — | — | — | — | — | — | — | — |
-| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | — | — | — | — | — | — | 98 ms ×3.9 | — | — | — | — | — | — | — | — | — | 203 ms ×2.7 | — | — | — | — | — | — | — | — |
-| Haskell | aeson + cassava + regex-tdfa (third-party, 53 packages) | — | — | — | — | — | — | — | — | 579 ms ×5.6 | 559 ms ×6.7 | — | — | — | — | — | — | — | — | 2.89 s ×15 | 18.8 s ×83 | — | — | — | — | — |
-| Haskell | servant-server + Warp + lucid (third-party, 131 packages) | — | — | — | — | — | — | — | 524 ms ×1.3 | — | — | — | — | — | — | — | 1.35 s ×1.4 | — | 759 ms ×1.2 | — | — | — | — | — | — | — |
-| Haskell | http-client (third-party, 24 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 197 ms ×1.3 | — | — | — | — | — | — | — | — | — | — |
-| Haskell | GTK 4 via gi-gtk4 (third-party, 67 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 1.18 s ×21 | 1.17 s ×8.6 | 1.28 s ×8.8 | — | 1.25 s ×17 | — | — | — | — | — | — | — | — |
-| Python | CPython + ctypes (OS GUI API) | — | — | — | — | — | — | — | — | — | — | — | — | 108 ms ×2.0 | 761 ms ×5.6 | 304 ms ×2.1 | — | 1.23 s ×17 | — | — | — | — | — | — | — | — |
-| Python | FastAPI + uvicorn (third-party, 17 packages) | — | — | — | — | — | — | — | 1.67 s ×4.2 | — | — | — | — | — | — | — | 4.03 s ×4.1 | — | 2.29 s ×3.5 | — | — | — | — | — | — | — |
-| Python | Flask on waitress (third-party, 8 packages) | — | — | — | — | — | — | — | 1.40 s ×3.5 | — | — | — | — | — | — | — | 4.02 s ×4.1 | — | 2.03 s ×3.1 | — | — | — | — | — | — | — |
-| Python | Django on waitress (third-party, 5 packages) | — | — | — | — | — | — | — | 1.54 s ×3.9 | — | — | — | — | — | — | — | 5.17 s ×5.2 | — | 2.22 s ×3.4 | — | — | — | — | — | — | — |
-| Python | requests + tkinter (third-party, 5 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 820 ms ×5.6 | — | — | — | — | — | — | — | — | — | — |
-| Python | PySide6 (third-party, 2 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 353 ms ×6.4 | 371 ms ×2.7 | 867 ms ×5.9 | — | 1.40 s ×19 | — | — | — | — | — | — | — | — |
-| Python | pandas (third-party, 4 packages) | — | — | — | — | — | — | — | — | — | 858 ms ×10 | — | — | — | — | — | — | — | — | 3.43 s ×18 | 4.87 s ×22 | — | — | — | — | — |
-| Python | Pillow (third-party, 1 package) | — | — | — | — | — | — | 538 ms ×21 | — | — | — | — | — | — | — | — | — | 1.28 s ×17 | — | — | — | — | — | — | — | — |
-| PHP | Laravel (third-party, 75 packages) | — | — | — | — | — | — | — | 20.8 s ×53 | — | — | — | — | — | — | — | 70.8 s ×71 | — | 37.2 s ×57 | — | — | — | — | — | — | — |
-| PHP | Guzzle (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 212 ms ×1.4 | — | — | — | — | — | — | — | — | — | — |
-| PHP | league/csv (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 1.31 s ×16 | — | — | — | — | — | — | — | — | 3.34 s ×18 | — | — | — | — | — | — |
-| PHP | Imagick ⚠ (third-party, 2 packages) | — | — | — | — | — | — | 641 ms ×25 | — | — | — | — | — | — | — | — | — | 1.05 s ×14 | — | — | — | — | — | — | — | — |
-| PHP | Symfony (third-party, 25 packages) | — | — | — | — | — | — | — | 4.79 s ×12 | — | — | — | — | — | — | — | 64.8 s ×65 | — | 37.8 s ×58 | — | — | — | — | — | — | — |
-| Perl | Text::CSV_XS (third-party, 1 package) | — | — | — | — | — | — | — | — | n/a | 686 ms ×8.2 | — | — | — | — | — | — | — | — | 3.84 s ×20 | — | — | — | — | — | — |
-| Perl | Mojolicious (third-party, 1 package) | — | — | — | — | — | — | — | 2.17 s ×5.5 | — | — | — | — | — | — | — | 5.99 s ×6.0 | — | 3.61 s ×5.6 | — | — | — | — | — | — | — |
-| Perl | Prima (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | 281 ms ×5.1 | 313 ms ×2.3 | 501 ms ×3.4 | — | 2.62 s ×35 | — | — | — | — | — | — | — | — |
-| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 611 ms ×4.2 | — | — | — | — | — | — | — | — | — | — |
-| Perl | Imager (third-party, 1 package) | — | — | — | — | — | — | 1.02 s ×40 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Perl | Dancer2 (third-party, 2 packages) | — | — | — | — | — | — | — | 2.83 s ×7.1 | — | — | — | — | — | — | — | 8.73 s ×8.8 | — | 4.59 s ×7.1 | — | — | — | — | — | — | — |
-| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | — | — | — | — | — | — | — | — | 394 ms ×3.8 | 1.91 s ×23 | — | — | — | — | — | — | — | — | 4.52 s ×24 | 3.68 s ×16 | — | — | — | — | — |
-| Lua | Pegasus (third-party, 6 packages) | — | — | — | — | — | — | — | 485 ms ×1.2 | — | — | — | — | — | — | — | 1.43 s ×1.4 | — | 843 ms ×1.3 | — | — | — | — | — | — | — |
-| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | — | — | — | — | — | — | — | — | 11.9 s ×115 | 1.02 s ×12 | — | — | — | — | — | — | — | — | 4.52 s ×24 | 3.37 s ×15 | — | — | — | — | — |
-| R | plumber (third-party, 20 packages) | — | — | — | — | — | — | — | 3.48 s ×8.8 | — | — | — | — | — | — | — | 13.7 s ×14 | — | 7.27 s ×11 | — | — | — | — | — | — | — |
-| R | httr2 + tcltk (third-party, 13 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1.26 s ×8.6 | — | — | — | — | — | — | — | — | — | — |
-| R | magick + tcltk (third-party, 4 packages) | — | — | — | — | — | — | 377 ms ×15 | — | — | — | — | — | — | — | — | — | 1.04 s ×14 | — | — | — | — | — | — | — | — |
+| Language | Variant | hello | primes | matmul | sort | geo-mean × (all tasks) |
+|---|---|---:|---:|---:|---:|---:|
+| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 17 ms ×1.0 | 90 ms ×1.4 | 23 ms ×1.1 | 47 ms ×1.0 | ×1.4 |
+| C | MSVC /O2 | 18 ms ×1.0 | 69 ms ×1.1 | 22 ms ×1.0 | 173 ms ×3.7 | ×1.4 |
+| Rust | rustc -C opt-level=3 (= cargo --release) | 18 ms ×1.0 | 90 ms ×1.4 | 23 ms ×1.1 | 47 ms ×1.0 | ×1.4 |
+| C | Clang -O2 (MSVC target) | 17 ms ×1.0 | 65 ms ×1.0 | 22 ms ×1.0 | 182 ms ×3.9 | ×1.4 |
+| C | GCC -O2 (MinGW-w64, static) | 17 ms ×1.0 | 72 ms ×1.1 | 21 ms ×1.0 | 205 ms ×4.4 | ×1.4 |
+| x86-64 Assembly | NASM win64 + gcc link | 18 ms ×1.0 | 78 ms ×1.2 | 28 ms ×1.3 | 111 ms ×2.3 | ×1.4 |
+| Fortran | GNU Fortran -O2 | 19 ms ×1.1 | 72 ms ×1.1 | 26 ms ×1.2 | 121 ms ×2.6 | ×1.5 |
+| Go | Go (gc) -ldflags="-s -w" -trimpath | 20 ms ×1.1 | 66 ms ×1.0 | 26 ms ×1.2 | 135 ms ×2.9 | ×1.6 |
+| Go | Go (gc) go build | 20 ms ×1.2 | 69 ms ×1.1 | 27 ms ×1.3 | 134 ms ×2.9 | ×1.6 |
+| C++ | g++ -O2 (MinGW-w64, static) | 17 ms ×1.0 | 72 ms ×1.1 | 21 ms ×1.0 | 111 ms ×2.4 | ×1.7 |
+| C++ | clang++ -O2 (MSVC target) | 18 ms ×1.1 | 66 ms ×1.0 | 23 ms ×1.1 | 132 ms ×2.8 | ×1.8 |
+| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 25 ms ×1.5 | 76 ms ×1.2 | 32 ms ×1.5 | 158 ms ×3.4 | ×1.8 |
+| C++ | MSVC /O2 | 17 ms ×1.0 | 71 ms ×1.1 | 25 ms ×1.2 | 135 ms ×2.9 | ×1.8 |
+| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 27 ms ×1.6 | 86 ms ×1.3 | 45 ms ×2.1 | 161 ms ×3.4 | ×2.2 |
+| TypeScript | Bun | 28 ms ×1.6 | 99 ms ×1.5 | 50 ms ×2.3 | 377 ms ×8.0 | ×2.2 |
+| JavaScript | Bun | 28 ms ×1.6 | 101 ms ×1.6 | 55 ms ×2.6 | 375 ms ×8.0 | ×2.3 |
+| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | 47 ms ×2.8 | 117 ms ×1.8 | 65 ms ×3.0 | 159 ms ×3.4 | ×2.6 |
+| JavaScript | Node.js | 49 ms ×2.9 | 123 ms ×1.9 | 115 ms ×5.4 | 579 ms ×12 | ×2.7 |
+| Swift | swiftc -O -static-stdlib | 33 ms ×2.0 | 113 ms ×1.7 | 63 ms ×3.0 | 193 ms ×4.1 | ×2.8 |
+| Swift | swiftc -O | 25 ms ×1.5 | 140 ms ×2.2 | 88 ms ×4.1 | 194 ms ×4.1 | ×2.9 |
+| Common Lisp | SBCL executable image | 38 ms ×2.2 | 98 ms ×1.5 | 70 ms ×3.3 | 944 ms ×20 | ×3.0 |
+| TypeScript | Node.js (type stripping) | 77 ms ×4.5 | 153 ms ×2.4 | 112 ms ×5.3 | 632 ms ×13 | ×3.0 |
+| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | 56 ms ×3.3 | 119 ms ×1.8 | 77 ms ×3.6 | 159 ms ×3.4 | ×3.0 |
+| Common Lisp | SBCL --script | 40 ms ×2.3 | 142 ms ×2.2 | 81 ms ×3.8 | 974 ms ×21 | ×3.4 |
+| JavaScript | Deno | 56 ms ×3.3 | 160 ms ×2.5 | 116 ms ×5.4 | 638 ms ×14 | ×3.5 |
+| TypeScript | Deno | 60 ms ×3.5 | 156 ms ×2.4 | 116 ms ×5.4 | 632 ms ×13 | ×3.5 |
+| Java | OpenJDK HotSpot | 58 ms ×3.4 | 123 ms ×1.9 | 90 ms ×4.2 | 587 ms ×12 | ×3.6 |
+| Haskell | GHC -O2 | 25 ms ×1.5 | 73 ms ×1.1 | 46 ms ×2.2 | 3.50 s ×74 | ×3.6 |
+| Kotlin | Kotlin/JVM (HotSpot) | 83 ms ×4.9 | 125 ms ×1.9 | 101 ms ×4.7 | 602 ms ×13 | ×3.9 |
+| PHP | PHP + OPcache tracing JIT | 48 ms ×2.8 | 302 ms ×4.6 | 86 ms ×4.0 | 473 ms ×10 | ×4.8 |
+| PHP | PHP (Zend VM, no JIT) | 41 ms ×2.4 | 559 ms ×8.6 | 378 ms ×18 | 507 ms ×11 | ×6.0 |
+| Python | CPython | 33 ms ×1.9 | 265 ms ×4.1 | 454 ms ×21 | 948 ms ×20 | ×7.3 |
+| Lua | Lua (PUC-Rio) | 18 ms ×1.0 | 536 ms ×8.2 | 239 ms ×11 | 626 ms ×13 | ×11 |
+| R | Rscript | 116 ms ×6.8 | 395 ms ×6.1 | 284 ms ×13 | 441 ms ×9.4 | ×12 |
+| Perl | perl | 29 ms ×1.7 | 2.28 s ×35 | 1.11 s ×52 | 777 ms ×17 | ×12 |
+| C | GTK 4 (third-party, 1 package) | — | — | — | — | — |
+| C | libcurl (third-party, 10 packages) | — | — | — | — | — |
+| C | GNU libmicrohttpd (third-party, 1 package) | — | — | — | — | — |
+| C | cJSON + PCRE2 (third-party, 2 packages) | — | — | — | — | — |
+| C | libvips (third-party, 36 packages) | — | — | — | — | — |
+| C++ | MFC, MSVC /O2 (static) | — | — | — | — | — |
+| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | — | — | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — |
+| C++ | Qt Widgets (third-party, 1 package) | — | — | — | — | — |
+| C++ | OpenCV (third-party, 3 packages) | — | — | — | — | — |
+| C++ | Drogon (third-party, 4 packages) | — | — | — | — | — |
+| C++ | wxWidgets (third-party, 1 package) | — | — | — | — | — |
+| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | — | — | — |
+| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | — | — |
+| Rust | axum + tokio (third-party, 54 packages) | — | — | — | — | — |
+| Rust | eframe/egui (third-party, 180 packages) | — | — | — | — | — |
+| Rust | reqwest for customer A + the std row's Win32/AppKit GUI (third-party, 72 packages) | — | — | — | — | — |
+| Rust | image-rs (third-party, 7 packages) | — | — | — | — | — |
+| Rust | actix-web (third-party, 104 packages) | — | — | — | — | — |
+| Rust | iced (third-party, 165 packages) | — | — | — | — | — |
+| Go | Gin (third-party, 19 packages) | — | — | — | — | — |
+| Go | shopspring/decimal (third-party, 1 package) | — | — | — | — | — |
+| Go | Fyne (third-party, 25 packages) | — | — | — | — | — |
+| Go | Echo (third-party, 1 package) | — | — | — | — | — |
+| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | — | — | — | — | — |
+| Fortran | gtk-fortran 4.9.1 + GTK 4 (MSYS2 UCRT64), GNU Fortran -O2 | — | — | — | — | — |
+| C# | WPF, .NET 11 (CoreCLR JIT) | — | — | — | — | — |
+| C# | WinUI 3 (Windows App SDK 2.4, unpackaged, framework-dependent), .NET 11 (CoreCLR JIT) (first-party, 1 package) | — | — | — | — | — |
+| C# | .NET MAUI 11 (WinUI 3, unpackaged), .NET 11 (CoreCLR JIT) (first-party, 10 packages) | — | — | — | — | — |
+| C# | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| C# | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| C# | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Visual Basic .NET | WPF, .NET 11 (CoreCLR JIT) | — | — | — | — | — |
+| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| Visual Basic .NET | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Java | AWT, OpenJDK HotSpot | — | — | — | — | — |
+| Java | Jackson + Commons CSV (third-party, 6 packages) | — | — | — | — | — |
+| Java | OkHttp (third-party, 4 packages) | — | — | — | — | — |
+| Java | Spring Boot (third-party, 39 packages) | — | — | — | — | — |
+| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | — | — | — | — | — |
+| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Java | Quarkus (third-party, 103 packages) | — | — | — | — | — |
+| Java | SWT (third-party, 1 package) | — | — | — | — | — |
+| Kotlin | AWT, Kotlin/JVM (HotSpot) | — | — | — | — | — |
+| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | — | — | — | — | — |
+| Kotlin | kotlin-csv (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | OkHttp (third-party, 3 packages) | — | — | — | — | — |
+| Kotlin | Spring Boot (third-party, 40 packages) | — | — | — | — | — |
+| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | — | — | — | — | — |
+| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | — | — | — | — | — |
+| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | — | — | — | — |
+| Common Lisp | Dexador + SB-ALIEN GUI (third-party, 30 packages) | — | — | — | — | — |
+| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | — | — | — | — | — |
+| Haskell | aeson + cassava + regex-tdfa (third-party, 53 packages) | — | — | — | — | — |
+| Haskell | servant-server + Warp + lucid (third-party, 131 packages) | — | — | — | — | — |
+| Haskell | http-client (third-party, 24 packages) | — | — | — | — | — |
+| Haskell | GTK 4 via gi-gtk4 (third-party, 67 packages) | — | — | — | — | — |
+| Python | CPython + ctypes (OS GUI API) | — | — | — | — | — |
+| Python | FastAPI + uvicorn (third-party, 17 packages) | — | — | — | — | — |
+| Python | Flask on waitress (third-party, 8 packages) | — | — | — | — | — |
+| Python | Django on waitress (third-party, 5 packages) | — | — | — | — | — |
+| Python | requests + tkinter (third-party, 5 packages) | — | — | — | — | — |
+| Python | PySide6 (third-party, 2 packages) | — | — | — | — | — |
+| Python | pandas (third-party, 4 packages) | — | — | — | — | — |
+| Python | Pillow (third-party, 1 package) | — | — | — | — | — |
+| PHP | Laravel (third-party, 75 packages) | — | — | — | — | — |
+| PHP | Guzzle (third-party, 9 packages) | — | — | — | — | — |
+| PHP | league/csv (third-party, 1 package) | — | — | — | — | — |
+| PHP | Imagick ⚠ (third-party, 2 packages) | — | — | — | — | — |
+| PHP | Symfony (third-party, 25 packages) | — | — | — | — | — |
+| Perl | Text::CSV_XS (third-party, 1 package) | — | — | — | — | — |
+| Perl | Mojolicious (third-party, 1 package) | — | — | — | — | — |
+| Perl | Prima (third-party, 1 package) | — | — | — | — | — |
+| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | — | — | — |
+| Perl | Imager (third-party, 1 package) | — | — | — | — | — |
+| Perl | Dancer2 (third-party, 2 packages) | — | — | — | — | — |
+| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | — | — | — | — | — |
+| Lua | Pegasus (third-party, 6 packages) | — | — | — | — | — |
+| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | — | — | — | — | — |
+| R | plumber (third-party, 20 packages) | — | — | — | — | — |
+| R | httr2 + tcltk (third-party, 13 packages) | — | — | — | — | — |
+| R | magick + tcltk (third-party, 4 packages) | — | — | — | — | — |
+
+| Language | Variant | wordfreq | fileio | image | http | geo-mean × (all tasks) |
+|---|---|---:|---:|---:|---:|---:|
+| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 143 ms ×1.2 | 81 ms ×1.1 | 26 ms ×1.1 | 410 ms ×1.0 | ×1.4 |
+| C | MSVC /O2 | 136 ms ×1.1 | 74 ms ×1.0 | 26 ms ×1.0 | 427 ms ×1.1 | ×1.4 |
+| Rust | rustc -C opt-level=3 (= cargo --release) | 141 ms ×1.2 | 81 ms ×1.1 | 26 ms ×1.1 | 405 ms ×1.0 | ×1.4 |
+| C | Clang -O2 (MSVC target) | 138 ms ×1.1 | 81 ms ×1.1 | 26 ms ×1.0 | 429 ms ×1.1 | ×1.4 |
+| C | GCC -O2 (MinGW-w64, static) | 138 ms ×1.1 | 81 ms ×1.1 | 25 ms ×1.0 | 408 ms ×1.0 | ×1.4 |
+| x86-64 Assembly | NASM win64 + gcc link | 121 ms ×1.0 | 83 ms ×1.1 | 33 ms ×1.3 | 409 ms ×1.0 | ×1.4 |
+| Fortran | GNU Fortran -O2 | 142 ms ×1.2 | 83 ms ×1.1 | 29 ms ×1.1 | 455 ms ×1.1 | ×1.5 |
+| Go | Go (gc) -ldflags="-s -w" -trimpath | 178 ms ×1.5 | 84 ms ×1.1 | 47 ms ×1.9 | 425 ms ×1.1 | ×1.6 |
+| Go | Go (gc) go build | 180 ms ×1.5 | 83 ms ×1.1 | 47 ms ×1.9 | 453 ms ×1.1 | ×1.6 |
+| C++ | g++ -O2 (MinGW-w64, static) | 154 ms ×1.3 | 80 ms ×1.1 | 28 ms ×1.1 | 405 ms ×1.0 | ×1.7 |
+| C++ | clang++ -O2 (MSVC target) | 150 ms ×1.2 | 90 ms ×1.2 | 30 ms ×1.2 | 396 ms ×1.0 | ×1.8 |
+| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 184 ms ×1.5 | 88 ms ×1.2 | 34 ms ×1.4 | 426 ms ×1.1 | ×1.8 |
+| C++ | MSVC /O2 | 198 ms ×1.6 | 84 ms ×1.1 | 30 ms ×1.2 | 409 ms ×1.0 | ×1.8 |
+| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 312 ms ×2.6 | 89 ms ×1.2 | 42 ms ×1.7 | 405 ms ×1.0 | ×2.2 |
+| TypeScript | Bun | 401 ms ×3.3 | 94 ms ×1.3 | 53 ms ×2.1 | 506 ms ×1.3 | ×2.2 |
+| JavaScript | Bun | 393 ms ×3.2 | 96 ms ×1.3 | 95 ms ×3.8 | 542 ms ×1.4 | ×2.3 |
+| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | 224 ms ×1.8 | 133 ms ×1.8 | 75 ms ×3.0 | 453 ms ×1.1 | ×2.6 |
+| JavaScript | Node.js | 427 ms ×3.5 | 127 ms ×1.7 | 77 ms ×3.1 | 458 ms ×1.2 | ×2.7 |
+| Swift | swiftc -O -static-stdlib | 277 ms ×2.3 | 114 ms ×1.5 | 50 ms ×2.0 | 458 ms ×1.2 | ×2.8 |
+| Swift | swiftc -O | 277 ms ×2.3 | 105 ms ×1.4 | 57 ms ×2.3 | 464 ms ×1.2 | ×2.9 |
+| Common Lisp | SBCL executable image | 302 ms ×2.5 | 117 ms ×1.6 | 63 ms ×2.5 | 473 ms ×1.2 | ×3.0 |
+| TypeScript | Node.js (type stripping) | 458 ms ×3.8 | 147 ms ×2.0 | 101 ms ×4.0 | 517 ms ×1.3 | ×3.0 |
+| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | 371 ms ×3.1 | 124 ms ×1.7 | 84 ms ×3.3 | 464 ms ×1.2 | ×3.0 |
+| Common Lisp | SBCL --script | 307 ms ×2.5 | 122 ms ×1.6 | 73 ms ×2.9 | 493 ms ×1.2 | ×3.4 |
+| JavaScript | Deno | 482 ms ×4.0 | 162 ms ×2.2 | 117 ms ×4.6 | 847 ms ×2.1 | ×3.5 |
+| TypeScript | Deno | 488 ms ×4.0 | 160 ms ×2.2 | 117 ms ×4.7 | 844 ms ×2.1 | ×3.5 |
+| Java | OpenJDK HotSpot | 305 ms ×2.5 | 122 ms ×1.7 | 95 ms ×3.8 | 651 ms ×1.6 | ×3.6 |
+| Haskell | GHC -O2 | 1.24 s ×10 | 115 ms ×1.6 | 59 ms ×2.3 | 453 ms ×1.1 | ×3.6 |
+| Kotlin | Kotlin/JVM (HotSpot) | 303 ms ×2.5 | 132 ms ×1.8 | 107 ms ×4.3 | 700 ms ×1.8 | ×3.9 |
+| PHP | PHP + OPcache tracing JIT | 446 ms ×3.7 | 718 ms ×9.7 | 262 ms ×10 | 938 ms ×2.4 | ×4.8 |
+| PHP | PHP (Zend VM, no JIT) | 491 ms ×4.0 | 1.18 s ×16 | 464 ms ×18 | 963 ms ×2.4 | ×6.0 |
+| Python | CPython | 694 ms ×5.7 | 2.30 s ×31 | 450 ms ×18 | 911 ms ×2.3 | ×7.3 |
+| Lua | Lua (PUC-Rio) | 506 ms ×4.2 | 456 ms ×6.2 | 193 ms ×7.7 | n/a | ×11 |
+| R | Rscript | 2.03 s ×17 | 24.7 s ×336 | 303 ms ×12 | 1.26 s ×3.2 | ×12 |
+| Perl | perl | 1.11 s ×9.1 | 2.94 s ×40 | 954 ms ×38 | 615 ms ×1.6 | ×12 |
+| C | GTK 4 (third-party, 1 package) | — | — | — | — | — |
+| C | libcurl (third-party, 10 packages) | — | — | — | — | — |
+| C | GNU libmicrohttpd (third-party, 1 package) | — | — | — | 457 ms ×1.2 | — |
+| C | cJSON + PCRE2 (third-party, 2 packages) | — | — | — | — | — |
+| C | libvips (third-party, 36 packages) | — | — | 59 ms ×2.4 | — | — |
+| C++ | MFC, MSVC /O2 (static) | — | — | — | — | — |
+| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | — | — | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | 419 ms ×1.1 | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — |
+| C++ | Qt Widgets (third-party, 1 package) | — | — | — | — | — |
+| C++ | OpenCV (third-party, 3 packages) | — | — | 36 ms ×1.4 | — | — |
+| C++ | Drogon (third-party, 4 packages) | — | — | — | 451 ms ×1.1 | — |
+| C++ | wxWidgets (third-party, 1 package) | — | — | — | — | — |
+| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | — | — | — |
+| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | — | — |
+| Rust | axum + tokio (third-party, 54 packages) | — | — | — | 423 ms ×1.1 | — |
+| Rust | eframe/egui (third-party, 180 packages) | — | — | — | — | — |
+| Rust | reqwest for customer A + the std row's Win32/AppKit GUI (third-party, 72 packages) | — | — | — | — | — |
+| Rust | image-rs (third-party, 7 packages) | — | — | 29 ms ×1.2 | — | — |
+| Rust | actix-web (third-party, 104 packages) | — | — | — | 426 ms ×1.1 | — |
+| Rust | iced (third-party, 165 packages) | — | — | — | — | — |
+| Go | Gin (third-party, 19 packages) | — | — | — | 449 ms ×1.1 | — |
+| Go | shopspring/decimal (third-party, 1 package) | — | — | — | — | — |
+| Go | Fyne (third-party, 25 packages) | — | — | — | — | — |
+| Go | Echo (third-party, 1 package) | — | — | — | 427 ms ×1.1 | — |
+| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | — | — | — | — | — |
+| Fortran | gtk-fortran 4.9.1 + GTK 4 (MSYS2 UCRT64), GNU Fortran -O2 | — | — | — | — | — |
+| C# | WPF, .NET 11 (CoreCLR JIT) | — | — | — | — | — |
+| C# | WinUI 3 (Windows App SDK 2.4, unpackaged, framework-dependent), .NET 11 (CoreCLR JIT) (first-party, 1 package) | — | — | — | — | — |
+| C# | .NET MAUI 11 (WinUI 3, unpackaged), .NET 11 (CoreCLR JIT) (first-party, 10 packages) | — | — | — | — | — |
+| C# | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| C# | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| C# | Magick.NET-Q8 (third-party, 2 packages) | — | — | 113 ms ×4.5 | — | — |
+| Visual Basic .NET | WPF, .NET 11 (CoreCLR JIT) | — | — | — | — | — |
+| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| Visual Basic .NET | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | — | — | 127 ms ×5.0 | — | — |
+| Java | AWT, OpenJDK HotSpot | — | — | — | — | — |
+| Java | Jackson + Commons CSV (third-party, 6 packages) | — | — | — | — | — |
+| Java | OkHttp (third-party, 4 packages) | — | — | — | — | — |
+| Java | Spring Boot (third-party, 39 packages) | — | — | — | 1.80 s ×4.5 | — |
+| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | — | — | — | — | — |
+| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | 178 ms ×7.1 | — | — |
+| Java | Quarkus (third-party, 103 packages) | — | — | — | 1.45 s ×3.7 | — |
+| Java | SWT (third-party, 1 package) | — | — | — | — | — |
+| Kotlin | AWT, Kotlin/JVM (HotSpot) | — | — | — | — | — |
+| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | — | — | — | — | — |
+| Kotlin | kotlin-csv (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | OkHttp (third-party, 3 packages) | — | — | — | — | — |
+| Kotlin | Spring Boot (third-party, 40 packages) | — | — | — | 1.92 s ×4.8 | — |
+| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | — | — | — | — | — |
+| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | 182 ms ×7.2 | — | — |
+| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | — | — | 1.07 s ×2.7 | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | 563 ms ×1.4 | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | 978 ms ×2.5 | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | 583 ms ×1.5 | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | 798 ms ×2.0 | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | 1.02 s ×2.6 | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | 746 ms ×1.9 | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | 601 ms ×1.5 | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | 996 ms ×2.5 | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | 601 ms ×1.5 | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | 835 ms ×2.1 | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | 1.01 s ×2.6 | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | 697 ms ×1.8 | — |
+| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | — | — | — | — | — |
+| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | — | — | 707 ms ×1.8 | — |
+| Common Lisp | Dexador + SB-ALIEN GUI (third-party, 30 packages) | — | — | — | — | — |
+| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | — | — | 98 ms ×3.9 | — | — |
+| Haskell | aeson + cassava + regex-tdfa (third-party, 53 packages) | — | — | — | — | — |
+| Haskell | servant-server + Warp + lucid (third-party, 131 packages) | — | — | — | 524 ms ×1.3 | — |
+| Haskell | http-client (third-party, 24 packages) | — | — | — | — | — |
+| Haskell | GTK 4 via gi-gtk4 (third-party, 67 packages) | — | — | — | — | — |
+| Python | CPython + ctypes (OS GUI API) | — | — | — | — | — |
+| Python | FastAPI + uvicorn (third-party, 17 packages) | — | — | — | 1.67 s ×4.2 | — |
+| Python | Flask on waitress (third-party, 8 packages) | — | — | — | 1.40 s ×3.5 | — |
+| Python | Django on waitress (third-party, 5 packages) | — | — | — | 1.54 s ×3.9 | — |
+| Python | requests + tkinter (third-party, 5 packages) | — | — | — | — | — |
+| Python | PySide6 (third-party, 2 packages) | — | — | — | — | — |
+| Python | pandas (third-party, 4 packages) | — | — | — | — | — |
+| Python | Pillow (third-party, 1 package) | — | — | 538 ms ×21 | — | — |
+| PHP | Laravel (third-party, 75 packages) | — | — | — | 20.8 s ×53 | — |
+| PHP | Guzzle (third-party, 9 packages) | — | — | — | — | — |
+| PHP | league/csv (third-party, 1 package) | — | — | — | — | — |
+| PHP | Imagick ⚠ (third-party, 2 packages) | — | — | 641 ms ×25 | — | — |
+| PHP | Symfony (third-party, 25 packages) | — | — | — | 4.79 s ×12 | — |
+| Perl | Text::CSV_XS (third-party, 1 package) | — | — | — | — | — |
+| Perl | Mojolicious (third-party, 1 package) | — | — | — | 2.17 s ×5.5 | — |
+| Perl | Prima (third-party, 1 package) | — | — | — | — | — |
+| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | — | — | — |
+| Perl | Imager (third-party, 1 package) | — | — | 1.02 s ×40 | — | — |
+| Perl | Dancer2 (third-party, 2 packages) | — | — | — | 2.83 s ×7.1 | — |
+| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | — | — | — | — | — |
+| Lua | Pegasus (third-party, 6 packages) | — | — | — | 485 ms ×1.2 | — |
+| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | — | — | — | — | — |
+| R | plumber (third-party, 20 packages) | — | — | — | 3.48 s ×8.8 | — |
+| R | httr2 + tcltk (third-party, 13 packages) | — | — | — | — | — |
+| R | magick + tcltk (third-party, 4 packages) | — | — | 377 ms ×15 | — | — |
+
+| Language | Variant | json | csv | fswalk | gunzip | geo-mean × (all tasks) |
+|---|---|---:|---:|---:|---:|---:|
+| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 239 ms ×2.3 | 110 ms ×1.3 | 49 ms ×1.0 | 217 ms ×2.0 | ×1.4 |
+| C | MSVC /O2 | 111 ms ×1.1 | 87 ms ×1.0 | 60 ms ×1.2 | 194 ms ×1.8 | ×1.4 |
+| Rust | rustc -C opt-level=3 (= cargo --release) | 241 ms ×2.3 | 109 ms ×1.3 | 50 ms ×1.0 | 219 ms ×2.0 | ×1.4 |
+| C | Clang -O2 (MSVC target) | 107 ms ×1.0 | 83 ms ×1.0 | 60 ms ×1.2 | 189 ms ×1.8 | ×1.4 |
+| C | GCC -O2 (MinGW-w64, static) | 108 ms ×1.0 | 83 ms ×1.0 | 58 ms ×1.2 | 189 ms ×1.7 | ×1.4 |
+| x86-64 Assembly | NASM win64 + gcc link | 103 ms ×1.0 | 92 ms ×1.1 | 52 ms ×1.0 | 179 ms ×1.7 | ×1.4 |
+| Fortran | GNU Fortran -O2 | 123 ms ×1.2 | 84 ms ×1.0 | 57 ms ×1.2 | 262 ms ×2.4 | ×1.5 |
+| Go | Go (gc) -ldflags="-s -w" -trimpath | 191 ms ×1.8 | 109 ms ×1.3 | 66 ms ×1.3 | 198 ms ×1.8 | ×1.6 |
+| Go | Go (gc) go build | 190 ms ×1.8 | 108 ms ×1.3 | 65 ms ×1.3 | 196 ms ×1.8 | ×1.6 |
+| C++ | g++ -O2 (MinGW-w64, static) | 338 ms ×3.3 | 122 ms ×1.5 | 233 ms ×4.7 | 213 ms ×2.0 | ×1.7 |
+| C++ | clang++ -O2 (MSVC target) | 266 ms ×2.6 | 169 ms ×2.0 | 75 ms ×1.5 | 241 ms ×2.2 | ×1.8 |
+| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 160 ms ×1.5 | 174 ms ×2.1 | 50 ms ×1.0 | 108 ms ×1.0 | ×1.8 |
+| C++ | MSVC /O2 | 293 ms ×2.8 | 188 ms ×2.3 | 75 ms ×1.5 | 231 ms ×2.1 | ×1.8 |
+| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 164 ms ×1.6 | 1.41 s ×17 | 56 ms ×1.1 | 126 ms ×1.2 | ×2.2 |
+| TypeScript | Bun | 147 ms ×1.4 | 232 ms ×2.8 | 99 ms ×2.0 | 154 ms ×1.4 | ×2.2 |
+| JavaScript | Bun | 153 ms ×1.5 | 235 ms ×2.8 | 99 ms ×2.0 | 153 ms ×1.4 | ×2.3 |
+| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | 415 ms ×4.0 | 283 ms ×3.4 | 109 ms ×2.2 | 138 ms ×1.3 | ×2.6 |
+| JavaScript | Node.js | 209 ms ×2.0 | 287 ms ×3.4 | 139 ms ×2.8 | 180 ms ×1.7 | ×2.7 |
+| Swift | swiftc -O -static-stdlib | 1.18 s ×11 | 356 ms ×4.3 | 566 ms ×11 | 261 ms ×2.4 | ×2.8 |
+| Swift | swiftc -O | 1.27 s ×12 | 362 ms ×4.3 | 574 ms ×12 | 269 ms ×2.5 | ×2.9 |
+| Common Lisp | SBCL executable image | 495 ms ×4.8 | 381 ms ×4.6 | 602 ms ×12 | 394 ms ×3.7 | ×3.0 |
+| TypeScript | Node.js (type stripping) | 253 ms ×2.4 | 317 ms ×3.8 | 166 ms ×3.4 | 208 ms ×1.9 | ×3.0 |
+| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | 420 ms ×4.1 | 1.72 s ×21 | 119 ms ×2.4 | 163 ms ×1.5 | ×3.0 |
+| Common Lisp | SBCL --script | 519 ms ×5.0 | 406 ms ×4.9 | 631 ms ×13 | 442 ms ×4.1 | ×3.4 |
+| JavaScript | Deno | 282 ms ×2.7 | 332 ms ×4.0 | 534 ms ×11 | 294 ms ×2.7 | ×3.5 |
+| TypeScript | Deno | 290 ms ×2.8 | 349 ms ×4.2 | 526 ms ×11 | 305 ms ×2.8 | ×3.5 |
+| Java | OpenJDK HotSpot | 390 ms ×3.8 | 369 ms ×4.4 | 128 ms ×2.6 | 210 ms ×2.0 | ×3.6 |
+| Haskell | GHC -O2 | 610 ms ×5.9 | 218 ms ×2.6 | 833 ms ×17 | 302 ms ×2.8 | ×3.6 |
+| Kotlin | Kotlin/JVM (HotSpot) | 589 ms ×5.7 | 430 ms ×5.2 | 146 ms ×3.0 | 205 ms ×1.9 | ×3.9 |
+| PHP | PHP + OPcache tracing JIT | 397 ms ×3.8 | 734 ms ×8.8 | 735 ms ×15 | 848 ms ×7.9 | ×4.8 |
+| PHP | PHP (Zend VM, no JIT) | 362 ms ×3.5 | 772 ms ×9.3 | 725 ms ×15 | 1.34 s ×12 | ×6.0 |
+| Python | CPython | 408 ms ×4.0 | 572 ms ×6.9 | 73 ms ×1.5 | 2.43 s ×23 | ×7.3 |
+| Lua | Lua (PUC-Rio) | 1.93 s ×19 | 1.22 s ×15 | n/a | 2.81 s ×26 | ×11 |
+| R | Rscript | 8.21 s ×79 | 963 ms ×12 | 689 ms ×14 | 339 ms ×3.1 | ×12 |
+| Perl | perl | 2.92 s ×28 | 2.24 s ×27 | n/a | 215 ms ×2.0 | ×12 |
+| C | GTK 4 (third-party, 1 package) | — | — | — | — | — |
+| C | libcurl (third-party, 10 packages) | — | — | — | — | — |
+| C | GNU libmicrohttpd (third-party, 1 package) | — | — | — | — | — |
+| C | cJSON + PCRE2 (third-party, 2 packages) | 301 ms ×2.9 | — | — | — | — |
+| C | libvips (third-party, 36 packages) | — | — | — | — | — |
+| C++ | MFC, MSVC /O2 (static) | — | — | — | — | — |
+| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | 503 ms ×4.9 | 127 ms ×1.5 | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — |
+| C++ | Qt Widgets (third-party, 1 package) | — | — | — | — | — |
+| C++ | OpenCV (third-party, 3 packages) | — | — | — | — | — |
+| C++ | Drogon (third-party, 4 packages) | — | — | — | — | — |
+| C++ | wxWidgets (third-party, 1 package) | — | — | — | — | — |
+| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | 109 ms ×1.1 | 122 ms ×1.5 | — | — | — |
+| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | — | — |
+| Rust | axum + tokio (third-party, 54 packages) | — | — | — | — | — |
+| Rust | eframe/egui (third-party, 180 packages) | — | — | — | — | — |
+| Rust | reqwest for customer A + the std row's Win32/AppKit GUI (third-party, 72 packages) | — | — | — | — | — |
+| Rust | image-rs (third-party, 7 packages) | — | — | — | — | — |
+| Rust | actix-web (third-party, 104 packages) | — | — | — | — | — |
+| Rust | iced (third-party, 165 packages) | — | — | — | — | — |
+| Go | Gin (third-party, 19 packages) | — | — | — | — | — |
+| Go | shopspring/decimal (third-party, 1 package) | — | — | — | — | — |
+| Go | Fyne (third-party, 25 packages) | — | — | — | — | — |
+| Go | Echo (third-party, 1 package) | — | — | — | — | — |
+| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | 1.20 s ×12 | — | — | — | — |
+| Fortran | gtk-fortran 4.9.1 + GTK 4 (MSYS2 UCRT64), GNU Fortran -O2 | — | — | — | — | — |
+| C# | WPF, .NET 11 (CoreCLR JIT) | — | — | — | — | — |
+| C# | WinUI 3 (Windows App SDK 2.4, unpackaged, framework-dependent), .NET 11 (CoreCLR JIT) (first-party, 1 package) | — | — | — | — | — |
+| C# | .NET MAUI 11 (WinUI 3, unpackaged), .NET 11 (CoreCLR JIT) (first-party, 10 packages) | — | — | — | — | — |
+| C# | CsvHelper (third-party, 1 package) | — | 212 ms ×2.5 | — | — | — |
+| C# | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| C# | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Visual Basic .NET | WPF, .NET 11 (CoreCLR JIT) | — | — | — | — | — |
+| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | 221 ms ×2.7 | — | — | — |
+| Visual Basic .NET | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Java | AWT, OpenJDK HotSpot | — | — | — | — | — |
+| Java | Jackson + Commons CSV (third-party, 6 packages) | 435 ms ×4.2 | 401 ms ×4.8 | — | — | — |
+| Java | OkHttp (third-party, 4 packages) | — | — | — | — | — |
+| Java | Spring Boot (third-party, 39 packages) | — | — | — | — | — |
+| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | — | — | — | — | — |
+| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Java | Quarkus (third-party, 103 packages) | — | — | — | — | — |
+| Java | SWT (third-party, 1 package) | — | — | — | — | — |
+| Kotlin | AWT, Kotlin/JVM (HotSpot) | — | — | — | — | — |
+| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | 698 ms ×6.8 | — | — | — | — |
+| Kotlin | kotlin-csv (third-party, 5 packages) | — | 437 ms ×5.2 | — | — | — |
+| Kotlin | OkHttp (third-party, 3 packages) | — | — | — | — | — |
+| Kotlin | Spring Boot (third-party, 40 packages) | — | — | — | — | — |
+| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | — | — | — | — | — |
+| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | 728 ms ×8.7 | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | 794 ms ×9.5 | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | 758 ms ×9.1 | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | 809 ms ×9.7 | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | 805 ms ×9.7 | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | 789 ms ×9.5 | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | 1.29 s ×13 | 5.49 s ×66 | — | — | — |
+| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | — | — | — | — |
+| Common Lisp | Dexador + SB-ALIEN GUI (third-party, 30 packages) | — | — | — | — | — |
+| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | — | — | — | — | — |
+| Haskell | aeson + cassava + regex-tdfa (third-party, 53 packages) | 579 ms ×5.6 | 559 ms ×6.7 | — | — | — |
+| Haskell | servant-server + Warp + lucid (third-party, 131 packages) | — | — | — | — | — |
+| Haskell | http-client (third-party, 24 packages) | — | — | — | — | — |
+| Haskell | GTK 4 via gi-gtk4 (third-party, 67 packages) | — | — | — | — | — |
+| Python | CPython + ctypes (OS GUI API) | — | — | — | — | — |
+| Python | FastAPI + uvicorn (third-party, 17 packages) | — | — | — | — | — |
+| Python | Flask on waitress (third-party, 8 packages) | — | — | — | — | — |
+| Python | Django on waitress (third-party, 5 packages) | — | — | — | — | — |
+| Python | requests + tkinter (third-party, 5 packages) | — | — | — | — | — |
+| Python | PySide6 (third-party, 2 packages) | — | — | — | — | — |
+| Python | pandas (third-party, 4 packages) | — | 858 ms ×10 | — | — | — |
+| Python | Pillow (third-party, 1 package) | — | — | — | — | — |
+| PHP | Laravel (third-party, 75 packages) | — | — | — | — | — |
+| PHP | Guzzle (third-party, 9 packages) | — | — | — | — | — |
+| PHP | league/csv (third-party, 1 package) | — | 1.31 s ×16 | — | — | — |
+| PHP | Imagick ⚠ (third-party, 2 packages) | — | — | — | — | — |
+| PHP | Symfony (third-party, 25 packages) | — | — | — | — | — |
+| Perl | Text::CSV_XS (third-party, 1 package) | n/a | 686 ms ×8.2 | — | — | — |
+| Perl | Mojolicious (third-party, 1 package) | — | — | — | — | — |
+| Perl | Prima (third-party, 1 package) | — | — | — | — | — |
+| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | — | — | — |
+| Perl | Imager (third-party, 1 package) | — | — | — | — | — |
+| Perl | Dancer2 (third-party, 2 packages) | — | — | — | — | — |
+| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | 394 ms ×3.8 | 1.91 s ×23 | — | — | — |
+| Lua | Pegasus (third-party, 6 packages) | — | — | — | — | — |
+| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | 11.9 s ×115 | 1.02 s ×12 | — | — | — |
+| R | plumber (third-party, 20 packages) | — | — | — | — | — |
+| R | httr2 + tcltk (third-party, 13 packages) | — | — | — | — | — |
+| R | magick + tcltk (third-party, 4 packages) | — | — | — | — | — |
+
+| Language | Variant | ui-window | ui-list | biz-desktop | biz-web | geo-mean × (all tasks) |
+|---|---|---:|---:|---:|---:|---:|
+| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 81 ms ×1.5 | 536 ms ×4.0 | 162 ms ×1.1 | 1.08 s ×1.1 | ×1.4 |
+| C | MSVC /O2 | 82 ms ×1.5 | 568 ms ×4.2 | 179 ms ×1.2 | 1.02 s ×1.0 | ×1.4 |
+| Rust | rustc -C opt-level=3 (= cargo --release) | 70 ms ×1.3 | 561 ms ×4.2 | 183 ms ×1.2 | 1.11 s ×1.1 | ×1.4 |
+| C | Clang -O2 (MSVC target) | 77 ms ×1.4 | 517 ms ×3.8 | 207 ms ×1.4 | 1.03 s ×1.0 | ×1.4 |
+| C | GCC -O2 (MinGW-w64, static) | 97 ms ×1.8 | 545 ms ×4.0 | 185 ms ×1.3 | 1.00 s ×1.0 | ×1.4 |
+| x86-64 Assembly | NASM win64 + gcc link | 80 ms ×1.5 | 680 ms ×5.0 | 235 ms ×1.6 | 1.34 s ×1.4 | ×1.4 |
+| Fortran | GNU Fortran -O2 | 72 ms ×1.3 | 627 ms ×4.6 | 147 ms ×1.0 | 1.07 s ×1.1 | ×1.5 |
+| Go | Go (gc) -ldflags="-s -w" -trimpath | 58 ms ×1.0 | 583 ms ×4.3 | 157 ms ×1.1 | 1.27 s ×1.3 | ×1.6 |
+| Go | Go (gc) go build | 81 ms ×1.5 | 565 ms ×4.2 | 183 ms ×1.2 | 1.29 s ×1.3 | ×1.6 |
+| C++ | g++ -O2 (MinGW-w64, static) | 73 ms ×1.3 | 528 ms ×3.9 | 199 ms ×1.4 | 1.13 s ×1.1 | ×1.7 |
+| C++ | clang++ -O2 (MSVC target) | 78 ms ×1.4 | 536 ms ×4.0 | 208 ms ×1.4 | 1.11 s ×1.1 | ×1.8 |
+| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 110 ms ×2.0 | 1.35 s ×10 | 420 ms ×2.9 | 1.14 s ×1.2 | ×1.8 |
+| C++ | MSVC /O2 | 84 ms ×1.5 | 549 ms ×4.1 | 191 ms ×1.3 | 1.21 s ×1.2 | ×1.8 |
+| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 96 ms ×1.7 | 1.36 s ×10 | 445 ms ×3.0 | 1.14 s ×1.1 | ×2.2 |
+| TypeScript | Bun | 81 ms ×1.5 | 618 ms ×4.6 | 185 ms ×1.3 | 1.35 s ×1.4 | ×2.2 |
+| JavaScript | Bun | 73 ms ×1.3 | 627 ms ×4.6 | 175 ms ×1.2 | 1.34 s ×1.3 | ×2.3 |
+| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | 163 ms ×2.9 | 1.41 s ×10 | 588 ms ×4.0 | 1.53 s ×1.5 | ×2.6 |
+| JavaScript | Node.js | 102 ms ×1.8 | 723 ms ×5.4 | 228 ms ×1.6 | 1.11 s ×1.1 | ×2.7 |
+| Swift | swiftc -O -static-stdlib | 55 ms ×1.0 | 620 ms ×4.6 | 170 ms ×1.2 | 1.32 s ×1.3 | ×2.8 |
+| Swift | swiftc -O | 56 ms ×1.0 | 609 ms ×4.5 | 176 ms ×1.2 | 1.29 s ×1.3 | ×2.9 |
+| Common Lisp | SBCL executable image | 74 ms ×1.3 | 645 ms ×4.8 | 187 ms ×1.3 | 1.37 s ×1.4 | ×3.0 |
+| TypeScript | Node.js (type stripping) | 127 ms ×2.3 | 713 ms ×5.3 | 256 ms ×1.7 | 1.24 s ×1.2 | ×3.0 |
+| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | 162 ms ×2.9 | 1.37 s ×10 | 545 ms ×3.7 | 1.47 s ×1.5 | ×3.0 |
+| Common Lisp | SBCL --script | 98 ms ×1.8 | 661 ms ×4.9 | 283 ms ×1.9 | 1.49 s ×1.5 | ×3.4 |
+| JavaScript | Deno | 144 ms ×2.6 | 659 ms ×4.9 | 232 ms ×1.6 | 1.49 s ×1.5 | ×3.5 |
+| TypeScript | Deno | 141 ms ×2.5 | 660 ms ×4.9 | 247 ms ×1.7 | 1.57 s ×1.6 | ×3.5 |
+| Java | OpenJDK HotSpot | 890 ms ×16 | 902 ms ×6.7 | 1.29 s ×8.8 | 1.45 s ×1.5 | ×3.6 |
+| Haskell | GHC -O2 | 73 ms ×1.3 | 713 ms ×5.3 | 189 ms ×1.3 | 1.15 s ×1.2 | ×3.6 |
+| Kotlin | Kotlin/JVM (HotSpot) | 897 ms ×16 | 920 ms ×6.8 | 1.31 s ×8.9 | 1.54 s ×1.6 | ×3.9 |
+| PHP | PHP + OPcache tracing JIT | 96 ms ×1.7 | 721 ms ×5.3 | 217 ms ×1.5 | 1.72 s ×1.7 | ×4.8 |
+| PHP | PHP (Zend VM, no JIT) | 94 ms ×1.7 | 684 ms ×5.1 | 201 ms ×1.4 | 1.67 s ×1.7 | ×6.0 |
+| Python | CPython | 169 ms ×3.0 | 1.16 s ×8.6 | 732 ms ×5.0 | 2.72 s ×2.7 | ×7.3 |
+| Lua | Lua (PUC-Rio) | n/a | n/a | n/a | n/a | ×11 |
+| R | Rscript | 255 ms ×4.6 | 1.49 s ×11 | 1.01 s ×6.9 | 6.05 s ×6.1 | ×12 |
+| Perl | perl | n/a | n/a | n/a | 1.55 s ×1.6 | ×12 |
+| C | GTK 4 (third-party, 1 package) | 1.20 s ×22 | 1.13 s ×8.4 | 1.27 s ×8.6 | — | — |
+| C | libcurl (third-party, 10 packages) | — | — | 174 ms ×1.2 | — | — |
+| C | GNU libmicrohttpd (third-party, 1 package) | — | — | — | 1.08 s ×1.1 | — |
+| C | cJSON + PCRE2 (third-party, 2 packages) | — | — | — | — | — |
+| C | libvips (third-party, 36 packages) | — | — | — | — | — |
+| C++ | MFC, MSVC /O2 (static) | 88 ms ×1.6 | 549 ms ×4.1 | 194 ms ×1.3 | — | — |
+| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | — | — | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | 993 ms ×1.0 | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | 175 ms ×1.2 | — | — |
+| C++ | Qt Widgets (third-party, 1 package) | 229 ms ×4.1 | 206 ms ×1.5 | 691 ms ×4.7 | — | — |
+| C++ | OpenCV (third-party, 3 packages) | — | — | — | — | — |
+| C++ | Drogon (third-party, 4 packages) | — | — | — | 1.08 s ×1.1 | — |
+| C++ | wxWidgets (third-party, 1 package) | 105 ms ×1.9 | 135 ms ×1.0 | 253 ms ×1.7 | — | — |
+| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | — | — | — |
+| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | — | — |
+| Rust | axum + tokio (third-party, 54 packages) | — | — | — | 1.06 s ×1.1 | — |
+| Rust | eframe/egui (third-party, 180 packages) | 632 ms ×11 | 587 ms ×4.3 | 655 ms ×4.5 | — | — |
+| Rust | reqwest for customer A + the std row's Win32/AppKit GUI (third-party, 72 packages) | — | — | 192 ms ×1.3 | — | — |
+| Rust | image-rs (third-party, 7 packages) | — | — | — | — | — |
+| Rust | actix-web (third-party, 104 packages) | — | — | — | 1.06 s ×1.1 | — |
+| Rust | iced (third-party, 165 packages) | 976 ms ×18 | 3.83 s ×28 | 1.07 s ×7.3 | — | — |
+| Go | Gin (third-party, 19 packages) | — | — | — | 1.22 s ×1.2 | — |
+| Go | shopspring/decimal (third-party, 1 package) | — | — | — | — | — |
+| Go | Fyne (third-party, 25 packages) | 484 ms ×8.7 | 484 ms ×3.6 | 542 ms ×3.7 | — | — |
+| Go | Echo (third-party, 1 package) | — | — | — | 1.18 s ×1.2 | — |
+| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | — | — | — | — | — |
+| Fortran | gtk-fortran 4.9.1 + GTK 4 (MSYS2 UCRT64), GNU Fortran -O2 | 1.32 s ×24 | 1.20 s ×8.9 | 1.41 s ×9.6 | — | — |
+| C# | WPF, .NET 11 (CoreCLR JIT) | 490 ms ×8.8 | 518 ms ×3.8 | 756 ms ×5.2 | — | — |
+| C# | WinUI 3 (Windows App SDK 2.4, unpackaged, framework-dependent), .NET 11 (CoreCLR JIT) (first-party, 1 package) | 359 ms ×6.5 | 377 ms ×2.8 | 592 ms ×4.0 | — | — |
+| C# | .NET MAUI 11 (WinUI 3, unpackaged), .NET 11 (CoreCLR JIT) (first-party, 10 packages) | 804 ms ×14 | 833 ms ×6.2 | 1.09 s ×7.4 | — | — |
+| C# | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| C# | Avalonia (third-party, 25 packages) | 720 ms ×13 | 824 ms ×6.1 | 1.01 s ×6.9 | — | — |
+| C# | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Visual Basic .NET | WPF, .NET 11 (CoreCLR JIT) | 509 ms ×9.2 | 536 ms ×4.0 | 753 ms ×5.1 | — | — |
+| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| Visual Basic .NET | Avalonia (third-party, 25 packages) | 745 ms ×13 | 818 ms ×6.1 | 996 ms ×6.8 | — | — |
+| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Java | AWT, OpenJDK HotSpot | 535 ms ×9.6 | 11.1 s ×82 | 2.01 s ×14 | — | — |
+| Java | Jackson + Commons CSV (third-party, 6 packages) | — | — | — | — | — |
+| Java | OkHttp (third-party, 4 packages) | — | — | 1.33 s ×9.1 | — | — |
+| Java | Spring Boot (third-party, 39 packages) | — | — | — | 2.88 s ×2.9 | — |
+| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | 1.13 s ×20 | 1.21 s ×9.0 | 1.56 s ×11 | — | — |
+| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Java | Quarkus (third-party, 103 packages) | — | — | — | 2.68 s ×2.7 | — |
+| Java | SWT (third-party, 1 package) | 327 ms ×5.9 | 325 ms ×2.4 | 924 ms ×6.3 | — | — |
+| Kotlin | AWT, Kotlin/JVM (HotSpot) | 546 ms ×9.8 | 11.3 s ×84 | 2.08 s ×14 | — | — |
+| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | — | — | — | — | — |
+| Kotlin | kotlin-csv (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | OkHttp (third-party, 3 packages) | — | — | 1.31 s ×8.9 | — | — |
+| Kotlin | Spring Boot (third-party, 40 packages) | — | — | — | 2.94 s ×3.0 | — |
+| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | 1.19 s ×21 | 1.23 s ×9.1 | 2.02 s ×14 | — | — |
+| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | — | — | 2.46 s ×2.5 | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | 1.30 s ×1.3 | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | 1.93 s ×1.9 | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | 1.51 s ×1.5 | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | 294 ms ×2.0 | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | 295 ms ×2.0 | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | 229 ms ×1.6 | — | — |
+| JavaScript | Electron (third-party, 13 packages) | 427 ms ×7.7 | 1.18 s ×8.8 | 486 ms ×3.3 | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | 1.67 s ×1.7 | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | 2.35 s ×2.4 | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | 1.91 s ×1.9 | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | 1.32 s ×1.3 | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | 2.02 s ×2.0 | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | 1.60 s ×1.6 | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | 329 ms ×2.2 | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | 295 ms ×2.0 | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | 223 ms ×1.5 | — | — |
+| TypeScript | Electron (third-party, 13 packages) | 431 ms ×7.8 | 1.20 s ×8.9 | 493 ms ×3.4 | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | 1.73 s ×1.7 | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | 2.19 s ×2.2 | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | 1.72 s ×1.7 | — |
+| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | — | — | — | — | — |
+| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | — | — | 1.72 s ×1.7 | — |
+| Common Lisp | Dexador + SB-ALIEN GUI (third-party, 30 packages) | — | — | 228 ms ×1.6 | — | — |
+| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | — | — | — | — | — |
+| Haskell | aeson + cassava + regex-tdfa (third-party, 53 packages) | — | — | — | — | — |
+| Haskell | servant-server + Warp + lucid (third-party, 131 packages) | — | — | — | 1.35 s ×1.4 | — |
+| Haskell | http-client (third-party, 24 packages) | — | — | 197 ms ×1.3 | — | — |
+| Haskell | GTK 4 via gi-gtk4 (third-party, 67 packages) | 1.18 s ×21 | 1.17 s ×8.6 | 1.28 s ×8.8 | — | — |
+| Python | CPython + ctypes (OS GUI API) | 108 ms ×2.0 | 761 ms ×5.6 | 304 ms ×2.1 | — | — |
+| Python | FastAPI + uvicorn (third-party, 17 packages) | — | — | — | 4.03 s ×4.1 | — |
+| Python | Flask on waitress (third-party, 8 packages) | — | — | — | 4.02 s ×4.1 | — |
+| Python | Django on waitress (third-party, 5 packages) | — | — | — | 5.17 s ×5.2 | — |
+| Python | requests + tkinter (third-party, 5 packages) | — | — | 820 ms ×5.6 | — | — |
+| Python | PySide6 (third-party, 2 packages) | 353 ms ×6.4 | 371 ms ×2.7 | 867 ms ×5.9 | — | — |
+| Python | pandas (third-party, 4 packages) | — | — | — | — | — |
+| Python | Pillow (third-party, 1 package) | — | — | — | — | — |
+| PHP | Laravel (third-party, 75 packages) | — | — | — | 70.8 s ×71 | — |
+| PHP | Guzzle (third-party, 9 packages) | — | — | 212 ms ×1.4 | — | — |
+| PHP | league/csv (third-party, 1 package) | — | — | — | — | — |
+| PHP | Imagick ⚠ (third-party, 2 packages) | — | — | — | — | — |
+| PHP | Symfony (third-party, 25 packages) | — | — | — | 64.8 s ×65 | — |
+| Perl | Text::CSV_XS (third-party, 1 package) | — | — | — | — | — |
+| Perl | Mojolicious (third-party, 1 package) | — | — | — | 5.99 s ×6.0 | — |
+| Perl | Prima (third-party, 1 package) | 281 ms ×5.1 | 313 ms ×2.3 | 501 ms ×3.4 | — | — |
+| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | 611 ms ×4.2 | — | — |
+| Perl | Imager (third-party, 1 package) | — | — | — | — | — |
+| Perl | Dancer2 (third-party, 2 packages) | — | — | — | 8.73 s ×8.8 | — |
+| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | — | — | — | — | — |
+| Lua | Pegasus (third-party, 6 packages) | — | — | — | 1.43 s ×1.4 | — |
+| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | — | — | — | — | — |
+| R | plumber (third-party, 20 packages) | — | — | — | 13.7 s ×14 | — |
+| R | httr2 + tcltk (third-party, 13 packages) | — | — | 1.26 s ×8.6 | — | — |
+| R | magick + tcltk (third-party, 4 packages) | — | — | — | — | — |
+
+| Language | Variant | photo-edit | orders-api | invoice | log-analyzer | geo-mean × (all tasks) |
+|---|---|---:|---:|---:|---:|---:|
+| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 90 ms ×1.2 | 678 ms ×1.0 | 475 ms ×2.5 | 292 ms ×1.3 | ×1.4 |
+| C | MSVC /O2 | 97 ms ×1.3 | 671 ms ×1.0 | 229 ms ×1.2 | 225 ms ×1.0 | ×1.4 |
+| Rust | rustc -C opt-level=3 (= cargo --release) | 86 ms ×1.2 | 703 ms ×1.1 | 469 ms ×2.5 | 303 ms ×1.3 | ×1.4 |
+| C | Clang -O2 (MSVC target) | 93 ms ×1.2 | 669 ms ×1.0 | 228 ms ×1.2 | 287 ms ×1.3 | ×1.4 |
+| C | GCC -O2 (MinGW-w64, static) | 99 ms ×1.3 | 685 ms ×1.1 | 227 ms ×1.2 | 283 ms ×1.3 | ×1.4 |
+| x86-64 Assembly | NASM win64 + gcc link | 96 ms ×1.3 | 753 ms ×1.2 | 190 ms ×1.0 | 278 ms ×1.2 | ×1.4 |
+| Fortran | GNU Fortran -O2 | 74 ms ×1.0 | 649 ms ×1.0 | 290 ms ×1.5 | 485 ms ×2.2 | ×1.5 |
+| Go | Go (gc) -ldflags="-s -w" -trimpath | 98 ms ×1.3 | 717 ms ×1.1 | 391 ms ×2.1 | 1.46 s ×6.5 | ×1.6 |
+| Go | Go (gc) go build | 136 ms ×1.8 | 790 ms ×1.2 | 398 ms ×2.1 | 1.47 s ×6.5 | ×1.6 |
+| C++ | g++ -O2 (MinGW-w64, static) | 114 ms ×1.5 | 696 ms ×1.1 | 350 ms ×1.8 | 3.49 s ×16 | ×1.7 |
+| C++ | clang++ -O2 (MSVC target) | 123 ms ×1.7 | 759 ms ×1.2 | 393 ms ×2.1 | 8.28 s ×37 | ×1.8 |
+| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 148 ms ×2.0 | 753 ms ×1.2 | 1.38 s ×7.3 | 969 ms ×4.3 | ×1.8 |
+| C++ | MSVC /O2 | 123 ms ×1.7 | 728 ms ×1.1 | 433 ms ×2.3 | 9.04 s ×40 | ×1.8 |
+| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 186 ms ×2.5 | 759 ms ×1.2 | 1.48 s ×7.8 | 1.37 s ×6.1 | ×2.2 |
+| TypeScript | Bun | 140 ms ×1.9 | 818 ms ×1.3 | 1.11 s ×5.8 | 817 ms ×3.6 | ×2.2 |
+| JavaScript | Bun | 126 ms ×1.7 | 800 ms ×1.2 | 1.13 s ×6.0 | 840 ms ×3.7 | ×2.3 |
+| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | 254 ms ×3.4 | 1.01 s ×1.6 | 1.68 s ×8.9 | 1.16 s ×5.2 | ×2.6 |
+| JavaScript | Node.js | 136 ms ×1.8 | 720 ms ×1.1 | 1.02 s ×5.4 | 968 ms ×4.3 | ×2.7 |
+| Swift | swiftc -O -static-stdlib | 99 ms ×1.3 | 777 ms ×1.2 | 982 ms ×5.2 | 10.9 s ×48 | ×2.8 |
+| Swift | swiftc -O | 106 ms ×1.4 | 774 ms ×1.2 | 992 ms ×5.2 | 10.9 s ×49 | ×2.9 |
+| Common Lisp | SBCL executable image | 114 ms ×1.5 | 850 ms ×1.3 | 1.25 s ×6.6 | 1.73 s ×7.7 | ×3.0 |
+| TypeScript | Node.js (type stripping) | 190 ms ×2.6 | 800 ms ×1.2 | 1.03 s ×5.5 | 1000 ms ×4.4 | ×3.0 |
+| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | 269 ms ×3.6 | 958 ms ×1.5 | 1.81 s ×9.6 | 1.48 s ×6.6 | ×3.0 |
+| Common Lisp | SBCL --script | 164 ms ×2.2 | 915 ms ×1.4 | 1.32 s ×7.0 | 1.81 s ×8.0 | ×3.4 |
+| JavaScript | Deno | 191 ms ×2.6 | 938 ms ×1.4 | 1.09 s ×5.7 | 961 ms ×4.3 | ×3.5 |
+| TypeScript | Deno | 205 ms ×2.8 | 951 ms ×1.5 | 1.08 s ×5.7 | 964 ms ×4.3 | ×3.5 |
+| Java | OpenJDK HotSpot | 1.00 s ×14 | 1.02 s ×1.6 | 815 ms ×4.3 | 1.42 s ×6.3 | ×3.6 |
+| Haskell | GHC -O2 | 100 ms ×1.3 | 751 ms ×1.2 | 1.89 s ×10.0 | 2.95 s ×13 | ×3.6 |
+| Kotlin | Kotlin/JVM (HotSpot) | 1.02 s ×14 | 1.07 s ×1.6 | 850 ms ×4.5 | 1.56 s ×6.9 | ×3.9 |
+| PHP | PHP + OPcache tracing JIT | 412 ms ×5.5 | 1.27 s ×2.0 | 1.11 s ×5.8 | 1.07 s ×4.8 | ×4.8 |
+| PHP | PHP (Zend VM, no JIT) | 872 ms ×12 | 1.23 s ×1.9 | 1.44 s ×7.6 | 1.20 s ×5.3 | ×6.0 |
+| Python | CPython | 1.25 s ×17 | 1.64 s ×2.5 | 1.79 s ×9.4 | 2.08 s ×9.2 | ×7.3 |
+| Lua | Lua (PUC-Rio) | n/a | n/a | 4.28 s ×23 | 4.03 s ×18 | ×11 |
+| R | Rscript | 1.37 s ×18 | 2.78 s ×4.3 | 4.23 s ×22 | 5.48 s ×24 | ×12 |
+| Perl | perl | n/a | 861 ms ×1.3 | 3.64 s ×19 | 2.80 s ×12 | ×12 |
+| C | GTK 4 (third-party, 1 package) | 1.21 s ×16 | — | — | — | — |
+| C | libcurl (third-party, 10 packages) | — | — | — | — | — |
+| C | GNU libmicrohttpd (third-party, 1 package) | — | 689 ms ×1.1 | — | — | — |
+| C | cJSON + PCRE2 (third-party, 2 packages) | — | — | — | 272 ms ×1.2 | — |
+| C | libvips (third-party, 36 packages) | 188 ms ×2.5 | — | — | — | — |
+| C++ | MFC, MSVC /O2 (static) | 130 ms ×1.7 | — | — | — | — |
+| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | — | — | 401 ms ×2.1 | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | 672 ms ×1.0 | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — |
+| C++ | Qt Widgets (third-party, 1 package) | 277 ms ×3.7 | — | — | — | — |
+| C++ | OpenCV (third-party, 3 packages) | 102 ms ×1.4 | — | — | — | — |
+| C++ | Drogon (third-party, 4 packages) | — | 684 ms ×1.1 | — | — | — |
+| C++ | wxWidgets (third-party, 1 package) | 165 ms ×2.2 | — | — | — | — |
+| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | 696 ms ×3.7 | — | — |
+| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | 1.14 s ×5.1 | — |
+| Rust | axum + tokio (third-party, 54 packages) | — | 714 ms ×1.1 | — | — | — |
+| Rust | eframe/egui (third-party, 180 packages) | 647 ms ×8.7 | — | — | — | — |
+| Rust | reqwest for customer A + the std row's Win32/AppKit GUI (third-party, 72 packages) | — | — | — | — | — |
+| Rust | image-rs (third-party, 7 packages) | 88 ms ×1.2 | — | — | — | — |
+| Rust | actix-web (third-party, 104 packages) | — | 681 ms ×1.1 | — | — | — |
+| Rust | iced (third-party, 165 packages) | 873 ms ×12 | — | — | — | — |
+| Go | Gin (third-party, 19 packages) | — | 727 ms ×1.1 | — | — | — |
+| Go | shopspring/decimal (third-party, 1 package) | — | — | 975 ms ×5.1 | — | — |
+| Go | Fyne (third-party, 25 packages) | 354 ms ×4.8 | — | — | — | — |
+| Go | Echo (third-party, 1 package) | — | 687 ms ×1.1 | — | — | — |
+| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | — | — | 5.48 s ×29 | — | — |
+| Fortran | gtk-fortran 4.9.1 + GTK 4 (MSYS2 UCRT64), GNU Fortran -O2 | 1.38 s ×19 | — | — | — | — |
+| C# | WPF, .NET 11 (CoreCLR JIT) | 659 ms ×8.9 | — | — | — | — |
+| C# | WinUI 3 (Windows App SDK 2.4, unpackaged, framework-dependent), .NET 11 (CoreCLR JIT) (first-party, 1 package) | 495 ms ×6.7 | — | — | — | — |
+| C# | .NET MAUI 11 (WinUI 3, unpackaged), .NET 11 (CoreCLR JIT) (first-party, 10 packages) | 876 ms ×12 | — | — | — | — |
+| C# | CsvHelper (third-party, 1 package) | — | — | 1.59 s ×8.4 | — | — |
+| C# | Avalonia (third-party, 25 packages) | 716 ms ×9.6 | — | — | — | — |
+| C# | Magick.NET-Q8 (third-party, 2 packages) | 276 ms ×3.7 | — | — | — | — |
+| Visual Basic .NET | WPF, .NET 11 (CoreCLR JIT) | 688 ms ×9.3 | — | — | — | — |
+| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | — | 1.67 s ×8.8 | — | — |
+| Visual Basic .NET | Avalonia (third-party, 25 packages) | 761 ms ×10 | — | — | — | — |
+| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | 324 ms ×4.4 | — | — | — | — |
+| Java | AWT, OpenJDK HotSpot | 765 ms ×10 | — | — | — | — |
+| Java | Jackson + Commons CSV (third-party, 6 packages) | — | — | 937 ms ×4.9 | — | — |
+| Java | OkHttp (third-party, 4 packages) | — | — | — | — | — |
+| Java | Spring Boot (third-party, 39 packages) | — | 2.43 s ×3.7 | — | — | — |
+| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | 1.17 s ×16 | — | — | — | — |
+| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | 1.06 s ×14 | — | — | — | — |
+| Java | Quarkus (third-party, 103 packages) | — | 2.03 s ×3.1 | — | — | — |
+| Java | SWT (third-party, 1 package) | 500 ms ×6.7 | — | — | — | — |
+| Kotlin | AWT, Kotlin/JVM (HotSpot) | 846 ms ×11 | — | — | — | — |
+| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | — | — | — | — | — |
+| Kotlin | kotlin-csv (third-party, 5 packages) | — | — | 1.05 s ×5.6 | — | — |
+| Kotlin | OkHttp (third-party, 3 packages) | — | — | — | — | — |
+| Kotlin | Spring Boot (third-party, 40 packages) | — | 2.47 s ×3.8 | — | — | — |
+| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | 1.27 s ×17 | — | — | — | — |
+| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | 1.08 s ×15 | — | — | — | — |
+| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | 1.67 s ×2.6 | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | 844 ms ×1.3 | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | 1.30 s ×2.0 | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | 925 ms ×1.4 | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | 1.64 s ×8.6 | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | 1.83 s ×9.6 | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | 2.11 s ×11 | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | Electron (third-party, 13 packages) | 476 ms ×6.4 | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | 218 ms ×2.9 | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | 251 ms ×3.4 | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | 175 ms ×2.4 | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | 1.09 s ×1.7 | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | 1.47 s ×2.3 | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | 1.21 s ×1.9 | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | 852 ms ×1.3 | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | 1.33 s ×2.0 | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | 933 ms ×1.4 | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | 1.78 s ×9.4 | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | 1.86 s ×9.8 | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | 2.11 s ×11 | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | Electron (third-party, 13 packages) | 561 ms ×7.6 | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | 247 ms ×3.3 | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | 243 ms ×3.3 | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | 171 ms ×2.3 | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | 1.18 s ×1.8 | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | 1.17 s ×1.8 | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | 1.01 s ×1.6 | — | — | — |
+| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | — | — | 6.41 s ×34 | 2.42 s ×11 | — |
+| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | 1.08 s ×1.7 | — | — | — |
+| Common Lisp | Dexador + SB-ALIEN GUI (third-party, 30 packages) | — | — | — | — | — |
+| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | 203 ms ×2.7 | — | — | — | — |
+| Haskell | aeson + cassava + regex-tdfa (third-party, 53 packages) | — | — | 2.89 s ×15 | 18.8 s ×83 | — |
+| Haskell | servant-server + Warp + lucid (third-party, 131 packages) | — | 759 ms ×1.2 | — | — | — |
+| Haskell | http-client (third-party, 24 packages) | — | — | — | — | — |
+| Haskell | GTK 4 via gi-gtk4 (third-party, 67 packages) | 1.25 s ×17 | — | — | — | — |
+| Python | CPython + ctypes (OS GUI API) | 1.23 s ×17 | — | — | — | — |
+| Python | FastAPI + uvicorn (third-party, 17 packages) | — | 2.29 s ×3.5 | — | — | — |
+| Python | Flask on waitress (third-party, 8 packages) | — | 2.03 s ×3.1 | — | — | — |
+| Python | Django on waitress (third-party, 5 packages) | — | 2.22 s ×3.4 | — | — | — |
+| Python | requests + tkinter (third-party, 5 packages) | — | — | — | — | — |
+| Python | PySide6 (third-party, 2 packages) | 1.40 s ×19 | — | — | — | — |
+| Python | pandas (third-party, 4 packages) | — | — | 3.43 s ×18 | 4.87 s ×22 | — |
+| Python | Pillow (third-party, 1 package) | 1.28 s ×17 | — | — | — | — |
+| PHP | Laravel (third-party, 75 packages) | — | 37.2 s ×57 | — | — | — |
+| PHP | Guzzle (third-party, 9 packages) | — | — | — | — | — |
+| PHP | league/csv (third-party, 1 package) | — | — | 3.34 s ×18 | — | — |
+| PHP | Imagick ⚠ (third-party, 2 packages) | 1.05 s ×14 | — | — | — | — |
+| PHP | Symfony (third-party, 25 packages) | — | 37.8 s ×58 | — | — | — |
+| Perl | Text::CSV_XS (third-party, 1 package) | — | — | 3.84 s ×20 | — | — |
+| Perl | Mojolicious (third-party, 1 package) | — | 3.61 s ×5.6 | — | — | — |
+| Perl | Prima (third-party, 1 package) | 2.62 s ×35 | — | — | — | — |
+| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | — | — | — |
+| Perl | Imager (third-party, 1 package) | — | — | — | — | — |
+| Perl | Dancer2 (third-party, 2 packages) | — | 4.59 s ×7.1 | — | — | — |
+| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | — | — | 4.52 s ×24 | 3.68 s ×16 | — |
+| Lua | Pegasus (third-party, 6 packages) | — | 843 ms ×1.3 | — | — | — |
+| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | — | — | 4.52 s ×24 | 3.37 s ×15 | — |
+| R | plumber (third-party, 20 packages) | — | 7.27 s ×11 | — | — | — |
+| R | httr2 + tcltk (third-party, 13 packages) | — | — | — | — | — |
+| R | magick + tcltk (third-party, 4 packages) | 1.04 s ×14 | — | — | — | — |
+
+| Language | Variant | spreadsheet | chat-server | backup-sync | sensor-decode | geo-mean × (all tasks) |
+|---|---|---:|---:|---:|---:|---:|
+| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 264 ms ×1.5 | 639 ms ×2.2 | 1.03 s ×1.2 | 190 ms ×1.1 | ×1.4 |
+| C | MSVC /O2 | 182 ms ×1.0 | 2.19 s ×7.6 | 1.04 s ×1.2 | 192 ms ×1.1 | ×1.4 |
+| Rust | rustc -C opt-level=3 (= cargo --release) | 273 ms ×1.6 | 590 ms ×2.1 | 1.03 s ×1.2 | 183 ms ×1.1 | ×1.4 |
+| C | Clang -O2 (MSVC target) | 176 ms ×1.0 | 2.23 s ×7.7 | 1.04 s ×1.2 | 179 ms ×1.1 | ×1.4 |
+| C | GCC -O2 (MinGW-w64, static) | 191 ms ×1.1 | 2.22 s ×7.7 | 1.04 s ×1.2 | 203 ms ×1.2 | ×1.4 |
+| x86-64 Assembly | NASM win64 + gcc link | 191 ms ×1.1 | 2.24 s ×7.8 | 1.06 s ×1.2 | 168 ms ×1.0 | ×1.4 |
+| Fortran | GNU Fortran -O2 | 336 ms ×1.9 | 2.30 s ×8.0 | 1.11 s ×1.3 | 234 ms ×1.4 | ×1.5 |
+| Go | Go (gc) -ldflags="-s -w" -trimpath | 529 ms ×3.0 | 298 ms ×1.0 | 885 ms ×1.0 | 242 ms ×1.4 | ×1.6 |
+| Go | Go (gc) go build | 521 ms ×3.0 | 309 ms ×1.1 | 920 ms ×1.0 | 242 ms ×1.4 | ×1.6 |
+| C++ | g++ -O2 (MinGW-w64, static) | 360 ms ×2.0 | 334 ms ×1.2 | 1.16 s ×1.3 | 178 ms ×1.1 | ×1.7 |
+| C++ | clang++ -O2 (MSVC target) | 493 ms ×2.8 | 355 ms ×1.2 | 1.42 s ×1.6 | 225 ms ×1.3 | ×1.8 |
+| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 514 ms ×2.9 | 287 ms ×1.0 | 952 ms ×1.1 | 241 ms ×1.4 | ×1.8 |
+| C++ | MSVC /O2 | 448 ms ×2.5 | 333 ms ×1.2 | 1.48 s ×1.7 | 251 ms ×1.5 | ×1.8 |
+| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 615 ms ×3.5 | 303 ms ×1.1 | 969 ms ×1.1 | 291 ms ×1.7 | ×2.2 |
+| TypeScript | Bun | 688 ms ×3.9 | 2.43 s ×8.4 | 979 ms ×1.1 | 293 ms ×1.7 | ×2.2 |
+| JavaScript | Bun | 701 ms ×4.0 | 2.40 s ×8.4 | 986 ms ×1.1 | 289 ms ×1.7 | ×2.3 |
+| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | 851 ms ×4.8 | 371 ms ×1.3 | 1.05 s ×1.2 | 262 ms ×1.6 | ×2.6 |
+| JavaScript | Node.js | 651 ms ×3.7 | 2.42 s ×8.4 | 1.10 s ×1.2 | 366 ms ×2.2 | ×2.7 |
+| Swift | swiftc -O -static-stdlib | 546 ms ×3.1 | 630 ms ×2.2 | 3.08 s ×3.5 | 438 ms ×2.6 | ×2.8 |
+| Swift | swiftc -O | 563 ms ×3.2 | 625 ms ×2.2 | 3.07 s ×3.5 | 524 ms ×3.1 | ×2.9 |
+| Common Lisp | SBCL executable image | 842 ms ×4.8 | 682 ms ×2.4 | 3.91 s ×4.4 | 343 ms ×2.0 | ×3.0 |
+| TypeScript | Node.js (type stripping) | 717 ms ×4.1 | 2.48 s ×8.6 | 1.14 s ×1.3 | 404 ms ×2.4 | ×3.0 |
+| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | 1.01 s ×5.7 | 349 ms ×1.2 | 1.06 s ×1.2 | 340 ms ×2.0 | ×3.0 |
+| Common Lisp | SBCL --script | 930 ms ×5.3 | 732 ms ×2.5 | 3.86 s ×4.4 | 378 ms ×2.3 | ×3.4 |
+| JavaScript | Deno | 684 ms ×3.9 | 2.59 s ×9.0 | 1.86 s ×2.1 | 412 ms ×2.4 | ×3.5 |
+| TypeScript | Deno | 690 ms ×3.9 | 2.56 s ×8.9 | 1.84 s ×2.1 | 409 ms ×2.4 | ×3.5 |
+| Java | OpenJDK HotSpot | 910 ms ×5.2 | 762 ms ×2.7 | 1.29 s ×1.5 | 339 ms ×2.0 | ×3.6 |
+| Haskell | GHC -O2 | 1.93 s ×11 | 2.30 s ×8.0 | 7.84 s ×8.9 | 377 ms ×2.2 | ×3.6 |
+| Kotlin | Kotlin/JVM (HotSpot) | 1.05 s ×6.0 | 774 ms ×2.7 | 1.59 s ×1.8 | 335 ms ×2.0 | ×3.9 |
+| PHP | PHP + OPcache tracing JIT | 1.86 s ×11 | 1.03 s ×3.6 | 1.82 s ×2.1 | 3.19 s ×19 | ×4.8 |
+| PHP | PHP (Zend VM, no JIT) | 2.41 s ×14 | 1.01 s ×3.5 | 1.79 s ×2.0 | 8.14 s ×48 | ×6.0 |
+| Python | CPython | 3.73 s ×21 | 1.62 s ×5.6 | 1.18 s ×1.3 | 16.4 s ×97 | ×7.3 |
+| Lua | Lua (PUC-Rio) | 2.95 s ×17 | n/a | n/a | 6.21 s ×37 | ×11 |
+| R | Rscript | 12.8 s ×73 | 881 ms ×3.1 | 1.60 s ×1.8 | 4.61 s ×27 | ×12 |
+| Perl | perl | 6.37 s ×36 | 1.31 s ×4.6 | n/a | 29.5 s ×175 | ×12 |
+| C | GTK 4 (third-party, 1 package) | — | — | — | — | — |
+| C | libcurl (third-party, 10 packages) | — | — | — | — | — |
+| C | GNU libmicrohttpd (third-party, 1 package) | — | — | — | — | — |
+| C | cJSON + PCRE2 (third-party, 2 packages) | — | — | — | — | — |
+| C | libvips (third-party, 36 packages) | — | — | — | — | — |
+| C++ | MFC, MSVC /O2 (static) | — | — | — | — | — |
+| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | — | — | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — |
+| C++ | Qt Widgets (third-party, 1 package) | — | — | — | — | — |
+| C++ | OpenCV (third-party, 3 packages) | — | — | — | — | — |
+| C++ | Drogon (third-party, 4 packages) | — | — | — | — | — |
+| C++ | wxWidgets (third-party, 1 package) | — | — | — | — | — |
+| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | — | — | — |
+| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | — | — |
+| Rust | axum + tokio (third-party, 54 packages) | — | — | — | — | — |
+| Rust | eframe/egui (third-party, 180 packages) | — | — | — | — | — |
+| Rust | reqwest for customer A + the std row's Win32/AppKit GUI (third-party, 72 packages) | — | — | — | — | — |
+| Rust | image-rs (third-party, 7 packages) | — | — | — | — | — |
+| Rust | actix-web (third-party, 104 packages) | — | — | — | — | — |
+| Rust | iced (third-party, 165 packages) | — | — | — | — | — |
+| Go | Gin (third-party, 19 packages) | — | — | — | — | — |
+| Go | shopspring/decimal (third-party, 1 package) | — | — | — | — | — |
+| Go | Fyne (third-party, 25 packages) | — | — | — | — | — |
+| Go | Echo (third-party, 1 package) | — | — | — | — | — |
+| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | — | — | — | — | — |
+| Fortran | gtk-fortran 4.9.1 + GTK 4 (MSYS2 UCRT64), GNU Fortran -O2 | — | — | — | — | — |
+| C# | WPF, .NET 11 (CoreCLR JIT) | — | — | — | — | — |
+| C# | WinUI 3 (Windows App SDK 2.4, unpackaged, framework-dependent), .NET 11 (CoreCLR JIT) (first-party, 1 package) | — | — | — | — | — |
+| C# | .NET MAUI 11 (WinUI 3, unpackaged), .NET 11 (CoreCLR JIT) (first-party, 10 packages) | — | — | — | — | — |
+| C# | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| C# | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| C# | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Visual Basic .NET | WPF, .NET 11 (CoreCLR JIT) | — | — | — | — | — |
+| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| Visual Basic .NET | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Java | AWT, OpenJDK HotSpot | — | — | — | — | — |
+| Java | Jackson + Commons CSV (third-party, 6 packages) | — | — | — | — | — |
+| Java | OkHttp (third-party, 4 packages) | — | — | — | — | — |
+| Java | Spring Boot (third-party, 39 packages) | — | — | — | — | — |
+| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | — | — | — | — | — |
+| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Java | Quarkus (third-party, 103 packages) | — | — | — | — | — |
+| Java | SWT (third-party, 1 package) | — | — | — | — | — |
+| Kotlin | AWT, Kotlin/JVM (HotSpot) | — | — | — | — | — |
+| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | — | — | — | — | — |
+| Kotlin | kotlin-csv (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | OkHttp (third-party, 3 packages) | — | — | — | — | — |
+| Kotlin | Spring Boot (third-party, 40 packages) | — | — | — | — | — |
+| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | — | — | — | — | — |
+| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | — | — | — | — | — |
+| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | — | — | — | — |
+| Common Lisp | Dexador + SB-ALIEN GUI (third-party, 30 packages) | — | — | — | — | — |
+| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | — | — | — | — | — |
+| Haskell | aeson + cassava + regex-tdfa (third-party, 53 packages) | — | — | — | — | — |
+| Haskell | servant-server + Warp + lucid (third-party, 131 packages) | — | — | — | — | — |
+| Haskell | http-client (third-party, 24 packages) | — | — | — | — | — |
+| Haskell | GTK 4 via gi-gtk4 (third-party, 67 packages) | — | — | — | — | — |
+| Python | CPython + ctypes (OS GUI API) | — | — | — | — | — |
+| Python | FastAPI + uvicorn (third-party, 17 packages) | — | — | — | — | — |
+| Python | Flask on waitress (third-party, 8 packages) | — | — | — | — | — |
+| Python | Django on waitress (third-party, 5 packages) | — | — | — | — | — |
+| Python | requests + tkinter (third-party, 5 packages) | — | — | — | — | — |
+| Python | PySide6 (third-party, 2 packages) | — | — | — | — | — |
+| Python | pandas (third-party, 4 packages) | — | — | — | — | — |
+| Python | Pillow (third-party, 1 package) | — | — | — | — | — |
+| PHP | Laravel (third-party, 75 packages) | — | — | — | — | — |
+| PHP | Guzzle (third-party, 9 packages) | — | — | — | — | — |
+| PHP | league/csv (third-party, 1 package) | — | — | — | — | — |
+| PHP | Imagick ⚠ (third-party, 2 packages) | — | — | — | — | — |
+| PHP | Symfony (third-party, 25 packages) | — | — | — | — | — |
+| Perl | Text::CSV_XS (third-party, 1 package) | — | — | — | — | — |
+| Perl | Mojolicious (third-party, 1 package) | — | — | — | — | — |
+| Perl | Prima (third-party, 1 package) | — | — | — | — | — |
+| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | — | — | — |
+| Perl | Imager (third-party, 1 package) | — | — | — | — | — |
+| Perl | Dancer2 (third-party, 2 packages) | — | — | — | — | — |
+| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | — | — | — | — | — |
+| Lua | Pegasus (third-party, 6 packages) | — | — | — | — | — |
+| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | — | — | — | — | — |
+| R | plumber (third-party, 20 packages) | — | — | — | — | — |
+| R | httr2 + tcltk (third-party, 13 packages) | — | — | — | — | — |
+| R | magick + tcltk (third-party, 4 packages) | — | — | — | — | — |
 
 ### `hello` — Hello, World! (start-up)
 
@@ -3386,156 +4899,911 @@ Apple M4 · 10 logical cores · 16 GB RAM · macOS 26.7.2 (arm64) · 5 measured 
 
 geo-mean × = geometric mean over all 24 tasks of the row's time ÷ the fastest time.
 
-| Language | Variant | hello | primes | matmul | sort | wordfreq | fileio | image | http | json | csv | fswalk | gunzip | ui-window | ui-list | biz-desktop | biz-web | photo-edit | orders-api | invoice | log-analyzer | spreadsheet | chat-server | backup-sync | sensor-decode | geo-mean × (all tasks) |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| C | Clang -O2 | 1.2 ms ×1.0 | 34 ms ×1.0 | 7.6 ms ×1.0 | 146 ms ×5.1 | 76 ms ×1.0 | 72 ms ×1.1 | 6.8 ms ×1.0 | 100 ms ×1.2 | 53 ms ×1.0 | 42 ms ×1.0 | 23 ms ×1.0 | 188 ms ×3.0 | 123 ms ×1.6 | 125 ms ×1.1 | 185 ms ×1.8 | 297 ms ×1.1 | 127 ms ×1.3 | 171 ms ×1.1 | 123 ms ×1.0 | 167 ms ×1.0 | 104 ms ×1.0 | 236 ms ×1.8 | 440 ms ×1.5 | 145 ms ×1.0 | ×1.3 |
-| Fortran | GNU Fortran -O2 | 4.4 ms ×3.8 | 40 ms ×1.2 | 12 ms ×1.5 | 110 ms ×3.8 | 94 ms ×1.2 | 73 ms ×1.1 | 9.2 ms ×1.4 | 99 ms ×1.2 | 86 ms ×1.6 | 56 ms ×1.3 | 38 ms ×1.7 | 249 ms ×4.0 | 94 ms ×1.2 | 117 ms ×1.0 | 132 ms ×1.2 | 304 ms ×1.1 | 112 ms ×1.2 | 169 ms ×1.1 | 233 ms ×1.9 | 483 ms ×2.9 | 166 ms ×1.6 | 253 ms ×2.0 | 575 ms ×2.0 | 179 ms ×1.2 | ×1.6 |
-| Rust | rustc -C opt-level=3 (= cargo --release) | 4.0 ms ×3.4 | 42 ms ×1.2 | 9.0 ms ×1.2 | 29 ms ×1.0 | 94 ms ×1.2 | 67 ms ×1.0 | 8.3 ms ×1.2 | 94 ms ×1.1 | 138 ms ×2.6 | 78 ms ×1.9 | 27 ms ×1.2 | 204 ms ×3.2 | 125 ms ×1.6 | 133 ms ×1.1 | 193 ms ×1.8 | 335 ms ×1.2 | 139 ms ×1.5 | 190 ms ×1.3 | 317 ms ×2.6 | 245 ms ×1.5 | 137 ms ×1.3 | 1.99 s ×15 | 438 ms ×1.5 | 153 ms ×1.1 | ×1.6 |
-| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 3.7 ms ×3.1 | 43 ms ×1.3 | 8.5 ms ×1.1 | 29 ms ×1.0 | 92 ms ×1.2 | 80 ms ×1.2 | 8.9 ms ×1.3 | 97 ms ×1.1 | 134 ms ×2.6 | 77 ms ×1.8 | 26 ms ×1.2 | 204 ms ×3.2 | 131 ms ×1.7 | 132 ms ×1.1 | 193 ms ×1.8 | 333 ms ×1.2 | 147 ms ×1.5 | 186 ms ×1.2 | 306 ms ×2.5 | 233 ms ×1.4 | 135 ms ×1.3 | 1.90 s ×15 | 450 ms ×1.5 | 152 ms ×1.1 | ×1.6 |
-| C++ | clang++ -O2 | 4.0 ms ×3.4 | 41 ms ×1.2 | 8.6 ms ×1.1 | 38 ms ×1.3 | 115 ms ×1.5 | 88 ms ×1.3 | 9.7 ms ×1.4 | 98 ms ×1.2 | 164 ms ×3.1 | 133 ms ×3.2 | 37 ms ×1.6 | 224 ms ×3.6 | 115 ms ×1.5 | 126 ms ×1.1 | 181 ms ×1.7 | 334 ms ×1.2 | 136 ms ×1.4 | 185 ms ×1.2 | 319 ms ×2.6 | 7.92 s ×47 | 174 ms ×1.7 | 128 ms ×1.0 | 607 ms ×2.1 | 157 ms ×1.1 | ×1.9 |
-| Go | Go (gc) go build | 4.5 ms ×3.8 | 42 ms ×1.2 | 12 ms ×1.6 | 123 ms ×4.3 | 131 ms ×1.7 | 72 ms ×1.1 | 25 ms ×3.8 | 114 ms ×1.3 | 140 ms ×2.7 | 86 ms ×2.1 | 35 ms ×1.6 | 191 ms ×3.0 | n/a | n/a | n/a | 507 ms ×1.9 | n/a | 193 ms ×1.3 | 265 ms ×2.2 | 1.35 s ×8.1 | 265 ms ×2.5 | 207 ms ×1.6 | 294 ms ×1.0 | 191 ms ×1.3 | ×2.1 |
-| Go | Go (gc) -ldflags="-s -w" -trimpath | 5.3 ms ×4.5 | 41 ms ×1.2 | 12 ms ×1.6 | 123 ms ×4.3 | 131 ms ×1.7 | 74 ms ×1.1 | 26 ms ×3.8 | 113 ms ×1.3 | 140 ms ×2.7 | 86 ms ×2.1 | 36 ms ×1.6 | 192 ms ×3.1 | n/a | n/a | n/a | 515 ms ×1.9 | n/a | 196 ms ×1.3 | 266 ms ×2.2 | 1.35 s ×8.1 | 267 ms ×2.6 | 197 ms ×1.5 | 290 ms ×1.0 | 191 ms ×1.3 | ×2.1 |
-| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 4.6 ms ×3.9 | 48 ms ×1.4 | 12 ms ×1.6 | 134 ms ×4.7 | 142 ms ×1.9 | 74 ms ×1.1 | 12 ms ×1.7 | 152 ms ×1.8 | 128 ms ×2.4 | 110 ms ×2.6 | 33 ms ×1.5 | 99 ms ×1.6 | n/a | n/a | n/a | 409 ms ×1.5 | n/a | 219 ms ×1.5 | 1.06 s ×8.7 | 697 ms ×4.2 | 365 ms ×3.5 | 200 ms ×1.6 | 361 ms ×1.2 | 212 ms ×1.5 | ×2.1 |
-| TypeScript | Bun | 4.5 ms ×3.8 | 59 ms ×1.7 | 30 ms ×3.9 | 457 ms ×16 | 260 ms ×3.4 | 77 ms ×1.1 | 22 ms ×3.2 | 133 ms ×1.6 | 85 ms ×1.6 | 143 ms ×3.4 | 37 ms ×1.6 | 118 ms ×1.9 | 96 ms ×1.2 | 120 ms ×1.0 | 148 ms ×1.4 | 400 ms ×1.5 | 149 ms ×1.6 | 233 ms ×1.5 | 592 ms ×4.8 | 496 ms ×3.0 | 377 ms ×3.6 | 644 ms ×5.0 | 304 ms ×1.0 | 230 ms ×1.6 | ×2.3 |
-| JavaScript | Bun | 4.5 ms ×3.8 | 57 ms ×1.7 | 31 ms ×4.2 | 461 ms ×16 | 264 ms ×3.5 | 78 ms ×1.2 | 27 ms ×3.9 | 135 ms ×1.6 | 85 ms ×1.6 | 144 ms ×3.4 | 38 ms ×1.7 | 119 ms ×1.9 | 90 ms ×1.1 | 119 ms ×1.0 | 151 ms ×1.4 | 428 ms ×1.6 | 142 ms ×1.5 | 226 ms ×1.5 | 628 ms ×5.1 | 496 ms ×3.0 | 381 ms ×3.7 | 665 ms ×5.2 | 304 ms ×1.0 | 230 ms ×1.6 | ×2.3 |
-| Objective-C | Apple clang -O2 -fobjc-arc | 4.3 ms ×3.7 | 42 ms ×1.3 | 9.0 ms ×1.2 | 1.03 s ×36 | 316 ms ×4.2 | 69 ms ×1.0 | 8.9 ms ×1.3 | 106 ms ×1.2 | 293 ms ×5.6 | 144 ms ×3.4 | 400 ms ×18 | 188 ms ×3.0 | 88 ms ×1.1 | 120 ms ×1.0 | 146 ms ×1.4 | 345 ms ×1.3 | 96 ms ×1.0 | 207 ms ×1.4 | 507 ms ×4.1 | 3.81 s ×23 | 129 ms ×1.2 | 1.50 s ×12 | 816 ms ×2.8 | 153 ms ×1.1 | ×2.7 |
-| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 4.7 ms ×4.0 | 55 ms ×1.6 | 25 ms ×3.2 | 134 ms ×4.7 | 277 ms ×3.7 | 90 ms ×1.3 | 17 ms ×2.5 | 155 ms ×1.8 | 127 ms ×2.4 | 1.05 s ×25 | 33 ms ×1.5 | 117 ms ×1.9 | n/a | n/a | n/a | 403 ms ×1.5 | n/a | 223 ms ×1.5 | 1.13 s ×9.2 | 1.08 s ×6.5 | 424 ms ×4.1 | 216 ms ×1.7 | 356 ms ×1.2 | 234 ms ×1.6 | ×2.8 |
-| JavaScript | Deno | 9.3 ms ×7.9 | 70 ms ×2.1 | 41 ms ×5.5 | 586 ms ×20 | 416 ms ×5.5 | 92 ms ×1.4 | 35 ms ×5.2 | 398 ms ×4.7 | 148 ms ×2.8 | 206 ms ×4.9 | 117 ms ×5.2 | 110 ms ×1.8 | 109 ms ×1.4 | 161 ms ×1.4 | 152 ms ×1.4 | 417 ms ×1.5 | 158 ms ×1.7 | 243 ms ×1.6 | 814 ms ×6.6 | 643 ms ×3.8 | 442 ms ×4.3 | 327 ms ×2.5 | 514 ms ×1.8 | 280 ms ×1.9 | ×3.1 |
-| TypeScript | Deno | 10 ms ×8.8 | 68 ms ×2.0 | 41 ms ×5.5 | 583 ms ×20 | 418 ms ×5.5 | 91 ms ×1.4 | 35 ms ×5.2 | 400 ms ×4.7 | 148 ms ×2.8 | 207 ms ×4.9 | 115 ms ×5.1 | 110 ms ×1.8 | 110 ms ×1.4 | 163 ms ×1.4 | 163 ms ×1.5 | 418 ms ×1.5 | 162 ms ×1.7 | 236 ms ×1.6 | 804 ms ×6.6 | 646 ms ×3.9 | 440 ms ×4.2 | 393 ms ×3.1 | 517 ms ×1.8 | 280 ms ×1.9 | ×3.1 |
-| Swift | swiftc -O | 3.8 ms ×3.2 | 78 ms ×2.3 | 47 ms ×6.3 | 178 ms ×6.2 | 227 ms ×3.0 | 70 ms ×1.0 | 18 ms ×2.7 | 113 ms ×1.3 | 363 ms ×6.9 | 247 ms ×5.9 | 314 ms ×14 | 234 ms ×3.7 | 79 ms ×1.0 | 134 ms ×1.1 | 141 ms ×1.3 | 438 ms ×1.6 | 106 ms ×1.1 | 227 ms ×1.5 | 763 ms ×6.2 | 6.49 s ×39 | 294 ms ×2.8 | 1.73 s ×13 | 776 ms ×2.7 | 381 ms ×2.6 | ×3.2 |
-| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | 17 ms ×14 | 73 ms ×2.2 | 33 ms ×4.4 | 135 ms ×4.7 | 168 ms ×2.2 | 122 ms ×1.8 | 37 ms ×5.4 | 192 ms ×2.3 | 310 ms ×5.9 | 194 ms ×4.6 | 70 ms ×3.1 | 116 ms ×1.8 | n/a | n/a | n/a | 604 ms ×2.2 | n/a | 359 ms ×2.4 | 1.22 s ×10.0 | 1.02 s ×6.1 | 693 ms ×6.7 | 245 ms ×1.9 | 381 ms ×1.3 | 205 ms ×1.4 | ×3.4 |
-| JavaScript | Node.js | 42 ms ×35 | 100 ms ×3.0 | 76 ms ×10 | 692 ms ×24 | 443 ms ×5.9 | 115 ms ×1.7 | 67 ms ×9.9 | 180 ms ×2.1 | 153 ms ×2.9 | 221 ms ×5.3 | 77 ms ×3.4 | 135 ms ×2.1 | 148 ms ×1.9 | 209 ms ×1.8 | 216 ms ×2.0 | 433 ms ×1.6 | 190 ms ×2.0 | 258 ms ×1.7 | 851 ms ×6.9 | 693 ms ×4.1 | 472 ms ×4.5 | 267 ms ×2.1 | 363 ms ×1.3 | 321 ms ×2.2 | ×3.6 |
-| Common Lisp | SBCL executable image | 12 ms ×10 | 52 ms ×1.5 | 38 ms ×5.1 | 1.30 s ×45 | 279 ms ×3.7 | 105 ms ×1.6 | 24 ms ×3.5 | 123 ms ×1.4 | 302 ms ×5.8 | 251 ms ×6.0 | 192 ms ×8.4 | 427 ms ×6.8 | 97 ms ×1.2 | 140 ms ×1.2 | 160 ms ×1.5 | 654 ms ×2.4 | 147 ms ×1.5 | 339 ms ×2.2 | 1.02 s ×8.4 | 1.72 s ×10 | 720 ms ×6.9 | 360 ms ×2.8 | 892 ms ×3.1 | 306 ms ×2.1 | ×3.7 |
-| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | 20 ms ×17 | 67 ms ×2.0 | 42 ms ×5.6 | 126 ms ×4.4 | 240 ms ×3.2 | 116 ms ×1.7 | 40 ms ×5.9 | 185 ms ×2.2 | 313 ms ×6.0 | 1.61 s ×39 | 67 ms ×3.0 | 134 ms ×2.1 | n/a | n/a | n/a | 567 ms ×2.1 | n/a | 331 ms ×2.2 | 1.39 s ×11 | 1.26 s ×7.5 | 795 ms ×7.7 | 218 ms ×1.7 | 380 ms ×1.3 | 283 ms ×2.0 | ×4.0 |
-| Haskell | GHC -O2 | 23 ms ×19 | 93 ms ×2.8 | 34 ms ×4.4 | 2.31 s ×81 | 995 ms ×13 | 124 ms ×1.9 | 34 ms ×5.1 | 105 ms ×1.2 | 471 ms ×9.0 | 170 ms ×4.0 | 80 ms ×3.5 | 365 ms ×5.8 | 106 ms ×1.3 | 126 ms ×1.1 | 160 ms ×1.5 | 388 ms ×1.4 | 136 ms ×1.4 | 191 ms ×1.3 | 1.31 s ×11 | 2.07 s ×12 | 1.46 s ×14 | 246 ms ×1.9 | 1.29 s ×4.4 | 317 ms ×2.2 | ×4.1 |
-| Common Lisp | SBCL --script | 12 ms ×10 | 60 ms ×1.8 | 47 ms ×6.2 | 1.28 s ×45 | 286 ms ×3.8 | 111 ms ×1.7 | 38 ms ×5.6 | 138 ms ×1.6 | 343 ms ×6.5 | 269 ms ×6.4 | 201 ms ×8.9 | 457 ms ×7.2 | 118 ms ×1.5 | 153 ms ×1.3 | 224 ms ×2.1 | 702 ms ×2.6 | 185 ms ×1.9 | 403 ms ×2.7 | 1.09 s ×8.9 | 1.74 s ×10 | 763 ms ×7.3 | 356 ms ×2.8 | 927 ms ×3.2 | 338 ms ×2.3 | ×4.1 |
-| TypeScript | Node.js (type stripping) | 69 ms ×58 | 128 ms ×3.8 | 104 ms ×14 | 720 ms ×25 | 475 ms ×6.3 | 143 ms ×2.1 | 97 ms ×14 | 202 ms ×2.4 | 203 ms ×3.9 | 252 ms ×6.0 | 108 ms ×4.8 | 164 ms ×2.6 | 195 ms ×2.5 | 249 ms ×2.1 | 259 ms ×2.4 | 462 ms ×1.7 | 231 ms ×2.4 | 291 ms ×1.9 | 801 ms ×6.5 | 721 ms ×4.3 | 499 ms ×4.8 | 301 ms ×2.3 | 395 ms ×1.4 | 363 ms ×2.5 | ×4.2 |
-| PHP | PHP + OPcache tracing JIT | 38 ms ×32 | 224 ms ×6.6 | 69 ms ×9.1 | 404 ms ×14 | 338 ms ×4.5 | 297 ms ×4.4 | 112 ms ×17 | 133 ms ×1.6 | 231 ms ×4.4 | 464 ms ×11 | 74 ms ×3.2 | 363 ms ×5.8 | 128 ms ×1.6 | 132 ms ×1.1 | 171 ms ×1.6 | 361 ms ×1.3 | 268 ms ×2.8 | 211 ms ×1.4 | 705 ms ×5.7 | 701 ms ×4.2 | 932 ms ×9.0 | 230 ms ×1.8 | 530 ms ×1.8 | 1.66 s ×12 | ×4.3 |
-| Java | OpenJDK HotSpot | 18 ms ×15 | 64 ms ×1.9 | 51 ms ×6.7 | 350 ms ×12 | 221 ms ×2.9 | 110 ms ×1.6 | 48 ms ×7.1 | 267 ms ×3.1 | 302 ms ×5.7 | 252 ms ×6.0 | 80 ms ×3.5 | 99 ms ×1.6 | 734 ms ×9.3 | 463 ms ×4.0 | 1.05 s ×9.9 | 633 ms ×2.3 | 808 ms ×8.4 | 401 ms ×2.7 | 623 ms ×5.1 | 1.13 s ×6.7 | 610 ms ×5.9 | 614 ms ×4.8 | 460 ms ×1.6 | 276 ms ×1.9 | ×4.4 |
-| Kotlin | Kotlin/JVM (HotSpot) | 26 ms ×22 | 76 ms ×2.3 | 61 ms ×8.0 | 369 ms ×13 | 228 ms ×3.0 | 110 ms ×1.6 | 52 ms ×7.7 | 281 ms ×3.3 | 471 ms ×9.0 | 337 ms ×8.1 | 91 ms ×4.0 | 140 ms ×2.2 | 495 ms ×6.3 | 498 ms ×4.3 | 1.06 s ×10.0 | 642 ms ×2.3 | 820 ms ×8.6 | 426 ms ×2.8 | 718 ms ×5.9 | 1.21 s ×7.3 | 650 ms ×6.3 | 617 ms ×4.8 | 541 ms ×1.9 | 291 ms ×2.0 | ×4.9 |
-| PHP | PHP (Zend VM, no JIT) | 38 ms ×32 | 397 ms ×12 | 217 ms ×29 | 413 ms ×14 | 362 ms ×4.8 | 451 ms ×6.7 | 193 ms ×29 | 131 ms ×1.5 | 230 ms ×4.4 | 492 ms ×12 | 72 ms ×3.2 | 524 ms ×8.3 | 126 ms ×1.6 | 128 ms ×1.1 | 165 ms ×1.6 | 351 ms ×1.3 | 493 ms ×5.1 | 205 ms ×1.4 | 863 ms ×7.0 | 775 ms ×4.6 | 1.19 s ×11 | 180 ms ×1.4 | 532 ms ×1.8 | 4.25 s ×29 | ×5.3 |
-| Python | CPython | 13 ms ×11 | 209 ms ×6.2 | 379 ms ×50 | 828 ms ×29 | 594 ms ×7.8 | 1.88 s ×28 | 338 ms ×50 | 224 ms ×2.6 | 329 ms ×6.3 | 451 ms ×11 | 48 ms ×2.1 | 2.05 s ×33 | 284 ms ×3.6 | 653 ms ×5.6 | 354 ms ×3.3 | 1.16 s ×4.3 | 1.21 s ×13 | 625 ms ×4.1 | 1.29 s ×11 | 1.49 s ×8.9 | 2.36 s ×23 | 3.38 s ×26 | 383 ms ×1.3 | 12.8 s ×89 | ×10 |
-| Perl | perl | 3.0 ms ×2.5 | 1.25 s ×37 | 691 ms ×91 | 589 ms ×20 | 731 ms ×9.7 | 2.05 s ×31 | 727 ms ×107 | 109 ms ×1.3 | 2.04 s ×39 | 1.50 s ×36 | 40 ms ×1.8 | 63 ms ×1.0 | n/a | n/a | n/a | 604 ms ×2.2 | n/a | 220 ms ×1.5 | 1.98 s ×16 | 1.69 s ×10 | 3.81 s ×37 | 261 ms ×2.0 | 518 ms ×1.8 | 22.6 s ×157 | ×10 |
-| Lua | Lua (PUC-Rio) | 1.4 ms ×1.2 | 390 ms ×12 | 218 ms ×29 | 581 ms ×20 | 391 ms ×5.2 | 459 ms ×6.8 | 168 ms ×25 | n/a | 1.35 s ×26 | 965 ms ×23 | n/a | 2.81 s ×45 | n/a | n/a | n/a | n/a | n/a | n/a | 2.36 s ×19 | 1.49 s ×8.9 | 1.86 s ×18 | n/a | n/a | 5.39 s ×37 | ×15 |
-| R | Rscript | 80 ms ×68 | 306 ms ×9.0 | 244 ms ×32 | 296 ms ×10 | 1.65 s ×22 | 18.5 s ×276 | 188 ms ×28 | 3.29 s ×39 | 6.19 s ×118 | 774 ms ×18 | 216 ms ×9.5 | 287 ms ×4.6 | 426 ms ×5.4 | 1.23 s ×11 | 764 ms ×7.2 | 18.8 s ×69 | 1.25 s ×13 | 9.42 s ×62 | 2.71 s ×22 | 4.88 s ×29 | 10.1 s ×98 | 768 ms ×6.0 | 656 ms ×2.3 | 4.24 s ×29 | ×21 |
-| C | GTK 4 (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | 280 ms ×3.5 | 262 ms ×2.2 | 411 ms ×3.9 | — | 221 ms ×2.3 | — | — | — | — | — | — | — | — |
-| C | libcurl (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 188 ms ×1.8 | — | — | — | — | — | — | — | — | — | — |
-| C | GNU libmicrohttpd (third-party, 1 package) | — | — | — | — | — | — | — | 101 ms ×1.2 | — | — | — | — | — | — | — | 300 ms ×1.1 | — | 177 ms ×1.2 | — | — | — | — | — | — | — |
-| C | cJSON + PCRE2 (third-party, 2 packages) | — | — | — | — | — | — | — | — | 136 ms ×2.6 | — | — | — | — | — | — | — | — | — | — | 196 ms ×1.2 | — | — | — | — | — |
-| C | libvips (third-party, 1 package) | — | — | — | — | — | — | 61 ms ×9.0 | — | — | — | — | — | — | — | — | — | 298 ms ×3.1 | — | — | — | — | — | — | — | — |
-| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | — | — | — | — | — | — | — | — | 232 ms ×4.4 | 95 ms ×2.3 | — | — | — | — | — | — | — | — | 290 ms ×2.4 | — | — | — | — | — | — |
-| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — | — | — | 109 ms ×1.3 | — | — | — | — | — | — | — | 327 ms ×1.2 | — | 183 ms ×1.2 | — | — | — | — | — | — | — |
-| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 181 ms ×1.7 | — | — | — | — | — | — | — | — | — | — |
-| C++ | Qt Widgets (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | 207 ms ×2.6 | 207 ms ×1.8 | 275 ms ×2.6 | — | 191 ms ×2.0 | — | — | — | — | — | — | — | — |
-| C++ | OpenCV (third-party, 3 packages) | — | — | — | — | — | — | 9.0 ms ×1.3 | — | — | — | — | — | — | — | — | — | 133 ms ×1.4 | — | — | — | — | — | — | — | — |
-| C++ | Drogon (third-party, 4 packages) | — | — | — | — | — | — | — | 101 ms ×1.2 | — | — | — | — | — | — | — | 330 ms ×1.2 | — | 170 ms ×1.1 | — | — | — | — | — | — | — |
-| C++ | wxWidgets (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | 139 ms ×1.8 | 159 ms ×1.4 | 241 ms ×2.3 | — | 163 ms ×1.7 | — | — | — | — | — | — | — | — |
-| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | — | — | — | — | — | — | 68 ms ×1.3 | 80 ms ×1.9 | — | — | — | — | — | — | — | — | 410 ms ×3.3 | — | — | — | — | — | — |
-| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1.31 s ×7.8 | — | — | — | — | — |
-| Rust | axum + tokio (third-party, 55 packages) | — | — | — | — | — | — | — | 108 ms ×1.3 | — | — | — | — | — | — | — | 318 ms ×1.2 | — | 183 ms ×1.2 | — | — | — | — | — | — | — |
-| Rust | eframe/egui (third-party, 179 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 156 ms ×2.0 | 165 ms ×1.4 | 212 ms ×2.0 | — | 178 ms ×1.9 | — | — | — | — | — | — | — | — |
-| Rust | reqwest for customer A + the std row's Win32/AppKit GUI (third-party, 70 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 193 ms ×1.8 | — | — | — | — | — | — | — | — | — | — |
-| Rust | image-rs (third-party, 7 packages) | — | — | — | — | — | — | 10 ms ×1.5 | — | — | — | — | — | — | — | — | — | 142 ms ×1.5 | — | — | — | — | — | — | — | — |
-| Rust | actix-web (third-party, 105 packages) | — | — | — | — | — | — | — | 85 ms ×1.0 | — | — | — | — | — | — | — | 274 ms ×1.0 | — | 151 ms ×1.0 | — | — | — | — | — | — | — |
-| Rust | iced (third-party, 158 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 174 ms ×2.2 | 2.03 s ×17 | 285 ms ×2.7 | — | 176 ms ×1.8 | — | — | — | — | — | — | — | — |
-| Go | Gin (third-party, 19 packages) | — | — | — | — | — | — | — | 115 ms ×1.4 | — | — | — | — | — | — | — | 492 ms ×1.8 | — | 214 ms ×1.4 | — | — | — | — | — | — | — |
-| Go | shopspring/decimal (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 692 ms ×5.6 | — | — | — | — | — | — |
-| Go | Fyne (third-party, 26 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 348 ms ×4.4 | 372 ms ×3.2 | 366 ms ×3.5 | — | 317 ms ×3.3 | — | — | — | — | — | — | — | — |
-| Go | Echo (third-party, 1 package) | — | — | — | — | — | — | — | 89 ms ×1.0 | — | — | — | — | — | — | — | 430 ms ×1.6 | — | 183 ms ×1.2 | — | — | — | — | — | — | — |
-| Swift | SwiftUI, swiftc -O | — | — | — | — | — | — | — | — | — | — | — | — | 136 ms ×1.7 | 669 ms ×5.7 | 299 ms ×2.8 | — | 160 ms ×1.7 | — | — | — | — | — | — | — | — |
-| Swift | Vapor (third-party, 29 packages) | — | — | — | — | — | — | — | 169 ms ×2.0 | — | — | — | — | — | — | — | n/a | — | 293 ms ×1.9 | — | — | — | — | — | — | — |
-| Swift | Alamofire for customer A + the std row's AppKit GUI (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 106 ms ×1.0 | — | — | — | — | — | — | — | — | — | — |
-| Swift | Hummingbird (third-party, 24 packages) | — | — | — | — | — | — | — | 143 ms ×1.7 | — | — | — | — | — | — | — | 486 ms ×1.8 | — | 249 ms ×1.6 | — | — | — | — | — | — | — |
-| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | — | — | — | — | — | — | — | — | 631 ms ×12 | — | — | — | — | — | — | — | — | — | 1.25 s ×10 | — | — | — | — | — | — |
-| Fortran | gtk-fortran 4.9.1 + GTK 4 (system package), GNU Fortran -O2 | — | — | — | — | — | — | — | — | — | — | — | — | 294 ms ×3.7 | 274 ms ×2.4 | 385 ms ×3.6 | — | 229 ms ×2.4 | — | — | — | — | — | — | — | — |
-| C# | .NET MAUI 11 (Mac Catalyst), .NET 11 (CoreCLR JIT) (first-party, 6 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 258 ms ×3.3 | 8.44 s ×72 | 693 ms ×6.5 | — | 330 ms ×3.5 | — | — | — | — | — | — | — | — |
-| C# | CsvHelper (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 189 ms ×4.5 | — | — | — | — | — | — | — | — | 1.20 s ×9.7 | — | — | — | — | — | — |
-| C# | Avalonia (third-party, 25 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 395 ms ×5.0 | 486 ms ×4.2 | 571 ms ×5.4 | — | 438 ms ×4.6 | — | — | — | — | — | — | — | — |
-| C# | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — | — | 61 ms ×9.0 | — | — | — | — | — | — | — | — | — | n/a | — | — | — | — | — | — | — | — |
-| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 166 ms ×4.0 | — | — | — | — | — | — | — | — | 1.39 s ×11 | — | — | — | — | — | — |
-| Visual Basic .NET | Avalonia (third-party, 25 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 409 ms ×5.2 | 496 ms ×4.3 | 574 ms ×5.4 | — | 495 ms ×5.2 | — | — | — | — | — | — | — | — |
-| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — | — | 64 ms ×9.5 | — | — | — | — | — | — | — | — | — | n/a | — | — | — | — | — | — | — | — |
-| Java | AWT, OpenJDK HotSpot | — | — | — | — | — | — | — | — | — | — | — | — | 441 ms ×5.6 | 569 ms ×4.9 | 1.07 s ×10 | — | 435 ms ×4.5 | — | — | — | — | — | — | — | — |
-| Java | Jackson + Commons CSV (third-party, 6 packages) | — | — | — | — | — | — | — | — | 352 ms ×6.7 | 299 ms ×7.1 | — | — | — | — | — | — | — | — | 860 ms ×7.0 | — | — | — | — | — | — |
-| Java | OkHttp (third-party, 4 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1.07 s ×10 | — | — | — | — | — | — | — | — | — | — |
-| Java | Spring Boot (third-party, 39 packages) | — | — | — | — | — | — | — | 1.06 s ×13 | — | — | — | — | — | — | — | 1.54 s ×5.6 | — | 1.29 s ×8.6 | — | — | — | — | — | — | — |
-| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 804 ms ×10 | 894 ms ×7.7 | 1.19 s ×11 | — | 815 ms ×8.5 | — | — | — | — | — | — | — | — |
-| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — | — | 102 ms ×15 | — | — | — | — | — | — | — | — | — | 834 ms ×8.7 | — | — | — | — | — | — | — | — |
-| Java | Quarkus (third-party, 103 packages) | — | — | — | — | — | — | — | 815 ms ×9.6 | — | — | — | — | — | — | — | 1.17 s ×4.3 | — | 1.03 s ×6.8 | — | — | — | — | — | — | — |
-| Java | SWT (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | 452 ms ×5.7 | 499 ms ×4.3 | 1.03 s ×9.7 | — | 558 ms ×5.8 | — | — | — | — | — | — | — | — |
-| Kotlin | AWT, Kotlin/JVM (HotSpot) | — | — | — | — | — | — | — | — | — | — | — | — | 457 ms ×5.8 | 581 ms ×5.0 | 1.10 s ×10 | — | 462 ms ×4.8 | — | — | — | — | — | — | — | — |
-| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | — | — | — | — | — | — | — | — | 522 ms ×9.9 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Kotlin | kotlin-csv (third-party, 5 packages) | — | — | — | — | — | — | — | — | — | 303 ms ×7.2 | — | — | — | — | — | — | — | — | 880 ms ×7.2 | — | — | — | — | — | — |
-| Kotlin | OkHttp (third-party, 3 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 1.08 s ×10 | — | — | — | — | — | — | — | — | — | — |
-| Kotlin | Spring Boot (third-party, 40 packages) | — | — | — | — | — | — | — | 1.18 s ×14 | — | — | — | — | — | — | — | 1.62 s ×5.9 | — | 1.39 s ×9.2 | — | — | — | — | — | — | — |
-| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 620 ms ×7.8 | 716 ms ×6.1 | 1.34 s ×13 | — | 680 ms ×7.1 | — | — | — | — | — | — | — | — |
-| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — | — | 107 ms ×16 | — | — | — | — | — | — | — | — | — | 851 ms ×8.9 | — | — | — | — | — | — | — | — |
-| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | — | — | — | — | — | — | 570 ms ×6.7 | — | — | — | — | — | — | — | 1.12 s ×4.1 | — | 781 ms ×5.2 | — | — | — | — | — | — | — |
-| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — | — | — | 199 ms ×2.3 | — | — | — | — | — | — | — | 505 ms ×1.8 | — | 312 ms ×2.1 | — | — | — | — | — | — | — |
-| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — | — | — | 439 ms ×5.2 | — | — | — | — | — | — | — | 771 ms ×2.8 | — | 561 ms ×3.7 | — | — | — | — | — | — | — |
-| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — | — | — | 167 ms ×2.0 | — | — | — | — | — | — | — | 479 ms ×1.7 | — | 280 ms ×1.9 | — | — | — | — | — | — | — |
-| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 645 ms ×15 | — | — | — | — | — | — | — | — | 1.45 s ×12 | — | — | — | — | — | — |
-| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 596 ms ×14 | — | — | — | — | — | — | — | — | 1.42 s ×12 | — | — | — | — | — | — |
-| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 644 ms ×15 | — | — | — | — | — | — | — | — | 1.41 s ×11 | — | — | — | — | — | — |
-| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 234 ms ×2.2 | — | — | — | — | — | — | — | — | — | — |
-| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 196 ms ×1.8 | — | — | — | — | — | — | — | — | — | — |
-| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 167 ms ×1.6 | — | — | — | — | — | — | — | — | — | — |
-| JavaScript | Electron (third-party, 13 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 290 ms ×3.7 | 1.09 s ×9.3 | 358 ms ×3.4 | — | 359 ms ×3.8 | — | — | — | — | — | — | — | — |
-| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 215 ms ×2.2 | — | — | — | — | — | — | — | — |
-| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 179 ms ×1.9 | — | — | — | — | — | — | — | — |
-| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 163 ms ×1.7 | — | — | — | — | — | — | — | — |
-| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — | — | — | 190 ms ×2.2 | — | — | — | — | — | — | — | 439 ms ×1.6 | — | 269 ms ×1.8 | — | — | — | — | — | — | — |
-| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — | — | — | 181 ms ×2.1 | — | — | — | — | — | — | — | 473 ms ×1.7 | — | 269 ms ×1.8 | — | — | — | — | — | — | — |
-| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — | — | — | 157 ms ×1.8 | — | — | — | — | — | — | — | 414 ms ×1.5 | — | 236 ms ×1.6 | — | — | — | — | — | — | — |
-| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — | — | — | 228 ms ×2.7 | — | — | — | — | — | — | — | 526 ms ×1.9 | — | 334 ms ×2.2 | — | — | — | — | — | — | — |
-| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — | — | — | 435 ms ×5.1 | — | — | — | — | — | — | — | 780 ms ×2.8 | — | 564 ms ×3.7 | — | — | — | — | — | — | — |
-| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — | — | — | 167 ms ×2.0 | — | — | — | — | — | — | — | 487 ms ×1.8 | — | 286 ms ×1.9 | — | — | — | — | — | — | — |
-| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 728 ms ×17 | — | — | — | — | — | — | — | — | 1.57 s ×13 | — | — | — | — | — | — |
-| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 597 ms ×14 | — | — | — | — | — | — | — | — | 1.41 s ×12 | — | — | — | — | — | — |
-| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 642 ms ×15 | — | — | — | — | — | — | — | — | 1.40 s ×11 | — | — | — | — | — | — |
-| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 270 ms ×2.5 | — | — | — | — | — | — | — | — | — | — |
-| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 199 ms ×1.9 | — | — | — | — | — | — | — | — | — | — |
-| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 172 ms ×1.6 | — | — | — | — | — | — | — | — | — | — |
-| TypeScript | Electron (third-party, 13 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 310 ms ×3.9 | 1.11 s ×9.5 | 379 ms ×3.6 | — | 391 ms ×4.1 | — | — | — | — | — | — | — | — |
-| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 248 ms ×2.6 | — | — | — | — | — | — | — | — |
-| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 178 ms ×1.9 | — | — | — | — | — | — | — | — |
-| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 164 ms ×1.7 | — | — | — | — | — | — | — | — |
-| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — | — | — | 226 ms ×2.7 | — | — | — | — | — | — | — | 525 ms ×1.9 | — | 302 ms ×2.0 | — | — | — | — | — | — | — |
-| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — | — | — | 183 ms ×2.2 | — | — | — | — | — | — | — | 486 ms ×1.8 | — | 280 ms ×1.9 | — | — | — | — | — | — | — |
-| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — | — | — | 161 ms ×1.9 | — | — | — | — | — | — | — | 433 ms ×1.6 | — | 238 ms ×1.6 | — | — | — | — | — | — | — |
-| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | — | — | — | — | — | — | — | — | 902 ms ×17 | 6.79 s ×162 | — | — | — | — | — | — | — | — | 7.82 s ×64 | 2.41 s ×14 | — | — | — | — | — |
-| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | — | — | — | — | — | — | 265 ms ×3.1 | — | — | — | — | — | — | — | 725 ms ×2.6 | — | 415 ms ×2.7 | — | — | — | — | — | — | — |
-| Common Lisp | Dexador + SB-ALIEN GUI (third-party, 30 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 182 ms ×1.7 | — | — | — | — | — | — | — | — | — | — |
-| Common Lisp | McCLIM (third-party, 45 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 231 ms ×2.9 | 516 ms ×4.4 | 480 ms ×4.5 | — | 759 ms ×7.9 | — | — | — | — | — | — | — | — |
-| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | — | — | — | — | — | — | 57 ms ×8.4 | — | — | — | — | — | — | — | — | — | 225 ms ×2.4 | — | — | — | — | — | — | — | — |
-| Haskell | aeson + cassava + regex-tdfa (third-party, 53 packages) | — | — | — | — | — | — | — | — | 489 ms ×9.3 | 470 ms ×11 | — | — | — | — | — | — | — | — | 1.96 s ×16 | 24.5 s ×147 | — | — | — | — | — |
-| Haskell | servant-server + Warp + lucid (third-party, 123 packages) | — | — | — | — | — | — | — | 140 ms ×1.7 | — | — | — | — | — | — | — | 435 ms ×1.6 | — | 227 ms ×1.5 | — | — | — | — | — | — | — |
-| Haskell | http-client (third-party, 22 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 167 ms ×1.6 | — | — | — | — | — | — | — | — | — | — |
-| Haskell | GTK 4 via gi-gtk4 (third-party, 67 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 319 ms ×4.0 | 307 ms ×2.6 | 470 ms ×4.4 | — | 269 ms ×2.8 | — | — | — | — | — | — | — | — |
-| Python | CPython + ctypes (OS GUI API) | — | — | — | — | — | — | — | — | — | — | — | — | 139 ms ×1.8 | 143 ms ×1.2 | 192 ms ×1.8 | — | 1.02 s ×11 | — | — | — | — | — | — | — | — |
-| Python | FastAPI + uvicorn (third-party, 17 packages) | — | — | — | — | — | — | — | 911 ms ×11 | — | — | — | — | — | — | — | 2.22 s ×8.1 | — | 1.23 s ×8.1 | — | — | — | — | — | — | — |
-| Python | Flask on waitress (third-party, 8 packages) | — | — | — | — | — | — | — | 587 ms ×6.9 | — | — | — | — | — | — | — | 1.94 s ×7.1 | — | 901 ms ×6.0 | — | — | — | — | — | — | — |
-| Python | Django on waitress (third-party, 5 packages) | — | — | — | — | — | — | — | 627 ms ×7.4 | — | — | — | — | — | — | — | 2.68 s ×9.8 | — | 914 ms ×6.1 | — | — | — | — | — | — | — |
-| Python | requests + tkinter (third-party, 5 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 371 ms ×3.5 | — | — | — | — | — | — | — | — | — | — |
-| Python | PySide6 (third-party, 2 packages) | — | — | — | — | — | — | — | — | — | — | — | — | 275 ms ×3.5 | 306 ms ×2.6 | 427 ms ×4.0 | — | 1.15 s ×12 | — | — | — | — | — | — | — | — |
-| Python | pandas (third-party, 4 packages) | — | — | — | — | — | — | — | — | — | 482 ms ×12 | — | — | — | — | — | — | — | — | 2.58 s ×21 | 3.81 s ×23 | — | — | — | — | — |
-| Python | Pillow (third-party, 1 package) | — | — | — | — | — | — | 380 ms ×56 | — | — | — | — | — | — | — | — | — | 1.25 s ×13 | — | — | — | — | — | — | — | — |
-| PHP | Laravel (third-party, 75 packages) | — | — | — | — | — | — | — | 3.85 s ×45 | — | — | — | — | — | — | — | 12.8 s ×47 | — | 7.00 s ×46 | — | — | — | — | — | — | — |
-| PHP | Guzzle (third-party, 9 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 184 ms ×1.7 | — | — | — | — | — | — | — | — | — | — |
-| PHP | league/csv (third-party, 1 package) | — | — | — | — | — | — | — | — | — | 793 ms ×19 | — | — | — | — | — | — | — | — | 1.99 s ×16 | — | — | — | — | — | — |
-| PHP | Symfony (third-party, 25 packages) | — | — | — | — | — | — | — | 998 ms ×12 | — | — | — | — | — | — | — | 4.89 s ×18 | — | 2.55 s ×17 | — | — | — | — | — | — | — |
-| Perl | Text::CSV_XS (third-party, 1 package) | — | — | — | — | — | — | — | — | n/a | 445 ms ×11 | — | — | — | — | — | — | — | — | 2.26 s ×18 | — | — | — | — | — | — |
-| Perl | Mojolicious (third-party, 1 package) | — | — | — | — | — | — | — | 972 ms ×11 | — | — | — | — | — | — | — | 2.85 s ×10 | — | 1.57 s ×10 | — | — | — | — | — | — | — |
-| Perl | Prima (third-party, 1 package) | — | — | — | — | — | — | — | — | — | — | — | — | 559 ms ×7.1 | 221 ms ×1.9 | 302 ms ×2.9 | — | 2.74 s ×29 | — | — | — | — | — | — | — | — |
-| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 716 ms ×6.8 | — | — | — | — | — | — | — | — | — | — |
-| Perl | Imager (third-party, 1 package) | — | — | — | — | — | — | 751 ms ×111 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Perl | Dancer2 (third-party, 2 packages) | — | — | — | — | — | — | — | 930 ms ×11 | — | — | — | — | — | — | — | 2.67 s ×9.8 | — | 1.45 s ×9.6 | — | — | — | — | — | — | — |
-| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | — | — | — | — | — | — | — | — | 218 ms ×4.2 | 1.44 s ×34 | — | — | — | — | — | — | — | — | 3.14 s ×26 | 1.35 s ×8.1 | — | — | — | — | — |
-| Lua | Pegasus (third-party, 6 packages) | — | — | — | — | — | — | — | 112 ms ×1.3 | — | — | — | — | — | — | — | 586 ms ×2.1 | — | 231 ms ×1.5 | — | — | — | — | — | — | — |
-| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | — | — | — | — | — | — | — | — | 6.78 s ×129 | 730 ms ×17 | — | — | — | — | — | — | — | — | 2.98 s ×24 | 2.73 s ×16 | — | — | — | — | — |
-| R | plumber (third-party, 20 packages) | — | — | — | — | — | — | — | 1.97 s ×23 | — | — | — | — | — | — | — | 6.75 s ×25 | — | 3.48 s ×23 | — | — | — | — | — | — | — |
-| R | httr2 + tcltk (third-party, 13 packages) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 992 ms ×9.4 | — | — | — | — | — | — | — | — | — | — |
-| R | magick + tcltk (third-party, 4 packages) | — | — | — | — | — | — | 262 ms ×39 | — | — | — | — | — | — | — | — | — | 1.10 s ×11 | — | — | — | — | — | — | — | — |
+| Language | Variant | hello | primes | matmul | sort | geo-mean × (all tasks) |
+|---|---|---:|---:|---:|---:|---:|
+| C | Clang -O2 | 1.2 ms ×1.0 | 34 ms ×1.0 | 7.6 ms ×1.0 | 146 ms ×5.1 | ×1.3 |
+| Fortran | GNU Fortran -O2 | 4.4 ms ×3.8 | 40 ms ×1.2 | 12 ms ×1.5 | 110 ms ×3.8 | ×1.6 |
+| Rust | rustc -C opt-level=3 (= cargo --release) | 4.0 ms ×3.4 | 42 ms ×1.2 | 9.0 ms ×1.2 | 29 ms ×1.0 | ×1.6 |
+| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 3.7 ms ×3.1 | 43 ms ×1.3 | 8.5 ms ×1.1 | 29 ms ×1.0 | ×1.6 |
+| C++ | clang++ -O2 | 4.0 ms ×3.4 | 41 ms ×1.2 | 8.6 ms ×1.1 | 38 ms ×1.3 | ×1.9 |
+| Go | Go (gc) go build | 4.5 ms ×3.8 | 42 ms ×1.2 | 12 ms ×1.6 | 123 ms ×4.3 | ×2.1 |
+| Go | Go (gc) -ldflags="-s -w" -trimpath | 5.3 ms ×4.5 | 41 ms ×1.2 | 12 ms ×1.6 | 123 ms ×4.3 | ×2.1 |
+| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 4.6 ms ×3.9 | 48 ms ×1.4 | 12 ms ×1.6 | 134 ms ×4.7 | ×2.1 |
+| TypeScript | Bun | 4.5 ms ×3.8 | 59 ms ×1.7 | 30 ms ×3.9 | 457 ms ×16 | ×2.3 |
+| JavaScript | Bun | 4.5 ms ×3.8 | 57 ms ×1.7 | 31 ms ×4.2 | 461 ms ×16 | ×2.3 |
+| Objective-C | Apple clang -O2 -fobjc-arc | 4.3 ms ×3.7 | 42 ms ×1.3 | 9.0 ms ×1.2 | 1.03 s ×36 | ×2.7 |
+| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 4.7 ms ×4.0 | 55 ms ×1.6 | 25 ms ×3.2 | 134 ms ×4.7 | ×2.8 |
+| JavaScript | Deno | 9.3 ms ×7.9 | 70 ms ×2.1 | 41 ms ×5.5 | 586 ms ×20 | ×3.1 |
+| TypeScript | Deno | 10 ms ×8.8 | 68 ms ×2.0 | 41 ms ×5.5 | 583 ms ×20 | ×3.1 |
+| Swift | swiftc -O | 3.8 ms ×3.2 | 78 ms ×2.3 | 47 ms ×6.3 | 178 ms ×6.2 | ×3.2 |
+| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | 17 ms ×14 | 73 ms ×2.2 | 33 ms ×4.4 | 135 ms ×4.7 | ×3.4 |
+| JavaScript | Node.js | 42 ms ×35 | 100 ms ×3.0 | 76 ms ×10 | 692 ms ×24 | ×3.6 |
+| Common Lisp | SBCL executable image | 12 ms ×10 | 52 ms ×1.5 | 38 ms ×5.1 | 1.30 s ×45 | ×3.7 |
+| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | 20 ms ×17 | 67 ms ×2.0 | 42 ms ×5.6 | 126 ms ×4.4 | ×4.0 |
+| Haskell | GHC -O2 | 23 ms ×19 | 93 ms ×2.8 | 34 ms ×4.4 | 2.31 s ×81 | ×4.1 |
+| Common Lisp | SBCL --script | 12 ms ×10 | 60 ms ×1.8 | 47 ms ×6.2 | 1.28 s ×45 | ×4.1 |
+| TypeScript | Node.js (type stripping) | 69 ms ×58 | 128 ms ×3.8 | 104 ms ×14 | 720 ms ×25 | ×4.2 |
+| PHP | PHP + OPcache tracing JIT | 38 ms ×32 | 224 ms ×6.6 | 69 ms ×9.1 | 404 ms ×14 | ×4.3 |
+| Java | OpenJDK HotSpot | 18 ms ×15 | 64 ms ×1.9 | 51 ms ×6.7 | 350 ms ×12 | ×4.4 |
+| Kotlin | Kotlin/JVM (HotSpot) | 26 ms ×22 | 76 ms ×2.3 | 61 ms ×8.0 | 369 ms ×13 | ×4.9 |
+| PHP | PHP (Zend VM, no JIT) | 38 ms ×32 | 397 ms ×12 | 217 ms ×29 | 413 ms ×14 | ×5.3 |
+| Python | CPython | 13 ms ×11 | 209 ms ×6.2 | 379 ms ×50 | 828 ms ×29 | ×10 |
+| Perl | perl | 3.0 ms ×2.5 | 1.25 s ×37 | 691 ms ×91 | 589 ms ×20 | ×10 |
+| Lua | Lua (PUC-Rio) | 1.4 ms ×1.2 | 390 ms ×12 | 218 ms ×29 | 581 ms ×20 | ×15 |
+| R | Rscript | 80 ms ×68 | 306 ms ×9.0 | 244 ms ×32 | 296 ms ×10 | ×21 |
+| C | GTK 4 (third-party, 1 package) | — | — | — | — | — |
+| C | libcurl (third-party, 1 package) | — | — | — | — | — |
+| C | GNU libmicrohttpd (third-party, 1 package) | — | — | — | — | — |
+| C | cJSON + PCRE2 (third-party, 2 packages) | — | — | — | — | — |
+| C | libvips (third-party, 1 package) | — | — | — | — | — |
+| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | — | — | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — |
+| C++ | Qt Widgets (third-party, 1 package) | — | — | — | — | — |
+| C++ | OpenCV (third-party, 3 packages) | — | — | — | — | — |
+| C++ | Drogon (third-party, 4 packages) | — | — | — | — | — |
+| C++ | wxWidgets (third-party, 1 package) | — | — | — | — | — |
+| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | — | — | — |
+| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | — | — |
+| Rust | axum + tokio (third-party, 55 packages) | — | — | — | — | — |
+| Rust | eframe/egui (third-party, 179 packages) | — | — | — | — | — |
+| Rust | reqwest for customer A + the std row's Win32/AppKit GUI (third-party, 70 packages) | — | — | — | — | — |
+| Rust | image-rs (third-party, 7 packages) | — | — | — | — | — |
+| Rust | actix-web (third-party, 105 packages) | — | — | — | — | — |
+| Rust | iced (third-party, 158 packages) | — | — | — | — | — |
+| Go | Gin (third-party, 19 packages) | — | — | — | — | — |
+| Go | shopspring/decimal (third-party, 1 package) | — | — | — | — | — |
+| Go | Fyne (third-party, 26 packages) | — | — | — | — | — |
+| Go | Echo (third-party, 1 package) | — | — | — | — | — |
+| Swift | SwiftUI, swiftc -O | — | — | — | — | — |
+| Swift | Vapor (third-party, 29 packages) | — | — | — | — | — |
+| Swift | Alamofire for customer A + the std row's AppKit GUI (third-party, 1 package) | — | — | — | — | — |
+| Swift | Hummingbird (third-party, 24 packages) | — | — | — | — | — |
+| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | — | — | — | — | — |
+| Fortran | gtk-fortran 4.9.1 + GTK 4 (system package), GNU Fortran -O2 | — | — | — | — | — |
+| C# | .NET MAUI 11 (Mac Catalyst), .NET 11 (CoreCLR JIT) (first-party, 6 packages) | — | — | — | — | — |
+| C# | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| C# | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| C# | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| Visual Basic .NET | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Java | AWT, OpenJDK HotSpot | — | — | — | — | — |
+| Java | Jackson + Commons CSV (third-party, 6 packages) | — | — | — | — | — |
+| Java | OkHttp (third-party, 4 packages) | — | — | — | — | — |
+| Java | Spring Boot (third-party, 39 packages) | — | — | — | — | — |
+| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | — | — | — | — | — |
+| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Java | Quarkus (third-party, 103 packages) | — | — | — | — | — |
+| Java | SWT (third-party, 1 package) | — | — | — | — | — |
+| Kotlin | AWT, Kotlin/JVM (HotSpot) | — | — | — | — | — |
+| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | — | — | — | — | — |
+| Kotlin | kotlin-csv (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | OkHttp (third-party, 3 packages) | — | — | — | — | — |
+| Kotlin | Spring Boot (third-party, 40 packages) | — | — | — | — | — |
+| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | — | — | — | — | — |
+| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | — | — | — | — | — |
+| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | — | — | — | — |
+| Common Lisp | Dexador + SB-ALIEN GUI (third-party, 30 packages) | — | — | — | — | — |
+| Common Lisp | McCLIM (third-party, 45 packages) | — | — | — | — | — |
+| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | — | — | — | — | — |
+| Haskell | aeson + cassava + regex-tdfa (third-party, 53 packages) | — | — | — | — | — |
+| Haskell | servant-server + Warp + lucid (third-party, 123 packages) | — | — | — | — | — |
+| Haskell | http-client (third-party, 22 packages) | — | — | — | — | — |
+| Haskell | GTK 4 via gi-gtk4 (third-party, 67 packages) | — | — | — | — | — |
+| Python | CPython + ctypes (OS GUI API) | — | — | — | — | — |
+| Python | FastAPI + uvicorn (third-party, 17 packages) | — | — | — | — | — |
+| Python | Flask on waitress (third-party, 8 packages) | — | — | — | — | — |
+| Python | Django on waitress (third-party, 5 packages) | — | — | — | — | — |
+| Python | requests + tkinter (third-party, 5 packages) | — | — | — | — | — |
+| Python | PySide6 (third-party, 2 packages) | — | — | — | — | — |
+| Python | pandas (third-party, 4 packages) | — | — | — | — | — |
+| Python | Pillow (third-party, 1 package) | — | — | — | — | — |
+| PHP | Laravel (third-party, 75 packages) | — | — | — | — | — |
+| PHP | Guzzle (third-party, 9 packages) | — | — | — | — | — |
+| PHP | league/csv (third-party, 1 package) | — | — | — | — | — |
+| PHP | Symfony (third-party, 25 packages) | — | — | — | — | — |
+| Perl | Text::CSV_XS (third-party, 1 package) | — | — | — | — | — |
+| Perl | Mojolicious (third-party, 1 package) | — | — | — | — | — |
+| Perl | Prima (third-party, 1 package) | — | — | — | — | — |
+| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | — | — | — |
+| Perl | Imager (third-party, 1 package) | — | — | — | — | — |
+| Perl | Dancer2 (third-party, 2 packages) | — | — | — | — | — |
+| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | — | — | — | — | — |
+| Lua | Pegasus (third-party, 6 packages) | — | — | — | — | — |
+| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | — | — | — | — | — |
+| R | plumber (third-party, 20 packages) | — | — | — | — | — |
+| R | httr2 + tcltk (third-party, 13 packages) | — | — | — | — | — |
+| R | magick + tcltk (third-party, 4 packages) | — | — | — | — | — |
+
+| Language | Variant | wordfreq | fileio | image | http | geo-mean × (all tasks) |
+|---|---|---:|---:|---:|---:|---:|
+| C | Clang -O2 | 76 ms ×1.0 | 72 ms ×1.1 | 6.8 ms ×1.0 | 100 ms ×1.2 | ×1.3 |
+| Fortran | GNU Fortran -O2 | 94 ms ×1.2 | 73 ms ×1.1 | 9.2 ms ×1.4 | 99 ms ×1.2 | ×1.6 |
+| Rust | rustc -C opt-level=3 (= cargo --release) | 94 ms ×1.2 | 67 ms ×1.0 | 8.3 ms ×1.2 | 94 ms ×1.1 | ×1.6 |
+| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 92 ms ×1.2 | 80 ms ×1.2 | 8.9 ms ×1.3 | 97 ms ×1.1 | ×1.6 |
+| C++ | clang++ -O2 | 115 ms ×1.5 | 88 ms ×1.3 | 9.7 ms ×1.4 | 98 ms ×1.2 | ×1.9 |
+| Go | Go (gc) go build | 131 ms ×1.7 | 72 ms ×1.1 | 25 ms ×3.8 | 114 ms ×1.3 | ×2.1 |
+| Go | Go (gc) -ldflags="-s -w" -trimpath | 131 ms ×1.7 | 74 ms ×1.1 | 26 ms ×3.8 | 113 ms ×1.3 | ×2.1 |
+| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 142 ms ×1.9 | 74 ms ×1.1 | 12 ms ×1.7 | 152 ms ×1.8 | ×2.1 |
+| TypeScript | Bun | 260 ms ×3.4 | 77 ms ×1.1 | 22 ms ×3.2 | 133 ms ×1.6 | ×2.3 |
+| JavaScript | Bun | 264 ms ×3.5 | 78 ms ×1.2 | 27 ms ×3.9 | 135 ms ×1.6 | ×2.3 |
+| Objective-C | Apple clang -O2 -fobjc-arc | 316 ms ×4.2 | 69 ms ×1.0 | 8.9 ms ×1.3 | 106 ms ×1.2 | ×2.7 |
+| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 277 ms ×3.7 | 90 ms ×1.3 | 17 ms ×2.5 | 155 ms ×1.8 | ×2.8 |
+| JavaScript | Deno | 416 ms ×5.5 | 92 ms ×1.4 | 35 ms ×5.2 | 398 ms ×4.7 | ×3.1 |
+| TypeScript | Deno | 418 ms ×5.5 | 91 ms ×1.4 | 35 ms ×5.2 | 400 ms ×4.7 | ×3.1 |
+| Swift | swiftc -O | 227 ms ×3.0 | 70 ms ×1.0 | 18 ms ×2.7 | 113 ms ×1.3 | ×3.2 |
+| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | 168 ms ×2.2 | 122 ms ×1.8 | 37 ms ×5.4 | 192 ms ×2.3 | ×3.4 |
+| JavaScript | Node.js | 443 ms ×5.9 | 115 ms ×1.7 | 67 ms ×9.9 | 180 ms ×2.1 | ×3.6 |
+| Common Lisp | SBCL executable image | 279 ms ×3.7 | 105 ms ×1.6 | 24 ms ×3.5 | 123 ms ×1.4 | ×3.7 |
+| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | 240 ms ×3.2 | 116 ms ×1.7 | 40 ms ×5.9 | 185 ms ×2.2 | ×4.0 |
+| Haskell | GHC -O2 | 995 ms ×13 | 124 ms ×1.9 | 34 ms ×5.1 | 105 ms ×1.2 | ×4.1 |
+| Common Lisp | SBCL --script | 286 ms ×3.8 | 111 ms ×1.7 | 38 ms ×5.6 | 138 ms ×1.6 | ×4.1 |
+| TypeScript | Node.js (type stripping) | 475 ms ×6.3 | 143 ms ×2.1 | 97 ms ×14 | 202 ms ×2.4 | ×4.2 |
+| PHP | PHP + OPcache tracing JIT | 338 ms ×4.5 | 297 ms ×4.4 | 112 ms ×17 | 133 ms ×1.6 | ×4.3 |
+| Java | OpenJDK HotSpot | 221 ms ×2.9 | 110 ms ×1.6 | 48 ms ×7.1 | 267 ms ×3.1 | ×4.4 |
+| Kotlin | Kotlin/JVM (HotSpot) | 228 ms ×3.0 | 110 ms ×1.6 | 52 ms ×7.7 | 281 ms ×3.3 | ×4.9 |
+| PHP | PHP (Zend VM, no JIT) | 362 ms ×4.8 | 451 ms ×6.7 | 193 ms ×29 | 131 ms ×1.5 | ×5.3 |
+| Python | CPython | 594 ms ×7.8 | 1.88 s ×28 | 338 ms ×50 | 224 ms ×2.6 | ×10 |
+| Perl | perl | 731 ms ×9.7 | 2.05 s ×31 | 727 ms ×107 | 109 ms ×1.3 | ×10 |
+| Lua | Lua (PUC-Rio) | 391 ms ×5.2 | 459 ms ×6.8 | 168 ms ×25 | n/a | ×15 |
+| R | Rscript | 1.65 s ×22 | 18.5 s ×276 | 188 ms ×28 | 3.29 s ×39 | ×21 |
+| C | GTK 4 (third-party, 1 package) | — | — | — | — | — |
+| C | libcurl (third-party, 1 package) | — | — | — | — | — |
+| C | GNU libmicrohttpd (third-party, 1 package) | — | — | — | 101 ms ×1.2 | — |
+| C | cJSON + PCRE2 (third-party, 2 packages) | — | — | — | — | — |
+| C | libvips (third-party, 1 package) | — | — | 61 ms ×9.0 | — | — |
+| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | — | — | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | 109 ms ×1.3 | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — |
+| C++ | Qt Widgets (third-party, 1 package) | — | — | — | — | — |
+| C++ | OpenCV (third-party, 3 packages) | — | — | 9.0 ms ×1.3 | — | — |
+| C++ | Drogon (third-party, 4 packages) | — | — | — | 101 ms ×1.2 | — |
+| C++ | wxWidgets (third-party, 1 package) | — | — | — | — | — |
+| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | — | — | — |
+| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | — | — |
+| Rust | axum + tokio (third-party, 55 packages) | — | — | — | 108 ms ×1.3 | — |
+| Rust | eframe/egui (third-party, 179 packages) | — | — | — | — | — |
+| Rust | reqwest for customer A + the std row's Win32/AppKit GUI (third-party, 70 packages) | — | — | — | — | — |
+| Rust | image-rs (third-party, 7 packages) | — | — | 10 ms ×1.5 | — | — |
+| Rust | actix-web (third-party, 105 packages) | — | — | — | 85 ms ×1.0 | — |
+| Rust | iced (third-party, 158 packages) | — | — | — | — | — |
+| Go | Gin (third-party, 19 packages) | — | — | — | 115 ms ×1.4 | — |
+| Go | shopspring/decimal (third-party, 1 package) | — | — | — | — | — |
+| Go | Fyne (third-party, 26 packages) | — | — | — | — | — |
+| Go | Echo (third-party, 1 package) | — | — | — | 89 ms ×1.0 | — |
+| Swift | SwiftUI, swiftc -O | — | — | — | — | — |
+| Swift | Vapor (third-party, 29 packages) | — | — | — | 169 ms ×2.0 | — |
+| Swift | Alamofire for customer A + the std row's AppKit GUI (third-party, 1 package) | — | — | — | — | — |
+| Swift | Hummingbird (third-party, 24 packages) | — | — | — | 143 ms ×1.7 | — |
+| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | — | — | — | — | — |
+| Fortran | gtk-fortran 4.9.1 + GTK 4 (system package), GNU Fortran -O2 | — | — | — | — | — |
+| C# | .NET MAUI 11 (Mac Catalyst), .NET 11 (CoreCLR JIT) (first-party, 6 packages) | — | — | — | — | — |
+| C# | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| C# | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| C# | Magick.NET-Q8 (third-party, 2 packages) | — | — | 61 ms ×9.0 | — | — |
+| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| Visual Basic .NET | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | — | — | 64 ms ×9.5 | — | — |
+| Java | AWT, OpenJDK HotSpot | — | — | — | — | — |
+| Java | Jackson + Commons CSV (third-party, 6 packages) | — | — | — | — | — |
+| Java | OkHttp (third-party, 4 packages) | — | — | — | — | — |
+| Java | Spring Boot (third-party, 39 packages) | — | — | — | 1.06 s ×13 | — |
+| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | — | — | — | — | — |
+| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | 102 ms ×15 | — | — |
+| Java | Quarkus (third-party, 103 packages) | — | — | — | 815 ms ×9.6 | — |
+| Java | SWT (third-party, 1 package) | — | — | — | — | — |
+| Kotlin | AWT, Kotlin/JVM (HotSpot) | — | — | — | — | — |
+| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | — | — | — | — | — |
+| Kotlin | kotlin-csv (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | OkHttp (third-party, 3 packages) | — | — | — | — | — |
+| Kotlin | Spring Boot (third-party, 40 packages) | — | — | — | 1.18 s ×14 | — |
+| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | — | — | — | — | — |
+| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | 107 ms ×16 | — | — |
+| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | — | — | 570 ms ×6.7 | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | 199 ms ×2.3 | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | 439 ms ×5.2 | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | 167 ms ×2.0 | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | 190 ms ×2.2 | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | 181 ms ×2.1 | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | 157 ms ×1.8 | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | 228 ms ×2.7 | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | 435 ms ×5.1 | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | 167 ms ×2.0 | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | 226 ms ×2.7 | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | 183 ms ×2.2 | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | 161 ms ×1.9 | — |
+| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | — | — | — | — | — |
+| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | — | — | 265 ms ×3.1 | — |
+| Common Lisp | Dexador + SB-ALIEN GUI (third-party, 30 packages) | — | — | — | — | — |
+| Common Lisp | McCLIM (third-party, 45 packages) | — | — | — | — | — |
+| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | — | — | 57 ms ×8.4 | — | — |
+| Haskell | aeson + cassava + regex-tdfa (third-party, 53 packages) | — | — | — | — | — |
+| Haskell | servant-server + Warp + lucid (third-party, 123 packages) | — | — | — | 140 ms ×1.7 | — |
+| Haskell | http-client (third-party, 22 packages) | — | — | — | — | — |
+| Haskell | GTK 4 via gi-gtk4 (third-party, 67 packages) | — | — | — | — | — |
+| Python | CPython + ctypes (OS GUI API) | — | — | — | — | — |
+| Python | FastAPI + uvicorn (third-party, 17 packages) | — | — | — | 911 ms ×11 | — |
+| Python | Flask on waitress (third-party, 8 packages) | — | — | — | 587 ms ×6.9 | — |
+| Python | Django on waitress (third-party, 5 packages) | — | — | — | 627 ms ×7.4 | — |
+| Python | requests + tkinter (third-party, 5 packages) | — | — | — | — | — |
+| Python | PySide6 (third-party, 2 packages) | — | — | — | — | — |
+| Python | pandas (third-party, 4 packages) | — | — | — | — | — |
+| Python | Pillow (third-party, 1 package) | — | — | 380 ms ×56 | — | — |
+| PHP | Laravel (third-party, 75 packages) | — | — | — | 3.85 s ×45 | — |
+| PHP | Guzzle (third-party, 9 packages) | — | — | — | — | — |
+| PHP | league/csv (third-party, 1 package) | — | — | — | — | — |
+| PHP | Symfony (third-party, 25 packages) | — | — | — | 998 ms ×12 | — |
+| Perl | Text::CSV_XS (third-party, 1 package) | — | — | — | — | — |
+| Perl | Mojolicious (third-party, 1 package) | — | — | — | 972 ms ×11 | — |
+| Perl | Prima (third-party, 1 package) | — | — | — | — | — |
+| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | — | — | — |
+| Perl | Imager (third-party, 1 package) | — | — | 751 ms ×111 | — | — |
+| Perl | Dancer2 (third-party, 2 packages) | — | — | — | 930 ms ×11 | — |
+| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | — | — | — | — | — |
+| Lua | Pegasus (third-party, 6 packages) | — | — | — | 112 ms ×1.3 | — |
+| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | — | — | — | — | — |
+| R | plumber (third-party, 20 packages) | — | — | — | 1.97 s ×23 | — |
+| R | httr2 + tcltk (third-party, 13 packages) | — | — | — | — | — |
+| R | magick + tcltk (third-party, 4 packages) | — | — | 262 ms ×39 | — | — |
+
+| Language | Variant | json | csv | fswalk | gunzip | geo-mean × (all tasks) |
+|---|---|---:|---:|---:|---:|---:|
+| C | Clang -O2 | 53 ms ×1.0 | 42 ms ×1.0 | 23 ms ×1.0 | 188 ms ×3.0 | ×1.3 |
+| Fortran | GNU Fortran -O2 | 86 ms ×1.6 | 56 ms ×1.3 | 38 ms ×1.7 | 249 ms ×4.0 | ×1.6 |
+| Rust | rustc -C opt-level=3 (= cargo --release) | 138 ms ×2.6 | 78 ms ×1.9 | 27 ms ×1.2 | 204 ms ×3.2 | ×1.6 |
+| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 134 ms ×2.6 | 77 ms ×1.8 | 26 ms ×1.2 | 204 ms ×3.2 | ×1.6 |
+| C++ | clang++ -O2 | 164 ms ×3.1 | 133 ms ×3.2 | 37 ms ×1.6 | 224 ms ×3.6 | ×1.9 |
+| Go | Go (gc) go build | 140 ms ×2.7 | 86 ms ×2.1 | 35 ms ×1.6 | 191 ms ×3.0 | ×2.1 |
+| Go | Go (gc) -ldflags="-s -w" -trimpath | 140 ms ×2.7 | 86 ms ×2.1 | 36 ms ×1.6 | 192 ms ×3.1 | ×2.1 |
+| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 128 ms ×2.4 | 110 ms ×2.6 | 33 ms ×1.5 | 99 ms ×1.6 | ×2.1 |
+| TypeScript | Bun | 85 ms ×1.6 | 143 ms ×3.4 | 37 ms ×1.6 | 118 ms ×1.9 | ×2.3 |
+| JavaScript | Bun | 85 ms ×1.6 | 144 ms ×3.4 | 38 ms ×1.7 | 119 ms ×1.9 | ×2.3 |
+| Objective-C | Apple clang -O2 -fobjc-arc | 293 ms ×5.6 | 144 ms ×3.4 | 400 ms ×18 | 188 ms ×3.0 | ×2.7 |
+| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 127 ms ×2.4 | 1.05 s ×25 | 33 ms ×1.5 | 117 ms ×1.9 | ×2.8 |
+| JavaScript | Deno | 148 ms ×2.8 | 206 ms ×4.9 | 117 ms ×5.2 | 110 ms ×1.8 | ×3.1 |
+| TypeScript | Deno | 148 ms ×2.8 | 207 ms ×4.9 | 115 ms ×5.1 | 110 ms ×1.8 | ×3.1 |
+| Swift | swiftc -O | 363 ms ×6.9 | 247 ms ×5.9 | 314 ms ×14 | 234 ms ×3.7 | ×3.2 |
+| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | 310 ms ×5.9 | 194 ms ×4.6 | 70 ms ×3.1 | 116 ms ×1.8 | ×3.4 |
+| JavaScript | Node.js | 153 ms ×2.9 | 221 ms ×5.3 | 77 ms ×3.4 | 135 ms ×2.1 | ×3.6 |
+| Common Lisp | SBCL executable image | 302 ms ×5.8 | 251 ms ×6.0 | 192 ms ×8.4 | 427 ms ×6.8 | ×3.7 |
+| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | 313 ms ×6.0 | 1.61 s ×39 | 67 ms ×3.0 | 134 ms ×2.1 | ×4.0 |
+| Haskell | GHC -O2 | 471 ms ×9.0 | 170 ms ×4.0 | 80 ms ×3.5 | 365 ms ×5.8 | ×4.1 |
+| Common Lisp | SBCL --script | 343 ms ×6.5 | 269 ms ×6.4 | 201 ms ×8.9 | 457 ms ×7.2 | ×4.1 |
+| TypeScript | Node.js (type stripping) | 203 ms ×3.9 | 252 ms ×6.0 | 108 ms ×4.8 | 164 ms ×2.6 | ×4.2 |
+| PHP | PHP + OPcache tracing JIT | 231 ms ×4.4 | 464 ms ×11 | 74 ms ×3.2 | 363 ms ×5.8 | ×4.3 |
+| Java | OpenJDK HotSpot | 302 ms ×5.7 | 252 ms ×6.0 | 80 ms ×3.5 | 99 ms ×1.6 | ×4.4 |
+| Kotlin | Kotlin/JVM (HotSpot) | 471 ms ×9.0 | 337 ms ×8.1 | 91 ms ×4.0 | 140 ms ×2.2 | ×4.9 |
+| PHP | PHP (Zend VM, no JIT) | 230 ms ×4.4 | 492 ms ×12 | 72 ms ×3.2 | 524 ms ×8.3 | ×5.3 |
+| Python | CPython | 329 ms ×6.3 | 451 ms ×11 | 48 ms ×2.1 | 2.05 s ×33 | ×10 |
+| Perl | perl | 2.04 s ×39 | 1.50 s ×36 | 40 ms ×1.8 | 63 ms ×1.0 | ×10 |
+| Lua | Lua (PUC-Rio) | 1.35 s ×26 | 965 ms ×23 | n/a | 2.81 s ×45 | ×15 |
+| R | Rscript | 6.19 s ×118 | 774 ms ×18 | 216 ms ×9.5 | 287 ms ×4.6 | ×21 |
+| C | GTK 4 (third-party, 1 package) | — | — | — | — | — |
+| C | libcurl (third-party, 1 package) | — | — | — | — | — |
+| C | GNU libmicrohttpd (third-party, 1 package) | — | — | — | — | — |
+| C | cJSON + PCRE2 (third-party, 2 packages) | 136 ms ×2.6 | — | — | — | — |
+| C | libvips (third-party, 1 package) | — | — | — | — | — |
+| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | 232 ms ×4.4 | 95 ms ×2.3 | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — |
+| C++ | Qt Widgets (third-party, 1 package) | — | — | — | — | — |
+| C++ | OpenCV (third-party, 3 packages) | — | — | — | — | — |
+| C++ | Drogon (third-party, 4 packages) | — | — | — | — | — |
+| C++ | wxWidgets (third-party, 1 package) | — | — | — | — | — |
+| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | 68 ms ×1.3 | 80 ms ×1.9 | — | — | — |
+| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | — | — |
+| Rust | axum + tokio (third-party, 55 packages) | — | — | — | — | — |
+| Rust | eframe/egui (third-party, 179 packages) | — | — | — | — | — |
+| Rust | reqwest for customer A + the std row's Win32/AppKit GUI (third-party, 70 packages) | — | — | — | — | — |
+| Rust | image-rs (third-party, 7 packages) | — | — | — | — | — |
+| Rust | actix-web (third-party, 105 packages) | — | — | — | — | — |
+| Rust | iced (third-party, 158 packages) | — | — | — | — | — |
+| Go | Gin (third-party, 19 packages) | — | — | — | — | — |
+| Go | shopspring/decimal (third-party, 1 package) | — | — | — | — | — |
+| Go | Fyne (third-party, 26 packages) | — | — | — | — | — |
+| Go | Echo (third-party, 1 package) | — | — | — | — | — |
+| Swift | SwiftUI, swiftc -O | — | — | — | — | — |
+| Swift | Vapor (third-party, 29 packages) | — | — | — | — | — |
+| Swift | Alamofire for customer A + the std row's AppKit GUI (third-party, 1 package) | — | — | — | — | — |
+| Swift | Hummingbird (third-party, 24 packages) | — | — | — | — | — |
+| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | 631 ms ×12 | — | — | — | — |
+| Fortran | gtk-fortran 4.9.1 + GTK 4 (system package), GNU Fortran -O2 | — | — | — | — | — |
+| C# | .NET MAUI 11 (Mac Catalyst), .NET 11 (CoreCLR JIT) (first-party, 6 packages) | — | — | — | — | — |
+| C# | CsvHelper (third-party, 1 package) | — | 189 ms ×4.5 | — | — | — |
+| C# | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| C# | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | 166 ms ×4.0 | — | — | — |
+| Visual Basic .NET | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Java | AWT, OpenJDK HotSpot | — | — | — | — | — |
+| Java | Jackson + Commons CSV (third-party, 6 packages) | 352 ms ×6.7 | 299 ms ×7.1 | — | — | — |
+| Java | OkHttp (third-party, 4 packages) | — | — | — | — | — |
+| Java | Spring Boot (third-party, 39 packages) | — | — | — | — | — |
+| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | — | — | — | — | — |
+| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Java | Quarkus (third-party, 103 packages) | — | — | — | — | — |
+| Java | SWT (third-party, 1 package) | — | — | — | — | — |
+| Kotlin | AWT, Kotlin/JVM (HotSpot) | — | — | — | — | — |
+| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | 522 ms ×9.9 | — | — | — | — |
+| Kotlin | kotlin-csv (third-party, 5 packages) | — | 303 ms ×7.2 | — | — | — |
+| Kotlin | OkHttp (third-party, 3 packages) | — | — | — | — | — |
+| Kotlin | Spring Boot (third-party, 40 packages) | — | — | — | — | — |
+| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | — | — | — | — | — |
+| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | 645 ms ×15 | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | 596 ms ×14 | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | 644 ms ×15 | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | 728 ms ×17 | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | 597 ms ×14 | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | 642 ms ×15 | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | 902 ms ×17 | 6.79 s ×162 | — | — | — |
+| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | — | — | — | — |
+| Common Lisp | Dexador + SB-ALIEN GUI (third-party, 30 packages) | — | — | — | — | — |
+| Common Lisp | McCLIM (third-party, 45 packages) | — | — | — | — | — |
+| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | — | — | — | — | — |
+| Haskell | aeson + cassava + regex-tdfa (third-party, 53 packages) | 489 ms ×9.3 | 470 ms ×11 | — | — | — |
+| Haskell | servant-server + Warp + lucid (third-party, 123 packages) | — | — | — | — | — |
+| Haskell | http-client (third-party, 22 packages) | — | — | — | — | — |
+| Haskell | GTK 4 via gi-gtk4 (third-party, 67 packages) | — | — | — | — | — |
+| Python | CPython + ctypes (OS GUI API) | — | — | — | — | — |
+| Python | FastAPI + uvicorn (third-party, 17 packages) | — | — | — | — | — |
+| Python | Flask on waitress (third-party, 8 packages) | — | — | — | — | — |
+| Python | Django on waitress (third-party, 5 packages) | — | — | — | — | — |
+| Python | requests + tkinter (third-party, 5 packages) | — | — | — | — | — |
+| Python | PySide6 (third-party, 2 packages) | — | — | — | — | — |
+| Python | pandas (third-party, 4 packages) | — | 482 ms ×12 | — | — | — |
+| Python | Pillow (third-party, 1 package) | — | — | — | — | — |
+| PHP | Laravel (third-party, 75 packages) | — | — | — | — | — |
+| PHP | Guzzle (third-party, 9 packages) | — | — | — | — | — |
+| PHP | league/csv (third-party, 1 package) | — | 793 ms ×19 | — | — | — |
+| PHP | Symfony (third-party, 25 packages) | — | — | — | — | — |
+| Perl | Text::CSV_XS (third-party, 1 package) | n/a | 445 ms ×11 | — | — | — |
+| Perl | Mojolicious (third-party, 1 package) | — | — | — | — | — |
+| Perl | Prima (third-party, 1 package) | — | — | — | — | — |
+| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | — | — | — |
+| Perl | Imager (third-party, 1 package) | — | — | — | — | — |
+| Perl | Dancer2 (third-party, 2 packages) | — | — | — | — | — |
+| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | 218 ms ×4.2 | 1.44 s ×34 | — | — | — |
+| Lua | Pegasus (third-party, 6 packages) | — | — | — | — | — |
+| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | 6.78 s ×129 | 730 ms ×17 | — | — | — |
+| R | plumber (third-party, 20 packages) | — | — | — | — | — |
+| R | httr2 + tcltk (third-party, 13 packages) | — | — | — | — | — |
+| R | magick + tcltk (third-party, 4 packages) | — | — | — | — | — |
+
+| Language | Variant | ui-window | ui-list | biz-desktop | biz-web | geo-mean × (all tasks) |
+|---|---|---:|---:|---:|---:|---:|
+| C | Clang -O2 | 123 ms ×1.6 | 125 ms ×1.1 | 185 ms ×1.8 | 297 ms ×1.1 | ×1.3 |
+| Fortran | GNU Fortran -O2 | 94 ms ×1.2 | 117 ms ×1.0 | 132 ms ×1.2 | 304 ms ×1.1 | ×1.6 |
+| Rust | rustc -C opt-level=3 (= cargo --release) | 125 ms ×1.6 | 133 ms ×1.1 | 193 ms ×1.8 | 335 ms ×1.2 | ×1.6 |
+| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 131 ms ×1.7 | 132 ms ×1.1 | 193 ms ×1.8 | 333 ms ×1.2 | ×1.6 |
+| C++ | clang++ -O2 | 115 ms ×1.5 | 126 ms ×1.1 | 181 ms ×1.7 | 334 ms ×1.2 | ×1.9 |
+| Go | Go (gc) go build | n/a | n/a | n/a | 507 ms ×1.9 | ×2.1 |
+| Go | Go (gc) -ldflags="-s -w" -trimpath | n/a | n/a | n/a | 515 ms ×1.9 | ×2.1 |
+| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | n/a | n/a | n/a | 409 ms ×1.5 | ×2.1 |
+| TypeScript | Bun | 96 ms ×1.2 | 120 ms ×1.0 | 148 ms ×1.4 | 400 ms ×1.5 | ×2.3 |
+| JavaScript | Bun | 90 ms ×1.1 | 119 ms ×1.0 | 151 ms ×1.4 | 428 ms ×1.6 | ×2.3 |
+| Objective-C | Apple clang -O2 -fobjc-arc | 88 ms ×1.1 | 120 ms ×1.0 | 146 ms ×1.4 | 345 ms ×1.3 | ×2.7 |
+| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | n/a | n/a | n/a | 403 ms ×1.5 | ×2.8 |
+| JavaScript | Deno | 109 ms ×1.4 | 161 ms ×1.4 | 152 ms ×1.4 | 417 ms ×1.5 | ×3.1 |
+| TypeScript | Deno | 110 ms ×1.4 | 163 ms ×1.4 | 163 ms ×1.5 | 418 ms ×1.5 | ×3.1 |
+| Swift | swiftc -O | 79 ms ×1.0 | 134 ms ×1.1 | 141 ms ×1.3 | 438 ms ×1.6 | ×3.2 |
+| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | n/a | n/a | n/a | 604 ms ×2.2 | ×3.4 |
+| JavaScript | Node.js | 148 ms ×1.9 | 209 ms ×1.8 | 216 ms ×2.0 | 433 ms ×1.6 | ×3.6 |
+| Common Lisp | SBCL executable image | 97 ms ×1.2 | 140 ms ×1.2 | 160 ms ×1.5 | 654 ms ×2.4 | ×3.7 |
+| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | n/a | n/a | n/a | 567 ms ×2.1 | ×4.0 |
+| Haskell | GHC -O2 | 106 ms ×1.3 | 126 ms ×1.1 | 160 ms ×1.5 | 388 ms ×1.4 | ×4.1 |
+| Common Lisp | SBCL --script | 118 ms ×1.5 | 153 ms ×1.3 | 224 ms ×2.1 | 702 ms ×2.6 | ×4.1 |
+| TypeScript | Node.js (type stripping) | 195 ms ×2.5 | 249 ms ×2.1 | 259 ms ×2.4 | 462 ms ×1.7 | ×4.2 |
+| PHP | PHP + OPcache tracing JIT | 128 ms ×1.6 | 132 ms ×1.1 | 171 ms ×1.6 | 361 ms ×1.3 | ×4.3 |
+| Java | OpenJDK HotSpot | 734 ms ×9.3 | 463 ms ×4.0 | 1.05 s ×9.9 | 633 ms ×2.3 | ×4.4 |
+| Kotlin | Kotlin/JVM (HotSpot) | 495 ms ×6.3 | 498 ms ×4.3 | 1.06 s ×10.0 | 642 ms ×2.3 | ×4.9 |
+| PHP | PHP (Zend VM, no JIT) | 126 ms ×1.6 | 128 ms ×1.1 | 165 ms ×1.6 | 351 ms ×1.3 | ×5.3 |
+| Python | CPython | 284 ms ×3.6 | 653 ms ×5.6 | 354 ms ×3.3 | 1.16 s ×4.3 | ×10 |
+| Perl | perl | n/a | n/a | n/a | 604 ms ×2.2 | ×10 |
+| Lua | Lua (PUC-Rio) | n/a | n/a | n/a | n/a | ×15 |
+| R | Rscript | 426 ms ×5.4 | 1.23 s ×11 | 764 ms ×7.2 | 18.8 s ×69 | ×21 |
+| C | GTK 4 (third-party, 1 package) | 280 ms ×3.5 | 262 ms ×2.2 | 411 ms ×3.9 | — | — |
+| C | libcurl (third-party, 1 package) | — | — | 188 ms ×1.8 | — | — |
+| C | GNU libmicrohttpd (third-party, 1 package) | — | — | — | 300 ms ×1.1 | — |
+| C | cJSON + PCRE2 (third-party, 2 packages) | — | — | — | — | — |
+| C | libvips (third-party, 1 package) | — | — | — | — | — |
+| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | — | — | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | 327 ms ×1.2 | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | 181 ms ×1.7 | — | — |
+| C++ | Qt Widgets (third-party, 1 package) | 207 ms ×2.6 | 207 ms ×1.8 | 275 ms ×2.6 | — | — |
+| C++ | OpenCV (third-party, 3 packages) | — | — | — | — | — |
+| C++ | Drogon (third-party, 4 packages) | — | — | — | 330 ms ×1.2 | — |
+| C++ | wxWidgets (third-party, 1 package) | 139 ms ×1.8 | 159 ms ×1.4 | 241 ms ×2.3 | — | — |
+| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | — | — | — |
+| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | — | — |
+| Rust | axum + tokio (third-party, 55 packages) | — | — | — | 318 ms ×1.2 | — |
+| Rust | eframe/egui (third-party, 179 packages) | 156 ms ×2.0 | 165 ms ×1.4 | 212 ms ×2.0 | — | — |
+| Rust | reqwest for customer A + the std row's Win32/AppKit GUI (third-party, 70 packages) | — | — | 193 ms ×1.8 | — | — |
+| Rust | image-rs (third-party, 7 packages) | — | — | — | — | — |
+| Rust | actix-web (third-party, 105 packages) | — | — | — | 274 ms ×1.0 | — |
+| Rust | iced (third-party, 158 packages) | 174 ms ×2.2 | 2.03 s ×17 | 285 ms ×2.7 | — | — |
+| Go | Gin (third-party, 19 packages) | — | — | — | 492 ms ×1.8 | — |
+| Go | shopspring/decimal (third-party, 1 package) | — | — | — | — | — |
+| Go | Fyne (third-party, 26 packages) | 348 ms ×4.4 | 372 ms ×3.2 | 366 ms ×3.5 | — | — |
+| Go | Echo (third-party, 1 package) | — | — | — | 430 ms ×1.6 | — |
+| Swift | SwiftUI, swiftc -O | 136 ms ×1.7 | 669 ms ×5.7 | 299 ms ×2.8 | — | — |
+| Swift | Vapor (third-party, 29 packages) | — | — | — | n/a | — |
+| Swift | Alamofire for customer A + the std row's AppKit GUI (third-party, 1 package) | — | — | 106 ms ×1.0 | — | — |
+| Swift | Hummingbird (third-party, 24 packages) | — | — | — | 486 ms ×1.8 | — |
+| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | — | — | — | — | — |
+| Fortran | gtk-fortran 4.9.1 + GTK 4 (system package), GNU Fortran -O2 | 294 ms ×3.7 | 274 ms ×2.4 | 385 ms ×3.6 | — | — |
+| C# | .NET MAUI 11 (Mac Catalyst), .NET 11 (CoreCLR JIT) (first-party, 6 packages) | 258 ms ×3.3 | 8.44 s ×72 | 693 ms ×6.5 | — | — |
+| C# | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| C# | Avalonia (third-party, 25 packages) | 395 ms ×5.0 | 486 ms ×4.2 | 571 ms ×5.4 | — | — |
+| C# | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| Visual Basic .NET | Avalonia (third-party, 25 packages) | 409 ms ×5.2 | 496 ms ×4.3 | 574 ms ×5.4 | — | — |
+| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Java | AWT, OpenJDK HotSpot | 441 ms ×5.6 | 569 ms ×4.9 | 1.07 s ×10 | — | — |
+| Java | Jackson + Commons CSV (third-party, 6 packages) | — | — | — | — | — |
+| Java | OkHttp (third-party, 4 packages) | — | — | 1.07 s ×10 | — | — |
+| Java | Spring Boot (third-party, 39 packages) | — | — | — | 1.54 s ×5.6 | — |
+| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | 804 ms ×10 | 894 ms ×7.7 | 1.19 s ×11 | — | — |
+| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Java | Quarkus (third-party, 103 packages) | — | — | — | 1.17 s ×4.3 | — |
+| Java | SWT (third-party, 1 package) | 452 ms ×5.7 | 499 ms ×4.3 | 1.03 s ×9.7 | — | — |
+| Kotlin | AWT, Kotlin/JVM (HotSpot) | 457 ms ×5.8 | 581 ms ×5.0 | 1.10 s ×10 | — | — |
+| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | — | — | — | — | — |
+| Kotlin | kotlin-csv (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | OkHttp (third-party, 3 packages) | — | — | 1.08 s ×10 | — | — |
+| Kotlin | Spring Boot (third-party, 40 packages) | — | — | — | 1.62 s ×5.9 | — |
+| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | 620 ms ×7.8 | 716 ms ×6.1 | 1.34 s ×13 | — | — |
+| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | — | — | 1.12 s ×4.1 | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | 505 ms ×1.8 | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | 771 ms ×2.8 | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | 479 ms ×1.7 | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | 234 ms ×2.2 | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | 196 ms ×1.8 | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | 167 ms ×1.6 | — | — |
+| JavaScript | Electron (third-party, 13 packages) | 290 ms ×3.7 | 1.09 s ×9.3 | 358 ms ×3.4 | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | 439 ms ×1.6 | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | 473 ms ×1.7 | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | 414 ms ×1.5 | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | 526 ms ×1.9 | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | 780 ms ×2.8 | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | 487 ms ×1.8 | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | 270 ms ×2.5 | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | 199 ms ×1.9 | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | 172 ms ×1.6 | — | — |
+| TypeScript | Electron (third-party, 13 packages) | 310 ms ×3.9 | 1.11 s ×9.5 | 379 ms ×3.6 | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | 525 ms ×1.9 | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | 486 ms ×1.8 | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | 433 ms ×1.6 | — |
+| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | — | — | — | — | — |
+| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | — | — | 725 ms ×2.6 | — |
+| Common Lisp | Dexador + SB-ALIEN GUI (third-party, 30 packages) | — | — | 182 ms ×1.7 | — | — |
+| Common Lisp | McCLIM (third-party, 45 packages) | 231 ms ×2.9 | 516 ms ×4.4 | 480 ms ×4.5 | — | — |
+| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | — | — | — | — | — |
+| Haskell | aeson + cassava + regex-tdfa (third-party, 53 packages) | — | — | — | — | — |
+| Haskell | servant-server + Warp + lucid (third-party, 123 packages) | — | — | — | 435 ms ×1.6 | — |
+| Haskell | http-client (third-party, 22 packages) | — | — | 167 ms ×1.6 | — | — |
+| Haskell | GTK 4 via gi-gtk4 (third-party, 67 packages) | 319 ms ×4.0 | 307 ms ×2.6 | 470 ms ×4.4 | — | — |
+| Python | CPython + ctypes (OS GUI API) | 139 ms ×1.8 | 143 ms ×1.2 | 192 ms ×1.8 | — | — |
+| Python | FastAPI + uvicorn (third-party, 17 packages) | — | — | — | 2.22 s ×8.1 | — |
+| Python | Flask on waitress (third-party, 8 packages) | — | — | — | 1.94 s ×7.1 | — |
+| Python | Django on waitress (third-party, 5 packages) | — | — | — | 2.68 s ×9.8 | — |
+| Python | requests + tkinter (third-party, 5 packages) | — | — | 371 ms ×3.5 | — | — |
+| Python | PySide6 (third-party, 2 packages) | 275 ms ×3.5 | 306 ms ×2.6 | 427 ms ×4.0 | — | — |
+| Python | pandas (third-party, 4 packages) | — | — | — | — | — |
+| Python | Pillow (third-party, 1 package) | — | — | — | — | — |
+| PHP | Laravel (third-party, 75 packages) | — | — | — | 12.8 s ×47 | — |
+| PHP | Guzzle (third-party, 9 packages) | — | — | 184 ms ×1.7 | — | — |
+| PHP | league/csv (third-party, 1 package) | — | — | — | — | — |
+| PHP | Symfony (third-party, 25 packages) | — | — | — | 4.89 s ×18 | — |
+| Perl | Text::CSV_XS (third-party, 1 package) | — | — | — | — | — |
+| Perl | Mojolicious (third-party, 1 package) | — | — | — | 2.85 s ×10 | — |
+| Perl | Prima (third-party, 1 package) | 559 ms ×7.1 | 221 ms ×1.9 | 302 ms ×2.9 | — | — |
+| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | 716 ms ×6.8 | — | — |
+| Perl | Imager (third-party, 1 package) | — | — | — | — | — |
+| Perl | Dancer2 (third-party, 2 packages) | — | — | — | 2.67 s ×9.8 | — |
+| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | — | — | — | — | — |
+| Lua | Pegasus (third-party, 6 packages) | — | — | — | 586 ms ×2.1 | — |
+| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | — | — | — | — | — |
+| R | plumber (third-party, 20 packages) | — | — | — | 6.75 s ×25 | — |
+| R | httr2 + tcltk (third-party, 13 packages) | — | — | 992 ms ×9.4 | — | — |
+| R | magick + tcltk (third-party, 4 packages) | — | — | — | — | — |
+
+| Language | Variant | photo-edit | orders-api | invoice | log-analyzer | geo-mean × (all tasks) |
+|---|---|---:|---:|---:|---:|---:|
+| C | Clang -O2 | 127 ms ×1.3 | 171 ms ×1.1 | 123 ms ×1.0 | 167 ms ×1.0 | ×1.3 |
+| Fortran | GNU Fortran -O2 | 112 ms ×1.2 | 169 ms ×1.1 | 233 ms ×1.9 | 483 ms ×2.9 | ×1.6 |
+| Rust | rustc -C opt-level=3 (= cargo --release) | 139 ms ×1.5 | 190 ms ×1.3 | 317 ms ×2.6 | 245 ms ×1.5 | ×1.6 |
+| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 147 ms ×1.5 | 186 ms ×1.2 | 306 ms ×2.5 | 233 ms ×1.4 | ×1.6 |
+| C++ | clang++ -O2 | 136 ms ×1.4 | 185 ms ×1.2 | 319 ms ×2.6 | 7.92 s ×47 | ×1.9 |
+| Go | Go (gc) go build | n/a | 193 ms ×1.3 | 265 ms ×2.2 | 1.35 s ×8.1 | ×2.1 |
+| Go | Go (gc) -ldflags="-s -w" -trimpath | n/a | 196 ms ×1.3 | 266 ms ×2.2 | 1.35 s ×8.1 | ×2.1 |
+| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | n/a | 219 ms ×1.5 | 1.06 s ×8.7 | 697 ms ×4.2 | ×2.1 |
+| TypeScript | Bun | 149 ms ×1.6 | 233 ms ×1.5 | 592 ms ×4.8 | 496 ms ×3.0 | ×2.3 |
+| JavaScript | Bun | 142 ms ×1.5 | 226 ms ×1.5 | 628 ms ×5.1 | 496 ms ×3.0 | ×2.3 |
+| Objective-C | Apple clang -O2 -fobjc-arc | 96 ms ×1.0 | 207 ms ×1.4 | 507 ms ×4.1 | 3.81 s ×23 | ×2.7 |
+| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | n/a | 223 ms ×1.5 | 1.13 s ×9.2 | 1.08 s ×6.5 | ×2.8 |
+| JavaScript | Deno | 158 ms ×1.7 | 243 ms ×1.6 | 814 ms ×6.6 | 643 ms ×3.8 | ×3.1 |
+| TypeScript | Deno | 162 ms ×1.7 | 236 ms ×1.6 | 804 ms ×6.6 | 646 ms ×3.9 | ×3.1 |
+| Swift | swiftc -O | 106 ms ×1.1 | 227 ms ×1.5 | 763 ms ×6.2 | 6.49 s ×39 | ×3.2 |
+| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | n/a | 359 ms ×2.4 | 1.22 s ×10.0 | 1.02 s ×6.1 | ×3.4 |
+| JavaScript | Node.js | 190 ms ×2.0 | 258 ms ×1.7 | 851 ms ×6.9 | 693 ms ×4.1 | ×3.6 |
+| Common Lisp | SBCL executable image | 147 ms ×1.5 | 339 ms ×2.2 | 1.02 s ×8.4 | 1.72 s ×10 | ×3.7 |
+| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | n/a | 331 ms ×2.2 | 1.39 s ×11 | 1.26 s ×7.5 | ×4.0 |
+| Haskell | GHC -O2 | 136 ms ×1.4 | 191 ms ×1.3 | 1.31 s ×11 | 2.07 s ×12 | ×4.1 |
+| Common Lisp | SBCL --script | 185 ms ×1.9 | 403 ms ×2.7 | 1.09 s ×8.9 | 1.74 s ×10 | ×4.1 |
+| TypeScript | Node.js (type stripping) | 231 ms ×2.4 | 291 ms ×1.9 | 801 ms ×6.5 | 721 ms ×4.3 | ×4.2 |
+| PHP | PHP + OPcache tracing JIT | 268 ms ×2.8 | 211 ms ×1.4 | 705 ms ×5.7 | 701 ms ×4.2 | ×4.3 |
+| Java | OpenJDK HotSpot | 808 ms ×8.4 | 401 ms ×2.7 | 623 ms ×5.1 | 1.13 s ×6.7 | ×4.4 |
+| Kotlin | Kotlin/JVM (HotSpot) | 820 ms ×8.6 | 426 ms ×2.8 | 718 ms ×5.9 | 1.21 s ×7.3 | ×4.9 |
+| PHP | PHP (Zend VM, no JIT) | 493 ms ×5.1 | 205 ms ×1.4 | 863 ms ×7.0 | 775 ms ×4.6 | ×5.3 |
+| Python | CPython | 1.21 s ×13 | 625 ms ×4.1 | 1.29 s ×11 | 1.49 s ×8.9 | ×10 |
+| Perl | perl | n/a | 220 ms ×1.5 | 1.98 s ×16 | 1.69 s ×10 | ×10 |
+| Lua | Lua (PUC-Rio) | n/a | n/a | 2.36 s ×19 | 1.49 s ×8.9 | ×15 |
+| R | Rscript | 1.25 s ×13 | 9.42 s ×62 | 2.71 s ×22 | 4.88 s ×29 | ×21 |
+| C | GTK 4 (third-party, 1 package) | 221 ms ×2.3 | — | — | — | — |
+| C | libcurl (third-party, 1 package) | — | — | — | — | — |
+| C | GNU libmicrohttpd (third-party, 1 package) | — | 177 ms ×1.2 | — | — | — |
+| C | cJSON + PCRE2 (third-party, 2 packages) | — | — | — | 196 ms ×1.2 | — |
+| C | libvips (third-party, 1 package) | 298 ms ×3.1 | — | — | — | — |
+| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | — | — | 290 ms ×2.4 | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | 183 ms ×1.2 | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — |
+| C++ | Qt Widgets (third-party, 1 package) | 191 ms ×2.0 | — | — | — | — |
+| C++ | OpenCV (third-party, 3 packages) | 133 ms ×1.4 | — | — | — | — |
+| C++ | Drogon (third-party, 4 packages) | — | 170 ms ×1.1 | — | — | — |
+| C++ | wxWidgets (third-party, 1 package) | 163 ms ×1.7 | — | — | — | — |
+| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | 410 ms ×3.3 | — | — |
+| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | 1.31 s ×7.8 | — |
+| Rust | axum + tokio (third-party, 55 packages) | — | 183 ms ×1.2 | — | — | — |
+| Rust | eframe/egui (third-party, 179 packages) | 178 ms ×1.9 | — | — | — | — |
+| Rust | reqwest for customer A + the std row's Win32/AppKit GUI (third-party, 70 packages) | — | — | — | — | — |
+| Rust | image-rs (third-party, 7 packages) | 142 ms ×1.5 | — | — | — | — |
+| Rust | actix-web (third-party, 105 packages) | — | 151 ms ×1.0 | — | — | — |
+| Rust | iced (third-party, 158 packages) | 176 ms ×1.8 | — | — | — | — |
+| Go | Gin (third-party, 19 packages) | — | 214 ms ×1.4 | — | — | — |
+| Go | shopspring/decimal (third-party, 1 package) | — | — | 692 ms ×5.6 | — | — |
+| Go | Fyne (third-party, 26 packages) | 317 ms ×3.3 | — | — | — | — |
+| Go | Echo (third-party, 1 package) | — | 183 ms ×1.2 | — | — | — |
+| Swift | SwiftUI, swiftc -O | 160 ms ×1.7 | — | — | — | — |
+| Swift | Vapor (third-party, 29 packages) | — | 293 ms ×1.9 | — | — | — |
+| Swift | Alamofire for customer A + the std row's AppKit GUI (third-party, 1 package) | — | — | — | — | — |
+| Swift | Hummingbird (third-party, 24 packages) | — | 249 ms ×1.6 | — | — | — |
+| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | — | — | 1.25 s ×10 | — | — |
+| Fortran | gtk-fortran 4.9.1 + GTK 4 (system package), GNU Fortran -O2 | 229 ms ×2.4 | — | — | — | — |
+| C# | .NET MAUI 11 (Mac Catalyst), .NET 11 (CoreCLR JIT) (first-party, 6 packages) | 330 ms ×3.5 | — | — | — | — |
+| C# | CsvHelper (third-party, 1 package) | — | — | 1.20 s ×9.7 | — | — |
+| C# | Avalonia (third-party, 25 packages) | 438 ms ×4.6 | — | — | — | — |
+| C# | Magick.NET-Q8 (third-party, 2 packages) | n/a | — | — | — | — |
+| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | — | 1.39 s ×11 | — | — |
+| Visual Basic .NET | Avalonia (third-party, 25 packages) | 495 ms ×5.2 | — | — | — | — |
+| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | n/a | — | — | — | — |
+| Java | AWT, OpenJDK HotSpot | 435 ms ×4.5 | — | — | — | — |
+| Java | Jackson + Commons CSV (third-party, 6 packages) | — | — | 860 ms ×7.0 | — | — |
+| Java | OkHttp (third-party, 4 packages) | — | — | — | — | — |
+| Java | Spring Boot (third-party, 39 packages) | — | 1.29 s ×8.6 | — | — | — |
+| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | 815 ms ×8.5 | — | — | — | — |
+| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | 834 ms ×8.7 | — | — | — | — |
+| Java | Quarkus (third-party, 103 packages) | — | 1.03 s ×6.8 | — | — | — |
+| Java | SWT (third-party, 1 package) | 558 ms ×5.8 | — | — | — | — |
+| Kotlin | AWT, Kotlin/JVM (HotSpot) | 462 ms ×4.8 | — | — | — | — |
+| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | — | — | — | — | — |
+| Kotlin | kotlin-csv (third-party, 5 packages) | — | — | 880 ms ×7.2 | — | — |
+| Kotlin | OkHttp (third-party, 3 packages) | — | — | — | — | — |
+| Kotlin | Spring Boot (third-party, 40 packages) | — | 1.39 s ×9.2 | — | — | — |
+| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | 680 ms ×7.1 | — | — | — | — |
+| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | 851 ms ×8.9 | — | — | — | — |
+| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | 781 ms ×5.2 | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | 312 ms ×2.1 | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | 561 ms ×3.7 | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | 280 ms ×1.9 | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | 1.45 s ×12 | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | 1.42 s ×12 | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | 1.41 s ×11 | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | Electron (third-party, 13 packages) | 359 ms ×3.8 | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | 215 ms ×2.2 | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | 179 ms ×1.9 | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | 163 ms ×1.7 | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | 269 ms ×1.8 | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | 269 ms ×1.8 | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | 236 ms ×1.6 | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | 334 ms ×2.2 | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | 564 ms ×3.7 | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | 286 ms ×1.9 | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | 1.57 s ×13 | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | 1.41 s ×12 | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | 1.40 s ×11 | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | Electron (third-party, 13 packages) | 391 ms ×4.1 | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | 248 ms ×2.6 | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | 178 ms ×1.9 | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | 164 ms ×1.7 | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | 302 ms ×2.0 | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | 280 ms ×1.9 | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | 238 ms ×1.6 | — | — | — |
+| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | — | — | 7.82 s ×64 | 2.41 s ×14 | — |
+| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | 415 ms ×2.7 | — | — | — |
+| Common Lisp | Dexador + SB-ALIEN GUI (third-party, 30 packages) | — | — | — | — | — |
+| Common Lisp | McCLIM (third-party, 45 packages) | 759 ms ×7.9 | — | — | — | — |
+| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | 225 ms ×2.4 | — | — | — | — |
+| Haskell | aeson + cassava + regex-tdfa (third-party, 53 packages) | — | — | 1.96 s ×16 | 24.5 s ×147 | — |
+| Haskell | servant-server + Warp + lucid (third-party, 123 packages) | — | 227 ms ×1.5 | — | — | — |
+| Haskell | http-client (third-party, 22 packages) | — | — | — | — | — |
+| Haskell | GTK 4 via gi-gtk4 (third-party, 67 packages) | 269 ms ×2.8 | — | — | — | — |
+| Python | CPython + ctypes (OS GUI API) | 1.02 s ×11 | — | — | — | — |
+| Python | FastAPI + uvicorn (third-party, 17 packages) | — | 1.23 s ×8.1 | — | — | — |
+| Python | Flask on waitress (third-party, 8 packages) | — | 901 ms ×6.0 | — | — | — |
+| Python | Django on waitress (third-party, 5 packages) | — | 914 ms ×6.1 | — | — | — |
+| Python | requests + tkinter (third-party, 5 packages) | — | — | — | — | — |
+| Python | PySide6 (third-party, 2 packages) | 1.15 s ×12 | — | — | — | — |
+| Python | pandas (third-party, 4 packages) | — | — | 2.58 s ×21 | 3.81 s ×23 | — |
+| Python | Pillow (third-party, 1 package) | 1.25 s ×13 | — | — | — | — |
+| PHP | Laravel (third-party, 75 packages) | — | 7.00 s ×46 | — | — | — |
+| PHP | Guzzle (third-party, 9 packages) | — | — | — | — | — |
+| PHP | league/csv (third-party, 1 package) | — | — | 1.99 s ×16 | — | — |
+| PHP | Symfony (third-party, 25 packages) | — | 2.55 s ×17 | — | — | — |
+| Perl | Text::CSV_XS (third-party, 1 package) | — | — | 2.26 s ×18 | — | — |
+| Perl | Mojolicious (third-party, 1 package) | — | 1.57 s ×10 | — | — | — |
+| Perl | Prima (third-party, 1 package) | 2.74 s ×29 | — | — | — | — |
+| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | — | — | — |
+| Perl | Imager (third-party, 1 package) | — | — | — | — | — |
+| Perl | Dancer2 (third-party, 2 packages) | — | 1.45 s ×9.6 | — | — | — |
+| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | — | — | 3.14 s ×26 | 1.35 s ×8.1 | — |
+| Lua | Pegasus (third-party, 6 packages) | — | 231 ms ×1.5 | — | — | — |
+| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | — | — | 2.98 s ×24 | 2.73 s ×16 | — |
+| R | plumber (third-party, 20 packages) | — | 3.48 s ×23 | — | — | — |
+| R | httr2 + tcltk (third-party, 13 packages) | — | — | — | — | — |
+| R | magick + tcltk (third-party, 4 packages) | 1.10 s ×11 | — | — | — | — |
+
+| Language | Variant | spreadsheet | chat-server | backup-sync | sensor-decode | geo-mean × (all tasks) |
+|---|---|---:|---:|---:|---:|---:|
+| C | Clang -O2 | 104 ms ×1.0 | 236 ms ×1.8 | 440 ms ×1.5 | 145 ms ×1.0 | ×1.3 |
+| Fortran | GNU Fortran -O2 | 166 ms ×1.6 | 253 ms ×2.0 | 575 ms ×2.0 | 179 ms ×1.2 | ×1.6 |
+| Rust | rustc -C opt-level=3 (= cargo --release) | 137 ms ×1.3 | 1.99 s ×15 | 438 ms ×1.5 | 153 ms ×1.1 | ×1.6 |
+| Rust | rustc opt-level=3, fat LTO, 1 CGU, panic=abort | 135 ms ×1.3 | 1.90 s ×15 | 450 ms ×1.5 | 152 ms ×1.1 | ×1.6 |
+| C++ | clang++ -O2 | 174 ms ×1.7 | 128 ms ×1.0 | 607 ms ×2.1 | 157 ms ×1.1 | ×1.9 |
+| Go | Go (gc) go build | 265 ms ×2.5 | 207 ms ×1.6 | 294 ms ×1.0 | 191 ms ×1.3 | ×2.1 |
+| Go | Go (gc) -ldflags="-s -w" -trimpath | 267 ms ×2.6 | 197 ms ×1.5 | 290 ms ×1.0 | 191 ms ×1.3 | ×2.1 |
+| C# | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 365 ms ×3.5 | 200 ms ×1.6 | 361 ms ×1.2 | 212 ms ×1.5 | ×2.1 |
+| TypeScript | Bun | 377 ms ×3.6 | 644 ms ×5.0 | 304 ms ×1.0 | 230 ms ×1.6 | ×2.3 |
+| JavaScript | Bun | 381 ms ×3.7 | 665 ms ×5.2 | 304 ms ×1.0 | 230 ms ×1.6 | ×2.3 |
+| Objective-C | Apple clang -O2 -fobjc-arc | 129 ms ×1.2 | 1.50 s ×12 | 816 ms ×2.8 | 153 ms ×1.1 | ×2.7 |
+| Visual Basic .NET | .NET 11 Native AOT, dotnet publish -p:PublishAot=true | 424 ms ×4.1 | 216 ms ×1.7 | 356 ms ×1.2 | 234 ms ×1.6 | ×2.8 |
+| JavaScript | Deno | 442 ms ×4.3 | 327 ms ×2.5 | 514 ms ×1.8 | 280 ms ×1.9 | ×3.1 |
+| TypeScript | Deno | 440 ms ×4.2 | 393 ms ×3.1 | 517 ms ×1.8 | 280 ms ×1.9 | ×3.1 |
+| Swift | swiftc -O | 294 ms ×2.8 | 1.73 s ×13 | 776 ms ×2.7 | 381 ms ×2.6 | ×3.2 |
+| C# | .NET 11 (CoreCLR JIT), dotnet build -c Release | 693 ms ×6.7 | 245 ms ×1.9 | 381 ms ×1.3 | 205 ms ×1.4 | ×3.4 |
+| JavaScript | Node.js | 472 ms ×4.5 | 267 ms ×2.1 | 363 ms ×1.3 | 321 ms ×2.2 | ×3.6 |
+| Common Lisp | SBCL executable image | 720 ms ×6.9 | 360 ms ×2.8 | 892 ms ×3.1 | 306 ms ×2.1 | ×3.7 |
+| Visual Basic .NET | .NET 11 (CoreCLR JIT), dotnet build -c Release | 795 ms ×7.7 | 218 ms ×1.7 | 380 ms ×1.3 | 283 ms ×2.0 | ×4.0 |
+| Haskell | GHC -O2 | 1.46 s ×14 | 246 ms ×1.9 | 1.29 s ×4.4 | 317 ms ×2.2 | ×4.1 |
+| Common Lisp | SBCL --script | 763 ms ×7.3 | 356 ms ×2.8 | 927 ms ×3.2 | 338 ms ×2.3 | ×4.1 |
+| TypeScript | Node.js (type stripping) | 499 ms ×4.8 | 301 ms ×2.3 | 395 ms ×1.4 | 363 ms ×2.5 | ×4.2 |
+| PHP | PHP + OPcache tracing JIT | 932 ms ×9.0 | 230 ms ×1.8 | 530 ms ×1.8 | 1.66 s ×12 | ×4.3 |
+| Java | OpenJDK HotSpot | 610 ms ×5.9 | 614 ms ×4.8 | 460 ms ×1.6 | 276 ms ×1.9 | ×4.4 |
+| Kotlin | Kotlin/JVM (HotSpot) | 650 ms ×6.3 | 617 ms ×4.8 | 541 ms ×1.9 | 291 ms ×2.0 | ×4.9 |
+| PHP | PHP (Zend VM, no JIT) | 1.19 s ×11 | 180 ms ×1.4 | 532 ms ×1.8 | 4.25 s ×29 | ×5.3 |
+| Python | CPython | 2.36 s ×23 | 3.38 s ×26 | 383 ms ×1.3 | 12.8 s ×89 | ×10 |
+| Perl | perl | 3.81 s ×37 | 261 ms ×2.0 | 518 ms ×1.8 | 22.6 s ×157 | ×10 |
+| Lua | Lua (PUC-Rio) | 1.86 s ×18 | n/a | n/a | 5.39 s ×37 | ×15 |
+| R | Rscript | 10.1 s ×98 | 768 ms ×6.0 | 656 ms ×2.3 | 4.24 s ×29 | ×21 |
+| C | GTK 4 (third-party, 1 package) | — | — | — | — | — |
+| C | libcurl (third-party, 1 package) | — | — | — | — | — |
+| C | GNU libmicrohttpd (third-party, 1 package) | — | — | — | — | — |
+| C | cJSON + PCRE2 (third-party, 2 packages) | — | — | — | — | — |
+| C | libvips (third-party, 1 package) | — | — | — | — | — |
+| C++ | nlohmann/json + csv-parser (third-party, 2 packages) | — | — | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — |
+| C++ | cpp-httplib (third-party, 1 package) | — | — | — | — | — |
+| C++ | Qt Widgets (third-party, 1 package) | — | — | — | — | — |
+| C++ | OpenCV (third-party, 3 packages) | — | — | — | — | — |
+| C++ | Drogon (third-party, 4 packages) | — | — | — | — | — |
+| C++ | wxWidgets (third-party, 1 package) | — | — | — | — | — |
+| Rust | serde_json + csv + regex + rust_decimal (third-party, 18 packages) | — | — | — | — | — |
+| Rust | regex 1.13.2 (Rust project), cargo --release (first-party, 5 packages) | — | — | — | — | — |
+| Rust | axum + tokio (third-party, 55 packages) | — | — | — | — | — |
+| Rust | eframe/egui (third-party, 179 packages) | — | — | — | — | — |
+| Rust | reqwest for customer A + the std row's Win32/AppKit GUI (third-party, 70 packages) | — | — | — | — | — |
+| Rust | image-rs (third-party, 7 packages) | — | — | — | — | — |
+| Rust | actix-web (third-party, 105 packages) | — | — | — | — | — |
+| Rust | iced (third-party, 158 packages) | — | — | — | — | — |
+| Go | Gin (third-party, 19 packages) | — | — | — | — | — |
+| Go | shopspring/decimal (third-party, 1 package) | — | — | — | — | — |
+| Go | Fyne (third-party, 26 packages) | — | — | — | — | — |
+| Go | Echo (third-party, 1 package) | — | — | — | — | — |
+| Swift | SwiftUI, swiftc -O | — | — | — | — | — |
+| Swift | Vapor (third-party, 29 packages) | — | — | — | — | — |
+| Swift | Alamofire for customer A + the std row's AppKit GUI (third-party, 1 package) | — | — | — | — | — |
+| Swift | Hummingbird (third-party, 24 packages) | — | — | — | — | — |
+| Fortran | json-fortran + csv-fortran (third-party, 2 packages) | — | — | — | — | — |
+| Fortran | gtk-fortran 4.9.1 + GTK 4 (system package), GNU Fortran -O2 | — | — | — | — | — |
+| C# | .NET MAUI 11 (Mac Catalyst), .NET 11 (CoreCLR JIT) (first-party, 6 packages) | — | — | — | — | — |
+| C# | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| C# | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| C# | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Visual Basic .NET | CsvHelper (third-party, 1 package) | — | — | — | — | — |
+| Visual Basic .NET | Avalonia (third-party, 25 packages) | — | — | — | — | — |
+| Visual Basic .NET | Magick.NET-Q8 (third-party, 2 packages) | — | — | — | — | — |
+| Java | AWT, OpenJDK HotSpot | — | — | — | — | — |
+| Java | Jackson + Commons CSV (third-party, 6 packages) | — | — | — | — | — |
+| Java | OkHttp (third-party, 4 packages) | — | — | — | — | — |
+| Java | Spring Boot (third-party, 39 packages) | — | — | — | — | — |
+| Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot (first-party, 3 packages) | — | — | — | — | — |
+| Java | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Java | Quarkus (third-party, 103 packages) | — | — | — | — | — |
+| Java | SWT (third-party, 1 package) | — | — | — | — | — |
+| Kotlin | AWT, Kotlin/JVM (HotSpot) | — | — | — | — | — |
+| Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) (first-party, 2 packages) | — | — | — | — | — |
+| Kotlin | kotlin-csv (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | OkHttp (third-party, 3 packages) | — | — | — | — | — |
+| Kotlin | Spring Boot (third-party, 40 packages) | — | — | — | — | — |
+| Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) (first-party, 48 packages) | — | — | — | — | — |
+| Kotlin | TwelveMonkeys imageio-pnm (third-party, 5 packages) | — | — | — | — | — |
+| Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) (first-party, 19 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| JavaScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| JavaScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | Express (third-party, 65 packages) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | csv-parse (third-party, 1 package) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | axios (third-party, 26 packages) | — | — | — | — | — |
+| TypeScript | Electron (third-party, 13 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | sharp (third-party, 9 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| TypeScript | Fastify (third-party, 50 packages) | — | — | — | — | — |
+| Common Lisp | yason + cl-csv + cl-ppcre ⚠ (third-party, 10 packages) | — | — | — | — | — |
+| Common Lisp | Hunchentoot ⚠ (third-party, 18 packages) | — | — | — | — | — |
+| Common Lisp | Dexador + SB-ALIEN GUI (third-party, 30 packages) | — | — | — | — | — |
+| Common Lisp | McCLIM (third-party, 45 packages) | — | — | — | — | — |
+| Common Lisp | opticl 20220220-git ⚠ (third-party, 28 packages) | — | — | — | — | — |
+| Haskell | aeson + cassava + regex-tdfa (third-party, 53 packages) | — | — | — | — | — |
+| Haskell | servant-server + Warp + lucid (third-party, 123 packages) | — | — | — | — | — |
+| Haskell | http-client (third-party, 22 packages) | — | — | — | — | — |
+| Haskell | GTK 4 via gi-gtk4 (third-party, 67 packages) | — | — | — | — | — |
+| Python | CPython + ctypes (OS GUI API) | — | — | — | — | — |
+| Python | FastAPI + uvicorn (third-party, 17 packages) | — | — | — | — | — |
+| Python | Flask on waitress (third-party, 8 packages) | — | — | — | — | — |
+| Python | Django on waitress (third-party, 5 packages) | — | — | — | — | — |
+| Python | requests + tkinter (third-party, 5 packages) | — | — | — | — | — |
+| Python | PySide6 (third-party, 2 packages) | — | — | — | — | — |
+| Python | pandas (third-party, 4 packages) | — | — | — | — | — |
+| Python | Pillow (third-party, 1 package) | — | — | — | — | — |
+| PHP | Laravel (third-party, 75 packages) | — | — | — | — | — |
+| PHP | Guzzle (third-party, 9 packages) | — | — | — | — | — |
+| PHP | league/csv (third-party, 1 package) | — | — | — | — | — |
+| PHP | Symfony (third-party, 25 packages) | — | — | — | — | — |
+| Perl | Text::CSV_XS (third-party, 1 package) | — | — | — | — | — |
+| Perl | Mojolicious (third-party, 1 package) | — | — | — | — | — |
+| Perl | Prima (third-party, 1 package) | — | — | — | — | — |
+| Perl | libwww-perl + Prima (third-party, 19 packages) | — | — | — | — | — |
+| Perl | Imager (third-party, 1 package) | — | — | — | — | — |
+| Perl | Dancer2 (third-party, 2 packages) | — | — | — | — | — |
+| Lua | lua-cjson + lrexlib-pcre2 + ftcsv (third-party, 4 packages) | — | — | — | — | — |
+| Lua | Pegasus (third-party, 6 packages) | — | — | — | — | — |
+| R | jsonlite ⚠ + readr + dplyr (third-party, 27 packages) | — | — | — | — | — |
+| R | plumber (third-party, 20 packages) | — | — | — | — | — |
+| R | httr2 + tcltk (third-party, 13 packages) | — | — | — | — | — |
+| R | magick + tcltk (third-party, 4 packages) | — | — | — | — | — |
 
 ### `hello` — Hello, World! (start-up)
 
@@ -4883,128 +7151,3223 @@ Extra variants that run only the tasks listed, to compare a language's other UI 
 | Language | Variant | Tasks | OS | Code lines | Third-party |
 |---|---|---|---|---:|---|
 | C | GTK 4 (MSYS2 UCRT64), GCC -O2 (MinGW-w64) | biz-desktop, photo-edit, ui-window, ui-list | windows, linux, darwin | 1216 | GTK 4.24.2 (system package: MSYS2 UCRT64 mingw-w64-ucrt-x86_64-gtk4 4.24.2-1, with its GLib 2.90.2, Pango, cairo and HarfBuzz) |
-| C | libcurl 8.24.0 (curl-for-win DLL), GCC -O2 (MinGW-w64) | biz-desktop | windows, darwin, linux | 1218 | libcurl 8.24.0 (curl-for-win 8.24.0_1 DLL), LibreSSL 4.4.1, zlib-ng (zlib 1.3.1 API), brotli 1.2.1, zstd 1.6.0, libpsl 0.23.3, libssh2 1.11.1, nghttp2 1.71.0, ngtcp2 1.26.0, nghttp3 1.19.0 |
+| C | libcurl 8.24.0 (curl-for-win DLL), GCC -O2 (MinGW-w64) | biz-desktop | windows, darwin, linux | 1218 | [10 packages](#packages-1) |
 | C | GNU libmicrohttpd 1.0.11, GCC -O2 (MinGW-w64) | biz-web, orders-api, http | windows, linux, darwin | 1623 | libmicrohttpd 1.0.11 |
 | C | cJSON 1.7.19 (last release over a year ago) + PCRE2 10.49, GCC -O2 (MinGW-w64, static) | json, log-analyzer | windows, linux, darwin | 531 | cJSON 1.7.19, PCRE2 10.49 |
-| C | libvips 8.19.0, GCC -O2 (MinGW-w64) | image, photo-edit | windows, linux, darwin | 424 | libvips 8.19.0, aom 3.15.3, libarchive 3.8.11, cairo 1.18.6, cfitsio 4.7.0, cgif 0.5.4, libexif 0.6.26, expat 2.11.0, libffi 3.8.2, fftw 3.3.11, fontconfig 2.18.4, freetype 2.15.0, fribidi 1.0.18, glib 2.91.0, harfbuzz 15.2.0, libheif 1.23.7, highway 1.4.0, libimagequant 2.4.1, Little CMS 2.20, matio 1.6.0, mozjpeg 0826579, nifti_clib 3.0.1, openexr 3.1.13, openjpeg 2.5.4, pango 1.58.2, pixman 0.46.4, libpng 1.6.59, LibRaw 0.22.3, librsvg 2.63.4, libtiff 4.7.2, libultrahdr 2.0.2, libwebp 1.6.0, libxml2 2.15.4, zlib-ng 2.3.3, zstd 1.5.7, libc++ and libunwind (the build's llvm-mingw runtime) |
+| C | libvips 8.19.0, GCC -O2 (MinGW-w64) | image, photo-edit | windows, linux, darwin | 424 | [36 packages](#packages-2) |
 | C++ | MFC, MSVC /O2 (static) | ui-window, ui-list, photo-edit, biz-desktop | windows | 1161 | none |
 | C++ | nlohmann/json 3.12.0 (last release over a year ago) + csv-parser 5.9.1, g++ -O2 (MinGW-w64, static) | json, csv, invoice | windows, linux, darwin | 397 | nlohmann/json 3.12.0, vincentlaucsb/csv-parser 5.9.1 |
 | C++ | cpp-httplib 0.70.0, g++ -O2 (MinGW-w64, static) | biz-web, orders-api, http | windows, linux, darwin | 1072 | cpp-httplib 0.70.0 |
 | C++ | cpp-httplib 0.70.0 (client), g++ -O2 (MinGW-w64, static) | biz-desktop | windows, linux, darwin | 837 | cpp-httplib 0.70.0 |
 | C++ | Qt 6.12.1 Widgets, MSVC /O2 | ui-window, ui-list, biz-desktop, photo-edit | windows, linux, darwin | 918 | Qt 6.12.1 (qtbase: Core, Gui, Widgets, Network) |
 | C++ | OpenCV 5.1.0, g++ -O2 (MinGW-w64, static) | image, photo-edit | windows, linux, darwin | 418 | OpenCV 5.1.0 (core, imgproc, imgcodecs, geometry, flann; built from source), zlib 1.3.2 (OpenCV's bundled copy), HarfBuzz 14.2.1 (OpenCV's bundled copy) |
-| C++ | Drogon 1.9.14, g++ -O2 (MinGW-w64, static) | biz-web, orders-api, http | windows, linux, darwin | 1141 | drogon 1.9.14, trantor 1.5.29, jsoncpp 1.9.8, zlib 1.4 |
+| C++ | Drogon 1.9.14, g++ -O2 (MinGW-w64, static) | biz-web, orders-api, http | windows, linux, darwin | 1141 | [4 packages](#packages-3) |
 | C++ | wxWidgets 3.3.4 (wxMSW), MSVC /O2 | ui-window, ui-list, biz-desktop, photo-edit | windows, darwin, linux | 983 | wxWidgets 3.3.4 (base, net, core) |
-| Rust | serde_json 1.0.157 + csv 1.4.0 (last release over a year ago) + rust_decimal 1.43.0, cargo --release | json, csv, invoice | windows, linux, darwin | 265 | arrayvec@0.7.9, autocfg@1.5.1, csv@1.4.0, csv-core@0.1.13, itoa@1.0.19, memchr@2.8.4, num-traits@0.2.19, proc-macro2@1.0.107, quote@1.0.47, rust_decimal@1.43.0, ryu@1.0.23, serde@1.0.230, serde_core@1.0.230, serde_derive@1.0.230, serde_json@1.0.157, syn@3.0.10, unicode-ident@1.0.27, zmij@1.0.23 |
+| Rust | serde_json 1.0.157 + csv 1.4.0 (last release over a year ago) + rust_decimal 1.43.0, cargo --release | json, csv, invoice | windows, linux, darwin | 265 | [18 packages](#packages-4) |
 | Rust | regex 1.13.2 (Rust project), cargo --release | log-analyzer | windows, linux, darwin | 101 | none |
-| Rust | axum 0.8.9 + tokio 1.54.1 (multi-threaded runtime), cargo --release | biz-web, orders-api, http | windows, linux, darwin | 530 | atomic-waker@1.1.2, axum@0.8.9, axum-core@0.5.6, bytes@1.12.2, cfg-if@1.0.5, form_urlencoded@1.2.3, futures-core@0.3.34, futures-task@0.3.34, futures-util@0.3.34, http@1.6.0, http-body@1.1.0, http-body-util@0.1.5, httparse@1.10.1, httpdate@1.0.3, hyper@1.13.1, hyper-util@0.1.22, itoa@1.0.19, lock_api@0.4.14, log@0.4.35, matchit@0.8.4, memchr@2.8.4, mime@0.3.18, mio@1.2.5, once_cell@1.21.4, parking_lot@0.12.5, parking_lot_core@0.9.12, percent-encoding@2.3.2, pin-project-lite@0.2.19, proc-macro2@1.0.107, quote@1.0.47, ryu@1.0.23, scopeguard@1.2.0, serde@1.0.230, serde_core@1.0.230, serde_derive@1.0.230, serde_json@1.0.157, serde_path_to_error@0.1.20, serde_urlencoded@0.7.1, slab@0.4.12, smallvec@1.16.6, socket2@0.6.5, syn@3.0.10, sync_wrapper@1.0.3, tokio@1.54.1, tokio-macros@2.7.2, tower@0.5.3, tower-layer@0.3.3, tower-service@0.3.3, tracing@0.1.44, tracing-core@0.1.36, unicode-ident@1.0.27, windows-link@0.2.1, windows-sys@0.61.2, zmij@1.0.23 |
-| Rust | eframe/egui 0.38.0 (winit + wgpu), cargo --release | biz-desktop, photo-edit, ui-window, ui-list | windows, linux, darwin | 891 | accesskit@0.25.2, accesskit_consumer@0.39.3, accesskit_windows@0.35.3, accesskit_winit@0.34.3, adler2@2.0.1, ahash@0.8.17, allocator-api2@0.2.22, arboard@3.7.0, arrayvec@0.7.9, ash@0.38.0+1.3.281, autocfg@1.5.1, bit-set@0.10.0, bit-vec@0.9.1, bitflags@2.13.2, bytemuck@1.25.2, bytemuck_derive@1.12.1, byteorder-lite@0.1.0, cfg-if@1.0.5, cfg_aliases@0.2.2, clipboard-win@5.5.0, codespan-reporting@0.13.1, color@0.3.3, crc32fast@1.5.6, cursor-icon@1.2.0, displaydoc@0.2.7, document-features@0.2.12, dpi@0.1.2, ecolor@0.38.0, eframe@0.38.0, egui@0.38.0, egui-wgpu@0.38.0, egui-winit@0.38.0, egui_system_font_provider@0.38.0, either@1.19.0, emath@0.38.0, epaint@0.38.0, epaint_default_fonts@0.38.0, equivalent@1.0.3, error-code@3.4.0, euclid@0.22.14, fdeflate@0.3.7, fearless_simd@1.3.0, fearless_simd_macros@0.1.0, flate2@1.1.11, foldhash@0.2.0, font-types@0.12.7, fontique@0.13.0, form_urlencoded@1.2.3, gl_generator@0.14.0, glifo@0.5.0, glow@0.17.0, glutin_wgl_sys@0.6.1, gpu-allocator@0.28.0, guillotiere@0.7.0, half@2.7.1, harfrust@0.15.0, hashbrown@0.16.1, hashbrown@0.17.2, icu_collections@2.4.0, icu_locale_core@2.4.0, icu_normalizer@2.4.0, icu_normalizer_data@2.4.0, icu_properties@2.4.0, icu_properties_data@2.4.0, icu_provider@2.4.0, idna@1.1.0, idna_adapter@1.2.2, image@0.25.10, indexmap@2.14.2, itertools@0.15.0, khronos-egl@6.0.0, khronos_api@3.1.0, kurbo@0.13.1, libc@0.2.191, libloading@0.8.9, libm@0.2.16, linebender_resource_handle@0.1.1, litemap@0.8.3, litrs@1.1.0, lock_api@0.4.14, log@0.4.35, memmap2@0.9.12, miniz_oxide@0.8.9, miniz_oxide@0.9.1, moxcms@0.8.1, naga@30.0.2, naga-types@30.0.2, nohash-hasher@0.2.0, num-traits@0.2.19, once_cell@1.21.4, ordered-float@5.5.1, parking_lot@0.12.5, parking_lot_core@0.9.12, parlance@0.1.1, peniko@0.6.1, percent-encoding@2.3.2, pin-project-lite@0.2.19, png@0.18.1, poll-promise@0.3.0, pollster@1.0.3, polycool@0.4.0, potential_utf@0.1.6, presser@0.3.1, proc-macro2@1.0.107, profiling@1.0.18, pxfm@0.1.30, quote@1.0.47, range-alloc@0.1.5, raw-window-handle@0.6.2, read-fonts@0.46.0, renderdoc-sys@1.1.0, rustc-hash@1.1.0, rustc-hash@2.1.4, scopeguard@1.2.0, self_cell@1.3.0, simd-adler32@0.3.10, skrifa@0.49.0, smallvec@1.16.6, smol_str@0.2.2, spirv@0.4.0+sdk-1.4.341.0, stable_deref_trait@1.2.1, static_assertions@1.1.0, syn@2.0.119, syn@3.0.10, synstructure@0.14.0, sys-locale@0.3.2, thiserror@2.0.21, thiserror-impl@2.0.21, tinystr@0.8.5, tracing@0.1.44, tracing-core@0.1.36, type-map@0.5.1, unicode-general-category@1.1.0, unicode-ident@1.0.27, unicode-properties@0.1.5, unicode-script@0.5.9, unicode-segmentation@1.14.0, unicode-width@0.2.3, url@2.5.9, utf8_iter@1.1.0, utf_types@1.0.0, uuid@1.29.3, vello_common@0.4.0, vello_cpu@0.4.0, version_check@0.9.5, web-time@1.1.0, webbrowser@1.2.8, wgpu@30.0.2, wgpu-core@30.0.2, wgpu-core-deps-windows-linux-android@30.0.2, wgpu-hal@30.0.2, wgpu-naga-bridge@30.0.2, wgpu-types@30.0.2, windows@0.62.2, windows-collections@0.3.2, windows-core@0.62.2, windows-future@0.3.2, windows-implement@0.60.2, windows-interface@0.59.3, windows-link@0.2.1, windows-numerics@0.3.1, windows-result@0.4.1, windows-strings@0.5.1, windows-sys@0.52.0, windows-sys@0.61.2, windows-targets@0.52.6, windows-threading@0.2.1, windows_x86_64_msvc@0.52.6, winit@0.30.13, writeable@0.6.4, xml-rs@0.8.29, yoke@0.8.4, yoke-derive@0.8.4, zerocopy@0.8.66, zerocopy-derive@0.8.66, zerofrom@0.1.8, zerofrom-derive@0.1.8, zerotrie@0.2.5, zerovec@0.11.9, zerovec-derive@0.11.7 |
-| Rust | reqwest 0.13.5 (blocking, no TLS) for customer A + the std row's Win32/AppKit GUI, cargo --release | biz-desktop | windows, darwin | 1014 | atomic-waker@1.1.2, base64@0.23.1, bitflags@2.13.2, bytes@1.12.2, displaydoc@0.2.7, form_urlencoded@1.2.3, futures-channel@0.3.34, futures-core@0.3.34, futures-io@0.3.34, futures-sink@0.3.34, futures-task@0.3.34, futures-util@0.3.34, http@1.6.0, http-body@1.1.0, http-body-util@0.1.5, httparse@1.10.1, hyper@1.13.1, hyper-util@0.1.22, icu_collections@2.4.0, icu_locale_core@2.4.0, icu_normalizer@2.4.0, icu_normalizer_data@2.4.0, icu_properties@2.4.0, icu_properties_data@2.4.0, icu_provider@2.4.0, idna@1.1.0, idna_adapter@1.2.2, ipnet@2.12.3, itoa@1.0.19, libc@0.2.191, litemap@0.8.3, log@0.4.35, memchr@2.8.4, mio@1.2.5, once_cell@1.21.4, percent-encoding@2.3.2, pin-project-lite@0.2.19, potential_utf@0.1.6, proc-macro2@1.0.107, quote@1.0.47, reqwest@0.13.5, slab@0.4.12, smallvec@1.16.6, socket2@0.6.5, stable_deref_trait@1.2.1, syn@3.0.10, sync_wrapper@1.0.3, synstructure@0.14.0, tinystr@0.8.5, tokio@1.54.1, tower@0.5.3, tower-http@0.6.11, tower-layer@0.3.3, tower-service@0.3.3, tracing@0.1.44, tracing-core@0.1.36, try-lock@0.2.5, unicode-ident@1.0.27, url@2.5.9, utf8_iter@1.1.0, utf_types@1.0.0, want@0.3.2, windows-link@0.2.1, windows-sys@0.61.2, writeable@0.6.4, yoke@0.8.4, yoke-derive@0.8.4, zerofrom@0.1.8, zerofrom-derive@0.1.8, zerotrie@0.2.5, zerovec@0.11.9, zerovec-derive@0.11.7 |
-| Rust | image-rs 0.25.10 (image crate, pnm codec only), cargo --release | image, photo-edit | windows, linux, darwin | 630 | autocfg@1.5.1, bytemuck@1.25.2, byteorder-lite@0.1.0, image@0.25.10, moxcms@0.8.1, num-traits@0.2.19, pxfm@0.1.30 |
-| Rust | actix-web 4.22.0 (one single-threaded tokio runtime per worker), cargo --release | biz-web, orders-api, http | windows, linux, darwin | 553 | actix-codec@0.5.4, actix-http@3.22.5, actix-macros@0.2.5, actix-router@0.5.7, actix-rt@2.16.0, actix-server@2.10.0, actix-service@2.0.3, actix-utils@3.0.2, actix-web-codegen@4.6.0, actix-web@4.22.0, bitflags@2.13.2, bytes@1.12.2, bytestring@1.6.1, cfg-if@1.0.5, convert_case@0.10.0, core_detect@1.0.0, deranged@0.5.9, derive_more-impl@2.1.1, derive_more@2.1.1, displaydoc@0.2.7, encoding_rs@0.8.44, fnv@1.0.7, foldhash@0.2.0, form_urlencoded@1.2.3, futures-core@0.3.34, futures-sink@0.3.34, futures-task@0.3.34, futures-util@0.3.34, hashify@0.3.2, http@0.2.12, httparse@1.10.1, httpdate@1.0.3, icu_collections@2.4.0, icu_locale_core@2.4.0, icu_normalizer@2.4.0, icu_normalizer_data@2.4.0, icu_properties@2.4.0, icu_properties_data@2.4.0, icu_provider@2.4.0, idna@1.1.0, idna_adapter@1.2.2, impl-more@0.3.11, itoa@1.0.19, language-tags@0.3.2, litemap@0.8.3, local-waker@0.1.5, lock_api@0.4.14, log@0.4.35, memchr@2.8.4, mime@0.3.18, mio@1.2.6, multiversion_no_op@1.0.0, num-conv@0.2.2, once_cell@1.21.4, parking_lot@0.12.5, parking_lot_core@0.9.12, percent-encoding@2.3.2, pin-project-lite@0.2.19, potential_utf@0.1.6, powerfmt@0.2.1, proc-macro2@1.0.107, quote@1.0.47, regex-lite@0.1.9, ryu@1.0.23, scopeguard@1.2.0, serde@1.0.230, serde_core@1.0.230, serde_derive@1.0.230, serde_json@1.0.157, serde_urlencoded@0.7.1, simdutf8@0.1.5, slab@0.4.12, smallvec@1.16.6, socket2@0.6.7, stable_deref_trait@1.2.1, syn@2.0.119, syn@3.0.10, synstructure@0.14.0, time-core@0.1.9, time@0.3.55, tinystr@0.8.5, tokio-macros@2.7.2, tokio-util@0.7.20, tokio@1.54.1, tracing-attributes@0.1.32, tracing-core@0.1.37, tracing@0.1.44, unicode-ident@1.0.27, unicode-segmentation@1.14.0, unicode-xid@0.2.6, url@2.5.9, utf8_iter@1.1.0, utf_types@1.0.0, windows-link@0.2.1, windows-sys@0.61.2, writeable@0.6.4, yoke-derive@0.8.4, yoke@0.8.4, zerofrom-derive@0.1.8, zerofrom@0.1.8, zerotrie@0.2.5, zerovec-derive@0.11.7, zerovec@0.11.9, zmij@1.0.23 |
-| Rust | iced 0.14.0 (winit + wgpu), cargo --release | biz-desktop, photo-edit, ui-window, ui-list | windows, linux, darwin | 937 | arrayref@0.3.9, arrayvec@0.7.9, ash@0.38.0+1.3.281, autocfg@1.5.1, bit-set@0.8.0, bit-vec@0.8.0, bitflags@2.13.2, bytemuck@1.25.2, bytemuck_derive@1.12.1, byteorder-lite@0.1.0, bytes@1.12.2, cfg-if@1.0.5, cfg_aliases@0.2.2, clipboard-win@5.5.0, codespan-reporting@0.12.0, core_maths@0.1.1, cosmic-text@0.15.0, cryoglyph@0.1.0, cursor-icon@1.2.0, document-features@0.2.12, dpi@0.1.2, equivalent@1.0.3, error-code@3.4.0, etagere@0.2.15, euclid@0.22.14, foldhash@0.1.5, foldhash@0.2.0, font-types@0.10.1, font-types@0.12.7, fontdb@0.23.0, futures-channel@0.3.34, futures-core@0.3.34, futures-executor@0.3.34, futures-io@0.3.34, futures-macro@0.3.34, futures-sink@0.3.34, futures-task@0.3.34, futures-util@0.3.34, futures@0.3.34, gl_generator@0.14.0, glam@0.25.0, glow@0.16.0, glutin_wgl_sys@0.6.1, gpu-alloc-types@0.3.1, gpu-alloc@0.6.2, gpu-allocator@0.27.0, gpu-descriptor-types@0.2.0, gpu-descriptor@0.3.2, guillotiere@0.6.2, half@2.7.1, harfrust@0.3.2, hashbrown@0.15.5, hashbrown@0.16.1, hashbrown@0.17.2, hexf-parse@0.2.1, iced@0.14.0, iced_core@0.14.0, iced_debug@0.14.0, iced_futures@0.14.0, iced_graphics@0.14.0, iced_program@0.14.0, iced_renderer@0.14.0, iced_runtime@0.14.0, iced_tiny_skia@0.14.1, iced_wgpu@0.14.0, iced_widget@0.14.2, iced_winit@0.14.1, image@0.25.10, indexmap@2.15.0, kamadak-exif@0.6.2, khronos-egl@6.0.0, khronos_api@3.1.0, kurbo@0.10.4, libc@0.2.191, libloading@0.8.9, libm@0.2.16, lilt@0.8.2, linebender_resource_handle@0.1.1, litrs@1.1.0, lock_api@0.4.14, log@0.4.35, lru@0.16.4, memchr@2.8.4, memmap2@0.9.12, moxcms@0.8.2, mutate_once@0.1.2, naga@27.0.3, num-traits@0.2.19, once_cell@1.21.4, ordered-float@5.5.1, parking_lot@0.12.5, parking_lot_core@0.9.12, pin-project-lite@0.2.19, presser@0.3.1, proc-macro2@1.0.107, profiling@1.0.18, pxfm@0.2.1, quote@1.0.47, range-alloc@0.1.5, rangemap@1.9.0, raw-window-handle@0.6.2, read-fonts@0.35.0, read-fonts@0.41.0, renderdoc-sys@1.1.0, rustc-hash@1.1.0, rustc-hash@2.1.4, scopeguard@1.2.0, self_cell@1.3.0, skrifa@0.37.0, skrifa@0.44.0, slab@0.4.12, slotmap@1.1.1, smallvec@1.16.6, smol_str@0.2.2, softbuffer@0.4.8, spirv@0.3.0+sdk-1.3.268.0, static_assertions@1.1.0, strict-num@0.1.1, svg_fmt@0.4.5, swash@0.2.10, syn@2.0.119, syn@3.0.10, sys-locale@0.3.2, thiserror-impl@1.0.69, thiserror-impl@2.0.21, thiserror@1.0.69, thiserror@2.0.21, tiny-skia-path@0.11.4, tiny-skia@0.11.4, tinyvec@1.13.3, tracing-attributes@0.1.32, tracing-core@0.1.37, tracing@0.1.44, ttf-parser@0.25.1, unicode-bidi@0.3.18, unicode-ident@1.0.27, unicode-linebreak@0.1.5, unicode-script@0.5.9, unicode-segmentation@1.14.0, unicode-width@0.2.3, version_check@0.9.5, web-time@1.1.0, wgpu-core-deps-windows-linux-android@27.0.0, wgpu-core@27.0.3, wgpu-hal@27.0.4, wgpu-types@27.0.1, wgpu@27.0.1, window_clipboard@0.5.1, windows-core@0.58.0, windows-implement@0.58.0, windows-interface@0.58.0, windows-link@0.2.1, windows-result@0.2.0, windows-strings@0.1.0, windows-sys@0.52.0, windows-sys@0.61.2, windows-targets@0.52.6, windows@0.58.0, windows_x86_64_msvc@0.52.6, winit@0.30.13, xml-rs@0.8.29, yazi@0.2.2, zeno@0.3.3, zerocopy-derive@0.8.66, zerocopy@0.8.66 |
-| Go | Gin 1.12 (net/http server underneath), go build | http, biz-web, orders-api | windows, linux, darwin | 641 | github.com/gabriel-vasile/mimetype@v1.4.12, github.com/gin-contrib/sse@v1.1.0, github.com/gin-gonic/gin@v1.12.0, github.com/go-playground/locales@v0.14.1, github.com/go-playground/universal-translator@v0.18.1, github.com/go-playground/validator/v10@v10.30.1, github.com/goccy/go-yaml@v1.19.2, github.com/leodido/go-urn@v1.4.0, github.com/mattn/go-isatty@v0.0.20, github.com/pelletier/go-toml/v2@v2.2.4, github.com/quic-go/qpack@v0.6.0, github.com/quic-go/quic-go@v0.59.0, github.com/ugorji/go/codec@v1.3.1, go.mongodb.org/mongo-driver/v2@v2.5.0, golang.org/x/crypto@v0.48.0, golang.org/x/net@v0.51.0, golang.org/x/sys@v0.41.0, golang.org/x/text@v0.34.0, google.golang.org/protobuf@v1.36.10 |
+| Rust | axum 0.8.9 + tokio 1.54.1 (multi-threaded runtime), cargo --release | biz-web, orders-api, http | windows, linux, darwin | 530 | [54 packages](#packages-5) |
+| Rust | eframe/egui 0.38.0 (winit + wgpu), cargo --release | biz-desktop, photo-edit, ui-window, ui-list | windows, linux, darwin | 891 | [180 packages](#packages-6) |
+| Rust | reqwest 0.13.5 (blocking, no TLS) for customer A + the std row's Win32/AppKit GUI, cargo --release | biz-desktop | windows, darwin | 1014 | [72 packages](#packages-7) |
+| Rust | image-rs 0.25.10 (image crate, pnm codec only), cargo --release | image, photo-edit | windows, linux, darwin | 630 | [7 packages](#packages-8) |
+| Rust | actix-web 4.22.0 (one single-threaded tokio runtime per worker), cargo --release | biz-web, orders-api, http | windows, linux, darwin | 553 | [104 packages](#packages-9) |
+| Rust | iced 0.14.0 (winit + wgpu), cargo --release | biz-desktop, photo-edit, ui-window, ui-list | windows, linux, darwin | 937 | [165 packages](#packages-10) |
+| Go | Gin 1.12 (net/http server underneath), go build | http, biz-web, orders-api | windows, linux, darwin | 641 | [19 packages](#packages-11) |
 | Go | shopspring/decimal 1.6 (exact decimal money), go build | invoice | windows, linux, darwin | 199 | github.com/shopspring/decimal@v1.6.0 |
-| Go | Fyne 2.8 (OpenGL via GLFW, cgo), go build | ui-window, ui-list, photo-edit, biz-desktop | windows, linux, darwin | 686 | fyne.io/fyne/v2@v2.8.4, fyne.io/systray@v1.12.3-0.20260810170012-af4e8e793ec4, github.com/BurntSushi/toml@v1.6.0, github.com/anthonynsimon/bild@v0.14.0, github.com/clipperhouse/uax29/v2@v2.2.0, github.com/fsnotify/fsnotify@v1.9.0, github.com/fyne-io/image@v0.1.1, github.com/fyne-io/oksvg@v0.2.1-0.20260918172519-a9af55fa95d9, github.com/go-gl/gl@v0.0.0-20260331235117-4566fea9a276, github.com/go-gl/glfw/v3.4/glfw@v0.1.0-pre.2, github.com/go-text/render@v0.2.1, github.com/go-text/typesetting@v0.3.5, github.com/godbus/dbus/v5@v5.2.2, github.com/jeandeaual/go-locale@v0.0.0-20250612000132-0ef82f21eade, github.com/jsummers/gobmp@v0.0.0-20230614200233-a9de23ed2e25, github.com/mattn/go-runewidth@v0.0.24, github.com/nfnt/resize@v0.0.0-20180221191011-83c6a9932646, github.com/nicksnyder/go-i18n/v2@v2.5.1, github.com/srwiley/oksvg@v0.0.0-20221011165216-be6e8873101c, github.com/srwiley/rasterx@v0.0.0-20220730225603-2ab79fcdd4ef, github.com/yuin/goldmark@v1.8.2, golang.org/x/image@v0.24.0, golang.org/x/net@v0.35.0, golang.org/x/sys@v0.30.0, golang.org/x/text@v0.22.0 |
+| Go | Fyne 2.8 (OpenGL via GLFW, cgo), go build | ui-window, ui-list, photo-edit, biz-desktop | windows, linux, darwin | 686 | [25 packages](#packages-12) |
 | Go | Echo 5.4 (net/http server underneath), go build | http, biz-web, orders-api | windows, linux, darwin | 627 | github.com/labstack/echo/v5@v5.4.7 |
 | Swift | SwiftUI, swiftc -O | ui-window, ui-list, photo-edit, biz-desktop | darwin | 780 | none |
-| Swift | Vapor 4.122.4 (SwiftNIO), swift build -c release | biz-web, orders-api, http | linux, darwin | 712 | async-http-client@1.37.1, async-kit@1.22.0, console-kit@4.16.2, multipart-kit@4.7.2, routing-kit@4.9.3, swift-algorithms@1.2.1, swift-asn1@1.7.6, swift-async-algorithms@1.1.7, swift-atomics@1.3.1, swift-certificates@1.22.0, swift-collections@1.7.7, swift-configuration@1.6.0, swift-crypto@5.2.0, swift-distributed-tracing@1.8.0, swift-http-structured-headers@1.7.0, swift-http-types@1.8.0, swift-log@1.18.0, swift-metrics@2.13.1, swift-nio-extras@1.35.4, swift-nio-http2@1.46.1, swift-nio-ssl@2.38.1, swift-nio-transport-services@1.28.0, swift-nio@2.106.0, swift-numerics@1.1.1, swift-service-context@1.5.1, swift-service-lifecycle@2.13.0, swift-system@1.9.1, vapor@4.122.4, websocket-kit@2.16.2 |
+| Swift | Vapor 4.122.4 (SwiftNIO), swift build -c release | biz-web, orders-api, http | linux, darwin | 712 | [29 packages](#packages-13) |
 | Swift | Alamofire 5.12.2 for customer A + the std row's AppKit GUI, swift build -c release | biz-desktop | darwin | 545 | alamofire@5.12.2 |
-| Swift | Hummingbird 2.29.0 (SwiftNIO), swift build -c release | biz-web, orders-api, http | linux, darwin | 739 | async-http-client@1.37.1, hummingbird@2.29.0, swift-algorithms@1.2.1, swift-asn1@1.7.6, swift-async-algorithms@1.1.7, swift-atomics@1.3.1, swift-certificates@1.22.0, swift-collections@1.7.7, swift-configuration@1.6.0, swift-crypto@5.2.0, swift-distributed-tracing@1.8.0, swift-http-structured-headers@1.7.0, swift-http-types@1.8.0, swift-log@1.18.0, swift-metrics@2.13.1, swift-nio-extras@1.35.4, swift-nio-http2@1.46.1, swift-nio-ssl@2.38.1, swift-nio-transport-services@1.28.0, swift-nio@2.106.0, swift-numerics@1.1.1, swift-service-context@1.5.1, swift-service-lifecycle@2.13.0, swift-system@1.9.1 |
+| Swift | Hummingbird 2.29.0 (SwiftNIO), swift build -c release | biz-web, orders-api, http | linux, darwin | 739 | [24 packages](#packages-14) |
 | Fortran | json-fortran 9.3.1 + csv-fortran 4.0.1 (fpm 0.14.0), GNU Fortran -O2 | json, invoice | windows, linux, darwin | 734 | json-fortran 9.3.1, csv-fortran 4.0.1 |
 | Fortran | gtk-fortran 4.9.1 + GTK 4 (MSYS2 UCRT64), GNU Fortran -O2 | biz-desktop, photo-edit, ui-window, ui-list | windows, linux, darwin | 1556 | none |
 | C# | WPF, .NET 11 (CoreCLR JIT) | ui-window, ui-list, photo-edit, biz-desktop | windows | 429 | none |
 | C# | WinUI 3 (Windows App SDK 2.4, unpackaged, framework-dependent), .NET 11 (CoreCLR JIT) | ui-window, ui-list, photo-edit, biz-desktop | windows | 551 | none |
 | C# | .NET MAUI 11 (WinUI 3, unpackaged), .NET 11 (CoreCLR JIT) | ui-window, ui-list, photo-edit, biz-desktop | windows, darwin | 407 | none |
 | C# | CsvHelper 34.1, .NET 11 (CoreCLR JIT) | csv, invoice | all | 117 | CsvHelper 34.1.0 |
-| C# | Avalonia 12.2 (code-only), .NET 11 (CoreCLR JIT) | ui-window, ui-list, photo-edit, biz-desktop | all | 468 | Avalonia 12.2.1, Avalonia.Angle.Windows.Natives 2.1.27548.20260419, Avalonia.BuildServices 12.0.0, Avalonia.Desktop 12.2.1, Avalonia.FreeDesktop 12.2.1, Avalonia.FreeDesktop.AtSpi 12.2.1, Avalonia.HarfBuzz 12.2.1, Avalonia.Native 12.2.1, Avalonia.Remote.Protocol 12.2.1, Avalonia.Skia 12.2.1, Avalonia.Themes.Fluent 12.2.1, Avalonia.Win32 12.2.1, Avalonia.X11 12.2.1, HarfBuzzSharp 8.3.1.3, HarfBuzzSharp.NativeAssets.Linux 8.3.1.3, HarfBuzzSharp.NativeAssets.WebAssembly 8.3.1.3, HarfBuzzSharp.NativeAssets.Win32 8.3.1.3, HarfBuzzSharp.NativeAssets.macOS 8.3.1.3, MicroCom.Runtime 0.11.7, SkiaSharp 3.119.4, SkiaSharp.NativeAssets.Linux 3.119.4, SkiaSharp.NativeAssets.WebAssembly 3.119.4, SkiaSharp.NativeAssets.Win32 3.119.4, SkiaSharp.NativeAssets.macOS 3.119.4, Tmds.DBus.Protocol 0.94.1 |
+| C# | Avalonia 12.2 (code-only), .NET 11 (CoreCLR JIT) | ui-window, ui-list, photo-edit, biz-desktop | all | 468 | [25 packages](#packages-15) |
 | C# | Magick.NET-Q8 15.1, .NET 11 (CoreCLR JIT) | image, photo-edit | all | 154 | Magick.NET-Q8-AnyCPU 15.1.2, Magick.NET.Core 15.1.2 |
 | Visual Basic .NET | WPF, .NET 11 (CoreCLR JIT) | ui-window, ui-list, photo-edit, biz-desktop | windows | 478 | none |
 | Visual Basic .NET | CsvHelper 34.1, .NET 11 (CoreCLR JIT) | csv, invoice | all | 159 | CsvHelper 34.1.0 |
-| Visual Basic .NET | Avalonia 12.2 (code-only), .NET 11 (CoreCLR JIT) | ui-window, ui-list, photo-edit, biz-desktop | all | 517 | Avalonia 12.2.1, Avalonia.Angle.Windows.Natives 2.1.27548.20260419, Avalonia.BuildServices 12.0.0, Avalonia.Desktop 12.2.1, Avalonia.FreeDesktop 12.2.1, Avalonia.FreeDesktop.AtSpi 12.2.1, Avalonia.HarfBuzz 12.2.1, Avalonia.Native 12.2.1, Avalonia.Remote.Protocol 12.2.1, Avalonia.Skia 12.2.1, Avalonia.Themes.Fluent 12.2.1, Avalonia.Win32 12.2.1, Avalonia.X11 12.2.1, HarfBuzzSharp 8.3.1.3, HarfBuzzSharp.NativeAssets.Linux 8.3.1.3, HarfBuzzSharp.NativeAssets.WebAssembly 8.3.1.3, HarfBuzzSharp.NativeAssets.Win32 8.3.1.3, HarfBuzzSharp.NativeAssets.macOS 8.3.1.3, MicroCom.Runtime 0.11.7, SkiaSharp 3.119.4, SkiaSharp.NativeAssets.Linux 3.119.4, SkiaSharp.NativeAssets.WebAssembly 3.119.4, SkiaSharp.NativeAssets.Win32 3.119.4, SkiaSharp.NativeAssets.macOS 3.119.4, Tmds.DBus.Protocol 0.94.1 |
+| Visual Basic .NET | Avalonia 12.2 (code-only), .NET 11 (CoreCLR JIT) | ui-window, ui-list, photo-edit, biz-desktop | all | 517 | [25 packages](#packages-16) |
 | Visual Basic .NET | Magick.NET-Q8 15.1, .NET 11 (CoreCLR JIT) | image, photo-edit | all | 169 | Magick.NET-Q8-AnyCPU 15.1.2, Magick.NET.Core 15.1.2 |
 | Java | AWT, OpenJDK HotSpot | ui-window, ui-list, photo-edit, biz-desktop | all | 655 | none |
-| Java | Jackson 2.23 + Commons CSV 1.14 (⚠ last release over a year ago), OpenJDK HotSpot | json, csv, invoice | all | 254 | com.fasterxml.jackson.core:jackson-databind:2.23.0, com.fasterxml.jackson.core:jackson-core:2.23.0, com.fasterxml.jackson.core:jackson-annotations:2.23, org.apache.commons:commons-csv:1.14.1, commons-io:commons-io:2.20.0, commons-codec:commons-codec:1.19.0 |
-| Java | OkHttp 5.5, Swing, OpenJDK HotSpot | biz-desktop | all | 438 | com.squareup.okhttp3:okhttp-jvm:5.5.1, com.squareup.okio:okio-jvm:3.18.1, org.jetbrains.kotlin:kotlin-stdlib:2.1.21, org.jetbrains:annotations:13.0 |
-| Java | Spring Boot 4.2 (Spring MVC, embedded Tomcat 11), OpenJDK HotSpot | biz-web, orders-api, http | all | 500 | ch.qos.logback:logback-classic:1.6.6, ch.qos.logback:logback-core:1.6.6, com.fasterxml.jackson.core:jackson-annotations:2.21, commons-logging:commons-logging:1.3.5, io.micrometer:micrometer-commons:1.18.0, io.micrometer:micrometer-observation:1.18.0, jakarta.annotation:jakarta.annotation-api:3.0.0, org.apache.logging.log4j:log4j-api:2.26.1, org.apache.logging.log4j:log4j-to-slf4j:2.26.1, org.apache.tomcat.embed:tomcat-embed-core:11.0.27, org.apache.tomcat.embed:tomcat-embed-el:11.0.27, org.apache.tomcat.embed:tomcat-embed-websocket:11.0.27, org.jspecify:jspecify:1.0.1, org.slf4j:jul-to-slf4j:2.0.20, org.slf4j:slf4j-api:2.0.20, org.springframework:spring-aop:7.1.0, org.springframework:spring-beans:7.1.0, org.springframework:spring-context:7.1.0, org.springframework:spring-core:7.1.0, org.springframework:spring-expression:7.1.0, org.springframework:spring-web:7.1.0, org.springframework:spring-webmvc:7.1.0, org.springframework.boot:spring-boot:4.2.0, org.springframework.boot:spring-boot-autoconfigure:4.2.0, org.springframework.boot:spring-boot-http-converter:4.2.0, org.springframework.boot:spring-boot-jackson:4.2.0, org.springframework.boot:spring-boot-servlet:4.2.0, org.springframework.boot:spring-boot-starter:4.2.0, org.springframework.boot:spring-boot-starter-jackson:4.2.0, org.springframework.boot:spring-boot-starter-logging:4.2.0, org.springframework.boot:spring-boot-starter-tomcat:4.2.0, org.springframework.boot:spring-boot-starter-tomcat-runtime:4.2.0, org.springframework.boot:spring-boot-starter-web:4.2.0, org.springframework.boot:spring-boot-tomcat:4.2.0, org.springframework.boot:spring-boot-web-server:4.2.0, org.springframework.boot:spring-boot-webmvc:4.2.0, org.yaml:snakeyaml:2.7, tools.jackson.core:jackson-core:3.1.8, tools.jackson.core:jackson-databind:3.1.8 |
+| Java | Jackson 2.23 + Commons CSV 1.14 (⚠ last release over a year ago), OpenJDK HotSpot | json, csv, invoice | all | 254 | [6 packages](#packages-17) |
+| Java | OkHttp 5.5, Swing, OpenJDK HotSpot | biz-desktop | all | 438 | [4 packages](#packages-18) |
+| Java | Spring Boot 4.2 (Spring MVC, embedded Tomcat 11), OpenJDK HotSpot | biz-web, orders-api, http | all | 500 | [39 packages](#packages-19) |
 | Java | JavaFX (OpenJFX 27.0.1), OpenJDK HotSpot | ui-window, ui-list, photo-edit, biz-desktop | all | 759 | none |
-| Java | TwelveMonkeys imageio-pnm 3.15 (decode only), Swing, OpenJDK HotSpot | image, photo-edit | all | 160 | com.twelvemonkeys.imageio:imageio-pnm:3.15.3, com.twelvemonkeys.imageio:imageio-core:3.15.3, com.twelvemonkeys.common:common-lang:3.15.3, com.twelvemonkeys.common:common-io:3.15.3, com.twelvemonkeys.common:common-image:3.15.3 |
-| Java | Quarkus 4.0 (Quarkus REST on Vert.x), Java (HotSpot) | http, biz-web, orders-api | all | 531 | com.fasterxml.jackson.core:jackson-annotations:2.21, io.netty:netty-buffer:4.2.20.Final, io.netty:netty-codec-base:4.2.20.Final, io.netty:netty-codec-classes-quic:4.2.20.Final, io.netty:netty-codec-compression:4.2.20.Final, io.netty:netty-codec-dns:4.2.20.Final, io.netty:netty-codec-haproxy:4.2.20.Final, io.netty:netty-codec-http2:4.2.20.Final, io.netty:netty-codec-http3:4.2.20.Final, io.netty:netty-codec-http:4.2.20.Final, io.netty:netty-codec-socks:4.2.20.Final, io.netty:netty-common:4.2.20.Final, io.netty:netty-handler-proxy:4.2.20.Final, io.netty:netty-handler:4.2.20.Final, io.netty:netty-resolver-dns:4.2.20.Final, io.netty:netty-resolver:4.2.20.Final, io.netty:netty-tcnative-classes:2.0.85.Final, io.netty:netty-transport-native-unix-common:4.2.20.Final, io.netty:netty-transport:4.2.20.Final, io.quarkus.arc:arc:4.0.2, io.quarkus.resteasy.reactive:resteasy-reactive-common-types:4.0.2, io.quarkus.resteasy.reactive:resteasy-reactive-common:4.0.2, io.quarkus.resteasy.reactive:resteasy-reactive-jackson:4.0.2, io.quarkus.resteasy.reactive:resteasy-reactive-vertx:4.0.2, io.quarkus.resteasy.reactive:resteasy-reactive:4.0.2, io.quarkus.security:quarkus-security:2.3.2, io.quarkus.vertx.utils:quarkus-vertx-utils:4.0.2, io.quarkus:quarkus-arc:4.0.2, io.quarkus:quarkus-core:4.0.2, io.quarkus:quarkus-credentials:4.0.2, io.quarkus:quarkus-fs-util:1.4.4, io.quarkus:quarkus-jackson:4.0.2, io.quarkus:quarkus-jsonp:4.0.2, io.quarkus:quarkus-mutiny:4.0.2, io.quarkus:quarkus-netty:4.0.2, io.quarkus:quarkus-rest-common:4.0.2, io.quarkus:quarkus-rest-jackson-common:4.0.2, io.quarkus:quarkus-rest-jackson:4.0.2, io.quarkus:quarkus-rest:4.0.2, io.quarkus:quarkus-security-runtime-spi:4.0.2, io.quarkus:quarkus-smallrye-context-propagation:4.0.2, io.quarkus:quarkus-tls-registry-spi:4.0.2, io.quarkus:quarkus-tls-registry:4.0.2, io.quarkus:quarkus-vertx-http:4.0.2, io.quarkus:quarkus-vertx:4.0.2, io.quarkus:quarkus-virtual-threads:4.0.2, io.smallrye.certs:smallrye-private-key-pem-parser:1.1.3, io.smallrye.common:smallrye-common-annotation:2.20.0, io.smallrye.common:smallrye-common-classloader:2.20.0, io.smallrye.common:smallrye-common-search:2.20.0, io.smallrye.common:smallrye-common-vertx5-context:2.20.0, io.smallrye.config:smallrye-config-common:4.2.2, io.smallrye.config:smallrye-config-core:4.2.2, io.smallrye.config:smallrye-config-microprofile:4.2.2, io.smallrye.config:smallrye-config:4.2.2, io.smallrye.reactive:mutiny-smallrye-context-propagation:3.3.2, io.smallrye.reactive:mutiny-zero-flow-adapters:1.3.1, io.smallrye.reactive:mutiny:3.3.2, io.smallrye.reactive:smallrye-mutiny-vertx-auth-common:4.1.2, io.smallrye.reactive:smallrye-mutiny-vertx-bridge-common:4.1.2, io.smallrye.reactive:smallrye-mutiny-vertx-core:4.1.2, io.smallrye.reactive:smallrye-mutiny-vertx-health-check:4.1.2, io.smallrye.reactive:smallrye-mutiny-vertx-runtime:4.1.2, io.smallrye.reactive:smallrye-mutiny-vertx-uri-template:4.1.2, io.smallrye.reactive:smallrye-mutiny-vertx-web-common:4.1.2, io.smallrye.reactive:smallrye-mutiny-vertx-web:4.1.2, io.smallrye:smallrye-context-propagation-api:2.4.0, io.smallrye:smallrye-context-propagation-storage:2.4.0, io.smallrye:smallrye-context-propagation:2.4.0, io.smallrye:smallrye-fault-tolerance-vertx:7.1.1, io.vertx:vertx-auth-common:5.2.3, io.vertx:vertx-bridge-common:5.2.3, io.vertx:vertx-codegen-api:5.2.3, io.vertx:vertx-core-logging:5.2.3, io.vertx:vertx-core:5.2.3, io.vertx:vertx-eventbus-bridge-common:5.2.3, io.vertx:vertx-health-check:5.2.3, io.vertx:vertx-uri-template:5.2.3, io.vertx:vertx-web-common:5.2.3, io.vertx:vertx-web:5.2.3, jakarta.activation:jakarta.activation-api:2.1.4, jakarta.annotation:jakarta.annotation-api:3.0.0, jakarta.cdi:jakarta.cdi-api:5.0.0, jakarta.cdi:jakarta.cdi-lang-model-api:5.0.0, jakarta.inject:jakarta.inject-api:2.0.1, jakarta.interceptor:jakarta.interceptor-api:2.2.0, jakarta.json:jakarta.json-api:2.1.3, jakarta.transaction:jakarta.transaction-api:2.0.1, jakarta.ws.rs:jakarta.ws.rs-api:4.0.0, jakarta.xml.bind:jakarta.xml.bind-api:4.0.5, org.eclipse.microprofile.config:microprofile-config-api:3.1.3, org.eclipse.microprofile.context-propagation:microprofile-context-propagation-api:1.3, org.eclipse.parsson:parsson:1.1.9, org.jboss.logging:commons-logging-jboss-logging:2.0.0.Final, org.jboss.slf4j:slf4j-jboss-logmanager:2.0.2.Final, org.jboss.threads:jboss-threads:3.11.1, org.jctools:jctools-core:4.0.5, org.jspecify:jspecify:1.0.0, org.reactivestreams:reactive-streams:1.0.4, org.slf4j:slf4j-api:2.0.20, org.wildfly.common:wildfly-common:2.0.1, tools.jackson.core:jackson-core:3.1.9, tools.jackson.core:jackson-databind:3.1.9 |
+| Java | TwelveMonkeys imageio-pnm 3.15 (decode only), Swing, OpenJDK HotSpot | image, photo-edit | all | 160 | [5 packages](#packages-20) |
+| Java | Quarkus 4.0 (Quarkus REST on Vert.x), Java (HotSpot) | http, biz-web, orders-api | all | 531 | [103 packages](#packages-21) |
 | Java | SWT 3.136 (Eclipse), OpenJDK HotSpot | ui-window, ui-list, photo-edit, biz-desktop | windows, linux, darwin | 591 | org.eclipse.platform:org.eclipse.swt.<platform>:3.136.0 |
 | Kotlin | AWT, Kotlin/JVM (HotSpot) | ui-window, ui-list, photo-edit, biz-desktop | all | 565 | none |
 | Kotlin | kotlinx.serialization-json 1.13, Kotlin/JVM (HotSpot) | json | all | 68 | none |
-| Kotlin | kotlin-csv 2.1, Kotlin/JVM (HotSpot) | csv, invoice | all | 139 | com.jsoizo:kotlin-csv-jvm:2.1.0, org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2, org.jetbrains.kotlinx:kotlinx-io-core-jvm:0.9.0, org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:0.9.0, org.jetbrains:annotations:23.0.0 |
+| Kotlin | kotlin-csv 2.1, Kotlin/JVM (HotSpot) | csv, invoice | all | 139 | [5 packages](#packages-22) |
 | Kotlin | OkHttp 5.5, Swing, Kotlin/JVM (HotSpot) | biz-desktop | all | 366 | com.squareup.okhttp3:okhttp-jvm:5.5.1, com.squareup.okio:okio-jvm:3.18.1, org.jetbrains:annotations:13.0 |
-| Kotlin | Spring Boot 4.2 (Spring MVC, embedded Tomcat 11), Kotlin/JVM (HotSpot) | biz-web, orders-api, http | all | 399 | ch.qos.logback:logback-classic:1.6.6, ch.qos.logback:logback-core:1.6.6, com.fasterxml.jackson.core:jackson-annotations:2.21, commons-logging:commons-logging:1.3.5, io.micrometer:micrometer-commons:1.18.0, io.micrometer:micrometer-observation:1.18.0, jakarta.annotation:jakarta.annotation-api:3.0.0, org.apache.logging.log4j:log4j-api:2.26.1, org.apache.logging.log4j:log4j-to-slf4j:2.26.1, org.apache.tomcat.embed:tomcat-embed-core:11.0.27, org.apache.tomcat.embed:tomcat-embed-el:11.0.27, org.apache.tomcat.embed:tomcat-embed-websocket:11.0.27, org.jspecify:jspecify:1.0.1, org.slf4j:jul-to-slf4j:2.0.20, org.slf4j:slf4j-api:2.0.20, org.springframework:spring-aop:7.1.0, org.springframework:spring-beans:7.1.0, org.springframework:spring-context:7.1.0, org.springframework:spring-core:7.1.0, org.springframework:spring-expression:7.1.0, org.springframework:spring-web:7.1.0, org.springframework:spring-webmvc:7.1.0, org.springframework.boot:spring-boot:4.2.0, org.springframework.boot:spring-boot-autoconfigure:4.2.0, org.springframework.boot:spring-boot-http-converter:4.2.0, org.springframework.boot:spring-boot-jackson:4.2.0, org.springframework.boot:spring-boot-servlet:4.2.0, org.springframework.boot:spring-boot-starter:4.2.0, org.springframework.boot:spring-boot-starter-jackson:4.2.0, org.springframework.boot:spring-boot-starter-logging:4.2.0, org.springframework.boot:spring-boot-starter-tomcat:4.2.0, org.springframework.boot:spring-boot-starter-tomcat-runtime:4.2.0, org.springframework.boot:spring-boot-starter-web:4.2.0, org.springframework.boot:spring-boot-tomcat:4.2.0, org.springframework.boot:spring-boot-web-server:4.2.0, org.springframework.boot:spring-boot-webmvc:4.2.0, org.yaml:snakeyaml:2.7, tools.jackson.core:jackson-core:3.1.8, tools.jackson.core:jackson-databind:3.1.8, org.jetbrains.kotlin:kotlin-reflect:2.5.0 |
+| Kotlin | Spring Boot 4.2 (Spring MVC, embedded Tomcat 11), Kotlin/JVM (HotSpot) | biz-web, orders-api, http | all | 399 | [40 packages](#packages-23) |
 | Kotlin | Compose Multiplatform 1.13 (desktop), Kotlin/JVM (HotSpot) | ui-window, ui-list, photo-edit, biz-desktop | all | 624 | none |
-| Kotlin | TwelveMonkeys imageio-pnm 3.15 (decode only), Swing, Kotlin/JVM (HotSpot) | image, photo-edit | all | 137 | com.twelvemonkeys.imageio:imageio-pnm:3.15.3, com.twelvemonkeys.imageio:imageio-core:3.15.3, com.twelvemonkeys.common:common-lang:3.15.3, com.twelvemonkeys.common:common-io:3.15.3, com.twelvemonkeys.common:common-image:3.15.3 |
+| Kotlin | TwelveMonkeys imageio-pnm 3.15 (decode only), Swing, Kotlin/JVM (HotSpot) | image, photo-edit | all | 137 | [5 packages](#packages-24) |
 | Kotlin | Ktor 3.6 (CIO engine), Kotlin/JVM (HotSpot) | http, biz-web, orders-api | all | 380 | none |
-| JavaScript | Express 5.3.0, Node.js | http, biz-web, orders-api | all | 280 | accepts@2.0.0, body-parser@2.4.0, bytes@3.1.2, call-bind-apply-helpers@1.0.2, call-bound@1.0.4, content-disposition@2.0.1, content-type@2.1.0, cookie-signature@1.2.2, cookie@0.7.2, debug@4.4.3, depd@2.0.0, dunder-proto@1.0.1, ee-first@1.1.1, encodeurl@2.0.3, es-define-property@1.0.1, es-errors@1.3.0, es-object-atoms@1.1.2, escape-html@1.0.3, etag@1.8.1, express@5.3.0, finalhandler@2.1.1, forwarded@0.2.0, fresh@2.0.0, function-bind@1.1.2, get-intrinsic@1.3.0, get-proto@1.0.1, gopd@1.2.0, has-symbols@1.1.0, hasown@2.0.4, http-errors@2.0.1, iconv-lite@0.7.3, inherits@2.0.4, ipaddr.js@1.9.1, is-promise@4.0.0, math-intrinsics@1.1.0, media-typer@1.1.1, merge-descriptors@2.0.0, mime-db@1.54.0, mime-types@3.0.2, ms@2.1.3, negotiator@1.1.0, object-inspect@1.14.0, on-finished@2.4.2, once@1.4.0, parseurl@1.3.3, path-to-regexp@8.4.2, proxy-addr@2.0.8, qs@6.17.2, range-parser@1.3.0, raw-body@3.0.2, router@2.3.0, safer-buffer@2.1.2, send@1.2.1, serve-static@2.2.1, setprototypeof@1.2.0, side-channel-list@1.0.1, side-channel-map@1.0.1, side-channel-weakmap@1.0.2, side-channel@1.1.1, statuses@2.0.2, toidentifier@1.0.1, type-is@2.1.0, unpipe@1.0.0, vary@1.1.2, wrappy@1.0.2 |
-| JavaScript | Express 5.3.0, Deno | http, biz-web, orders-api | all | 280 | accepts@2.0.0, body-parser@2.4.0, bytes@3.1.2, call-bind-apply-helpers@1.0.2, call-bound@1.0.4, content-disposition@2.0.1, content-type@2.1.0, cookie-signature@1.2.2, cookie@0.7.2, debug@4.4.3, depd@2.0.0, dunder-proto@1.0.1, ee-first@1.1.1, encodeurl@2.0.3, es-define-property@1.0.1, es-errors@1.3.0, es-object-atoms@1.1.2, escape-html@1.0.3, etag@1.8.1, express@5.3.0, finalhandler@2.1.1, forwarded@0.2.0, fresh@2.0.0, function-bind@1.1.2, get-intrinsic@1.3.0, get-proto@1.0.1, gopd@1.2.0, has-symbols@1.1.0, hasown@2.0.4, http-errors@2.0.1, iconv-lite@0.7.3, inherits@2.0.4, ipaddr.js@1.9.1, is-promise@4.0.0, math-intrinsics@1.1.0, media-typer@1.1.1, merge-descriptors@2.0.0, mime-db@1.54.0, mime-types@3.0.2, ms@2.1.3, negotiator@1.1.0, object-inspect@1.14.0, on-finished@2.4.2, once@1.4.0, parseurl@1.3.3, path-to-regexp@8.4.2, proxy-addr@2.0.8, qs@6.17.2, range-parser@1.3.0, raw-body@3.0.2, router@2.3.0, safer-buffer@2.1.2, send@1.2.1, serve-static@2.2.1, setprototypeof@1.2.0, side-channel-list@1.0.1, side-channel-map@1.0.1, side-channel-weakmap@1.0.2, side-channel@1.1.1, statuses@2.0.2, toidentifier@1.0.1, type-is@2.1.0, unpipe@1.0.0, vary@1.1.2, wrappy@1.0.2 |
-| JavaScript | Express 5.3.0, Bun | http, biz-web, orders-api | all | 280 | accepts@2.0.0, body-parser@2.4.0, bytes@3.1.2, call-bind-apply-helpers@1.0.2, call-bound@1.0.4, content-disposition@2.0.1, content-type@2.1.0, cookie-signature@1.2.2, cookie@0.7.2, debug@4.4.3, depd@2.0.0, dunder-proto@1.0.1, ee-first@1.1.1, encodeurl@2.0.3, es-define-property@1.0.1, es-errors@1.3.0, es-object-atoms@1.1.2, escape-html@1.0.3, etag@1.8.1, express@5.3.0, finalhandler@2.1.1, forwarded@0.2.0, fresh@2.0.0, function-bind@1.1.2, get-intrinsic@1.3.0, get-proto@1.0.1, gopd@1.2.0, has-symbols@1.1.0, hasown@2.0.4, http-errors@2.0.1, iconv-lite@0.7.3, inherits@2.0.4, ipaddr.js@1.9.1, is-promise@4.0.0, math-intrinsics@1.1.0, media-typer@1.1.1, merge-descriptors@2.0.0, mime-db@1.54.0, mime-types@3.0.2, ms@2.1.3, negotiator@1.1.0, object-inspect@1.14.0, on-finished@2.4.2, once@1.4.0, parseurl@1.3.3, path-to-regexp@8.4.2, proxy-addr@2.0.8, qs@6.17.2, range-parser@1.3.0, raw-body@3.0.2, router@2.3.0, safer-buffer@2.1.2, send@1.2.1, serve-static@2.2.1, setprototypeof@1.2.0, side-channel-list@1.0.1, side-channel-map@1.0.1, side-channel-weakmap@1.0.2, side-channel@1.1.1, statuses@2.0.2, toidentifier@1.0.1, type-is@2.1.0, unpipe@1.0.0, vary@1.1.2, wrappy@1.0.2 |
+| JavaScript | Express 5.3.0, Node.js | http, biz-web, orders-api | all | 280 | [65 packages](#packages-25) |
+| JavaScript | Express 5.3.0, Deno | http, biz-web, orders-api | all | 280 | [65 packages](#packages-26) |
+| JavaScript | Express 5.3.0, Bun | http, biz-web, orders-api | all | 280 | [65 packages](#packages-27) |
 | JavaScript | csv-parse 7.0.3, Node.js | csv, invoice | all | 167 | csv-parse@7.0.3 |
 | JavaScript | csv-parse 7.0.3, Deno | csv, invoice | all | 167 | csv-parse@7.0.3 |
 | JavaScript | csv-parse 7.0.3, Bun | csv, invoice | all | 167 | csv-parse@7.0.3 |
-| JavaScript | axios 1.22.0, Node.js | biz-desktop | all | 397 | agent-base@6.0.2, asynckit@0.4.0, axios@1.22.0, call-bind-apply-helpers@1.0.2, combined-stream@1.0.8, debug@4.4.3, delayed-stream@1.0.0, dunder-proto@1.0.1, es-define-property@1.0.1, es-errors@1.3.0, es-object-atoms@1.1.2, es-set-tostringtag@2.1.0, follow-redirects@1.16.3, form-data@4.0.7, function-bind@1.1.2, get-intrinsic@1.3.0, get-proto@1.0.1, gopd@1.2.0, has-symbols@1.1.0, has-tostringtag@1.0.2, hasown@2.0.4, https-proxy-agent@5.0.1, math-intrinsics@1.1.0, mime-db@1.52.0, mime-types@2.1.35, ms@2.1.3 |
-| JavaScript | axios 1.22.0, Deno | biz-desktop | all | 397 | agent-base@6.0.2, asynckit@0.4.0, axios@1.22.0, call-bind-apply-helpers@1.0.2, combined-stream@1.0.8, debug@4.4.3, delayed-stream@1.0.0, dunder-proto@1.0.1, es-define-property@1.0.1, es-errors@1.3.0, es-object-atoms@1.1.2, es-set-tostringtag@2.1.0, follow-redirects@1.16.3, form-data@4.0.7, function-bind@1.1.2, get-intrinsic@1.3.0, get-proto@1.0.1, gopd@1.2.0, has-symbols@1.1.0, has-tostringtag@1.0.2, hasown@2.0.4, https-proxy-agent@5.0.1, math-intrinsics@1.1.0, mime-db@1.52.0, mime-types@2.1.35, ms@2.1.3 |
-| JavaScript | axios 1.22.0, Bun | biz-desktop | all | 397 | agent-base@6.0.2, asynckit@0.4.0, axios@1.22.0, call-bind-apply-helpers@1.0.2, combined-stream@1.0.8, debug@4.4.3, delayed-stream@1.0.0, dunder-proto@1.0.1, es-define-property@1.0.1, es-errors@1.3.0, es-object-atoms@1.1.2, es-set-tostringtag@2.1.0, follow-redirects@1.16.3, form-data@4.0.7, function-bind@1.1.2, get-intrinsic@1.3.0, get-proto@1.0.1, gopd@1.2.0, has-symbols@1.1.0, has-tostringtag@1.0.2, hasown@2.0.4, https-proxy-agent@5.0.1, math-intrinsics@1.1.0, mime-db@1.52.0, mime-types@2.1.35, ms@2.1.3 |
-| JavaScript | Electron 45.7.0, Node.js | ui-window, ui-list, biz-desktop, photo-edit | windows, linux, darwin | 372 | @electron-internal/extract-zip@1.0.11, @electron/get@5.1.0, @types/node@24.19.5, debug@4.4.3, electron@45.7.0, env-paths@3.0.0, graceful-fs@4.2.12, ms@2.1.3, progress@2.0.3, semver@7.8.6, sumchecker@3.0.1, undici-types@7.24.6, undici@7.30.5 |
-| JavaScript | sharp 0.35.6, Node.js | photo-edit | all | 372 | @img/colour@1.1.0, @img/sharp-darwin-arm64@0.35.6, @img/sharp-libvips-darwin-arm64@1.3.5, @img/sharp-libvips-linux-x64@1.3.5, @img/sharp-linux-x64@0.35.6, @img/sharp-win32-x64@0.35.6, detect-libc@2.1.2, semver@7.8.6, sharp@0.35.6 |
-| JavaScript | sharp 0.35.6, Deno | photo-edit | all | 372 | @img/colour@1.1.0, @img/sharp-darwin-arm64@0.35.6, @img/sharp-libvips-darwin-arm64@1.3.5, @img/sharp-libvips-linux-x64@1.3.5, @img/sharp-linux-x64@0.35.6, @img/sharp-win32-x64@0.35.6, detect-libc@2.1.2, semver@7.8.6, sharp@0.35.6 |
-| JavaScript | sharp 0.35.6, Bun | photo-edit | all | 372 | @img/colour@1.1.0, @img/sharp-darwin-arm64@0.35.6, @img/sharp-libvips-darwin-arm64@1.3.5, @img/sharp-libvips-linux-x64@1.3.5, @img/sharp-linux-x64@0.35.6, @img/sharp-win32-x64@0.35.6, detect-libc@2.1.2, semver@7.8.6, sharp@0.35.6 |
-| JavaScript | Fastify 5.12.9, Node.js | http, biz-web, orders-api | all | 253 | @fastify/ajv-compiler@4.0.9, @fastify/deepmerge@3.2.4, @fastify/error@4.3.0, @fastify/fast-json-stringify-compiler@5.2.0, @fastify/formbody@9.0.2, @fastify/forwarded@3.1.2, @fastify/merge-json-schemas@0.2.2, @fastify/proxy-addr@5.1.3, @pinojs/redact@0.4.0, abstract-logging@2.0.1, ajv-formats@3.0.1, ajv@8.20.0, atomic-sleep@1.0.0, avvio@9.3.1, cookie@2.0.2, dequal@2.0.3, fast-decode-uri-component@1.0.1, fast-deep-equal@3.1.3, fast-json-stringify@7.4.1, fast-querystring@1.1.2, fast-uri@3.1.9, fast-uri@4.2.4, fastify-plugin@6.0.1, fastify@5.12.9, fastq@1.20.3, find-my-way@9.10.2, ipaddr.js@2.5.0, json-schema-ref-resolver@3.0.1, json-schema-traverse@1.0.0, light-my-request@6.8.4, on-exit-leak-free@2.1.2, pino-abstract-transport@3.0.0, pino-std-serializers@7.1.0, pino@10.4.0, process-warning@5.1.1, quick-format-unescaped@4.0.4, real-require@1.0.0, require-from-string@2.0.2, ret@0.5.1, reusify@1.1.0, rfdc@1.4.1, safe-regex2@5.1.2, safe-stable-stringify@2.5.0, secure-json-parse@4.1.1, semver@7.8.6, set-cookie-parser@4.0.0, sonic-boom@4.2.1, split2@4.2.0, thread-stream@4.2.1, toad-cache@3.7.4 |
-| JavaScript | Fastify 5.12.9, Deno | http, biz-web, orders-api | all | 253 | @fastify/ajv-compiler@4.0.9, @fastify/deepmerge@3.2.4, @fastify/error@4.3.0, @fastify/fast-json-stringify-compiler@5.2.0, @fastify/formbody@9.0.2, @fastify/forwarded@3.1.2, @fastify/merge-json-schemas@0.2.2, @fastify/proxy-addr@5.1.3, @pinojs/redact@0.4.0, abstract-logging@2.0.1, ajv-formats@3.0.1, ajv@8.20.0, atomic-sleep@1.0.0, avvio@9.3.1, cookie@2.0.2, dequal@2.0.3, fast-decode-uri-component@1.0.1, fast-deep-equal@3.1.3, fast-json-stringify@7.4.1, fast-querystring@1.1.2, fast-uri@3.1.9, fast-uri@4.2.4, fastify-plugin@6.0.1, fastify@5.12.9, fastq@1.20.3, find-my-way@9.10.2, ipaddr.js@2.5.0, json-schema-ref-resolver@3.0.1, json-schema-traverse@1.0.0, light-my-request@6.8.4, on-exit-leak-free@2.1.2, pino-abstract-transport@3.0.0, pino-std-serializers@7.1.0, pino@10.4.0, process-warning@5.1.1, quick-format-unescaped@4.0.4, real-require@1.0.0, require-from-string@2.0.2, ret@0.5.1, reusify@1.1.0, rfdc@1.4.1, safe-regex2@5.1.2, safe-stable-stringify@2.5.0, secure-json-parse@4.1.1, semver@7.8.6, set-cookie-parser@4.0.0, sonic-boom@4.2.1, split2@4.2.0, thread-stream@4.2.1, toad-cache@3.7.4 |
-| JavaScript | Fastify 5.12.9, Bun | http, biz-web, orders-api | all | 253 | @fastify/ajv-compiler@4.0.9, @fastify/deepmerge@3.2.4, @fastify/error@4.3.0, @fastify/fast-json-stringify-compiler@5.2.0, @fastify/formbody@9.0.2, @fastify/forwarded@3.1.2, @fastify/merge-json-schemas@0.2.2, @fastify/proxy-addr@5.1.3, @pinojs/redact@0.4.0, abstract-logging@2.0.1, ajv-formats@3.0.1, ajv@8.20.0, atomic-sleep@1.0.0, avvio@9.3.1, cookie@2.0.2, dequal@2.0.3, fast-decode-uri-component@1.0.1, fast-deep-equal@3.1.3, fast-json-stringify@7.4.1, fast-querystring@1.1.2, fast-uri@3.1.9, fast-uri@4.2.4, fastify-plugin@6.0.1, fastify@5.12.9, fastq@1.20.3, find-my-way@9.10.2, ipaddr.js@2.5.0, json-schema-ref-resolver@3.0.1, json-schema-traverse@1.0.0, light-my-request@6.8.4, on-exit-leak-free@2.1.2, pino-abstract-transport@3.0.0, pino-std-serializers@7.1.0, pino@10.4.0, process-warning@5.1.1, quick-format-unescaped@4.0.4, real-require@1.0.0, require-from-string@2.0.2, ret@0.5.1, reusify@1.1.0, rfdc@1.4.1, safe-regex2@5.1.2, safe-stable-stringify@2.5.0, secure-json-parse@4.1.1, semver@7.8.6, set-cookie-parser@4.0.0, sonic-boom@4.2.1, split2@4.2.0, thread-stream@4.2.1, toad-cache@3.7.4 |
-| TypeScript | Express 5.3.0, Node.js | http, biz-web, orders-api | all | 333 | accepts@2.0.0, body-parser@2.4.0, bytes@3.1.2, call-bind-apply-helpers@1.0.2, call-bound@1.0.4, content-disposition@2.0.1, content-type@2.1.0, cookie-signature@1.2.2, cookie@0.7.2, debug@4.4.3, depd@2.0.0, dunder-proto@1.0.1, ee-first@1.1.1, encodeurl@2.0.3, es-define-property@1.0.1, es-errors@1.3.0, es-object-atoms@1.1.2, escape-html@1.0.3, etag@1.8.1, express@5.3.0, finalhandler@2.1.1, forwarded@0.2.0, fresh@2.0.0, function-bind@1.1.2, get-intrinsic@1.3.0, get-proto@1.0.1, gopd@1.2.0, has-symbols@1.1.0, hasown@2.0.4, http-errors@2.0.1, iconv-lite@0.7.3, inherits@2.0.4, ipaddr.js@1.9.1, is-promise@4.0.0, math-intrinsics@1.1.0, media-typer@1.1.1, merge-descriptors@2.0.0, mime-db@1.54.0, mime-types@3.0.2, ms@2.1.3, negotiator@1.1.0, object-inspect@1.14.0, on-finished@2.4.2, once@1.4.0, parseurl@1.3.3, path-to-regexp@8.4.2, proxy-addr@2.0.8, qs@6.17.2, range-parser@1.3.0, raw-body@3.0.2, router@2.3.0, safer-buffer@2.1.2, send@1.2.1, serve-static@2.2.1, setprototypeof@1.2.0, side-channel-list@1.0.1, side-channel-map@1.0.1, side-channel-weakmap@1.0.2, side-channel@1.1.1, statuses@2.0.2, toidentifier@1.0.1, type-is@2.1.0, unpipe@1.0.0, vary@1.1.2, wrappy@1.0.2 |
-| TypeScript | Express 5.3.0, Deno | http, biz-web, orders-api | all | 333 | accepts@2.0.0, body-parser@2.4.0, bytes@3.1.2, call-bind-apply-helpers@1.0.2, call-bound@1.0.4, content-disposition@2.0.1, content-type@2.1.0, cookie-signature@1.2.2, cookie@0.7.2, debug@4.4.3, depd@2.0.0, dunder-proto@1.0.1, ee-first@1.1.1, encodeurl@2.0.3, es-define-property@1.0.1, es-errors@1.3.0, es-object-atoms@1.1.2, escape-html@1.0.3, etag@1.8.1, express@5.3.0, finalhandler@2.1.1, forwarded@0.2.0, fresh@2.0.0, function-bind@1.1.2, get-intrinsic@1.3.0, get-proto@1.0.1, gopd@1.2.0, has-symbols@1.1.0, hasown@2.0.4, http-errors@2.0.1, iconv-lite@0.7.3, inherits@2.0.4, ipaddr.js@1.9.1, is-promise@4.0.0, math-intrinsics@1.1.0, media-typer@1.1.1, merge-descriptors@2.0.0, mime-db@1.54.0, mime-types@3.0.2, ms@2.1.3, negotiator@1.1.0, object-inspect@1.14.0, on-finished@2.4.2, once@1.4.0, parseurl@1.3.3, path-to-regexp@8.4.2, proxy-addr@2.0.8, qs@6.17.2, range-parser@1.3.0, raw-body@3.0.2, router@2.3.0, safer-buffer@2.1.2, send@1.2.1, serve-static@2.2.1, setprototypeof@1.2.0, side-channel-list@1.0.1, side-channel-map@1.0.1, side-channel-weakmap@1.0.2, side-channel@1.1.1, statuses@2.0.2, toidentifier@1.0.1, type-is@2.1.0, unpipe@1.0.0, vary@1.1.2, wrappy@1.0.2 |
-| TypeScript | Express 5.3.0, Bun | http, biz-web, orders-api | all | 333 | accepts@2.0.0, body-parser@2.4.0, bytes@3.1.2, call-bind-apply-helpers@1.0.2, call-bound@1.0.4, content-disposition@2.0.1, content-type@2.1.0, cookie-signature@1.2.2, cookie@0.7.2, debug@4.4.3, depd@2.0.0, dunder-proto@1.0.1, ee-first@1.1.1, encodeurl@2.0.3, es-define-property@1.0.1, es-errors@1.3.0, es-object-atoms@1.1.2, escape-html@1.0.3, etag@1.8.1, express@5.3.0, finalhandler@2.1.1, forwarded@0.2.0, fresh@2.0.0, function-bind@1.1.2, get-intrinsic@1.3.0, get-proto@1.0.1, gopd@1.2.0, has-symbols@1.1.0, hasown@2.0.4, http-errors@2.0.1, iconv-lite@0.7.3, inherits@2.0.4, ipaddr.js@1.9.1, is-promise@4.0.0, math-intrinsics@1.1.0, media-typer@1.1.1, merge-descriptors@2.0.0, mime-db@1.54.0, mime-types@3.0.2, ms@2.1.3, negotiator@1.1.0, object-inspect@1.14.0, on-finished@2.4.2, once@1.4.0, parseurl@1.3.3, path-to-regexp@8.4.2, proxy-addr@2.0.8, qs@6.17.2, range-parser@1.3.0, raw-body@3.0.2, router@2.3.0, safer-buffer@2.1.2, send@1.2.1, serve-static@2.2.1, setprototypeof@1.2.0, side-channel-list@1.0.1, side-channel-map@1.0.1, side-channel-weakmap@1.0.2, side-channel@1.1.1, statuses@2.0.2, toidentifier@1.0.1, type-is@2.1.0, unpipe@1.0.0, vary@1.1.2, wrappy@1.0.2 |
+| JavaScript | axios 1.22.0, Node.js | biz-desktop | all | 397 | [26 packages](#packages-28) |
+| JavaScript | axios 1.22.0, Deno | biz-desktop | all | 397 | [26 packages](#packages-29) |
+| JavaScript | axios 1.22.0, Bun | biz-desktop | all | 397 | [26 packages](#packages-30) |
+| JavaScript | Electron 45.7.0, Node.js | ui-window, ui-list, biz-desktop, photo-edit | windows, linux, darwin | 372 | [13 packages](#packages-31) |
+| JavaScript | sharp 0.35.6, Node.js | photo-edit | all | 372 | [9 packages](#packages-32) |
+| JavaScript | sharp 0.35.6, Deno | photo-edit | all | 372 | [9 packages](#packages-33) |
+| JavaScript | sharp 0.35.6, Bun | photo-edit | all | 372 | [9 packages](#packages-34) |
+| JavaScript | Fastify 5.12.9, Node.js | http, biz-web, orders-api | all | 253 | [50 packages](#packages-35) |
+| JavaScript | Fastify 5.12.9, Deno | http, biz-web, orders-api | all | 253 | [50 packages](#packages-36) |
+| JavaScript | Fastify 5.12.9, Bun | http, biz-web, orders-api | all | 253 | [50 packages](#packages-37) |
+| TypeScript | Express 5.3.0, Node.js | http, biz-web, orders-api | all | 333 | [65 packages](#packages-38) |
+| TypeScript | Express 5.3.0, Deno | http, biz-web, orders-api | all | 333 | [65 packages](#packages-39) |
+| TypeScript | Express 5.3.0, Bun | http, biz-web, orders-api | all | 333 | [65 packages](#packages-40) |
 | TypeScript | csv-parse 7.0.3, Node.js | csv, invoice | all | 196 | csv-parse@7.0.3 |
 | TypeScript | csv-parse 7.0.3, Deno | csv, invoice | all | 196 | csv-parse@7.0.3 |
 | TypeScript | csv-parse 7.0.3, Bun | csv, invoice | all | 196 | csv-parse@7.0.3 |
-| TypeScript | axios 1.22.0, Node.js | biz-desktop | all | 488 | agent-base@6.0.2, asynckit@0.4.0, axios@1.22.0, call-bind-apply-helpers@1.0.2, combined-stream@1.0.8, debug@4.4.3, delayed-stream@1.0.0, dunder-proto@1.0.1, es-define-property@1.0.1, es-errors@1.3.0, es-object-atoms@1.1.2, es-set-tostringtag@2.1.0, follow-redirects@1.16.3, form-data@4.0.7, function-bind@1.1.2, get-intrinsic@1.3.0, get-proto@1.0.1, gopd@1.2.0, has-symbols@1.1.0, has-tostringtag@1.0.2, hasown@2.0.4, https-proxy-agent@5.0.1, math-intrinsics@1.1.0, mime-db@1.52.0, mime-types@2.1.35, ms@2.1.3 |
-| TypeScript | axios 1.22.0, Deno | biz-desktop | all | 488 | agent-base@6.0.2, asynckit@0.4.0, axios@1.22.0, call-bind-apply-helpers@1.0.2, combined-stream@1.0.8, debug@4.4.3, delayed-stream@1.0.0, dunder-proto@1.0.1, es-define-property@1.0.1, es-errors@1.3.0, es-object-atoms@1.1.2, es-set-tostringtag@2.1.0, follow-redirects@1.16.3, form-data@4.0.7, function-bind@1.1.2, get-intrinsic@1.3.0, get-proto@1.0.1, gopd@1.2.0, has-symbols@1.1.0, has-tostringtag@1.0.2, hasown@2.0.4, https-proxy-agent@5.0.1, math-intrinsics@1.1.0, mime-db@1.52.0, mime-types@2.1.35, ms@2.1.3 |
-| TypeScript | axios 1.22.0, Bun | biz-desktop | all | 488 | agent-base@6.0.2, asynckit@0.4.0, axios@1.22.0, call-bind-apply-helpers@1.0.2, combined-stream@1.0.8, debug@4.4.3, delayed-stream@1.0.0, dunder-proto@1.0.1, es-define-property@1.0.1, es-errors@1.3.0, es-object-atoms@1.1.2, es-set-tostringtag@2.1.0, follow-redirects@1.16.3, form-data@4.0.7, function-bind@1.1.2, get-intrinsic@1.3.0, get-proto@1.0.1, gopd@1.2.0, has-symbols@1.1.0, has-tostringtag@1.0.2, hasown@2.0.4, https-proxy-agent@5.0.1, math-intrinsics@1.1.0, mime-db@1.52.0, mime-types@2.1.35, ms@2.1.3 |
-| TypeScript | Electron 45.7.0, Node.js | ui-window, ui-list, biz-desktop, photo-edit | windows, linux, darwin | 399 | @electron-internal/extract-zip@1.0.11, @electron/get@5.1.0, @types/node@24.19.5, debug@4.4.3, electron@45.7.0, env-paths@3.0.0, graceful-fs@4.2.12, ms@2.1.3, progress@2.0.3, semver@7.8.6, sumchecker@3.0.1, undici-types@7.24.6, undici@7.30.5 |
-| TypeScript | sharp 0.35.6, Node.js | photo-edit | all | 436 | @img/colour@1.1.0, @img/sharp-darwin-arm64@0.35.6, @img/sharp-libvips-darwin-arm64@1.3.5, @img/sharp-libvips-linux-x64@1.3.5, @img/sharp-linux-x64@0.35.6, @img/sharp-win32-x64@0.35.6, detect-libc@2.1.2, semver@7.8.6, sharp@0.35.6 |
-| TypeScript | sharp 0.35.6, Deno | photo-edit | all | 436 | @img/colour@1.1.0, @img/sharp-darwin-arm64@0.35.6, @img/sharp-libvips-darwin-arm64@1.3.5, @img/sharp-libvips-linux-x64@1.3.5, @img/sharp-linux-x64@0.35.6, @img/sharp-win32-x64@0.35.6, detect-libc@2.1.2, semver@7.8.6, sharp@0.35.6 |
-| TypeScript | sharp 0.35.6, Bun | photo-edit | all | 436 | @img/colour@1.1.0, @img/sharp-darwin-arm64@0.35.6, @img/sharp-libvips-darwin-arm64@1.3.5, @img/sharp-libvips-linux-x64@1.3.5, @img/sharp-linux-x64@0.35.6, @img/sharp-win32-x64@0.35.6, detect-libc@2.1.2, semver@7.8.6, sharp@0.35.6 |
-| TypeScript | Fastify 5.12.9, Node.js | http, biz-web, orders-api | all | 305 | @fastify/ajv-compiler@4.0.9, @fastify/deepmerge@3.2.4, @fastify/error@4.3.0, @fastify/fast-json-stringify-compiler@5.2.0, @fastify/formbody@9.0.2, @fastify/forwarded@3.1.2, @fastify/merge-json-schemas@0.2.2, @fastify/proxy-addr@5.1.3, @pinojs/redact@0.4.0, abstract-logging@2.0.1, ajv-formats@3.0.1, ajv@8.20.0, atomic-sleep@1.0.0, avvio@9.3.1, cookie@2.0.2, dequal@2.0.3, fast-decode-uri-component@1.0.1, fast-deep-equal@3.1.3, fast-json-stringify@7.4.1, fast-querystring@1.1.2, fast-uri@3.1.9, fast-uri@4.2.4, fastify-plugin@6.0.1, fastify@5.12.9, fastq@1.20.3, find-my-way@9.10.2, ipaddr.js@2.5.0, json-schema-ref-resolver@3.0.1, json-schema-traverse@1.0.0, light-my-request@6.8.4, on-exit-leak-free@2.1.2, pino-abstract-transport@3.0.0, pino-std-serializers@7.1.0, pino@10.4.0, process-warning@5.1.1, quick-format-unescaped@4.0.4, real-require@1.0.0, require-from-string@2.0.2, ret@0.5.1, reusify@1.1.0, rfdc@1.4.1, safe-regex2@5.1.2, safe-stable-stringify@2.5.0, secure-json-parse@4.1.1, semver@7.8.6, set-cookie-parser@4.0.0, sonic-boom@4.2.1, split2@4.2.0, thread-stream@4.2.1, toad-cache@3.7.4 |
-| TypeScript | Fastify 5.12.9, Deno | http, biz-web, orders-api | all | 305 | @fastify/ajv-compiler@4.0.9, @fastify/deepmerge@3.2.4, @fastify/error@4.3.0, @fastify/fast-json-stringify-compiler@5.2.0, @fastify/formbody@9.0.2, @fastify/forwarded@3.1.2, @fastify/merge-json-schemas@0.2.2, @fastify/proxy-addr@5.1.3, @pinojs/redact@0.4.0, abstract-logging@2.0.1, ajv-formats@3.0.1, ajv@8.20.0, atomic-sleep@1.0.0, avvio@9.3.1, cookie@2.0.2, dequal@2.0.3, fast-decode-uri-component@1.0.1, fast-deep-equal@3.1.3, fast-json-stringify@7.4.1, fast-querystring@1.1.2, fast-uri@3.1.9, fast-uri@4.2.4, fastify-plugin@6.0.1, fastify@5.12.9, fastq@1.20.3, find-my-way@9.10.2, ipaddr.js@2.5.0, json-schema-ref-resolver@3.0.1, json-schema-traverse@1.0.0, light-my-request@6.8.4, on-exit-leak-free@2.1.2, pino-abstract-transport@3.0.0, pino-std-serializers@7.1.0, pino@10.4.0, process-warning@5.1.1, quick-format-unescaped@4.0.4, real-require@1.0.0, require-from-string@2.0.2, ret@0.5.1, reusify@1.1.0, rfdc@1.4.1, safe-regex2@5.1.2, safe-stable-stringify@2.5.0, secure-json-parse@4.1.1, semver@7.8.6, set-cookie-parser@4.0.0, sonic-boom@4.2.1, split2@4.2.0, thread-stream@4.2.1, toad-cache@3.7.4 |
-| TypeScript | Fastify 5.12.9, Bun | http, biz-web, orders-api | all | 305 | @fastify/ajv-compiler@4.0.9, @fastify/deepmerge@3.2.4, @fastify/error@4.3.0, @fastify/fast-json-stringify-compiler@5.2.0, @fastify/formbody@9.0.2, @fastify/forwarded@3.1.2, @fastify/merge-json-schemas@0.2.2, @fastify/proxy-addr@5.1.3, @pinojs/redact@0.4.0, abstract-logging@2.0.1, ajv-formats@3.0.1, ajv@8.20.0, atomic-sleep@1.0.0, avvio@9.3.1, cookie@2.0.2, dequal@2.0.3, fast-decode-uri-component@1.0.1, fast-deep-equal@3.1.3, fast-json-stringify@7.4.1, fast-querystring@1.1.2, fast-uri@3.1.9, fast-uri@4.2.4, fastify-plugin@6.0.1, fastify@5.12.9, fastq@1.20.3, find-my-way@9.10.2, ipaddr.js@2.5.0, json-schema-ref-resolver@3.0.1, json-schema-traverse@1.0.0, light-my-request@6.8.4, on-exit-leak-free@2.1.2, pino-abstract-transport@3.0.0, pino-std-serializers@7.1.0, pino@10.4.0, process-warning@5.1.1, quick-format-unescaped@4.0.4, real-require@1.0.0, require-from-string@2.0.2, ret@0.5.1, reusify@1.1.0, rfdc@1.4.1, safe-regex2@5.1.2, safe-stable-stringify@2.5.0, secure-json-parse@4.1.1, semver@7.8.6, set-cookie-parser@4.0.0, sonic-boom@4.2.1, split2@4.2.0, thread-stream@4.2.1, toad-cache@3.7.4 |
-| Common Lisp | yason + cl-csv + cl-ppcre 2.1.2 ⚠ (Quicklisp 2026-11-29), SBCL image | json, csv, invoice, log-analyzer | all | 290 | yason 20261129-git, cl-csv 20261129-git, cl-ppcre 2.1.2 (20250622-git), alexandria 20261129-git, trivial-gray-streams 20261129-git, cl-interpol 20221106-git, cl-unicode 20241012-git, iterate release-d27d7ff4-git, named-readtables 20261129-git, mgl-pax 20261129-git |
-| Common Lisp | Hunchentoot 1.3.1 ⚠ (Quicklisp 2026-11-29), SBCL image | biz-web, orders-api, http | all | 571 | hunchentoot 1.3.1, alexandria 20261129-git, babel 20260101-git, bordeaux-threads 0.9.4, chunga 20260101-git, cl-base64 20201016-git, cl-fad 20261129-git, cl-ppcre 2.1.2 (20250622-git), flexi-streams 20241012-git, global-vars 20261129-git, md5 20210630-git, rfc2388 20180831-git, split-sequence 2.0.1, trivial-backtrace 20261129-git, trivial-features 20261129-git, trivial-garbage 20261129-git, trivial-gray-streams 20261129-git, usocket 0.9.0 |
-| Common Lisp | Dexador (Quicklisp 2026-11-29) + SB-ALIEN GUI, SBCL image | biz-desktop | all | 594 | dexador 20261129-git, alexandria 20261129-git, babel 20260101-git, bordeaux-threads 0.9.4, cffi 20261129-git, chipz 20261129-git, chunga 20260101-git, cl-base64 20201016-git, cl-cookie 20261129-git, cl-ppcre 2.1.2 (20250622-git), cl-utilities 1.2.4, fast-http 20261129-git, fast-io 20221106-git, flexi-streams 20241012-git, global-vars 20261129-git, idna 20261129-git, local-time 20261129-git, proc-parse 20190813-git, quri 20260101-git, smart-buffer 20211020-git, split-sequence 2.0.1, static-vectors 1.9.3, trivial-features 20261129-git, trivial-garbage 20261129-git, trivial-gray-streams 20261129-git, trivial-mimes 20260101-git, usocket 0.9.0, xsubseq 20170830-git, winhttp 20241012-git (Windows only), cl+ssl 20261129-git (macOS only) |
-| Common Lisp | McCLIM (Quicklisp 2026-11-29, CLX backend), SBCL image | biz-desktop, photo-edit, ui-window, ui-list | linux, darwin | 611 | mcclim 20261129-git, clx 20261129-git, 3bz 20261129-git, acclimation 20241012-git, alexandria 20261129-git, babel 20260101-git, bordeaux-threads 0.9.4, cffi 20261129-git, cl-dejavu 20210124-git, cl-jpeg 20261129-git, cl-pdf 20231021-git, cl-ppcre 2.1.2 (20250622-git), cl-tga 20160318-git, cl-unicode 20241012-git, cl-vectors 20241012-git, closer-mop 20261129-git, cluffer 20241012-git, clump 20160825-git, deflate 20241012-git, documentation-utils 20260101-git, flexi-streams 20241012-git, global-vars 20261129-git, ieee-floats 20220220-git, iterate release-d27d7ff4-git, mmap 20261129-git, monkeylib-binary-data 20111203-git, nibbles 20261129-git, opticl 20220220-git, opticl-core 20171019-git, parse-float 20260101-git, pathname-utils 20261129-git, pngload 20241012-git, retrospectiff 20211209-git, salza2 2.1, skippy 1.3.12, spatial-trees 20140826-git, static-vectors 1.9.3, swap-bytes 1.2, trivial-features 20261129-git, trivial-garbage 20261129-git, trivial-gray-streams 20261129-git, trivial-indent 20261129-git, zpb-exif release-1.2.5, zpb-ttf 20261129-git, zpng 1.2.2 |
-| Common Lisp | opticl 20220220-git ⚠ (Quicklisp 2026-11-29), SBCL image | image, photo-edit | all | 422 | opticl 20220220-git, opticl-core 20171019-git, alexandria 20261129-git, babel 20260101-git, cffi 20261129-git, trivial-features 20261129-git, cl-jpeg 20261129-git, cl-tga 20160318-git, pngload 20241012-git, 3bz 20261129-git, nibbles 20261129-git, mmap 20261129-git, static-vectors v1.9.3, swap-bytes v1.2, documentation-utils 20260101-git, trivial-indent 20261129-git, zpng 1.2.2, salza2 2.1, retrospectiff 20211209-git, deflate 20241012-git, flexi-streams 20241012-git, trivial-gray-streams 20261129-git, ieee-floats 20220220-git, monkeylib-binary-data 20111203-git, parse-float 20260101-git, pathname-utils 20261129-git, skippy 1.3.12, zpb-exif release-1.2.5 |
-| Haskell | aeson 2.3.3.0 + cassava 0.5.4.1 (last release over a year ago) + regex-tdfa 1.3.2.7, GHC -O2 (cabal) | json, csv, invoice, log-analyzer | windows, linux, darwin | 347 | aeson@2.3.3.0, ansi-terminal@1.1.5, ansi-terminal-types@1.1.3, assoc@1.1.1, attoparsec@0.14.4, base-orphans@0.9.4, bifunctors@5.6.3, cassava@0.5.4.1, character-ps@0.1, colour@2.3.7, comonad@5.0.10, contravariant@1.5.6, data-fix@0.3.4, distributive@0.6.3, dlist@1.0, hashable@1.5.1.0, hsc2hs@0.68.10, indexed-traversable@0.1.5, indexed-traversable-instances@0.1.2.1, integer-conversion@0.1.1, integer-logarithms@1.0.5, network-uri@2.6.4.2, OneTuple@0.4.3, Only@0.1, optparse-applicative@0.19.0.0, prettyprinter@1.7.2, prettyprinter-ansi-terminal@1.1.4, primitive@0.9.1.0, QuickCheck@2.19.0.0, random@1.3.1, regex-base@0.94.0.3, regex-tdfa@1.3.2.7, scientific@0.3.10.0, semialign@1.4, semigroupoids@6.0.2, splitmix@0.1.3.2, StateVar@1.2.2, strict@0.5.1, tagged@0.8.11, tasty@1.5.5, terminal-size@0.3.4, text-iso8601@0.2.0.0, text-short@0.1.6.1, th-abstraction@0.7.2.0, th-compat@0.1.7, these@1.2.1, time-compat@1.9.9, transformers-compat@0.8, unordered-containers@0.2.21.1, uuid-types@1.0.6.1, vector@0.13.2.0, vector-stream@0.1.0.1, witherable@0.5 |
-| Haskell | servant-server 0.20.3.0 + Warp 3.4.22 + lucid 2.11 (threaded RTS, -N), GHC -O2 (cabal) | http, biz-web, orders-api | windows, linux, darwin | 467 | aeson@2.3.3.0, ansi-terminal@1.1.5, ansi-terminal-types@1.1.3, appar@0.1.8, assoc@1.1.1, async@2.2.6, attoparsec@0.14.4, auto-update@0.2.8, base-compat@0.15.0, base-orphans@0.9.4, base16@2.0, base64@2.1, base64-bytestring@1.2.1.0, bifunctors@5.6.3, bitvec@1.1.6.0, blaze-builder@0.4.4.1, blaze-html@0.9.2.0, blaze-markup@0.8.3.0, boring@0.2.2.1, bsb-http-chunked@0.0.0.4, byteorder@1.0.4, call-stack@0.4.0, case-insensitive@1.2.2.0, character-ps@0.1, colour@2.3.7, comonad@5.0.10, conduit@1.3.6.1, conduit-extra@1.3.8, constraints@0.14.4, contravariant@1.5.6, cookie@0.5.1, cryptohash-md5@0.11.101.0, crypton@2.3.2, crypton-asn1-encoding@0.11.0, crypton-asn1-parse@0.10.0, crypton-asn1-types@0.4.1, crypton-pem@0.3.0, crypton-x509@1.11.1, data-default@0.8.0.2, data-default-class@0.2.0.0, data-fix@0.3.4, dec@0.0.6, distributive@0.6.3, dlist@1.0, easy-file@0.2.6, fast-logger@3.3.0, file-embed@0.0.16.0, generics-sop@0.5.1.4, hashable@1.5.1.0, hsc2hs@0.68.10, http-api-data@0.7, http-date@0.0.13, http-media@0.8.1.1, http-semantics@0.4.2, http-types@0.12.6, http2@5.4.14, HUnit@1.6.2.0, indexed-traversable@0.1.5, indexed-traversable-instances@0.1.2.1, integer-conversion@0.1.1, integer-logarithms@1.0.5, iproute@1.8.0, lucid@2.11.20260427, mime-types@0.1.2.2, mmorph@1.2.2, monad-control@1.0.3.1, mono-traversable@1.0.21.0, network@3.2.16.0, network-byte-order@0.1.10, network-control@0.1.7, network-uri@2.6.4.2, old-locale@1.0.0.7, OneTuple@0.4.3, optparse-applicative@0.19.0.0, prettyprinter@1.7.2, prettyprinter-ansi-terminal@1.1.4, primitive@0.9.1.0, psqueues@0.2.8.3, QuickCheck@2.18.0.0, ram@0.22.1, random@1.3.1, recv@0.1.3, resourcet@1.3.0, scientific@0.3.10.0, semialign@1.4, semigroupoids@6.0.2, servant@0.20.3.0, servant-lucid@0.9.0.6, servant-server@0.20.3.0, simple-sendfile@0.2.34, singleton-bool@0.1.8, some@1.1, sop-core@0.5.0.2, split@0.2.5.1, splitmix@0.1.3.2, StateVar@1.2.2, streaming-commons@0.2.3.1, strict@0.5.1, tagged@0.8.11, tasty@1.5.5, terminal-size@0.3.4, text-iso8601@0.1.1.2, text-short@0.1.6.1, th-abstraction@0.7.2.0, th-compat@0.1.7, these@1.2.1, time-compat@1.9.9, time-hourglass@0.3.0, time-manager@0.5.2, transformers-base@0.4.6.1, transformers-compat@0.7.2, typed-process@0.2.13.0, unix-compat@0.7.4.1, unix-time@0.6.0, unliftio-core@0.2.1.0, unordered-containers@0.2.21.1, utf8-string@1.0.2, uuid-types@1.0.6.1, vault@0.3.2.0, vector@0.13.2.0, vector-algorithms@0.9.1.1, vector-stream@0.1.0.1, wai@3.2.5, wai-app-static@3.2.1, wai-extra@3.1.18, wai-logger@2.5.1, warp@3.4.22, witherable@0.5, word8@0.1.4, zlib@0.7.1.1, zlib-clib@1.4 |
-| Haskell | http-client 0.7.19 (last release over a year ago), GHC -O2 (cabal) | biz-desktop | windows, darwin | 721 | appar@0.1.8, async@2.2.6, base64-bytestring@1.2.1.0, blaze-builder@0.4.4.1, case-insensitive@1.2.2.0, cookie@0.5.1, data-default@0.8.0.2, data-default-class@0.2.0.0, hashable@1.5.1.0, hsc2hs@0.68.10, http-client@0.7.19, http-types@0.12.6, iproute@1.8.0, mime-types@0.1.2.2, network@3.2.16.0, network-uri@2.6.4.2, random@1.3.1, safe@0.3.21, splitmix@0.1.3.2, streaming-commons@0.2.3.1, th-compat@0.1.7, unordered-containers@0.2.21.1, zlib@0.7.1.1, zlib-clib@1.4 |
-| Haskell | GTK 4 via gi-gtk4 4.0.13 (haskell-gi), GHC -O2 (cabal) | ui-window, ui-list, photo-edit, biz-desktop | windows, linux, darwin | 813 | ansi-terminal@1.1.5, ansi-terminal-types@1.1.3, async@2.2.6, attoparsec@0.14.4, bitvec@1.1.6.0, blaze-builder@0.4.4.1, blaze-html@0.9.2.0, blaze-markup@0.8.3.0, cabal-doctest@1.0.13, colour@2.3.7, conduit@1.3.6.1, conduit-extra@1.3.8, data-default@0.8.0.2, gi-cairo@1.0.31, gi-freetype2@2.0.6, gi-gdk4@4.0.11, gi-gdkpixbuf@2.0.33, gi-gio@2.0.39, gi-glib@2.0.31, gi-gmodule@2.0.7, gi-gobject@2.0.32, gi-graphene@1.0.9, gi-gsk@4.0.10, gi-gtk4@4.0.13, gi-harfbuzz@0.0.11, gi-pango@1.0.32, happy@2.2, happy-lib@2.2, hashable@1.5.1.0, haskell-gi@0.27.0, haskell-gi-base@0.26.9, haskell-gi-overloading@1.0, haskell-lexer@1.2.1, hsc2hs@0.68.10, indexed-profunctors@0.1.1.1, indexed-traversable@0.1.5, integer-logarithms@1.0.5, mono-traversable@1.0.21.0, network@3.2.16.0, optics-core@0.4.2, optparse-applicative@0.19.0.0, pretty-show@1.10, prettyprinter@1.7.2, prettyprinter-ansi-terminal@1.1.4, primitive@0.9.1.0, random@1.3.1, regex-base@0.94.0.3, regex-tdfa@1.3.2.7, resourcet@1.3.0, safe@0.3.21, scientific@0.3.10.0, split@0.2.5.1, splitmix@0.1.3.2, streaming-commons@0.2.3.1, tagged@0.9, tasty@1.5.5, terminal-size@0.3.4, typed-process@0.2.13.0, unliftio-core@0.2.1.0, unordered-containers@0.2.21.1, vector@0.13.2.0, vector-algorithms@0.9.1.1, vector-stream@0.1.0.1, xdg-basedir@0.2.2, xml-conduit@1.10.1.0, xml-types@0.3.8, zlib@0.7.1.1 |
+| TypeScript | axios 1.22.0, Node.js | biz-desktop | all | 488 | [26 packages](#packages-41) |
+| TypeScript | axios 1.22.0, Deno | biz-desktop | all | 488 | [26 packages](#packages-42) |
+| TypeScript | axios 1.22.0, Bun | biz-desktop | all | 488 | [26 packages](#packages-43) |
+| TypeScript | Electron 45.7.0, Node.js | ui-window, ui-list, biz-desktop, photo-edit | windows, linux, darwin | 399 | [13 packages](#packages-44) |
+| TypeScript | sharp 0.35.6, Node.js | photo-edit | all | 436 | [9 packages](#packages-45) |
+| TypeScript | sharp 0.35.6, Deno | photo-edit | all | 436 | [9 packages](#packages-46) |
+| TypeScript | sharp 0.35.6, Bun | photo-edit | all | 436 | [9 packages](#packages-47) |
+| TypeScript | Fastify 5.12.9, Node.js | http, biz-web, orders-api | all | 305 | [50 packages](#packages-48) |
+| TypeScript | Fastify 5.12.9, Deno | http, biz-web, orders-api | all | 305 | [50 packages](#packages-49) |
+| TypeScript | Fastify 5.12.9, Bun | http, biz-web, orders-api | all | 305 | [50 packages](#packages-50) |
+| Common Lisp | yason + cl-csv + cl-ppcre 2.1.2 ⚠ (Quicklisp 2026-11-29), SBCL image | json, csv, invoice, log-analyzer | all | 290 | [10 packages](#packages-51) |
+| Common Lisp | Hunchentoot 1.3.1 ⚠ (Quicklisp 2026-11-29), SBCL image | biz-web, orders-api, http | all | 571 | [18 packages](#packages-52) |
+| Common Lisp | Dexador (Quicklisp 2026-11-29) + SB-ALIEN GUI, SBCL image | biz-desktop | all | 594 | [30 packages](#packages-53) |
+| Common Lisp | McCLIM (Quicklisp 2026-11-29, CLX backend), SBCL image | biz-desktop, photo-edit, ui-window, ui-list | linux, darwin | 611 | [45 packages](#packages-54) |
+| Common Lisp | opticl 20220220-git ⚠ (Quicklisp 2026-11-29), SBCL image | image, photo-edit | all | 422 | [28 packages](#packages-55) |
+| Haskell | aeson 2.3.3.0 + cassava 0.5.4.1 (last release over a year ago) + regex-tdfa 1.3.2.7, GHC -O2 (cabal) | json, csv, invoice, log-analyzer | windows, linux, darwin | 347 | [53 packages](#packages-56) |
+| Haskell | servant-server 0.20.3.0 + Warp 3.4.22 + lucid 2.11 (threaded RTS, -N), GHC -O2 (cabal) | http, biz-web, orders-api | windows, linux, darwin | 467 | [131 packages](#packages-57) |
+| Haskell | http-client 0.7.19 (last release over a year ago), GHC -O2 (cabal) | biz-desktop | windows, darwin | 721 | [24 packages](#packages-58) |
+| Haskell | GTK 4 via gi-gtk4 4.0.13 (haskell-gi), GHC -O2 (cabal) | ui-window, ui-list, photo-edit, biz-desktop | windows, linux, darwin | 813 | [67 packages](#packages-59) |
 | Python | CPython + ctypes (OS GUI API) | ui-window, ui-list, photo-edit, biz-desktop | windows, darwin, linux | 1385 | none |
-| Python | FastAPI 0.167 + uvicorn 0.56 (h11, asyncio), CPython | http, biz-web, orders-api | all | 274 | fastapi==0.167.0, uvicorn==0.56.0, Jinja2==3.1.6, python-multipart==0.0.34, annotated-doc==0.0.7, annotated-types==0.8.0, anyio==4.16.0, click==8.5.1, h11==0.16.0, idna==3.22, MarkupSafe==3.0.4, opentelemetry-api==1.46.1, pydantic==2.14.4, pydantic_core==2.50.5, starlette==1.10.0, typing_extensions==4.16.0, typing-inspection==0.4.5 |
-| Python | Flask 3.1 on waitress 3.0 (WSGI, 4 threads), CPython | http, biz-web, orders-api | all | 283 | Flask==3.1.3, Werkzeug==3.1.9, Jinja2==3.1.6, MarkupSafe==3.0.4, itsdangerous==2.2.0, click==8.5.1, blinker==1.9.0, waitress==3.0.2 |
-| Python | Django 6.1 on waitress 3.0 (WSGI, 4 threads), CPython | http, biz-web, orders-api | all | 340 | Django==6.1.4, asgiref==3.13.0, sqlparse==0.6.1, tzdata==2026.6, waitress==3.0.2 |
-| Python | requests 2.34 (HTTP client) + tkinter, CPython | biz-desktop | all | 176 | requests==2.34.2, charset-normalizer==3.5.3, idna==3.22, urllib3==2.8.0, certifi==2026.11.20 |
+| Python | FastAPI 0.167 + uvicorn 0.56 (h11, asyncio), CPython | http, biz-web, orders-api | all | 274 | [17 packages](#packages-60) |
+| Python | Flask 3.1 on waitress 3.0 (WSGI, 4 threads), CPython | http, biz-web, orders-api | all | 283 | [8 packages](#packages-61) |
+| Python | Django 6.1 on waitress 3.0 (WSGI, 4 threads), CPython | http, biz-web, orders-api | all | 340 | [5 packages](#packages-62) |
+| Python | requests 2.34 (HTTP client) + tkinter, CPython | biz-desktop | all | 176 | [5 packages](#packages-63) |
 | Python | PySide6 6.12 (Qt 6 Widgets), CPython | ui-window, ui-list, photo-edit, biz-desktop | all | 347 | PySide6-Essentials==6.12.1, shiboken6==6.12.1 |
-| Python | pandas 3.1 (+ NumPy 2.5), CPython | csv, invoice, log-analyzer | all | 149 | pandas==3.1.2, numpy==2.5.5, python-dateutil==4.0.0, tzdata==2026.6 |
+| Python | pandas 3.1 (+ NumPy 2.5), CPython | csv, invoice, log-analyzer | all | 149 | [4 packages](#packages-64) |
 | Python | Pillow 13.0, CPython | image, photo-edit | all | 101 | Pillow==13.0.0 |
-| PHP | Laravel 13.46.0 (php -S, OPcache, no JIT), PHP | http, biz-web, orders-api | windows, linux, darwin | 324 | brick/math@1.0.0, carbonphp/carbon-doctrine-types@3.2.1, dflydev/dot-access-data@3.0.3, doctrine/inflector@2.1.1, doctrine/lexer@3.0.3, dragonmantank/cron-expression@3.6.1, egulias/email-validator@4.0.5, fruitcake/php-cors@1.4.0, graham-campbell/result-type@1.2.0, guzzlehttp/guzzle@8.7.0, guzzlehttp/promises@3.2.0, guzzlehttp/psr7@3.6.1, guzzlehttp/uri-template@2.0.1, laravel/framework@13.46.0, laravel/prompts@0.3.29, laravel/serializable-closure@2.2.0, league/commonmark@2.10.12, league/config@1.2.0, league/flysystem-local@3.35.3, league/flysystem@3.36.0, league/mime-type-detection@1.17.0, league/uri-interfaces@7.10.1, league/uri@7.10.1, monolog/monolog@3.13.0, nesbot/carbon@3.15.2, nette/schema@1.4.0, nette/utils@4.1.6, nunomaduro/termwind@2.4.1, phpoption/phpoption@1.10.0, psr/clock@1.0.0, psr/container@2.0.2, psr/event-dispatcher@1.0.0, psr/http-client@1.0.3, psr/http-factory@1.1.0, psr/http-message@2.0, psr/log@3.0.2, psr/simple-cache@3.0.0, ramsey/collection@2.1.1, ramsey/uuid@4.10.0, symfony/clock@7.4.21, symfony/console@7.4.26, symfony/css-selector@7.4.26, symfony/deprecation-contracts@3.8.1, symfony/error-handler@7.4.26, symfony/event-dispatcher-contracts@3.8.1, symfony/event-dispatcher@7.4.17, symfony/finder@7.4.26, symfony/http-foundation@7.4.26, symfony/http-kernel@7.4.26, symfony/mailer@7.4.26, symfony/mime@7.4.26, symfony/polyfill-ctype@1.37.0, symfony/polyfill-intl-grapheme@1.44.1, symfony/polyfill-intl-idn@1.43.0, symfony/polyfill-intl-normalizer@1.43.0, symfony/polyfill-mbstring@1.44.1, symfony/polyfill-php80@1.43.0, symfony/polyfill-php82@1.43.0, symfony/polyfill-php83@1.44.1, symfony/polyfill-php84@1.43.0, symfony/polyfill-php85@1.44.0, symfony/polyfill-php86@1.44.1, symfony/polyfill-time@1.42.0, symfony/polyfill-uuid@1.43.0, symfony/process@7.4.26, symfony/routing@7.4.26, symfony/service-contracts@3.8.1, symfony/string@7.4.26, symfony/translation-contracts@3.8.1, symfony/translation@7.4.26, symfony/uid@7.4.26, symfony/var-dumper@7.4.26, tijsverkoyen/css-to-inline-styles@2.4.0, vlucas/phpdotenv@5.8.1, voku/portable-ascii@2.1.1 |
-| PHP | Guzzle 8.7.0, PHP (Zend VM, no JIT) | biz-desktop | windows, linux, darwin | 605 | guzzlehttp/guzzle@8.7.0, guzzlehttp/promises@3.2.0, guzzlehttp/psr7@3.6.1, psr/http-client@1.0.3, psr/http-factory@1.1.0, psr/http-message@2.0, symfony/deprecation-contracts@3.8.1, symfony/polyfill-php80@1.43.0, symfony/polyfill-php82@1.43.0 |
+| PHP | Laravel 13.46.0 (php -S, OPcache, no JIT), PHP | http, biz-web, orders-api | windows, linux, darwin | 324 | [75 packages](#packages-65) |
+| PHP | Guzzle 8.7.0, PHP (Zend VM, no JIT) | biz-desktop | windows, linux, darwin | 605 | [9 packages](#packages-66) |
 | PHP | league/csv 9.31.1, PHP (Zend VM, no JIT) | csv, invoice | windows, linux, darwin | 158 | league/csv@9.31.1 |
 | PHP | Imagick 3.8.1 ⚠ (Ubuntu: 3.7.0), PHP (Zend VM, no JIT) | image, photo-edit | windows, linux, darwin | 568 | Imagick 3.8.1 (PECL Windows build php_imagick-3.8.1-8.4-ts-vs17-x64.zip), ImageMagick 7.1.1-46 Q16 (DLLs in the same zip, with its bundled delegate libraries) |
-| PHP | Symfony 7.4.26 (php -S, OPcache, no JIT), PHP | http, biz-web, orders-api | windows, linux, darwin | 388 | psr/cache@3.0.0, psr/container@2.0.2, psr/event-dispatcher@1.0.0, psr/log@3.0.2, symfony/cache-contracts@3.8.1, symfony/cache@7.4.26, symfony/config@7.4.26, symfony/dependency-injection@7.4.26, symfony/deprecation-contracts@3.8.1, symfony/error-handler@7.4.26, symfony/event-dispatcher-contracts@3.8.1, symfony/event-dispatcher@7.4.17, symfony/filesystem@7.4.26, symfony/finder@7.4.26, symfony/framework-bundle@7.4.26, symfony/http-foundation@7.4.26, symfony/http-kernel@7.4.26, symfony/polyfill-ctype@1.37.0, symfony/polyfill-mbstring@1.44.1, symfony/polyfill-php83@1.44.1, symfony/polyfill-php85@1.44.0, symfony/routing@7.4.26, symfony/service-contracts@3.8.1, symfony/var-dumper@7.4.26, symfony/var-exporter@7.4.22 |
+| PHP | Symfony 7.4.26 (php -S, OPcache, no JIT), PHP | http, biz-web, orders-api | windows, linux, darwin | 388 | [25 packages](#packages-67) |
 | Perl | Text::CSV_XS 1.65 (CPAN), perl | json, csv, invoice | all | 132 | Text::CSV_XS 1.65 |
 | Perl | Mojolicious 9.55 (CPAN), perl | biz-web, orders-api, http | all | 408 | Mojolicious 9.55 |
 | Perl | Prima 1.78 (CPAN), perl | biz-desktop, photo-edit, ui-window, ui-list | all | 368 | Prima 1.78 |
-| Perl | libwww-perl 6.83 (LWP::UserAgent) + Prima 1.78 (CPAN), perl | biz-desktop | all | 234 | libwww-perl 6.83, HTTP::Message 7.04, URI 5.40, Net::HTTP 6.24, HTML::Parser 3.87, HTML::Tagset 3.24, HTTP::Date 6.08, TimeDate 2.36, LWP::MediaTypes 6.05, Encode::Locale 1.05, IO::HTML 1.004, Clone 0.51, MIME::Base32 1.303, File::Listing 6.16, HTTP::Negotiate 6.01, HTTP::Cookies 6.12, WWW::RobotRules 6.03, Try::Tiny 0.32, Prima 1.78 |
+| Perl | libwww-perl 6.83 (LWP::UserAgent) + Prima 1.78 (CPAN), perl | biz-desktop | all | 234 | [19 packages](#packages-68) |
 | Perl | Imager 1.041 (CPAN), perl | image | all | 47 | Imager 1.041 |
 | Perl | Dancer2 2.3.0 (CPAN, HTTP::Server::PSGI), perl | biz-web, orders-api, http | all | 407 | Dancer2 2.3.0, Plack 1.0057 |
-| Lua | lua-cjson 2.1.0.10 + lrexlib-pcre2 2.9.4 + ftcsv 1.5.0 (last release over a year ago) (LuaRocks), Lua (PUC-Rio) | json, csv, invoice, log-analyzer | all | 272 | lua-cjson 2.1.0.10, lrexlib-pcre2 2.9.4, PCRE2 10.49 (C library; Ubuntu 10.42, macOS Homebrew 10.49), ftcsv 1.5.0 |
-| Lua | Pegasus 1.1.0 (LuaRocks), Lua (PUC-Rio) | biz-web, orders-api, http | all | 516 | pegasus 1.1.0, luasocket 3.1.0, luafilesystem 1.9.0, mimetypes 1.1.0, lzlib 0.4.1.53, zlib 1.3.1 (C library; system zlib on Ubuntu/macOS) |
-| R | jsonlite 2.0.0 ⚠ + readr 2.2.0 + dplyr 1.2.1 (CRAN), Rscript | json, csv, invoice, log-analyzer | all | 173 | jsonlite 2.0.0, readr 2.2.0, dplyr 1.2.1, cli 3.6.6, clipr 0.8.1, crayon 1.5.3, glue 1.8.1, hms 1.1.4, lifecycle 1.0.5, R6 2.6.1, rlang 1.3.0, tibble 3.3.1, vroom 1.7.1, withr 3.0.3, cpp11 0.5.5, tzdb 0.5.0, pkgconfig 2.0.3, vctrs 0.7.3, magrittr 2.0.5, pillar 1.11.1, bit64 4.8.6, tidyselect 1.2.1, progress 1.2.3, bit 4.6.0, utf8 1.2.6, prettyunits 1.2.0, generics 0.1.4 |
-| R | plumber 1.3.3 (CRAN), Rscript | biz-web, orders-api, http | all | 478 | plumber 1.3.3, httpuv 1.6.17, later 1.4.8, promises 1.5.0, Rcpp 1.1.2, R6 2.6.1, rlang 1.3.0, lifecycle 1.0.5, cli 3.6.6, crayon 1.5.3, jsonlite 2.0.0, magrittr 2.0.5, mime 0.13, sodium 1.4.0, stringi 1.8.9, swagger 5.36.0, webutils 1.2.3, fastmap 1.2.0, otel 0.3.0, curl 8.2.0 |
-| R | httr2 1.3.0 (CRAN) + tcltk, Rscript | biz-desktop | all | 254 | httr2 1.3.0, curl 8.2.0, openssl 3.0.0, askpass 1.2.1, sys 3.4.3, cli 3.6.6, glue 1.8.1, lifecycle 1.0.5, magrittr 2.0.5, R6 2.6.1, rlang 1.3.0, vctrs 0.7.3, withr 3.0.3 |
-| R | magick 2.9.1 (CRAN, ImageMagick) + tcltk, Rscript | image, photo-edit | all | 91 | magick 2.9.1, Rcpp 1.1.2, magrittr 2.0.5, curl 8.2.0 |
+| Lua | lua-cjson 2.1.0.10 + lrexlib-pcre2 2.9.4 + ftcsv 1.5.0 (last release over a year ago) (LuaRocks), Lua (PUC-Rio) | json, csv, invoice, log-analyzer | all | 272 | [4 packages](#packages-69) |
+| Lua | Pegasus 1.1.0 (LuaRocks), Lua (PUC-Rio) | biz-web, orders-api, http | all | 516 | [6 packages](#packages-70) |
+| R | jsonlite 2.0.0 ⚠ + readr 2.2.0 + dplyr 1.2.1 (CRAN), Rscript | json, csv, invoice, log-analyzer | all | 173 | [27 packages](#packages-71) |
+| R | plumber 1.3.3 (CRAN), Rscript | biz-web, orders-api, http | all | 478 | [20 packages](#packages-72) |
+| R | httr2 1.3.0 (CRAN) + tcltk, Rscript | biz-desktop | all | 254 | [13 packages](#packages-73) |
+| R | magick 2.9.1 (CRAN, ImageMagick) + tcltk, Rscript | image, photo-edit | all | 91 | [4 packages](#packages-74) |
+
+<a id="packages-1"></a>
+<details>
+<summary>C &#183; libcurl 8.24.0 (curl-for-win DLL), GCC -O2 (MinGW-w64) (10 packages)</summary>
+
+- `libcurl 8.24.0 (curl-for-win 8.24.0_1 DLL)`
+- `LibreSSL 4.4.1`
+- `zlib-ng (zlib 1.3.1 API)`
+- `brotli 1.2.1`
+- `zstd 1.6.0`
+- `libpsl 0.23.3`
+- `libssh2 1.11.1`
+- `nghttp2 1.71.0`
+- `ngtcp2 1.26.0`
+- `nghttp3 1.19.0`
+
+</details>
+
+<a id="packages-2"></a>
+<details>
+<summary>C &#183; libvips 8.19.0, GCC -O2 (MinGW-w64) (36 packages)</summary>
+
+- `libvips 8.19.0`
+- `aom 3.15.3`
+- `libarchive 3.8.11`
+- `cairo 1.18.6`
+- `cfitsio 4.7.0`
+- `cgif 0.5.4`
+- `libexif 0.6.26`
+- `expat 2.11.0`
+- `libffi 3.8.2`
+- `fftw 3.3.11`
+- `fontconfig 2.18.4`
+- `freetype 2.15.0`
+- `fribidi 1.0.18`
+- `glib 2.91.0`
+- `harfbuzz 15.2.0`
+- `libheif 1.23.7`
+- `highway 1.4.0`
+- `libimagequant 2.4.1`
+- `Little CMS 2.20`
+- `matio 1.6.0`
+- `mozjpeg 0826579`
+- `nifti_clib 3.0.1`
+- `openexr 3.1.13`
+- `openjpeg 2.5.4`
+- `pango 1.58.2`
+- `pixman 0.46.4`
+- `libpng 1.6.59`
+- `LibRaw 0.22.3`
+- `librsvg 2.63.4`
+- `libtiff 4.7.2`
+- `libultrahdr 2.0.2`
+- `libwebp 1.6.0`
+- `libxml2 2.15.4`
+- `zlib-ng 2.3.3`
+- `zstd 1.5.7`
+- `libc++ and libunwind (the build's llvm-mingw runtime)`
+
+</details>
+
+<a id="packages-3"></a>
+<details>
+<summary>C++ &#183; Drogon 1.9.14, g++ -O2 (MinGW-w64, static) (4 packages)</summary>
+
+- `drogon 1.9.14`
+- `trantor 1.5.29`
+- `jsoncpp 1.9.8`
+- `zlib 1.4`
+
+</details>
+
+<a id="packages-4"></a>
+<details>
+<summary>Rust &#183; serde_json 1.0.157 + csv 1.4.0 (last release over a year ago) + rust_decimal 1.43.0, cargo --release (18 packages)</summary>
+
+- `arrayvec@0.7.9`
+- `autocfg@1.5.1`
+- `csv@1.4.0`
+- `csv-core@0.1.13`
+- `itoa@1.0.19`
+- `memchr@2.8.4`
+- `num-traits@0.2.19`
+- `proc-macro2@1.0.107`
+- `quote@1.0.47`
+- `rust_decimal@1.43.0`
+- `ryu@1.0.23`
+- `serde@1.0.230`
+- `serde_core@1.0.230`
+- `serde_derive@1.0.230`
+- `serde_json@1.0.157`
+- `syn@3.0.10`
+- `unicode-ident@1.0.27`
+- `zmij@1.0.23`
+
+</details>
+
+<a id="packages-5"></a>
+<details>
+<summary>Rust &#183; axum 0.8.9 + tokio 1.54.1 (multi-threaded runtime), cargo --release (54 packages)</summary>
+
+- `atomic-waker@1.1.2`
+- `axum@0.8.9`
+- `axum-core@0.5.6`
+- `bytes@1.12.2`
+- `cfg-if@1.0.5`
+- `form_urlencoded@1.2.3`
+- `futures-core@0.3.34`
+- `futures-task@0.3.34`
+- `futures-util@0.3.34`
+- `http@1.6.0`
+- `http-body@1.1.0`
+- `http-body-util@0.1.5`
+- `httparse@1.10.1`
+- `httpdate@1.0.3`
+- `hyper@1.13.1`
+- `hyper-util@0.1.22`
+- `itoa@1.0.19`
+- `lock_api@0.4.14`
+- `log@0.4.35`
+- `matchit@0.8.4`
+- `memchr@2.8.4`
+- `mime@0.3.18`
+- `mio@1.2.5`
+- `once_cell@1.21.4`
+- `parking_lot@0.12.5`
+- `parking_lot_core@0.9.12`
+- `percent-encoding@2.3.2`
+- `pin-project-lite@0.2.19`
+- `proc-macro2@1.0.107`
+- `quote@1.0.47`
+- `ryu@1.0.23`
+- `scopeguard@1.2.0`
+- `serde@1.0.230`
+- `serde_core@1.0.230`
+- `serde_derive@1.0.230`
+- `serde_json@1.0.157`
+- `serde_path_to_error@0.1.20`
+- `serde_urlencoded@0.7.1`
+- `slab@0.4.12`
+- `smallvec@1.16.6`
+- `socket2@0.6.5`
+- `syn@3.0.10`
+- `sync_wrapper@1.0.3`
+- `tokio@1.54.1`
+- `tokio-macros@2.7.2`
+- `tower@0.5.3`
+- `tower-layer@0.3.3`
+- `tower-service@0.3.3`
+- `tracing@0.1.44`
+- `tracing-core@0.1.36`
+- `unicode-ident@1.0.27`
+- `windows-link@0.2.1`
+- `windows-sys@0.61.2`
+- `zmij@1.0.23`
+
+</details>
+
+<a id="packages-6"></a>
+<details>
+<summary>Rust &#183; eframe/egui 0.38.0 (winit + wgpu), cargo --release (180 packages)</summary>
+
+- `accesskit@0.25.2`
+- `accesskit_consumer@0.39.3`
+- `accesskit_windows@0.35.3`
+- `accesskit_winit@0.34.3`
+- `adler2@2.0.1`
+- `ahash@0.8.17`
+- `allocator-api2@0.2.22`
+- `arboard@3.7.0`
+- `arrayvec@0.7.9`
+- `ash@0.38.0+1.3.281`
+- `autocfg@1.5.1`
+- `bit-set@0.10.0`
+- `bit-vec@0.9.1`
+- `bitflags@2.13.2`
+- `bytemuck@1.25.2`
+- `bytemuck_derive@1.12.1`
+- `byteorder-lite@0.1.0`
+- `cfg-if@1.0.5`
+- `cfg_aliases@0.2.2`
+- `clipboard-win@5.5.0`
+- `codespan-reporting@0.13.1`
+- `color@0.3.3`
+- `crc32fast@1.5.6`
+- `cursor-icon@1.2.0`
+- `displaydoc@0.2.7`
+- `document-features@0.2.12`
+- `dpi@0.1.2`
+- `ecolor@0.38.0`
+- `eframe@0.38.0`
+- `egui@0.38.0`
+- `egui-wgpu@0.38.0`
+- `egui-winit@0.38.0`
+- `egui_system_font_provider@0.38.0`
+- `either@1.19.0`
+- `emath@0.38.0`
+- `epaint@0.38.0`
+- `epaint_default_fonts@0.38.0`
+- `equivalent@1.0.3`
+- `error-code@3.4.0`
+- `euclid@0.22.14`
+- `fdeflate@0.3.7`
+- `fearless_simd@1.3.0`
+- `fearless_simd_macros@0.1.0`
+- `flate2@1.1.11`
+- `foldhash@0.2.0`
+- `font-types@0.12.7`
+- `fontique@0.13.0`
+- `form_urlencoded@1.2.3`
+- `gl_generator@0.14.0`
+- `glifo@0.5.0`
+- `glow@0.17.0`
+- `glutin_wgl_sys@0.6.1`
+- `gpu-allocator@0.28.0`
+- `guillotiere@0.7.0`
+- `half@2.7.1`
+- `harfrust@0.15.0`
+- `hashbrown@0.16.1`
+- `hashbrown@0.17.2`
+- `icu_collections@2.4.0`
+- `icu_locale_core@2.4.0`
+- `icu_normalizer@2.4.0`
+- `icu_normalizer_data@2.4.0`
+- `icu_properties@2.4.0`
+- `icu_properties_data@2.4.0`
+- `icu_provider@2.4.0`
+- `idna@1.1.0`
+- `idna_adapter@1.2.2`
+- `image@0.25.10`
+- `indexmap@2.14.2`
+- `itertools@0.15.0`
+- `khronos-egl@6.0.0`
+- `khronos_api@3.1.0`
+- `kurbo@0.13.1`
+- `libc@0.2.191`
+- `libloading@0.8.9`
+- `libm@0.2.16`
+- `linebender_resource_handle@0.1.1`
+- `litemap@0.8.3`
+- `litrs@1.1.0`
+- `lock_api@0.4.14`
+- `log@0.4.35`
+- `memmap2@0.9.12`
+- `miniz_oxide@0.8.9`
+- `miniz_oxide@0.9.1`
+- `moxcms@0.8.1`
+- `naga@30.0.2`
+- `naga-types@30.0.2`
+- `nohash-hasher@0.2.0`
+- `num-traits@0.2.19`
+- `once_cell@1.21.4`
+- `ordered-float@5.5.1`
+- `parking_lot@0.12.5`
+- `parking_lot_core@0.9.12`
+- `parlance@0.1.1`
+- `peniko@0.6.1`
+- `percent-encoding@2.3.2`
+- `pin-project-lite@0.2.19`
+- `png@0.18.1`
+- `poll-promise@0.3.0`
+- `pollster@1.0.3`
+- `polycool@0.4.0`
+- `potential_utf@0.1.6`
+- `presser@0.3.1`
+- `proc-macro2@1.0.107`
+- `profiling@1.0.18`
+- `pxfm@0.1.30`
+- `quote@1.0.47`
+- `range-alloc@0.1.5`
+- `raw-window-handle@0.6.2`
+- `read-fonts@0.46.0`
+- `renderdoc-sys@1.1.0`
+- `rustc-hash@1.1.0`
+- `rustc-hash@2.1.4`
+- `scopeguard@1.2.0`
+- `self_cell@1.3.0`
+- `simd-adler32@0.3.10`
+- `skrifa@0.49.0`
+- `smallvec@1.16.6`
+- `smol_str@0.2.2`
+- `spirv@0.4.0+sdk-1.4.341.0`
+- `stable_deref_trait@1.2.1`
+- `static_assertions@1.1.0`
+- `syn@2.0.119`
+- `syn@3.0.10`
+- `synstructure@0.14.0`
+- `sys-locale@0.3.2`
+- `thiserror@2.0.21`
+- `thiserror-impl@2.0.21`
+- `tinystr@0.8.5`
+- `tracing@0.1.44`
+- `tracing-core@0.1.36`
+- `type-map@0.5.1`
+- `unicode-general-category@1.1.0`
+- `unicode-ident@1.0.27`
+- `unicode-properties@0.1.5`
+- `unicode-script@0.5.9`
+- `unicode-segmentation@1.14.0`
+- `unicode-width@0.2.3`
+- `url@2.5.9`
+- `utf8_iter@1.1.0`
+- `utf_types@1.0.0`
+- `uuid@1.29.3`
+- `vello_common@0.4.0`
+- `vello_cpu@0.4.0`
+- `version_check@0.9.5`
+- `web-time@1.1.0`
+- `webbrowser@1.2.8`
+- `wgpu@30.0.2`
+- `wgpu-core@30.0.2`
+- `wgpu-core-deps-windows-linux-android@30.0.2`
+- `wgpu-hal@30.0.2`
+- `wgpu-naga-bridge@30.0.2`
+- `wgpu-types@30.0.2`
+- `windows@0.62.2`
+- `windows-collections@0.3.2`
+- `windows-core@0.62.2`
+- `windows-future@0.3.2`
+- `windows-implement@0.60.2`
+- `windows-interface@0.59.3`
+- `windows-link@0.2.1`
+- `windows-numerics@0.3.1`
+- `windows-result@0.4.1`
+- `windows-strings@0.5.1`
+- `windows-sys@0.52.0`
+- `windows-sys@0.61.2`
+- `windows-targets@0.52.6`
+- `windows-threading@0.2.1`
+- `windows_x86_64_msvc@0.52.6`
+- `winit@0.30.13`
+- `writeable@0.6.4`
+- `xml-rs@0.8.29`
+- `yoke@0.8.4`
+- `yoke-derive@0.8.4`
+- `zerocopy@0.8.66`
+- `zerocopy-derive@0.8.66`
+- `zerofrom@0.1.8`
+- `zerofrom-derive@0.1.8`
+- `zerotrie@0.2.5`
+- `zerovec@0.11.9`
+- `zerovec-derive@0.11.7`
+
+</details>
+
+<a id="packages-7"></a>
+<details>
+<summary>Rust &#183; reqwest 0.13.5 (blocking, no TLS) for customer A + the std row&#39;s Win32/AppKit GUI, cargo --release (72 packages)</summary>
+
+- `atomic-waker@1.1.2`
+- `base64@0.23.1`
+- `bitflags@2.13.2`
+- `bytes@1.12.2`
+- `displaydoc@0.2.7`
+- `form_urlencoded@1.2.3`
+- `futures-channel@0.3.34`
+- `futures-core@0.3.34`
+- `futures-io@0.3.34`
+- `futures-sink@0.3.34`
+- `futures-task@0.3.34`
+- `futures-util@0.3.34`
+- `http@1.6.0`
+- `http-body@1.1.0`
+- `http-body-util@0.1.5`
+- `httparse@1.10.1`
+- `hyper@1.13.1`
+- `hyper-util@0.1.22`
+- `icu_collections@2.4.0`
+- `icu_locale_core@2.4.0`
+- `icu_normalizer@2.4.0`
+- `icu_normalizer_data@2.4.0`
+- `icu_properties@2.4.0`
+- `icu_properties_data@2.4.0`
+- `icu_provider@2.4.0`
+- `idna@1.1.0`
+- `idna_adapter@1.2.2`
+- `ipnet@2.12.3`
+- `itoa@1.0.19`
+- `libc@0.2.191`
+- `litemap@0.8.3`
+- `log@0.4.35`
+- `memchr@2.8.4`
+- `mio@1.2.5`
+- `once_cell@1.21.4`
+- `percent-encoding@2.3.2`
+- `pin-project-lite@0.2.19`
+- `potential_utf@0.1.6`
+- `proc-macro2@1.0.107`
+- `quote@1.0.47`
+- `reqwest@0.13.5`
+- `slab@0.4.12`
+- `smallvec@1.16.6`
+- `socket2@0.6.5`
+- `stable_deref_trait@1.2.1`
+- `syn@3.0.10`
+- `sync_wrapper@1.0.3`
+- `synstructure@0.14.0`
+- `tinystr@0.8.5`
+- `tokio@1.54.1`
+- `tower@0.5.3`
+- `tower-http@0.6.11`
+- `tower-layer@0.3.3`
+- `tower-service@0.3.3`
+- `tracing@0.1.44`
+- `tracing-core@0.1.36`
+- `try-lock@0.2.5`
+- `unicode-ident@1.0.27`
+- `url@2.5.9`
+- `utf8_iter@1.1.0`
+- `utf_types@1.0.0`
+- `want@0.3.2`
+- `windows-link@0.2.1`
+- `windows-sys@0.61.2`
+- `writeable@0.6.4`
+- `yoke@0.8.4`
+- `yoke-derive@0.8.4`
+- `zerofrom@0.1.8`
+- `zerofrom-derive@0.1.8`
+- `zerotrie@0.2.5`
+- `zerovec@0.11.9`
+- `zerovec-derive@0.11.7`
+
+</details>
+
+<a id="packages-8"></a>
+<details>
+<summary>Rust &#183; image-rs 0.25.10 (image crate, pnm codec only), cargo --release (7 packages)</summary>
+
+- `autocfg@1.5.1`
+- `bytemuck@1.25.2`
+- `byteorder-lite@0.1.0`
+- `image@0.25.10`
+- `moxcms@0.8.1`
+- `num-traits@0.2.19`
+- `pxfm@0.1.30`
+
+</details>
+
+<a id="packages-9"></a>
+<details>
+<summary>Rust &#183; actix-web 4.22.0 (one single-threaded tokio runtime per worker), cargo --release (104 packages)</summary>
+
+- `actix-codec@0.5.4`
+- `actix-http@3.22.5`
+- `actix-macros@0.2.5`
+- `actix-router@0.5.7`
+- `actix-rt@2.16.0`
+- `actix-server@2.10.0`
+- `actix-service@2.0.3`
+- `actix-utils@3.0.2`
+- `actix-web-codegen@4.6.0`
+- `actix-web@4.22.0`
+- `bitflags@2.13.2`
+- `bytes@1.12.2`
+- `bytestring@1.6.1`
+- `cfg-if@1.0.5`
+- `convert_case@0.10.0`
+- `core_detect@1.0.0`
+- `deranged@0.5.9`
+- `derive_more-impl@2.1.1`
+- `derive_more@2.1.1`
+- `displaydoc@0.2.7`
+- `encoding_rs@0.8.44`
+- `fnv@1.0.7`
+- `foldhash@0.2.0`
+- `form_urlencoded@1.2.3`
+- `futures-core@0.3.34`
+- `futures-sink@0.3.34`
+- `futures-task@0.3.34`
+- `futures-util@0.3.34`
+- `hashify@0.3.2`
+- `http@0.2.12`
+- `httparse@1.10.1`
+- `httpdate@1.0.3`
+- `icu_collections@2.4.0`
+- `icu_locale_core@2.4.0`
+- `icu_normalizer@2.4.0`
+- `icu_normalizer_data@2.4.0`
+- `icu_properties@2.4.0`
+- `icu_properties_data@2.4.0`
+- `icu_provider@2.4.0`
+- `idna@1.1.0`
+- `idna_adapter@1.2.2`
+- `impl-more@0.3.11`
+- `itoa@1.0.19`
+- `language-tags@0.3.2`
+- `litemap@0.8.3`
+- `local-waker@0.1.5`
+- `lock_api@0.4.14`
+- `log@0.4.35`
+- `memchr@2.8.4`
+- `mime@0.3.18`
+- `mio@1.2.6`
+- `multiversion_no_op@1.0.0`
+- `num-conv@0.2.2`
+- `once_cell@1.21.4`
+- `parking_lot@0.12.5`
+- `parking_lot_core@0.9.12`
+- `percent-encoding@2.3.2`
+- `pin-project-lite@0.2.19`
+- `potential_utf@0.1.6`
+- `powerfmt@0.2.1`
+- `proc-macro2@1.0.107`
+- `quote@1.0.47`
+- `regex-lite@0.1.9`
+- `ryu@1.0.23`
+- `scopeguard@1.2.0`
+- `serde@1.0.230`
+- `serde_core@1.0.230`
+- `serde_derive@1.0.230`
+- `serde_json@1.0.157`
+- `serde_urlencoded@0.7.1`
+- `simdutf8@0.1.5`
+- `slab@0.4.12`
+- `smallvec@1.16.6`
+- `socket2@0.6.7`
+- `stable_deref_trait@1.2.1`
+- `syn@2.0.119`
+- `syn@3.0.10`
+- `synstructure@0.14.0`
+- `time-core@0.1.9`
+- `time@0.3.55`
+- `tinystr@0.8.5`
+- `tokio-macros@2.7.2`
+- `tokio-util@0.7.20`
+- `tokio@1.54.1`
+- `tracing-attributes@0.1.32`
+- `tracing-core@0.1.37`
+- `tracing@0.1.44`
+- `unicode-ident@1.0.27`
+- `unicode-segmentation@1.14.0`
+- `unicode-xid@0.2.6`
+- `url@2.5.9`
+- `utf8_iter@1.1.0`
+- `utf_types@1.0.0`
+- `windows-link@0.2.1`
+- `windows-sys@0.61.2`
+- `writeable@0.6.4`
+- `yoke-derive@0.8.4`
+- `yoke@0.8.4`
+- `zerofrom-derive@0.1.8`
+- `zerofrom@0.1.8`
+- `zerotrie@0.2.5`
+- `zerovec-derive@0.11.7`
+- `zerovec@0.11.9`
+- `zmij@1.0.23`
+
+</details>
+
+<a id="packages-10"></a>
+<details>
+<summary>Rust &#183; iced 0.14.0 (winit + wgpu), cargo --release (165 packages)</summary>
+
+- `arrayref@0.3.9`
+- `arrayvec@0.7.9`
+- `ash@0.38.0+1.3.281`
+- `autocfg@1.5.1`
+- `bit-set@0.8.0`
+- `bit-vec@0.8.0`
+- `bitflags@2.13.2`
+- `bytemuck@1.25.2`
+- `bytemuck_derive@1.12.1`
+- `byteorder-lite@0.1.0`
+- `bytes@1.12.2`
+- `cfg-if@1.0.5`
+- `cfg_aliases@0.2.2`
+- `clipboard-win@5.5.0`
+- `codespan-reporting@0.12.0`
+- `core_maths@0.1.1`
+- `cosmic-text@0.15.0`
+- `cryoglyph@0.1.0`
+- `cursor-icon@1.2.0`
+- `document-features@0.2.12`
+- `dpi@0.1.2`
+- `equivalent@1.0.3`
+- `error-code@3.4.0`
+- `etagere@0.2.15`
+- `euclid@0.22.14`
+- `foldhash@0.1.5`
+- `foldhash@0.2.0`
+- `font-types@0.10.1`
+- `font-types@0.12.7`
+- `fontdb@0.23.0`
+- `futures-channel@0.3.34`
+- `futures-core@0.3.34`
+- `futures-executor@0.3.34`
+- `futures-io@0.3.34`
+- `futures-macro@0.3.34`
+- `futures-sink@0.3.34`
+- `futures-task@0.3.34`
+- `futures-util@0.3.34`
+- `futures@0.3.34`
+- `gl_generator@0.14.0`
+- `glam@0.25.0`
+- `glow@0.16.0`
+- `glutin_wgl_sys@0.6.1`
+- `gpu-alloc-types@0.3.1`
+- `gpu-alloc@0.6.2`
+- `gpu-allocator@0.27.0`
+- `gpu-descriptor-types@0.2.0`
+- `gpu-descriptor@0.3.2`
+- `guillotiere@0.6.2`
+- `half@2.7.1`
+- `harfrust@0.3.2`
+- `hashbrown@0.15.5`
+- `hashbrown@0.16.1`
+- `hashbrown@0.17.2`
+- `hexf-parse@0.2.1`
+- `iced@0.14.0`
+- `iced_core@0.14.0`
+- `iced_debug@0.14.0`
+- `iced_futures@0.14.0`
+- `iced_graphics@0.14.0`
+- `iced_program@0.14.0`
+- `iced_renderer@0.14.0`
+- `iced_runtime@0.14.0`
+- `iced_tiny_skia@0.14.1`
+- `iced_wgpu@0.14.0`
+- `iced_widget@0.14.2`
+- `iced_winit@0.14.1`
+- `image@0.25.10`
+- `indexmap@2.15.0`
+- `kamadak-exif@0.6.2`
+- `khronos-egl@6.0.0`
+- `khronos_api@3.1.0`
+- `kurbo@0.10.4`
+- `libc@0.2.191`
+- `libloading@0.8.9`
+- `libm@0.2.16`
+- `lilt@0.8.2`
+- `linebender_resource_handle@0.1.1`
+- `litrs@1.1.0`
+- `lock_api@0.4.14`
+- `log@0.4.35`
+- `lru@0.16.4`
+- `memchr@2.8.4`
+- `memmap2@0.9.12`
+- `moxcms@0.8.2`
+- `mutate_once@0.1.2`
+- `naga@27.0.3`
+- `num-traits@0.2.19`
+- `once_cell@1.21.4`
+- `ordered-float@5.5.1`
+- `parking_lot@0.12.5`
+- `parking_lot_core@0.9.12`
+- `pin-project-lite@0.2.19`
+- `presser@0.3.1`
+- `proc-macro2@1.0.107`
+- `profiling@1.0.18`
+- `pxfm@0.2.1`
+- `quote@1.0.47`
+- `range-alloc@0.1.5`
+- `rangemap@1.9.0`
+- `raw-window-handle@0.6.2`
+- `read-fonts@0.35.0`
+- `read-fonts@0.41.0`
+- `renderdoc-sys@1.1.0`
+- `rustc-hash@1.1.0`
+- `rustc-hash@2.1.4`
+- `scopeguard@1.2.0`
+- `self_cell@1.3.0`
+- `skrifa@0.37.0`
+- `skrifa@0.44.0`
+- `slab@0.4.12`
+- `slotmap@1.1.1`
+- `smallvec@1.16.6`
+- `smol_str@0.2.2`
+- `softbuffer@0.4.8`
+- `spirv@0.3.0+sdk-1.3.268.0`
+- `static_assertions@1.1.0`
+- `strict-num@0.1.1`
+- `svg_fmt@0.4.5`
+- `swash@0.2.10`
+- `syn@2.0.119`
+- `syn@3.0.10`
+- `sys-locale@0.3.2`
+- `thiserror-impl@1.0.69`
+- `thiserror-impl@2.0.21`
+- `thiserror@1.0.69`
+- `thiserror@2.0.21`
+- `tiny-skia-path@0.11.4`
+- `tiny-skia@0.11.4`
+- `tinyvec@1.13.3`
+- `tracing-attributes@0.1.32`
+- `tracing-core@0.1.37`
+- `tracing@0.1.44`
+- `ttf-parser@0.25.1`
+- `unicode-bidi@0.3.18`
+- `unicode-ident@1.0.27`
+- `unicode-linebreak@0.1.5`
+- `unicode-script@0.5.9`
+- `unicode-segmentation@1.14.0`
+- `unicode-width@0.2.3`
+- `version_check@0.9.5`
+- `web-time@1.1.0`
+- `wgpu-core-deps-windows-linux-android@27.0.0`
+- `wgpu-core@27.0.3`
+- `wgpu-hal@27.0.4`
+- `wgpu-types@27.0.1`
+- `wgpu@27.0.1`
+- `window_clipboard@0.5.1`
+- `windows-core@0.58.0`
+- `windows-implement@0.58.0`
+- `windows-interface@0.58.0`
+- `windows-link@0.2.1`
+- `windows-result@0.2.0`
+- `windows-strings@0.1.0`
+- `windows-sys@0.52.0`
+- `windows-sys@0.61.2`
+- `windows-targets@0.52.6`
+- `windows@0.58.0`
+- `windows_x86_64_msvc@0.52.6`
+- `winit@0.30.13`
+- `xml-rs@0.8.29`
+- `yazi@0.2.2`
+- `zeno@0.3.3`
+- `zerocopy-derive@0.8.66`
+- `zerocopy@0.8.66`
+
+</details>
+
+<a id="packages-11"></a>
+<details>
+<summary>Go &#183; Gin 1.12 (net/http server underneath), go build (19 packages)</summary>
+
+- `github.com/gabriel-vasile/mimetype@v1.4.12`
+- `github.com/gin-contrib/sse@v1.1.0`
+- `github.com/gin-gonic/gin@v1.12.0`
+- `github.com/go-playground/locales@v0.14.1`
+- `github.com/go-playground/universal-translator@v0.18.1`
+- `github.com/go-playground/validator/v10@v10.30.1`
+- `github.com/goccy/go-yaml@v1.19.2`
+- `github.com/leodido/go-urn@v1.4.0`
+- `github.com/mattn/go-isatty@v0.0.20`
+- `github.com/pelletier/go-toml/v2@v2.2.4`
+- `github.com/quic-go/qpack@v0.6.0`
+- `github.com/quic-go/quic-go@v0.59.0`
+- `github.com/ugorji/go/codec@v1.3.1`
+- `go.mongodb.org/mongo-driver/v2@v2.5.0`
+- `golang.org/x/crypto@v0.48.0`
+- `golang.org/x/net@v0.51.0`
+- `golang.org/x/sys@v0.41.0`
+- `golang.org/x/text@v0.34.0`
+- `google.golang.org/protobuf@v1.36.10`
+
+</details>
+
+<a id="packages-12"></a>
+<details>
+<summary>Go &#183; Fyne 2.8 (OpenGL via GLFW, cgo), go build (25 packages)</summary>
+
+- `fyne.io/fyne/v2@v2.8.4`
+- `fyne.io/systray@v1.12.3-0.20260810170012-af4e8e793ec4`
+- `github.com/BurntSushi/toml@v1.6.0`
+- `github.com/anthonynsimon/bild@v0.14.0`
+- `github.com/clipperhouse/uax29/v2@v2.2.0`
+- `github.com/fsnotify/fsnotify@v1.9.0`
+- `github.com/fyne-io/image@v0.1.1`
+- `github.com/fyne-io/oksvg@v0.2.1-0.20260918172519-a9af55fa95d9`
+- `github.com/go-gl/gl@v0.0.0-20260331235117-4566fea9a276`
+- `github.com/go-gl/glfw/v3.4/glfw@v0.1.0-pre.2`
+- `github.com/go-text/render@v0.2.1`
+- `github.com/go-text/typesetting@v0.3.5`
+- `github.com/godbus/dbus/v5@v5.2.2`
+- `github.com/jeandeaual/go-locale@v0.0.0-20250612000132-0ef82f21eade`
+- `github.com/jsummers/gobmp@v0.0.0-20230614200233-a9de23ed2e25`
+- `github.com/mattn/go-runewidth@v0.0.24`
+- `github.com/nfnt/resize@v0.0.0-20180221191011-83c6a9932646`
+- `github.com/nicksnyder/go-i18n/v2@v2.5.1`
+- `github.com/srwiley/oksvg@v0.0.0-20221011165216-be6e8873101c`
+- `github.com/srwiley/rasterx@v0.0.0-20220730225603-2ab79fcdd4ef`
+- `github.com/yuin/goldmark@v1.8.2`
+- `golang.org/x/image@v0.24.0`
+- `golang.org/x/net@v0.35.0`
+- `golang.org/x/sys@v0.30.0`
+- `golang.org/x/text@v0.22.0`
+
+</details>
+
+<a id="packages-13"></a>
+<details>
+<summary>Swift &#183; Vapor 4.122.4 (SwiftNIO), swift build -c release (29 packages)</summary>
+
+- `async-http-client@1.37.1`
+- `async-kit@1.22.0`
+- `console-kit@4.16.2`
+- `multipart-kit@4.7.2`
+- `routing-kit@4.9.3`
+- `swift-algorithms@1.2.1`
+- `swift-asn1@1.7.6`
+- `swift-async-algorithms@1.1.7`
+- `swift-atomics@1.3.1`
+- `swift-certificates@1.22.0`
+- `swift-collections@1.7.7`
+- `swift-configuration@1.6.0`
+- `swift-crypto@5.2.0`
+- `swift-distributed-tracing@1.8.0`
+- `swift-http-structured-headers@1.7.0`
+- `swift-http-types@1.8.0`
+- `swift-log@1.18.0`
+- `swift-metrics@2.13.1`
+- `swift-nio-extras@1.35.4`
+- `swift-nio-http2@1.46.1`
+- `swift-nio-ssl@2.38.1`
+- `swift-nio-transport-services@1.28.0`
+- `swift-nio@2.106.0`
+- `swift-numerics@1.1.1`
+- `swift-service-context@1.5.1`
+- `swift-service-lifecycle@2.13.0`
+- `swift-system@1.9.1`
+- `vapor@4.122.4`
+- `websocket-kit@2.16.2`
+
+</details>
+
+<a id="packages-14"></a>
+<details>
+<summary>Swift &#183; Hummingbird 2.29.0 (SwiftNIO), swift build -c release (24 packages)</summary>
+
+- `async-http-client@1.37.1`
+- `hummingbird@2.29.0`
+- `swift-algorithms@1.2.1`
+- `swift-asn1@1.7.6`
+- `swift-async-algorithms@1.1.7`
+- `swift-atomics@1.3.1`
+- `swift-certificates@1.22.0`
+- `swift-collections@1.7.7`
+- `swift-configuration@1.6.0`
+- `swift-crypto@5.2.0`
+- `swift-distributed-tracing@1.8.0`
+- `swift-http-structured-headers@1.7.0`
+- `swift-http-types@1.8.0`
+- `swift-log@1.18.0`
+- `swift-metrics@2.13.1`
+- `swift-nio-extras@1.35.4`
+- `swift-nio-http2@1.46.1`
+- `swift-nio-ssl@2.38.1`
+- `swift-nio-transport-services@1.28.0`
+- `swift-nio@2.106.0`
+- `swift-numerics@1.1.1`
+- `swift-service-context@1.5.1`
+- `swift-service-lifecycle@2.13.0`
+- `swift-system@1.9.1`
+
+</details>
+
+<a id="packages-15"></a>
+<details>
+<summary>C# &#183; Avalonia 12.2 (code-only), .NET 11 (CoreCLR JIT) (25 packages)</summary>
+
+- `Avalonia 12.2.1`
+- `Avalonia.Angle.Windows.Natives 2.1.27548.20260419`
+- `Avalonia.BuildServices 12.0.0`
+- `Avalonia.Desktop 12.2.1`
+- `Avalonia.FreeDesktop 12.2.1`
+- `Avalonia.FreeDesktop.AtSpi 12.2.1`
+- `Avalonia.HarfBuzz 12.2.1`
+- `Avalonia.Native 12.2.1`
+- `Avalonia.Remote.Protocol 12.2.1`
+- `Avalonia.Skia 12.2.1`
+- `Avalonia.Themes.Fluent 12.2.1`
+- `Avalonia.Win32 12.2.1`
+- `Avalonia.X11 12.2.1`
+- `HarfBuzzSharp 8.3.1.3`
+- `HarfBuzzSharp.NativeAssets.Linux 8.3.1.3`
+- `HarfBuzzSharp.NativeAssets.WebAssembly 8.3.1.3`
+- `HarfBuzzSharp.NativeAssets.Win32 8.3.1.3`
+- `HarfBuzzSharp.NativeAssets.macOS 8.3.1.3`
+- `MicroCom.Runtime 0.11.7`
+- `SkiaSharp 3.119.4`
+- `SkiaSharp.NativeAssets.Linux 3.119.4`
+- `SkiaSharp.NativeAssets.WebAssembly 3.119.4`
+- `SkiaSharp.NativeAssets.Win32 3.119.4`
+- `SkiaSharp.NativeAssets.macOS 3.119.4`
+- `Tmds.DBus.Protocol 0.94.1`
+
+</details>
+
+<a id="packages-16"></a>
+<details>
+<summary>Visual Basic .NET &#183; Avalonia 12.2 (code-only), .NET 11 (CoreCLR JIT) (25 packages)</summary>
+
+- `Avalonia 12.2.1`
+- `Avalonia.Angle.Windows.Natives 2.1.27548.20260419`
+- `Avalonia.BuildServices 12.0.0`
+- `Avalonia.Desktop 12.2.1`
+- `Avalonia.FreeDesktop 12.2.1`
+- `Avalonia.FreeDesktop.AtSpi 12.2.1`
+- `Avalonia.HarfBuzz 12.2.1`
+- `Avalonia.Native 12.2.1`
+- `Avalonia.Remote.Protocol 12.2.1`
+- `Avalonia.Skia 12.2.1`
+- `Avalonia.Themes.Fluent 12.2.1`
+- `Avalonia.Win32 12.2.1`
+- `Avalonia.X11 12.2.1`
+- `HarfBuzzSharp 8.3.1.3`
+- `HarfBuzzSharp.NativeAssets.Linux 8.3.1.3`
+- `HarfBuzzSharp.NativeAssets.WebAssembly 8.3.1.3`
+- `HarfBuzzSharp.NativeAssets.Win32 8.3.1.3`
+- `HarfBuzzSharp.NativeAssets.macOS 8.3.1.3`
+- `MicroCom.Runtime 0.11.7`
+- `SkiaSharp 3.119.4`
+- `SkiaSharp.NativeAssets.Linux 3.119.4`
+- `SkiaSharp.NativeAssets.WebAssembly 3.119.4`
+- `SkiaSharp.NativeAssets.Win32 3.119.4`
+- `SkiaSharp.NativeAssets.macOS 3.119.4`
+- `Tmds.DBus.Protocol 0.94.1`
+
+</details>
+
+<a id="packages-17"></a>
+<details>
+<summary>Java &#183; Jackson 2.23 + Commons CSV 1.14 (⚠ last release over a year ago), OpenJDK HotSpot (6 packages)</summary>
+
+- `com.fasterxml.jackson.core:jackson-databind:2.23.0`
+- `com.fasterxml.jackson.core:jackson-core:2.23.0`
+- `com.fasterxml.jackson.core:jackson-annotations:2.23`
+- `org.apache.commons:commons-csv:1.14.1`
+- `commons-io:commons-io:2.20.0`
+- `commons-codec:commons-codec:1.19.0`
+
+</details>
+
+<a id="packages-18"></a>
+<details>
+<summary>Java &#183; OkHttp 5.5, Swing, OpenJDK HotSpot (4 packages)</summary>
+
+- `com.squareup.okhttp3:okhttp-jvm:5.5.1`
+- `com.squareup.okio:okio-jvm:3.18.1`
+- `org.jetbrains.kotlin:kotlin-stdlib:2.1.21`
+- `org.jetbrains:annotations:13.0`
+
+</details>
+
+<a id="packages-19"></a>
+<details>
+<summary>Java &#183; Spring Boot 4.2 (Spring MVC, embedded Tomcat 11), OpenJDK HotSpot (39 packages)</summary>
+
+- `ch.qos.logback:logback-classic:1.6.6`
+- `ch.qos.logback:logback-core:1.6.6`
+- `com.fasterxml.jackson.core:jackson-annotations:2.21`
+- `commons-logging:commons-logging:1.3.5`
+- `io.micrometer:micrometer-commons:1.18.0`
+- `io.micrometer:micrometer-observation:1.18.0`
+- `jakarta.annotation:jakarta.annotation-api:3.0.0`
+- `org.apache.logging.log4j:log4j-api:2.26.1`
+- `org.apache.logging.log4j:log4j-to-slf4j:2.26.1`
+- `org.apache.tomcat.embed:tomcat-embed-core:11.0.27`
+- `org.apache.tomcat.embed:tomcat-embed-el:11.0.27`
+- `org.apache.tomcat.embed:tomcat-embed-websocket:11.0.27`
+- `org.jspecify:jspecify:1.0.1`
+- `org.slf4j:jul-to-slf4j:2.0.20`
+- `org.slf4j:slf4j-api:2.0.20`
+- `org.springframework:spring-aop:7.1.0`
+- `org.springframework:spring-beans:7.1.0`
+- `org.springframework:spring-context:7.1.0`
+- `org.springframework:spring-core:7.1.0`
+- `org.springframework:spring-expression:7.1.0`
+- `org.springframework:spring-web:7.1.0`
+- `org.springframework:spring-webmvc:7.1.0`
+- `org.springframework.boot:spring-boot:4.2.0`
+- `org.springframework.boot:spring-boot-autoconfigure:4.2.0`
+- `org.springframework.boot:spring-boot-http-converter:4.2.0`
+- `org.springframework.boot:spring-boot-jackson:4.2.0`
+- `org.springframework.boot:spring-boot-servlet:4.2.0`
+- `org.springframework.boot:spring-boot-starter:4.2.0`
+- `org.springframework.boot:spring-boot-starter-jackson:4.2.0`
+- `org.springframework.boot:spring-boot-starter-logging:4.2.0`
+- `org.springframework.boot:spring-boot-starter-tomcat:4.2.0`
+- `org.springframework.boot:spring-boot-starter-tomcat-runtime:4.2.0`
+- `org.springframework.boot:spring-boot-starter-web:4.2.0`
+- `org.springframework.boot:spring-boot-tomcat:4.2.0`
+- `org.springframework.boot:spring-boot-web-server:4.2.0`
+- `org.springframework.boot:spring-boot-webmvc:4.2.0`
+- `org.yaml:snakeyaml:2.7`
+- `tools.jackson.core:jackson-core:3.1.8`
+- `tools.jackson.core:jackson-databind:3.1.8`
+
+</details>
+
+<a id="packages-20"></a>
+<details>
+<summary>Java &#183; TwelveMonkeys imageio-pnm 3.15 (decode only), Swing, OpenJDK HotSpot (5 packages)</summary>
+
+- `com.twelvemonkeys.imageio:imageio-pnm:3.15.3`
+- `com.twelvemonkeys.imageio:imageio-core:3.15.3`
+- `com.twelvemonkeys.common:common-lang:3.15.3`
+- `com.twelvemonkeys.common:common-io:3.15.3`
+- `com.twelvemonkeys.common:common-image:3.15.3`
+
+</details>
+
+<a id="packages-21"></a>
+<details>
+<summary>Java &#183; Quarkus 4.0 (Quarkus REST on Vert.x), Java (HotSpot) (103 packages)</summary>
+
+- `com.fasterxml.jackson.core:jackson-annotations:2.21`
+- `io.netty:netty-buffer:4.2.20.Final`
+- `io.netty:netty-codec-base:4.2.20.Final`
+- `io.netty:netty-codec-classes-quic:4.2.20.Final`
+- `io.netty:netty-codec-compression:4.2.20.Final`
+- `io.netty:netty-codec-dns:4.2.20.Final`
+- `io.netty:netty-codec-haproxy:4.2.20.Final`
+- `io.netty:netty-codec-http2:4.2.20.Final`
+- `io.netty:netty-codec-http3:4.2.20.Final`
+- `io.netty:netty-codec-http:4.2.20.Final`
+- `io.netty:netty-codec-socks:4.2.20.Final`
+- `io.netty:netty-common:4.2.20.Final`
+- `io.netty:netty-handler-proxy:4.2.20.Final`
+- `io.netty:netty-handler:4.2.20.Final`
+- `io.netty:netty-resolver-dns:4.2.20.Final`
+- `io.netty:netty-resolver:4.2.20.Final`
+- `io.netty:netty-tcnative-classes:2.0.85.Final`
+- `io.netty:netty-transport-native-unix-common:4.2.20.Final`
+- `io.netty:netty-transport:4.2.20.Final`
+- `io.quarkus.arc:arc:4.0.2`
+- `io.quarkus.resteasy.reactive:resteasy-reactive-common-types:4.0.2`
+- `io.quarkus.resteasy.reactive:resteasy-reactive-common:4.0.2`
+- `io.quarkus.resteasy.reactive:resteasy-reactive-jackson:4.0.2`
+- `io.quarkus.resteasy.reactive:resteasy-reactive-vertx:4.0.2`
+- `io.quarkus.resteasy.reactive:resteasy-reactive:4.0.2`
+- `io.quarkus.security:quarkus-security:2.3.2`
+- `io.quarkus.vertx.utils:quarkus-vertx-utils:4.0.2`
+- `io.quarkus:quarkus-arc:4.0.2`
+- `io.quarkus:quarkus-core:4.0.2`
+- `io.quarkus:quarkus-credentials:4.0.2`
+- `io.quarkus:quarkus-fs-util:1.4.4`
+- `io.quarkus:quarkus-jackson:4.0.2`
+- `io.quarkus:quarkus-jsonp:4.0.2`
+- `io.quarkus:quarkus-mutiny:4.0.2`
+- `io.quarkus:quarkus-netty:4.0.2`
+- `io.quarkus:quarkus-rest-common:4.0.2`
+- `io.quarkus:quarkus-rest-jackson-common:4.0.2`
+- `io.quarkus:quarkus-rest-jackson:4.0.2`
+- `io.quarkus:quarkus-rest:4.0.2`
+- `io.quarkus:quarkus-security-runtime-spi:4.0.2`
+- `io.quarkus:quarkus-smallrye-context-propagation:4.0.2`
+- `io.quarkus:quarkus-tls-registry-spi:4.0.2`
+- `io.quarkus:quarkus-tls-registry:4.0.2`
+- `io.quarkus:quarkus-vertx-http:4.0.2`
+- `io.quarkus:quarkus-vertx:4.0.2`
+- `io.quarkus:quarkus-virtual-threads:4.0.2`
+- `io.smallrye.certs:smallrye-private-key-pem-parser:1.1.3`
+- `io.smallrye.common:smallrye-common-annotation:2.20.0`
+- `io.smallrye.common:smallrye-common-classloader:2.20.0`
+- `io.smallrye.common:smallrye-common-search:2.20.0`
+- `io.smallrye.common:smallrye-common-vertx5-context:2.20.0`
+- `io.smallrye.config:smallrye-config-common:4.2.2`
+- `io.smallrye.config:smallrye-config-core:4.2.2`
+- `io.smallrye.config:smallrye-config-microprofile:4.2.2`
+- `io.smallrye.config:smallrye-config:4.2.2`
+- `io.smallrye.reactive:mutiny-smallrye-context-propagation:3.3.2`
+- `io.smallrye.reactive:mutiny-zero-flow-adapters:1.3.1`
+- `io.smallrye.reactive:mutiny:3.3.2`
+- `io.smallrye.reactive:smallrye-mutiny-vertx-auth-common:4.1.2`
+- `io.smallrye.reactive:smallrye-mutiny-vertx-bridge-common:4.1.2`
+- `io.smallrye.reactive:smallrye-mutiny-vertx-core:4.1.2`
+- `io.smallrye.reactive:smallrye-mutiny-vertx-health-check:4.1.2`
+- `io.smallrye.reactive:smallrye-mutiny-vertx-runtime:4.1.2`
+- `io.smallrye.reactive:smallrye-mutiny-vertx-uri-template:4.1.2`
+- `io.smallrye.reactive:smallrye-mutiny-vertx-web-common:4.1.2`
+- `io.smallrye.reactive:smallrye-mutiny-vertx-web:4.1.2`
+- `io.smallrye:smallrye-context-propagation-api:2.4.0`
+- `io.smallrye:smallrye-context-propagation-storage:2.4.0`
+- `io.smallrye:smallrye-context-propagation:2.4.0`
+- `io.smallrye:smallrye-fault-tolerance-vertx:7.1.1`
+- `io.vertx:vertx-auth-common:5.2.3`
+- `io.vertx:vertx-bridge-common:5.2.3`
+- `io.vertx:vertx-codegen-api:5.2.3`
+- `io.vertx:vertx-core-logging:5.2.3`
+- `io.vertx:vertx-core:5.2.3`
+- `io.vertx:vertx-eventbus-bridge-common:5.2.3`
+- `io.vertx:vertx-health-check:5.2.3`
+- `io.vertx:vertx-uri-template:5.2.3`
+- `io.vertx:vertx-web-common:5.2.3`
+- `io.vertx:vertx-web:5.2.3`
+- `jakarta.activation:jakarta.activation-api:2.1.4`
+- `jakarta.annotation:jakarta.annotation-api:3.0.0`
+- `jakarta.cdi:jakarta.cdi-api:5.0.0`
+- `jakarta.cdi:jakarta.cdi-lang-model-api:5.0.0`
+- `jakarta.inject:jakarta.inject-api:2.0.1`
+- `jakarta.interceptor:jakarta.interceptor-api:2.2.0`
+- `jakarta.json:jakarta.json-api:2.1.3`
+- `jakarta.transaction:jakarta.transaction-api:2.0.1`
+- `jakarta.ws.rs:jakarta.ws.rs-api:4.0.0`
+- `jakarta.xml.bind:jakarta.xml.bind-api:4.0.5`
+- `org.eclipse.microprofile.config:microprofile-config-api:3.1.3`
+- `org.eclipse.microprofile.context-propagation:microprofile-context-propagation-api:1.3`
+- `org.eclipse.parsson:parsson:1.1.9`
+- `org.jboss.logging:commons-logging-jboss-logging:2.0.0.Final`
+- `org.jboss.slf4j:slf4j-jboss-logmanager:2.0.2.Final`
+- `org.jboss.threads:jboss-threads:3.11.1`
+- `org.jctools:jctools-core:4.0.5`
+- `org.jspecify:jspecify:1.0.0`
+- `org.reactivestreams:reactive-streams:1.0.4`
+- `org.slf4j:slf4j-api:2.0.20`
+- `org.wildfly.common:wildfly-common:2.0.1`
+- `tools.jackson.core:jackson-core:3.1.9`
+- `tools.jackson.core:jackson-databind:3.1.9`
+
+</details>
+
+<a id="packages-22"></a>
+<details>
+<summary>Kotlin &#183; kotlin-csv 2.1, Kotlin/JVM (HotSpot) (5 packages)</summary>
+
+- `com.jsoizo:kotlin-csv-jvm:2.1.0`
+- `org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2`
+- `org.jetbrains.kotlinx:kotlinx-io-core-jvm:0.9.0`
+- `org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:0.9.0`
+- `org.jetbrains:annotations:23.0.0`
+
+</details>
+
+<a id="packages-23"></a>
+<details>
+<summary>Kotlin &#183; Spring Boot 4.2 (Spring MVC, embedded Tomcat 11), Kotlin/JVM (HotSpot) (40 packages)</summary>
+
+- `ch.qos.logback:logback-classic:1.6.6`
+- `ch.qos.logback:logback-core:1.6.6`
+- `com.fasterxml.jackson.core:jackson-annotations:2.21`
+- `commons-logging:commons-logging:1.3.5`
+- `io.micrometer:micrometer-commons:1.18.0`
+- `io.micrometer:micrometer-observation:1.18.0`
+- `jakarta.annotation:jakarta.annotation-api:3.0.0`
+- `org.apache.logging.log4j:log4j-api:2.26.1`
+- `org.apache.logging.log4j:log4j-to-slf4j:2.26.1`
+- `org.apache.tomcat.embed:tomcat-embed-core:11.0.27`
+- `org.apache.tomcat.embed:tomcat-embed-el:11.0.27`
+- `org.apache.tomcat.embed:tomcat-embed-websocket:11.0.27`
+- `org.jspecify:jspecify:1.0.1`
+- `org.slf4j:jul-to-slf4j:2.0.20`
+- `org.slf4j:slf4j-api:2.0.20`
+- `org.springframework:spring-aop:7.1.0`
+- `org.springframework:spring-beans:7.1.0`
+- `org.springframework:spring-context:7.1.0`
+- `org.springframework:spring-core:7.1.0`
+- `org.springframework:spring-expression:7.1.0`
+- `org.springframework:spring-web:7.1.0`
+- `org.springframework:spring-webmvc:7.1.0`
+- `org.springframework.boot:spring-boot:4.2.0`
+- `org.springframework.boot:spring-boot-autoconfigure:4.2.0`
+- `org.springframework.boot:spring-boot-http-converter:4.2.0`
+- `org.springframework.boot:spring-boot-jackson:4.2.0`
+- `org.springframework.boot:spring-boot-servlet:4.2.0`
+- `org.springframework.boot:spring-boot-starter:4.2.0`
+- `org.springframework.boot:spring-boot-starter-jackson:4.2.0`
+- `org.springframework.boot:spring-boot-starter-logging:4.2.0`
+- `org.springframework.boot:spring-boot-starter-tomcat:4.2.0`
+- `org.springframework.boot:spring-boot-starter-tomcat-runtime:4.2.0`
+- `org.springframework.boot:spring-boot-starter-web:4.2.0`
+- `org.springframework.boot:spring-boot-tomcat:4.2.0`
+- `org.springframework.boot:spring-boot-web-server:4.2.0`
+- `org.springframework.boot:spring-boot-webmvc:4.2.0`
+- `org.yaml:snakeyaml:2.7`
+- `tools.jackson.core:jackson-core:3.1.8`
+- `tools.jackson.core:jackson-databind:3.1.8`
+- `org.jetbrains.kotlin:kotlin-reflect:2.5.0`
+
+</details>
+
+<a id="packages-24"></a>
+<details>
+<summary>Kotlin &#183; TwelveMonkeys imageio-pnm 3.15 (decode only), Swing, Kotlin/JVM (HotSpot) (5 packages)</summary>
+
+- `com.twelvemonkeys.imageio:imageio-pnm:3.15.3`
+- `com.twelvemonkeys.imageio:imageio-core:3.15.3`
+- `com.twelvemonkeys.common:common-lang:3.15.3`
+- `com.twelvemonkeys.common:common-io:3.15.3`
+- `com.twelvemonkeys.common:common-image:3.15.3`
+
+</details>
+
+<a id="packages-25"></a>
+<details>
+<summary>JavaScript &#183; Express 5.3.0, Node.js (65 packages)</summary>
+
+- `accepts@2.0.0`
+- `body-parser@2.4.0`
+- `bytes@3.1.2`
+- `call-bind-apply-helpers@1.0.2`
+- `call-bound@1.0.4`
+- `content-disposition@2.0.1`
+- `content-type@2.1.0`
+- `cookie-signature@1.2.2`
+- `cookie@0.7.2`
+- `debug@4.4.3`
+- `depd@2.0.0`
+- `dunder-proto@1.0.1`
+- `ee-first@1.1.1`
+- `encodeurl@2.0.3`
+- `es-define-property@1.0.1`
+- `es-errors@1.3.0`
+- `es-object-atoms@1.1.2`
+- `escape-html@1.0.3`
+- `etag@1.8.1`
+- `express@5.3.0`
+- `finalhandler@2.1.1`
+- `forwarded@0.2.0`
+- `fresh@2.0.0`
+- `function-bind@1.1.2`
+- `get-intrinsic@1.3.0`
+- `get-proto@1.0.1`
+- `gopd@1.2.0`
+- `has-symbols@1.1.0`
+- `hasown@2.0.4`
+- `http-errors@2.0.1`
+- `iconv-lite@0.7.3`
+- `inherits@2.0.4`
+- `ipaddr.js@1.9.1`
+- `is-promise@4.0.0`
+- `math-intrinsics@1.1.0`
+- `media-typer@1.1.1`
+- `merge-descriptors@2.0.0`
+- `mime-db@1.54.0`
+- `mime-types@3.0.2`
+- `ms@2.1.3`
+- `negotiator@1.1.0`
+- `object-inspect@1.14.0`
+- `on-finished@2.4.2`
+- `once@1.4.0`
+- `parseurl@1.3.3`
+- `path-to-regexp@8.4.2`
+- `proxy-addr@2.0.8`
+- `qs@6.17.2`
+- `range-parser@1.3.0`
+- `raw-body@3.0.2`
+- `router@2.3.0`
+- `safer-buffer@2.1.2`
+- `send@1.2.1`
+- `serve-static@2.2.1`
+- `setprototypeof@1.2.0`
+- `side-channel-list@1.0.1`
+- `side-channel-map@1.0.1`
+- `side-channel-weakmap@1.0.2`
+- `side-channel@1.1.1`
+- `statuses@2.0.2`
+- `toidentifier@1.0.1`
+- `type-is@2.1.0`
+- `unpipe@1.0.0`
+- `vary@1.1.2`
+- `wrappy@1.0.2`
+
+</details>
+
+<a id="packages-26"></a>
+<details>
+<summary>JavaScript &#183; Express 5.3.0, Deno (65 packages)</summary>
+
+- `accepts@2.0.0`
+- `body-parser@2.4.0`
+- `bytes@3.1.2`
+- `call-bind-apply-helpers@1.0.2`
+- `call-bound@1.0.4`
+- `content-disposition@2.0.1`
+- `content-type@2.1.0`
+- `cookie-signature@1.2.2`
+- `cookie@0.7.2`
+- `debug@4.4.3`
+- `depd@2.0.0`
+- `dunder-proto@1.0.1`
+- `ee-first@1.1.1`
+- `encodeurl@2.0.3`
+- `es-define-property@1.0.1`
+- `es-errors@1.3.0`
+- `es-object-atoms@1.1.2`
+- `escape-html@1.0.3`
+- `etag@1.8.1`
+- `express@5.3.0`
+- `finalhandler@2.1.1`
+- `forwarded@0.2.0`
+- `fresh@2.0.0`
+- `function-bind@1.1.2`
+- `get-intrinsic@1.3.0`
+- `get-proto@1.0.1`
+- `gopd@1.2.0`
+- `has-symbols@1.1.0`
+- `hasown@2.0.4`
+- `http-errors@2.0.1`
+- `iconv-lite@0.7.3`
+- `inherits@2.0.4`
+- `ipaddr.js@1.9.1`
+- `is-promise@4.0.0`
+- `math-intrinsics@1.1.0`
+- `media-typer@1.1.1`
+- `merge-descriptors@2.0.0`
+- `mime-db@1.54.0`
+- `mime-types@3.0.2`
+- `ms@2.1.3`
+- `negotiator@1.1.0`
+- `object-inspect@1.14.0`
+- `on-finished@2.4.2`
+- `once@1.4.0`
+- `parseurl@1.3.3`
+- `path-to-regexp@8.4.2`
+- `proxy-addr@2.0.8`
+- `qs@6.17.2`
+- `range-parser@1.3.0`
+- `raw-body@3.0.2`
+- `router@2.3.0`
+- `safer-buffer@2.1.2`
+- `send@1.2.1`
+- `serve-static@2.2.1`
+- `setprototypeof@1.2.0`
+- `side-channel-list@1.0.1`
+- `side-channel-map@1.0.1`
+- `side-channel-weakmap@1.0.2`
+- `side-channel@1.1.1`
+- `statuses@2.0.2`
+- `toidentifier@1.0.1`
+- `type-is@2.1.0`
+- `unpipe@1.0.0`
+- `vary@1.1.2`
+- `wrappy@1.0.2`
+
+</details>
+
+<a id="packages-27"></a>
+<details>
+<summary>JavaScript &#183; Express 5.3.0, Bun (65 packages)</summary>
+
+- `accepts@2.0.0`
+- `body-parser@2.4.0`
+- `bytes@3.1.2`
+- `call-bind-apply-helpers@1.0.2`
+- `call-bound@1.0.4`
+- `content-disposition@2.0.1`
+- `content-type@2.1.0`
+- `cookie-signature@1.2.2`
+- `cookie@0.7.2`
+- `debug@4.4.3`
+- `depd@2.0.0`
+- `dunder-proto@1.0.1`
+- `ee-first@1.1.1`
+- `encodeurl@2.0.3`
+- `es-define-property@1.0.1`
+- `es-errors@1.3.0`
+- `es-object-atoms@1.1.2`
+- `escape-html@1.0.3`
+- `etag@1.8.1`
+- `express@5.3.0`
+- `finalhandler@2.1.1`
+- `forwarded@0.2.0`
+- `fresh@2.0.0`
+- `function-bind@1.1.2`
+- `get-intrinsic@1.3.0`
+- `get-proto@1.0.1`
+- `gopd@1.2.0`
+- `has-symbols@1.1.0`
+- `hasown@2.0.4`
+- `http-errors@2.0.1`
+- `iconv-lite@0.7.3`
+- `inherits@2.0.4`
+- `ipaddr.js@1.9.1`
+- `is-promise@4.0.0`
+- `math-intrinsics@1.1.0`
+- `media-typer@1.1.1`
+- `merge-descriptors@2.0.0`
+- `mime-db@1.54.0`
+- `mime-types@3.0.2`
+- `ms@2.1.3`
+- `negotiator@1.1.0`
+- `object-inspect@1.14.0`
+- `on-finished@2.4.2`
+- `once@1.4.0`
+- `parseurl@1.3.3`
+- `path-to-regexp@8.4.2`
+- `proxy-addr@2.0.8`
+- `qs@6.17.2`
+- `range-parser@1.3.0`
+- `raw-body@3.0.2`
+- `router@2.3.0`
+- `safer-buffer@2.1.2`
+- `send@1.2.1`
+- `serve-static@2.2.1`
+- `setprototypeof@1.2.0`
+- `side-channel-list@1.0.1`
+- `side-channel-map@1.0.1`
+- `side-channel-weakmap@1.0.2`
+- `side-channel@1.1.1`
+- `statuses@2.0.2`
+- `toidentifier@1.0.1`
+- `type-is@2.1.0`
+- `unpipe@1.0.0`
+- `vary@1.1.2`
+- `wrappy@1.0.2`
+
+</details>
+
+<a id="packages-28"></a>
+<details>
+<summary>JavaScript &#183; axios 1.22.0, Node.js (26 packages)</summary>
+
+- `agent-base@6.0.2`
+- `asynckit@0.4.0`
+- `axios@1.22.0`
+- `call-bind-apply-helpers@1.0.2`
+- `combined-stream@1.0.8`
+- `debug@4.4.3`
+- `delayed-stream@1.0.0`
+- `dunder-proto@1.0.1`
+- `es-define-property@1.0.1`
+- `es-errors@1.3.0`
+- `es-object-atoms@1.1.2`
+- `es-set-tostringtag@2.1.0`
+- `follow-redirects@1.16.3`
+- `form-data@4.0.7`
+- `function-bind@1.1.2`
+- `get-intrinsic@1.3.0`
+- `get-proto@1.0.1`
+- `gopd@1.2.0`
+- `has-symbols@1.1.0`
+- `has-tostringtag@1.0.2`
+- `hasown@2.0.4`
+- `https-proxy-agent@5.0.1`
+- `math-intrinsics@1.1.0`
+- `mime-db@1.52.0`
+- `mime-types@2.1.35`
+- `ms@2.1.3`
+
+</details>
+
+<a id="packages-29"></a>
+<details>
+<summary>JavaScript &#183; axios 1.22.0, Deno (26 packages)</summary>
+
+- `agent-base@6.0.2`
+- `asynckit@0.4.0`
+- `axios@1.22.0`
+- `call-bind-apply-helpers@1.0.2`
+- `combined-stream@1.0.8`
+- `debug@4.4.3`
+- `delayed-stream@1.0.0`
+- `dunder-proto@1.0.1`
+- `es-define-property@1.0.1`
+- `es-errors@1.3.0`
+- `es-object-atoms@1.1.2`
+- `es-set-tostringtag@2.1.0`
+- `follow-redirects@1.16.3`
+- `form-data@4.0.7`
+- `function-bind@1.1.2`
+- `get-intrinsic@1.3.0`
+- `get-proto@1.0.1`
+- `gopd@1.2.0`
+- `has-symbols@1.1.0`
+- `has-tostringtag@1.0.2`
+- `hasown@2.0.4`
+- `https-proxy-agent@5.0.1`
+- `math-intrinsics@1.1.0`
+- `mime-db@1.52.0`
+- `mime-types@2.1.35`
+- `ms@2.1.3`
+
+</details>
+
+<a id="packages-30"></a>
+<details>
+<summary>JavaScript &#183; axios 1.22.0, Bun (26 packages)</summary>
+
+- `agent-base@6.0.2`
+- `asynckit@0.4.0`
+- `axios@1.22.0`
+- `call-bind-apply-helpers@1.0.2`
+- `combined-stream@1.0.8`
+- `debug@4.4.3`
+- `delayed-stream@1.0.0`
+- `dunder-proto@1.0.1`
+- `es-define-property@1.0.1`
+- `es-errors@1.3.0`
+- `es-object-atoms@1.1.2`
+- `es-set-tostringtag@2.1.0`
+- `follow-redirects@1.16.3`
+- `form-data@4.0.7`
+- `function-bind@1.1.2`
+- `get-intrinsic@1.3.0`
+- `get-proto@1.0.1`
+- `gopd@1.2.0`
+- `has-symbols@1.1.0`
+- `has-tostringtag@1.0.2`
+- `hasown@2.0.4`
+- `https-proxy-agent@5.0.1`
+- `math-intrinsics@1.1.0`
+- `mime-db@1.52.0`
+- `mime-types@2.1.35`
+- `ms@2.1.3`
+
+</details>
+
+<a id="packages-31"></a>
+<details>
+<summary>JavaScript &#183; Electron 45.7.0, Node.js (13 packages)</summary>
+
+- `@electron-internal/extract-zip@1.0.11`
+- `@electron/get@5.1.0`
+- `@types/node@24.19.5`
+- `debug@4.4.3`
+- `electron@45.7.0`
+- `env-paths@3.0.0`
+- `graceful-fs@4.2.12`
+- `ms@2.1.3`
+- `progress@2.0.3`
+- `semver@7.8.6`
+- `sumchecker@3.0.1`
+- `undici-types@7.24.6`
+- `undici@7.30.5`
+
+</details>
+
+<a id="packages-32"></a>
+<details>
+<summary>JavaScript &#183; sharp 0.35.6, Node.js (9 packages)</summary>
+
+- `@img/colour@1.1.0`
+- `@img/sharp-darwin-arm64@0.35.6`
+- `@img/sharp-libvips-darwin-arm64@1.3.5`
+- `@img/sharp-libvips-linux-x64@1.3.5`
+- `@img/sharp-linux-x64@0.35.6`
+- `@img/sharp-win32-x64@0.35.6`
+- `detect-libc@2.1.2`
+- `semver@7.8.6`
+- `sharp@0.35.6`
+
+</details>
+
+<a id="packages-33"></a>
+<details>
+<summary>JavaScript &#183; sharp 0.35.6, Deno (9 packages)</summary>
+
+- `@img/colour@1.1.0`
+- `@img/sharp-darwin-arm64@0.35.6`
+- `@img/sharp-libvips-darwin-arm64@1.3.5`
+- `@img/sharp-libvips-linux-x64@1.3.5`
+- `@img/sharp-linux-x64@0.35.6`
+- `@img/sharp-win32-x64@0.35.6`
+- `detect-libc@2.1.2`
+- `semver@7.8.6`
+- `sharp@0.35.6`
+
+</details>
+
+<a id="packages-34"></a>
+<details>
+<summary>JavaScript &#183; sharp 0.35.6, Bun (9 packages)</summary>
+
+- `@img/colour@1.1.0`
+- `@img/sharp-darwin-arm64@0.35.6`
+- `@img/sharp-libvips-darwin-arm64@1.3.5`
+- `@img/sharp-libvips-linux-x64@1.3.5`
+- `@img/sharp-linux-x64@0.35.6`
+- `@img/sharp-win32-x64@0.35.6`
+- `detect-libc@2.1.2`
+- `semver@7.8.6`
+- `sharp@0.35.6`
+
+</details>
+
+<a id="packages-35"></a>
+<details>
+<summary>JavaScript &#183; Fastify 5.12.9, Node.js (50 packages)</summary>
+
+- `@fastify/ajv-compiler@4.0.9`
+- `@fastify/deepmerge@3.2.4`
+- `@fastify/error@4.3.0`
+- `@fastify/fast-json-stringify-compiler@5.2.0`
+- `@fastify/formbody@9.0.2`
+- `@fastify/forwarded@3.1.2`
+- `@fastify/merge-json-schemas@0.2.2`
+- `@fastify/proxy-addr@5.1.3`
+- `@pinojs/redact@0.4.0`
+- `abstract-logging@2.0.1`
+- `ajv-formats@3.0.1`
+- `ajv@8.20.0`
+- `atomic-sleep@1.0.0`
+- `avvio@9.3.1`
+- `cookie@2.0.2`
+- `dequal@2.0.3`
+- `fast-decode-uri-component@1.0.1`
+- `fast-deep-equal@3.1.3`
+- `fast-json-stringify@7.4.1`
+- `fast-querystring@1.1.2`
+- `fast-uri@3.1.9`
+- `fast-uri@4.2.4`
+- `fastify-plugin@6.0.1`
+- `fastify@5.12.9`
+- `fastq@1.20.3`
+- `find-my-way@9.10.2`
+- `ipaddr.js@2.5.0`
+- `json-schema-ref-resolver@3.0.1`
+- `json-schema-traverse@1.0.0`
+- `light-my-request@6.8.4`
+- `on-exit-leak-free@2.1.2`
+- `pino-abstract-transport@3.0.0`
+- `pino-std-serializers@7.1.0`
+- `pino@10.4.0`
+- `process-warning@5.1.1`
+- `quick-format-unescaped@4.0.4`
+- `real-require@1.0.0`
+- `require-from-string@2.0.2`
+- `ret@0.5.1`
+- `reusify@1.1.0`
+- `rfdc@1.4.1`
+- `safe-regex2@5.1.2`
+- `safe-stable-stringify@2.5.0`
+- `secure-json-parse@4.1.1`
+- `semver@7.8.6`
+- `set-cookie-parser@4.0.0`
+- `sonic-boom@4.2.1`
+- `split2@4.2.0`
+- `thread-stream@4.2.1`
+- `toad-cache@3.7.4`
+
+</details>
+
+<a id="packages-36"></a>
+<details>
+<summary>JavaScript &#183; Fastify 5.12.9, Deno (50 packages)</summary>
+
+- `@fastify/ajv-compiler@4.0.9`
+- `@fastify/deepmerge@3.2.4`
+- `@fastify/error@4.3.0`
+- `@fastify/fast-json-stringify-compiler@5.2.0`
+- `@fastify/formbody@9.0.2`
+- `@fastify/forwarded@3.1.2`
+- `@fastify/merge-json-schemas@0.2.2`
+- `@fastify/proxy-addr@5.1.3`
+- `@pinojs/redact@0.4.0`
+- `abstract-logging@2.0.1`
+- `ajv-formats@3.0.1`
+- `ajv@8.20.0`
+- `atomic-sleep@1.0.0`
+- `avvio@9.3.1`
+- `cookie@2.0.2`
+- `dequal@2.0.3`
+- `fast-decode-uri-component@1.0.1`
+- `fast-deep-equal@3.1.3`
+- `fast-json-stringify@7.4.1`
+- `fast-querystring@1.1.2`
+- `fast-uri@3.1.9`
+- `fast-uri@4.2.4`
+- `fastify-plugin@6.0.1`
+- `fastify@5.12.9`
+- `fastq@1.20.3`
+- `find-my-way@9.10.2`
+- `ipaddr.js@2.5.0`
+- `json-schema-ref-resolver@3.0.1`
+- `json-schema-traverse@1.0.0`
+- `light-my-request@6.8.4`
+- `on-exit-leak-free@2.1.2`
+- `pino-abstract-transport@3.0.0`
+- `pino-std-serializers@7.1.0`
+- `pino@10.4.0`
+- `process-warning@5.1.1`
+- `quick-format-unescaped@4.0.4`
+- `real-require@1.0.0`
+- `require-from-string@2.0.2`
+- `ret@0.5.1`
+- `reusify@1.1.0`
+- `rfdc@1.4.1`
+- `safe-regex2@5.1.2`
+- `safe-stable-stringify@2.5.0`
+- `secure-json-parse@4.1.1`
+- `semver@7.8.6`
+- `set-cookie-parser@4.0.0`
+- `sonic-boom@4.2.1`
+- `split2@4.2.0`
+- `thread-stream@4.2.1`
+- `toad-cache@3.7.4`
+
+</details>
+
+<a id="packages-37"></a>
+<details>
+<summary>JavaScript &#183; Fastify 5.12.9, Bun (50 packages)</summary>
+
+- `@fastify/ajv-compiler@4.0.9`
+- `@fastify/deepmerge@3.2.4`
+- `@fastify/error@4.3.0`
+- `@fastify/fast-json-stringify-compiler@5.2.0`
+- `@fastify/formbody@9.0.2`
+- `@fastify/forwarded@3.1.2`
+- `@fastify/merge-json-schemas@0.2.2`
+- `@fastify/proxy-addr@5.1.3`
+- `@pinojs/redact@0.4.0`
+- `abstract-logging@2.0.1`
+- `ajv-formats@3.0.1`
+- `ajv@8.20.0`
+- `atomic-sleep@1.0.0`
+- `avvio@9.3.1`
+- `cookie@2.0.2`
+- `dequal@2.0.3`
+- `fast-decode-uri-component@1.0.1`
+- `fast-deep-equal@3.1.3`
+- `fast-json-stringify@7.4.1`
+- `fast-querystring@1.1.2`
+- `fast-uri@3.1.9`
+- `fast-uri@4.2.4`
+- `fastify-plugin@6.0.1`
+- `fastify@5.12.9`
+- `fastq@1.20.3`
+- `find-my-way@9.10.2`
+- `ipaddr.js@2.5.0`
+- `json-schema-ref-resolver@3.0.1`
+- `json-schema-traverse@1.0.0`
+- `light-my-request@6.8.4`
+- `on-exit-leak-free@2.1.2`
+- `pino-abstract-transport@3.0.0`
+- `pino-std-serializers@7.1.0`
+- `pino@10.4.0`
+- `process-warning@5.1.1`
+- `quick-format-unescaped@4.0.4`
+- `real-require@1.0.0`
+- `require-from-string@2.0.2`
+- `ret@0.5.1`
+- `reusify@1.1.0`
+- `rfdc@1.4.1`
+- `safe-regex2@5.1.2`
+- `safe-stable-stringify@2.5.0`
+- `secure-json-parse@4.1.1`
+- `semver@7.8.6`
+- `set-cookie-parser@4.0.0`
+- `sonic-boom@4.2.1`
+- `split2@4.2.0`
+- `thread-stream@4.2.1`
+- `toad-cache@3.7.4`
+
+</details>
+
+<a id="packages-38"></a>
+<details>
+<summary>TypeScript &#183; Express 5.3.0, Node.js (65 packages)</summary>
+
+- `accepts@2.0.0`
+- `body-parser@2.4.0`
+- `bytes@3.1.2`
+- `call-bind-apply-helpers@1.0.2`
+- `call-bound@1.0.4`
+- `content-disposition@2.0.1`
+- `content-type@2.1.0`
+- `cookie-signature@1.2.2`
+- `cookie@0.7.2`
+- `debug@4.4.3`
+- `depd@2.0.0`
+- `dunder-proto@1.0.1`
+- `ee-first@1.1.1`
+- `encodeurl@2.0.3`
+- `es-define-property@1.0.1`
+- `es-errors@1.3.0`
+- `es-object-atoms@1.1.2`
+- `escape-html@1.0.3`
+- `etag@1.8.1`
+- `express@5.3.0`
+- `finalhandler@2.1.1`
+- `forwarded@0.2.0`
+- `fresh@2.0.0`
+- `function-bind@1.1.2`
+- `get-intrinsic@1.3.0`
+- `get-proto@1.0.1`
+- `gopd@1.2.0`
+- `has-symbols@1.1.0`
+- `hasown@2.0.4`
+- `http-errors@2.0.1`
+- `iconv-lite@0.7.3`
+- `inherits@2.0.4`
+- `ipaddr.js@1.9.1`
+- `is-promise@4.0.0`
+- `math-intrinsics@1.1.0`
+- `media-typer@1.1.1`
+- `merge-descriptors@2.0.0`
+- `mime-db@1.54.0`
+- `mime-types@3.0.2`
+- `ms@2.1.3`
+- `negotiator@1.1.0`
+- `object-inspect@1.14.0`
+- `on-finished@2.4.2`
+- `once@1.4.0`
+- `parseurl@1.3.3`
+- `path-to-regexp@8.4.2`
+- `proxy-addr@2.0.8`
+- `qs@6.17.2`
+- `range-parser@1.3.0`
+- `raw-body@3.0.2`
+- `router@2.3.0`
+- `safer-buffer@2.1.2`
+- `send@1.2.1`
+- `serve-static@2.2.1`
+- `setprototypeof@1.2.0`
+- `side-channel-list@1.0.1`
+- `side-channel-map@1.0.1`
+- `side-channel-weakmap@1.0.2`
+- `side-channel@1.1.1`
+- `statuses@2.0.2`
+- `toidentifier@1.0.1`
+- `type-is@2.1.0`
+- `unpipe@1.0.0`
+- `vary@1.1.2`
+- `wrappy@1.0.2`
+
+</details>
+
+<a id="packages-39"></a>
+<details>
+<summary>TypeScript &#183; Express 5.3.0, Deno (65 packages)</summary>
+
+- `accepts@2.0.0`
+- `body-parser@2.4.0`
+- `bytes@3.1.2`
+- `call-bind-apply-helpers@1.0.2`
+- `call-bound@1.0.4`
+- `content-disposition@2.0.1`
+- `content-type@2.1.0`
+- `cookie-signature@1.2.2`
+- `cookie@0.7.2`
+- `debug@4.4.3`
+- `depd@2.0.0`
+- `dunder-proto@1.0.1`
+- `ee-first@1.1.1`
+- `encodeurl@2.0.3`
+- `es-define-property@1.0.1`
+- `es-errors@1.3.0`
+- `es-object-atoms@1.1.2`
+- `escape-html@1.0.3`
+- `etag@1.8.1`
+- `express@5.3.0`
+- `finalhandler@2.1.1`
+- `forwarded@0.2.0`
+- `fresh@2.0.0`
+- `function-bind@1.1.2`
+- `get-intrinsic@1.3.0`
+- `get-proto@1.0.1`
+- `gopd@1.2.0`
+- `has-symbols@1.1.0`
+- `hasown@2.0.4`
+- `http-errors@2.0.1`
+- `iconv-lite@0.7.3`
+- `inherits@2.0.4`
+- `ipaddr.js@1.9.1`
+- `is-promise@4.0.0`
+- `math-intrinsics@1.1.0`
+- `media-typer@1.1.1`
+- `merge-descriptors@2.0.0`
+- `mime-db@1.54.0`
+- `mime-types@3.0.2`
+- `ms@2.1.3`
+- `negotiator@1.1.0`
+- `object-inspect@1.14.0`
+- `on-finished@2.4.2`
+- `once@1.4.0`
+- `parseurl@1.3.3`
+- `path-to-regexp@8.4.2`
+- `proxy-addr@2.0.8`
+- `qs@6.17.2`
+- `range-parser@1.3.0`
+- `raw-body@3.0.2`
+- `router@2.3.0`
+- `safer-buffer@2.1.2`
+- `send@1.2.1`
+- `serve-static@2.2.1`
+- `setprototypeof@1.2.0`
+- `side-channel-list@1.0.1`
+- `side-channel-map@1.0.1`
+- `side-channel-weakmap@1.0.2`
+- `side-channel@1.1.1`
+- `statuses@2.0.2`
+- `toidentifier@1.0.1`
+- `type-is@2.1.0`
+- `unpipe@1.0.0`
+- `vary@1.1.2`
+- `wrappy@1.0.2`
+
+</details>
+
+<a id="packages-40"></a>
+<details>
+<summary>TypeScript &#183; Express 5.3.0, Bun (65 packages)</summary>
+
+- `accepts@2.0.0`
+- `body-parser@2.4.0`
+- `bytes@3.1.2`
+- `call-bind-apply-helpers@1.0.2`
+- `call-bound@1.0.4`
+- `content-disposition@2.0.1`
+- `content-type@2.1.0`
+- `cookie-signature@1.2.2`
+- `cookie@0.7.2`
+- `debug@4.4.3`
+- `depd@2.0.0`
+- `dunder-proto@1.0.1`
+- `ee-first@1.1.1`
+- `encodeurl@2.0.3`
+- `es-define-property@1.0.1`
+- `es-errors@1.3.0`
+- `es-object-atoms@1.1.2`
+- `escape-html@1.0.3`
+- `etag@1.8.1`
+- `express@5.3.0`
+- `finalhandler@2.1.1`
+- `forwarded@0.2.0`
+- `fresh@2.0.0`
+- `function-bind@1.1.2`
+- `get-intrinsic@1.3.0`
+- `get-proto@1.0.1`
+- `gopd@1.2.0`
+- `has-symbols@1.1.0`
+- `hasown@2.0.4`
+- `http-errors@2.0.1`
+- `iconv-lite@0.7.3`
+- `inherits@2.0.4`
+- `ipaddr.js@1.9.1`
+- `is-promise@4.0.0`
+- `math-intrinsics@1.1.0`
+- `media-typer@1.1.1`
+- `merge-descriptors@2.0.0`
+- `mime-db@1.54.0`
+- `mime-types@3.0.2`
+- `ms@2.1.3`
+- `negotiator@1.1.0`
+- `object-inspect@1.14.0`
+- `on-finished@2.4.2`
+- `once@1.4.0`
+- `parseurl@1.3.3`
+- `path-to-regexp@8.4.2`
+- `proxy-addr@2.0.8`
+- `qs@6.17.2`
+- `range-parser@1.3.0`
+- `raw-body@3.0.2`
+- `router@2.3.0`
+- `safer-buffer@2.1.2`
+- `send@1.2.1`
+- `serve-static@2.2.1`
+- `setprototypeof@1.2.0`
+- `side-channel-list@1.0.1`
+- `side-channel-map@1.0.1`
+- `side-channel-weakmap@1.0.2`
+- `side-channel@1.1.1`
+- `statuses@2.0.2`
+- `toidentifier@1.0.1`
+- `type-is@2.1.0`
+- `unpipe@1.0.0`
+- `vary@1.1.2`
+- `wrappy@1.0.2`
+
+</details>
+
+<a id="packages-41"></a>
+<details>
+<summary>TypeScript &#183; axios 1.22.0, Node.js (26 packages)</summary>
+
+- `agent-base@6.0.2`
+- `asynckit@0.4.0`
+- `axios@1.22.0`
+- `call-bind-apply-helpers@1.0.2`
+- `combined-stream@1.0.8`
+- `debug@4.4.3`
+- `delayed-stream@1.0.0`
+- `dunder-proto@1.0.1`
+- `es-define-property@1.0.1`
+- `es-errors@1.3.0`
+- `es-object-atoms@1.1.2`
+- `es-set-tostringtag@2.1.0`
+- `follow-redirects@1.16.3`
+- `form-data@4.0.7`
+- `function-bind@1.1.2`
+- `get-intrinsic@1.3.0`
+- `get-proto@1.0.1`
+- `gopd@1.2.0`
+- `has-symbols@1.1.0`
+- `has-tostringtag@1.0.2`
+- `hasown@2.0.4`
+- `https-proxy-agent@5.0.1`
+- `math-intrinsics@1.1.0`
+- `mime-db@1.52.0`
+- `mime-types@2.1.35`
+- `ms@2.1.3`
+
+</details>
+
+<a id="packages-42"></a>
+<details>
+<summary>TypeScript &#183; axios 1.22.0, Deno (26 packages)</summary>
+
+- `agent-base@6.0.2`
+- `asynckit@0.4.0`
+- `axios@1.22.0`
+- `call-bind-apply-helpers@1.0.2`
+- `combined-stream@1.0.8`
+- `debug@4.4.3`
+- `delayed-stream@1.0.0`
+- `dunder-proto@1.0.1`
+- `es-define-property@1.0.1`
+- `es-errors@1.3.0`
+- `es-object-atoms@1.1.2`
+- `es-set-tostringtag@2.1.0`
+- `follow-redirects@1.16.3`
+- `form-data@4.0.7`
+- `function-bind@1.1.2`
+- `get-intrinsic@1.3.0`
+- `get-proto@1.0.1`
+- `gopd@1.2.0`
+- `has-symbols@1.1.0`
+- `has-tostringtag@1.0.2`
+- `hasown@2.0.4`
+- `https-proxy-agent@5.0.1`
+- `math-intrinsics@1.1.0`
+- `mime-db@1.52.0`
+- `mime-types@2.1.35`
+- `ms@2.1.3`
+
+</details>
+
+<a id="packages-43"></a>
+<details>
+<summary>TypeScript &#183; axios 1.22.0, Bun (26 packages)</summary>
+
+- `agent-base@6.0.2`
+- `asynckit@0.4.0`
+- `axios@1.22.0`
+- `call-bind-apply-helpers@1.0.2`
+- `combined-stream@1.0.8`
+- `debug@4.4.3`
+- `delayed-stream@1.0.0`
+- `dunder-proto@1.0.1`
+- `es-define-property@1.0.1`
+- `es-errors@1.3.0`
+- `es-object-atoms@1.1.2`
+- `es-set-tostringtag@2.1.0`
+- `follow-redirects@1.16.3`
+- `form-data@4.0.7`
+- `function-bind@1.1.2`
+- `get-intrinsic@1.3.0`
+- `get-proto@1.0.1`
+- `gopd@1.2.0`
+- `has-symbols@1.1.0`
+- `has-tostringtag@1.0.2`
+- `hasown@2.0.4`
+- `https-proxy-agent@5.0.1`
+- `math-intrinsics@1.1.0`
+- `mime-db@1.52.0`
+- `mime-types@2.1.35`
+- `ms@2.1.3`
+
+</details>
+
+<a id="packages-44"></a>
+<details>
+<summary>TypeScript &#183; Electron 45.7.0, Node.js (13 packages)</summary>
+
+- `@electron-internal/extract-zip@1.0.11`
+- `@electron/get@5.1.0`
+- `@types/node@24.19.5`
+- `debug@4.4.3`
+- `electron@45.7.0`
+- `env-paths@3.0.0`
+- `graceful-fs@4.2.12`
+- `ms@2.1.3`
+- `progress@2.0.3`
+- `semver@7.8.6`
+- `sumchecker@3.0.1`
+- `undici-types@7.24.6`
+- `undici@7.30.5`
+
+</details>
+
+<a id="packages-45"></a>
+<details>
+<summary>TypeScript &#183; sharp 0.35.6, Node.js (9 packages)</summary>
+
+- `@img/colour@1.1.0`
+- `@img/sharp-darwin-arm64@0.35.6`
+- `@img/sharp-libvips-darwin-arm64@1.3.5`
+- `@img/sharp-libvips-linux-x64@1.3.5`
+- `@img/sharp-linux-x64@0.35.6`
+- `@img/sharp-win32-x64@0.35.6`
+- `detect-libc@2.1.2`
+- `semver@7.8.6`
+- `sharp@0.35.6`
+
+</details>
+
+<a id="packages-46"></a>
+<details>
+<summary>TypeScript &#183; sharp 0.35.6, Deno (9 packages)</summary>
+
+- `@img/colour@1.1.0`
+- `@img/sharp-darwin-arm64@0.35.6`
+- `@img/sharp-libvips-darwin-arm64@1.3.5`
+- `@img/sharp-libvips-linux-x64@1.3.5`
+- `@img/sharp-linux-x64@0.35.6`
+- `@img/sharp-win32-x64@0.35.6`
+- `detect-libc@2.1.2`
+- `semver@7.8.6`
+- `sharp@0.35.6`
+
+</details>
+
+<a id="packages-47"></a>
+<details>
+<summary>TypeScript &#183; sharp 0.35.6, Bun (9 packages)</summary>
+
+- `@img/colour@1.1.0`
+- `@img/sharp-darwin-arm64@0.35.6`
+- `@img/sharp-libvips-darwin-arm64@1.3.5`
+- `@img/sharp-libvips-linux-x64@1.3.5`
+- `@img/sharp-linux-x64@0.35.6`
+- `@img/sharp-win32-x64@0.35.6`
+- `detect-libc@2.1.2`
+- `semver@7.8.6`
+- `sharp@0.35.6`
+
+</details>
+
+<a id="packages-48"></a>
+<details>
+<summary>TypeScript &#183; Fastify 5.12.9, Node.js (50 packages)</summary>
+
+- `@fastify/ajv-compiler@4.0.9`
+- `@fastify/deepmerge@3.2.4`
+- `@fastify/error@4.3.0`
+- `@fastify/fast-json-stringify-compiler@5.2.0`
+- `@fastify/formbody@9.0.2`
+- `@fastify/forwarded@3.1.2`
+- `@fastify/merge-json-schemas@0.2.2`
+- `@fastify/proxy-addr@5.1.3`
+- `@pinojs/redact@0.4.0`
+- `abstract-logging@2.0.1`
+- `ajv-formats@3.0.1`
+- `ajv@8.20.0`
+- `atomic-sleep@1.0.0`
+- `avvio@9.3.1`
+- `cookie@2.0.2`
+- `dequal@2.0.3`
+- `fast-decode-uri-component@1.0.1`
+- `fast-deep-equal@3.1.3`
+- `fast-json-stringify@7.4.1`
+- `fast-querystring@1.1.2`
+- `fast-uri@3.1.9`
+- `fast-uri@4.2.4`
+- `fastify-plugin@6.0.1`
+- `fastify@5.12.9`
+- `fastq@1.20.3`
+- `find-my-way@9.10.2`
+- `ipaddr.js@2.5.0`
+- `json-schema-ref-resolver@3.0.1`
+- `json-schema-traverse@1.0.0`
+- `light-my-request@6.8.4`
+- `on-exit-leak-free@2.1.2`
+- `pino-abstract-transport@3.0.0`
+- `pino-std-serializers@7.1.0`
+- `pino@10.4.0`
+- `process-warning@5.1.1`
+- `quick-format-unescaped@4.0.4`
+- `real-require@1.0.0`
+- `require-from-string@2.0.2`
+- `ret@0.5.1`
+- `reusify@1.1.0`
+- `rfdc@1.4.1`
+- `safe-regex2@5.1.2`
+- `safe-stable-stringify@2.5.0`
+- `secure-json-parse@4.1.1`
+- `semver@7.8.6`
+- `set-cookie-parser@4.0.0`
+- `sonic-boom@4.2.1`
+- `split2@4.2.0`
+- `thread-stream@4.2.1`
+- `toad-cache@3.7.4`
+
+</details>
+
+<a id="packages-49"></a>
+<details>
+<summary>TypeScript &#183; Fastify 5.12.9, Deno (50 packages)</summary>
+
+- `@fastify/ajv-compiler@4.0.9`
+- `@fastify/deepmerge@3.2.4`
+- `@fastify/error@4.3.0`
+- `@fastify/fast-json-stringify-compiler@5.2.0`
+- `@fastify/formbody@9.0.2`
+- `@fastify/forwarded@3.1.2`
+- `@fastify/merge-json-schemas@0.2.2`
+- `@fastify/proxy-addr@5.1.3`
+- `@pinojs/redact@0.4.0`
+- `abstract-logging@2.0.1`
+- `ajv-formats@3.0.1`
+- `ajv@8.20.0`
+- `atomic-sleep@1.0.0`
+- `avvio@9.3.1`
+- `cookie@2.0.2`
+- `dequal@2.0.3`
+- `fast-decode-uri-component@1.0.1`
+- `fast-deep-equal@3.1.3`
+- `fast-json-stringify@7.4.1`
+- `fast-querystring@1.1.2`
+- `fast-uri@3.1.9`
+- `fast-uri@4.2.4`
+- `fastify-plugin@6.0.1`
+- `fastify@5.12.9`
+- `fastq@1.20.3`
+- `find-my-way@9.10.2`
+- `ipaddr.js@2.5.0`
+- `json-schema-ref-resolver@3.0.1`
+- `json-schema-traverse@1.0.0`
+- `light-my-request@6.8.4`
+- `on-exit-leak-free@2.1.2`
+- `pino-abstract-transport@3.0.0`
+- `pino-std-serializers@7.1.0`
+- `pino@10.4.0`
+- `process-warning@5.1.1`
+- `quick-format-unescaped@4.0.4`
+- `real-require@1.0.0`
+- `require-from-string@2.0.2`
+- `ret@0.5.1`
+- `reusify@1.1.0`
+- `rfdc@1.4.1`
+- `safe-regex2@5.1.2`
+- `safe-stable-stringify@2.5.0`
+- `secure-json-parse@4.1.1`
+- `semver@7.8.6`
+- `set-cookie-parser@4.0.0`
+- `sonic-boom@4.2.1`
+- `split2@4.2.0`
+- `thread-stream@4.2.1`
+- `toad-cache@3.7.4`
+
+</details>
+
+<a id="packages-50"></a>
+<details>
+<summary>TypeScript &#183; Fastify 5.12.9, Bun (50 packages)</summary>
+
+- `@fastify/ajv-compiler@4.0.9`
+- `@fastify/deepmerge@3.2.4`
+- `@fastify/error@4.3.0`
+- `@fastify/fast-json-stringify-compiler@5.2.0`
+- `@fastify/formbody@9.0.2`
+- `@fastify/forwarded@3.1.2`
+- `@fastify/merge-json-schemas@0.2.2`
+- `@fastify/proxy-addr@5.1.3`
+- `@pinojs/redact@0.4.0`
+- `abstract-logging@2.0.1`
+- `ajv-formats@3.0.1`
+- `ajv@8.20.0`
+- `atomic-sleep@1.0.0`
+- `avvio@9.3.1`
+- `cookie@2.0.2`
+- `dequal@2.0.3`
+- `fast-decode-uri-component@1.0.1`
+- `fast-deep-equal@3.1.3`
+- `fast-json-stringify@7.4.1`
+- `fast-querystring@1.1.2`
+- `fast-uri@3.1.9`
+- `fast-uri@4.2.4`
+- `fastify-plugin@6.0.1`
+- `fastify@5.12.9`
+- `fastq@1.20.3`
+- `find-my-way@9.10.2`
+- `ipaddr.js@2.5.0`
+- `json-schema-ref-resolver@3.0.1`
+- `json-schema-traverse@1.0.0`
+- `light-my-request@6.8.4`
+- `on-exit-leak-free@2.1.2`
+- `pino-abstract-transport@3.0.0`
+- `pino-std-serializers@7.1.0`
+- `pino@10.4.0`
+- `process-warning@5.1.1`
+- `quick-format-unescaped@4.0.4`
+- `real-require@1.0.0`
+- `require-from-string@2.0.2`
+- `ret@0.5.1`
+- `reusify@1.1.0`
+- `rfdc@1.4.1`
+- `safe-regex2@5.1.2`
+- `safe-stable-stringify@2.5.0`
+- `secure-json-parse@4.1.1`
+- `semver@7.8.6`
+- `set-cookie-parser@4.0.0`
+- `sonic-boom@4.2.1`
+- `split2@4.2.0`
+- `thread-stream@4.2.1`
+- `toad-cache@3.7.4`
+
+</details>
+
+<a id="packages-51"></a>
+<details>
+<summary>Common Lisp &#183; yason + cl-csv + cl-ppcre 2.1.2 ⚠ (Quicklisp 2026-11-29), SBCL image (10 packages)</summary>
+
+- `yason 20261129-git`
+- `cl-csv 20261129-git`
+- `cl-ppcre 2.1.2 (20250622-git)`
+- `alexandria 20261129-git`
+- `trivial-gray-streams 20261129-git`
+- `cl-interpol 20221106-git`
+- `cl-unicode 20241012-git`
+- `iterate release-d27d7ff4-git`
+- `named-readtables 20261129-git`
+- `mgl-pax 20261129-git`
+
+</details>
+
+<a id="packages-52"></a>
+<details>
+<summary>Common Lisp &#183; Hunchentoot 1.3.1 ⚠ (Quicklisp 2026-11-29), SBCL image (18 packages)</summary>
+
+- `hunchentoot 1.3.1`
+- `alexandria 20261129-git`
+- `babel 20260101-git`
+- `bordeaux-threads 0.9.4`
+- `chunga 20260101-git`
+- `cl-base64 20201016-git`
+- `cl-fad 20261129-git`
+- `cl-ppcre 2.1.2 (20250622-git)`
+- `flexi-streams 20241012-git`
+- `global-vars 20261129-git`
+- `md5 20210630-git`
+- `rfc2388 20180831-git`
+- `split-sequence 2.0.1`
+- `trivial-backtrace 20261129-git`
+- `trivial-features 20261129-git`
+- `trivial-garbage 20261129-git`
+- `trivial-gray-streams 20261129-git`
+- `usocket 0.9.0`
+
+</details>
+
+<a id="packages-53"></a>
+<details>
+<summary>Common Lisp &#183; Dexador (Quicklisp 2026-11-29) + SB-ALIEN GUI, SBCL image (30 packages)</summary>
+
+- `dexador 20261129-git`
+- `alexandria 20261129-git`
+- `babel 20260101-git`
+- `bordeaux-threads 0.9.4`
+- `cffi 20261129-git`
+- `chipz 20261129-git`
+- `chunga 20260101-git`
+- `cl-base64 20201016-git`
+- `cl-cookie 20261129-git`
+- `cl-ppcre 2.1.2 (20250622-git)`
+- `cl-utilities 1.2.4`
+- `fast-http 20261129-git`
+- `fast-io 20221106-git`
+- `flexi-streams 20241012-git`
+- `global-vars 20261129-git`
+- `idna 20261129-git`
+- `local-time 20261129-git`
+- `proc-parse 20190813-git`
+- `quri 20260101-git`
+- `smart-buffer 20211020-git`
+- `split-sequence 2.0.1`
+- `static-vectors 1.9.3`
+- `trivial-features 20261129-git`
+- `trivial-garbage 20261129-git`
+- `trivial-gray-streams 20261129-git`
+- `trivial-mimes 20260101-git`
+- `usocket 0.9.0`
+- `xsubseq 20170830-git`
+- `winhttp 20241012-git (Windows only)`
+- `cl+ssl 20261129-git (macOS only)`
+
+</details>
+
+<a id="packages-54"></a>
+<details>
+<summary>Common Lisp &#183; McCLIM (Quicklisp 2026-11-29, CLX backend), SBCL image (45 packages)</summary>
+
+- `mcclim 20261129-git`
+- `clx 20261129-git`
+- `3bz 20261129-git`
+- `acclimation 20241012-git`
+- `alexandria 20261129-git`
+- `babel 20260101-git`
+- `bordeaux-threads 0.9.4`
+- `cffi 20261129-git`
+- `cl-dejavu 20210124-git`
+- `cl-jpeg 20261129-git`
+- `cl-pdf 20231021-git`
+- `cl-ppcre 2.1.2 (20250622-git)`
+- `cl-tga 20160318-git`
+- `cl-unicode 20241012-git`
+- `cl-vectors 20241012-git`
+- `closer-mop 20261129-git`
+- `cluffer 20241012-git`
+- `clump 20160825-git`
+- `deflate 20241012-git`
+- `documentation-utils 20260101-git`
+- `flexi-streams 20241012-git`
+- `global-vars 20261129-git`
+- `ieee-floats 20220220-git`
+- `iterate release-d27d7ff4-git`
+- `mmap 20261129-git`
+- `monkeylib-binary-data 20111203-git`
+- `nibbles 20261129-git`
+- `opticl 20220220-git`
+- `opticl-core 20171019-git`
+- `parse-float 20260101-git`
+- `pathname-utils 20261129-git`
+- `pngload 20241012-git`
+- `retrospectiff 20211209-git`
+- `salza2 2.1`
+- `skippy 1.3.12`
+- `spatial-trees 20140826-git`
+- `static-vectors 1.9.3`
+- `swap-bytes 1.2`
+- `trivial-features 20261129-git`
+- `trivial-garbage 20261129-git`
+- `trivial-gray-streams 20261129-git`
+- `trivial-indent 20261129-git`
+- `zpb-exif release-1.2.5`
+- `zpb-ttf 20261129-git`
+- `zpng 1.2.2`
+
+</details>
+
+<a id="packages-55"></a>
+<details>
+<summary>Common Lisp &#183; opticl 20220220-git ⚠ (Quicklisp 2026-11-29), SBCL image (28 packages)</summary>
+
+- `opticl 20220220-git`
+- `opticl-core 20171019-git`
+- `alexandria 20261129-git`
+- `babel 20260101-git`
+- `cffi 20261129-git`
+- `trivial-features 20261129-git`
+- `cl-jpeg 20261129-git`
+- `cl-tga 20160318-git`
+- `pngload 20241012-git`
+- `3bz 20261129-git`
+- `nibbles 20261129-git`
+- `mmap 20261129-git`
+- `static-vectors v1.9.3`
+- `swap-bytes v1.2`
+- `documentation-utils 20260101-git`
+- `trivial-indent 20261129-git`
+- `zpng 1.2.2`
+- `salza2 2.1`
+- `retrospectiff 20211209-git`
+- `deflate 20241012-git`
+- `flexi-streams 20241012-git`
+- `trivial-gray-streams 20261129-git`
+- `ieee-floats 20220220-git`
+- `monkeylib-binary-data 20111203-git`
+- `parse-float 20260101-git`
+- `pathname-utils 20261129-git`
+- `skippy 1.3.12`
+- `zpb-exif release-1.2.5`
+
+</details>
+
+<a id="packages-56"></a>
+<details>
+<summary>Haskell &#183; aeson 2.3.3.0 + cassava 0.5.4.1 (last release over a year ago) + regex-tdfa 1.3.2.7, GHC -O2 (cabal) (53 packages)</summary>
+
+- `aeson@2.3.3.0`
+- `ansi-terminal@1.1.5`
+- `ansi-terminal-types@1.1.3`
+- `assoc@1.1.1`
+- `attoparsec@0.14.4`
+- `base-orphans@0.9.4`
+- `bifunctors@5.6.3`
+- `cassava@0.5.4.1`
+- `character-ps@0.1`
+- `colour@2.3.7`
+- `comonad@5.0.10`
+- `contravariant@1.5.6`
+- `data-fix@0.3.4`
+- `distributive@0.6.3`
+- `dlist@1.0`
+- `hashable@1.5.1.0`
+- `hsc2hs@0.68.10`
+- `indexed-traversable@0.1.5`
+- `indexed-traversable-instances@0.1.2.1`
+- `integer-conversion@0.1.1`
+- `integer-logarithms@1.0.5`
+- `network-uri@2.6.4.2`
+- `OneTuple@0.4.3`
+- `Only@0.1`
+- `optparse-applicative@0.19.0.0`
+- `prettyprinter@1.7.2`
+- `prettyprinter-ansi-terminal@1.1.4`
+- `primitive@0.9.1.0`
+- `QuickCheck@2.19.0.0`
+- `random@1.3.1`
+- `regex-base@0.94.0.3`
+- `regex-tdfa@1.3.2.7`
+- `scientific@0.3.10.0`
+- `semialign@1.4`
+- `semigroupoids@6.0.2`
+- `splitmix@0.1.3.2`
+- `StateVar@1.2.2`
+- `strict@0.5.1`
+- `tagged@0.8.11`
+- `tasty@1.5.5`
+- `terminal-size@0.3.4`
+- `text-iso8601@0.2.0.0`
+- `text-short@0.1.6.1`
+- `th-abstraction@0.7.2.0`
+- `th-compat@0.1.7`
+- `these@1.2.1`
+- `time-compat@1.9.9`
+- `transformers-compat@0.8`
+- `unordered-containers@0.2.21.1`
+- `uuid-types@1.0.6.1`
+- `vector@0.13.2.0`
+- `vector-stream@0.1.0.1`
+- `witherable@0.5`
+
+</details>
+
+<a id="packages-57"></a>
+<details>
+<summary>Haskell &#183; servant-server 0.20.3.0 + Warp 3.4.22 + lucid 2.11 (threaded RTS, -N), GHC -O2 (cabal) (131 packages)</summary>
+
+- `aeson@2.3.3.0`
+- `ansi-terminal@1.1.5`
+- `ansi-terminal-types@1.1.3`
+- `appar@0.1.8`
+- `assoc@1.1.1`
+- `async@2.2.6`
+- `attoparsec@0.14.4`
+- `auto-update@0.2.8`
+- `base-compat@0.15.0`
+- `base-orphans@0.9.4`
+- `base16@2.0`
+- `base64@2.1`
+- `base64-bytestring@1.2.1.0`
+- `bifunctors@5.6.3`
+- `bitvec@1.1.6.0`
+- `blaze-builder@0.4.4.1`
+- `blaze-html@0.9.2.0`
+- `blaze-markup@0.8.3.0`
+- `boring@0.2.2.1`
+- `bsb-http-chunked@0.0.0.4`
+- `byteorder@1.0.4`
+- `call-stack@0.4.0`
+- `case-insensitive@1.2.2.0`
+- `character-ps@0.1`
+- `colour@2.3.7`
+- `comonad@5.0.10`
+- `conduit@1.3.6.1`
+- `conduit-extra@1.3.8`
+- `constraints@0.14.4`
+- `contravariant@1.5.6`
+- `cookie@0.5.1`
+- `cryptohash-md5@0.11.101.0`
+- `crypton@2.3.2`
+- `crypton-asn1-encoding@0.11.0`
+- `crypton-asn1-parse@0.10.0`
+- `crypton-asn1-types@0.4.1`
+- `crypton-pem@0.3.0`
+- `crypton-x509@1.11.1`
+- `data-default@0.8.0.2`
+- `data-default-class@0.2.0.0`
+- `data-fix@0.3.4`
+- `dec@0.0.6`
+- `distributive@0.6.3`
+- `dlist@1.0`
+- `easy-file@0.2.6`
+- `fast-logger@3.3.0`
+- `file-embed@0.0.16.0`
+- `generics-sop@0.5.1.4`
+- `hashable@1.5.1.0`
+- `hsc2hs@0.68.10`
+- `http-api-data@0.7`
+- `http-date@0.0.13`
+- `http-media@0.8.1.1`
+- `http-semantics@0.4.2`
+- `http-types@0.12.6`
+- `http2@5.4.14`
+- `HUnit@1.6.2.0`
+- `indexed-traversable@0.1.5`
+- `indexed-traversable-instances@0.1.2.1`
+- `integer-conversion@0.1.1`
+- `integer-logarithms@1.0.5`
+- `iproute@1.8.0`
+- `lucid@2.11.20260427`
+- `mime-types@0.1.2.2`
+- `mmorph@1.2.2`
+- `monad-control@1.0.3.1`
+- `mono-traversable@1.0.21.0`
+- `network@3.2.16.0`
+- `network-byte-order@0.1.10`
+- `network-control@0.1.7`
+- `network-uri@2.6.4.2`
+- `old-locale@1.0.0.7`
+- `OneTuple@0.4.3`
+- `optparse-applicative@0.19.0.0`
+- `prettyprinter@1.7.2`
+- `prettyprinter-ansi-terminal@1.1.4`
+- `primitive@0.9.1.0`
+- `psqueues@0.2.8.3`
+- `QuickCheck@2.18.0.0`
+- `ram@0.22.1`
+- `random@1.3.1`
+- `recv@0.1.3`
+- `resourcet@1.3.0`
+- `scientific@0.3.10.0`
+- `semialign@1.4`
+- `semigroupoids@6.0.2`
+- `servant@0.20.3.0`
+- `servant-lucid@0.9.0.6`
+- `servant-server@0.20.3.0`
+- `simple-sendfile@0.2.34`
+- `singleton-bool@0.1.8`
+- `some@1.1`
+- `sop-core@0.5.0.2`
+- `split@0.2.5.1`
+- `splitmix@0.1.3.2`
+- `StateVar@1.2.2`
+- `streaming-commons@0.2.3.1`
+- `strict@0.5.1`
+- `tagged@0.8.11`
+- `tasty@1.5.5`
+- `terminal-size@0.3.4`
+- `text-iso8601@0.1.1.2`
+- `text-short@0.1.6.1`
+- `th-abstraction@0.7.2.0`
+- `th-compat@0.1.7`
+- `these@1.2.1`
+- `time-compat@1.9.9`
+- `time-hourglass@0.3.0`
+- `time-manager@0.5.2`
+- `transformers-base@0.4.6.1`
+- `transformers-compat@0.7.2`
+- `typed-process@0.2.13.0`
+- `unix-compat@0.7.4.1`
+- `unix-time@0.6.0`
+- `unliftio-core@0.2.1.0`
+- `unordered-containers@0.2.21.1`
+- `utf8-string@1.0.2`
+- `uuid-types@1.0.6.1`
+- `vault@0.3.2.0`
+- `vector@0.13.2.0`
+- `vector-algorithms@0.9.1.1`
+- `vector-stream@0.1.0.1`
+- `wai@3.2.5`
+- `wai-app-static@3.2.1`
+- `wai-extra@3.1.18`
+- `wai-logger@2.5.1`
+- `warp@3.4.22`
+- `witherable@0.5`
+- `word8@0.1.4`
+- `zlib@0.7.1.1`
+- `zlib-clib@1.4`
+
+</details>
+
+<a id="packages-58"></a>
+<details>
+<summary>Haskell &#183; http-client 0.7.19 (last release over a year ago), GHC -O2 (cabal) (24 packages)</summary>
+
+- `appar@0.1.8`
+- `async@2.2.6`
+- `base64-bytestring@1.2.1.0`
+- `blaze-builder@0.4.4.1`
+- `case-insensitive@1.2.2.0`
+- `cookie@0.5.1`
+- `data-default@0.8.0.2`
+- `data-default-class@0.2.0.0`
+- `hashable@1.5.1.0`
+- `hsc2hs@0.68.10`
+- `http-client@0.7.19`
+- `http-types@0.12.6`
+- `iproute@1.8.0`
+- `mime-types@0.1.2.2`
+- `network@3.2.16.0`
+- `network-uri@2.6.4.2`
+- `random@1.3.1`
+- `safe@0.3.21`
+- `splitmix@0.1.3.2`
+- `streaming-commons@0.2.3.1`
+- `th-compat@0.1.7`
+- `unordered-containers@0.2.21.1`
+- `zlib@0.7.1.1`
+- `zlib-clib@1.4`
+
+</details>
+
+<a id="packages-59"></a>
+<details>
+<summary>Haskell &#183; GTK 4 via gi-gtk4 4.0.13 (haskell-gi), GHC -O2 (cabal) (67 packages)</summary>
+
+- `ansi-terminal@1.1.5`
+- `ansi-terminal-types@1.1.3`
+- `async@2.2.6`
+- `attoparsec@0.14.4`
+- `bitvec@1.1.6.0`
+- `blaze-builder@0.4.4.1`
+- `blaze-html@0.9.2.0`
+- `blaze-markup@0.8.3.0`
+- `cabal-doctest@1.0.13`
+- `colour@2.3.7`
+- `conduit@1.3.6.1`
+- `conduit-extra@1.3.8`
+- `data-default@0.8.0.2`
+- `gi-cairo@1.0.31`
+- `gi-freetype2@2.0.6`
+- `gi-gdk4@4.0.11`
+- `gi-gdkpixbuf@2.0.33`
+- `gi-gio@2.0.39`
+- `gi-glib@2.0.31`
+- `gi-gmodule@2.0.7`
+- `gi-gobject@2.0.32`
+- `gi-graphene@1.0.9`
+- `gi-gsk@4.0.10`
+- `gi-gtk4@4.0.13`
+- `gi-harfbuzz@0.0.11`
+- `gi-pango@1.0.32`
+- `happy@2.2`
+- `happy-lib@2.2`
+- `hashable@1.5.1.0`
+- `haskell-gi@0.27.0`
+- `haskell-gi-base@0.26.9`
+- `haskell-gi-overloading@1.0`
+- `haskell-lexer@1.2.1`
+- `hsc2hs@0.68.10`
+- `indexed-profunctors@0.1.1.1`
+- `indexed-traversable@0.1.5`
+- `integer-logarithms@1.0.5`
+- `mono-traversable@1.0.21.0`
+- `network@3.2.16.0`
+- `optics-core@0.4.2`
+- `optparse-applicative@0.19.0.0`
+- `pretty-show@1.10`
+- `prettyprinter@1.7.2`
+- `prettyprinter-ansi-terminal@1.1.4`
+- `primitive@0.9.1.0`
+- `random@1.3.1`
+- `regex-base@0.94.0.3`
+- `regex-tdfa@1.3.2.7`
+- `resourcet@1.3.0`
+- `safe@0.3.21`
+- `scientific@0.3.10.0`
+- `split@0.2.5.1`
+- `splitmix@0.1.3.2`
+- `streaming-commons@0.2.3.1`
+- `tagged@0.9`
+- `tasty@1.5.5`
+- `terminal-size@0.3.4`
+- `typed-process@0.2.13.0`
+- `unliftio-core@0.2.1.0`
+- `unordered-containers@0.2.21.1`
+- `vector@0.13.2.0`
+- `vector-algorithms@0.9.1.1`
+- `vector-stream@0.1.0.1`
+- `xdg-basedir@0.2.2`
+- `xml-conduit@1.10.1.0`
+- `xml-types@0.3.8`
+- `zlib@0.7.1.1`
+
+</details>
+
+<a id="packages-60"></a>
+<details>
+<summary>Python &#183; FastAPI 0.167 + uvicorn 0.56 (h11, asyncio), CPython (17 packages)</summary>
+
+- `fastapi==0.167.0`
+- `uvicorn==0.56.0`
+- `Jinja2==3.1.6`
+- `python-multipart==0.0.34`
+- `annotated-doc==0.0.7`
+- `annotated-types==0.8.0`
+- `anyio==4.16.0`
+- `click==8.5.1`
+- `h11==0.16.0`
+- `idna==3.22`
+- `MarkupSafe==3.0.4`
+- `opentelemetry-api==1.46.1`
+- `pydantic==2.14.4`
+- `pydantic_core==2.50.5`
+- `starlette==1.10.0`
+- `typing_extensions==4.16.0`
+- `typing-inspection==0.4.5`
+
+</details>
+
+<a id="packages-61"></a>
+<details>
+<summary>Python &#183; Flask 3.1 on waitress 3.0 (WSGI, 4 threads), CPython (8 packages)</summary>
+
+- `Flask==3.1.3`
+- `Werkzeug==3.1.9`
+- `Jinja2==3.1.6`
+- `MarkupSafe==3.0.4`
+- `itsdangerous==2.2.0`
+- `click==8.5.1`
+- `blinker==1.9.0`
+- `waitress==3.0.2`
+
+</details>
+
+<a id="packages-62"></a>
+<details>
+<summary>Python &#183; Django 6.1 on waitress 3.0 (WSGI, 4 threads), CPython (5 packages)</summary>
+
+- `Django==6.1.4`
+- `asgiref==3.13.0`
+- `sqlparse==0.6.1`
+- `tzdata==2026.6`
+- `waitress==3.0.2`
+
+</details>
+
+<a id="packages-63"></a>
+<details>
+<summary>Python &#183; requests 2.34 (HTTP client) + tkinter, CPython (5 packages)</summary>
+
+- `requests==2.34.2`
+- `charset-normalizer==3.5.3`
+- `idna==3.22`
+- `urllib3==2.8.0`
+- `certifi==2026.11.20`
+
+</details>
+
+<a id="packages-64"></a>
+<details>
+<summary>Python &#183; pandas 3.1 (+ NumPy 2.5), CPython (4 packages)</summary>
+
+- `pandas==3.1.2`
+- `numpy==2.5.5`
+- `python-dateutil==4.0.0`
+- `tzdata==2026.6`
+
+</details>
+
+<a id="packages-65"></a>
+<details>
+<summary>PHP &#183; Laravel 13.46.0 (php -S, OPcache, no JIT), PHP (75 packages)</summary>
+
+- `brick/math@1.0.0`
+- `carbonphp/carbon-doctrine-types@3.2.1`
+- `dflydev/dot-access-data@3.0.3`
+- `doctrine/inflector@2.1.1`
+- `doctrine/lexer@3.0.3`
+- `dragonmantank/cron-expression@3.6.1`
+- `egulias/email-validator@4.0.5`
+- `fruitcake/php-cors@1.4.0`
+- `graham-campbell/result-type@1.2.0`
+- `guzzlehttp/guzzle@8.7.0`
+- `guzzlehttp/promises@3.2.0`
+- `guzzlehttp/psr7@3.6.1`
+- `guzzlehttp/uri-template@2.0.1`
+- `laravel/framework@13.46.0`
+- `laravel/prompts@0.3.29`
+- `laravel/serializable-closure@2.2.0`
+- `league/commonmark@2.10.12`
+- `league/config@1.2.0`
+- `league/flysystem-local@3.35.3`
+- `league/flysystem@3.36.0`
+- `league/mime-type-detection@1.17.0`
+- `league/uri-interfaces@7.10.1`
+- `league/uri@7.10.1`
+- `monolog/monolog@3.13.0`
+- `nesbot/carbon@3.15.2`
+- `nette/schema@1.4.0`
+- `nette/utils@4.1.6`
+- `nunomaduro/termwind@2.4.1`
+- `phpoption/phpoption@1.10.0`
+- `psr/clock@1.0.0`
+- `psr/container@2.0.2`
+- `psr/event-dispatcher@1.0.0`
+- `psr/http-client@1.0.3`
+- `psr/http-factory@1.1.0`
+- `psr/http-message@2.0`
+- `psr/log@3.0.2`
+- `psr/simple-cache@3.0.0`
+- `ramsey/collection@2.1.1`
+- `ramsey/uuid@4.10.0`
+- `symfony/clock@7.4.21`
+- `symfony/console@7.4.26`
+- `symfony/css-selector@7.4.26`
+- `symfony/deprecation-contracts@3.8.1`
+- `symfony/error-handler@7.4.26`
+- `symfony/event-dispatcher-contracts@3.8.1`
+- `symfony/event-dispatcher@7.4.17`
+- `symfony/finder@7.4.26`
+- `symfony/http-foundation@7.4.26`
+- `symfony/http-kernel@7.4.26`
+- `symfony/mailer@7.4.26`
+- `symfony/mime@7.4.26`
+- `symfony/polyfill-ctype@1.37.0`
+- `symfony/polyfill-intl-grapheme@1.44.1`
+- `symfony/polyfill-intl-idn@1.43.0`
+- `symfony/polyfill-intl-normalizer@1.43.0`
+- `symfony/polyfill-mbstring@1.44.1`
+- `symfony/polyfill-php80@1.43.0`
+- `symfony/polyfill-php82@1.43.0`
+- `symfony/polyfill-php83@1.44.1`
+- `symfony/polyfill-php84@1.43.0`
+- `symfony/polyfill-php85@1.44.0`
+- `symfony/polyfill-php86@1.44.1`
+- `symfony/polyfill-time@1.42.0`
+- `symfony/polyfill-uuid@1.43.0`
+- `symfony/process@7.4.26`
+- `symfony/routing@7.4.26`
+- `symfony/service-contracts@3.8.1`
+- `symfony/string@7.4.26`
+- `symfony/translation-contracts@3.8.1`
+- `symfony/translation@7.4.26`
+- `symfony/uid@7.4.26`
+- `symfony/var-dumper@7.4.26`
+- `tijsverkoyen/css-to-inline-styles@2.4.0`
+- `vlucas/phpdotenv@5.8.1`
+- `voku/portable-ascii@2.1.1`
+
+</details>
+
+<a id="packages-66"></a>
+<details>
+<summary>PHP &#183; Guzzle 8.7.0, PHP (Zend VM, no JIT) (9 packages)</summary>
+
+- `guzzlehttp/guzzle@8.7.0`
+- `guzzlehttp/promises@3.2.0`
+- `guzzlehttp/psr7@3.6.1`
+- `psr/http-client@1.0.3`
+- `psr/http-factory@1.1.0`
+- `psr/http-message@2.0`
+- `symfony/deprecation-contracts@3.8.1`
+- `symfony/polyfill-php80@1.43.0`
+- `symfony/polyfill-php82@1.43.0`
+
+</details>
+
+<a id="packages-67"></a>
+<details>
+<summary>PHP &#183; Symfony 7.4.26 (php -S, OPcache, no JIT), PHP (25 packages)</summary>
+
+- `psr/cache@3.0.0`
+- `psr/container@2.0.2`
+- `psr/event-dispatcher@1.0.0`
+- `psr/log@3.0.2`
+- `symfony/cache-contracts@3.8.1`
+- `symfony/cache@7.4.26`
+- `symfony/config@7.4.26`
+- `symfony/dependency-injection@7.4.26`
+- `symfony/deprecation-contracts@3.8.1`
+- `symfony/error-handler@7.4.26`
+- `symfony/event-dispatcher-contracts@3.8.1`
+- `symfony/event-dispatcher@7.4.17`
+- `symfony/filesystem@7.4.26`
+- `symfony/finder@7.4.26`
+- `symfony/framework-bundle@7.4.26`
+- `symfony/http-foundation@7.4.26`
+- `symfony/http-kernel@7.4.26`
+- `symfony/polyfill-ctype@1.37.0`
+- `symfony/polyfill-mbstring@1.44.1`
+- `symfony/polyfill-php83@1.44.1`
+- `symfony/polyfill-php85@1.44.0`
+- `symfony/routing@7.4.26`
+- `symfony/service-contracts@3.8.1`
+- `symfony/var-dumper@7.4.26`
+- `symfony/var-exporter@7.4.22`
+
+</details>
+
+<a id="packages-68"></a>
+<details>
+<summary>Perl &#183; libwww-perl 6.83 (LWP::UserAgent) + Prima 1.78 (CPAN), perl (19 packages)</summary>
+
+- `libwww-perl 6.83`
+- `HTTP::Message 7.04`
+- `URI 5.40`
+- `Net::HTTP 6.24`
+- `HTML::Parser 3.87`
+- `HTML::Tagset 3.24`
+- `HTTP::Date 6.08`
+- `TimeDate 2.36`
+- `LWP::MediaTypes 6.05`
+- `Encode::Locale 1.05`
+- `IO::HTML 1.004`
+- `Clone 0.51`
+- `MIME::Base32 1.303`
+- `File::Listing 6.16`
+- `HTTP::Negotiate 6.01`
+- `HTTP::Cookies 6.12`
+- `WWW::RobotRules 6.03`
+- `Try::Tiny 0.32`
+- `Prima 1.78`
+
+</details>
+
+<a id="packages-69"></a>
+<details>
+<summary>Lua &#183; lua-cjson 2.1.0.10 + lrexlib-pcre2 2.9.4 + ftcsv 1.5.0 (last release over a year ago) (LuaRocks), Lua (PUC-Rio) (4 packages)</summary>
+
+- `lua-cjson 2.1.0.10`
+- `lrexlib-pcre2 2.9.4`
+- `PCRE2 10.49 (C library; Ubuntu 10.42, macOS Homebrew 10.49)`
+- `ftcsv 1.5.0`
+
+</details>
+
+<a id="packages-70"></a>
+<details>
+<summary>Lua &#183; Pegasus 1.1.0 (LuaRocks), Lua (PUC-Rio) (6 packages)</summary>
+
+- `pegasus 1.1.0`
+- `luasocket 3.1.0`
+- `luafilesystem 1.9.0`
+- `mimetypes 1.1.0`
+- `lzlib 0.4.1.53`
+- `zlib 1.3.1 (C library; system zlib on Ubuntu/macOS)`
+
+</details>
+
+<a id="packages-71"></a>
+<details>
+<summary>R &#183; jsonlite 2.0.0 ⚠ + readr 2.2.0 + dplyr 1.2.1 (CRAN), Rscript (27 packages)</summary>
+
+- `jsonlite 2.0.0`
+- `readr 2.2.0`
+- `dplyr 1.2.1`
+- `cli 3.6.6`
+- `clipr 0.8.1`
+- `crayon 1.5.3`
+- `glue 1.8.1`
+- `hms 1.1.4`
+- `lifecycle 1.0.5`
+- `R6 2.6.1`
+- `rlang 1.3.0`
+- `tibble 3.3.1`
+- `vroom 1.7.1`
+- `withr 3.0.3`
+- `cpp11 0.5.5`
+- `tzdb 0.5.0`
+- `pkgconfig 2.0.3`
+- `vctrs 0.7.3`
+- `magrittr 2.0.5`
+- `pillar 1.11.1`
+- `bit64 4.8.6`
+- `tidyselect 1.2.1`
+- `progress 1.2.3`
+- `bit 4.6.0`
+- `utf8 1.2.6`
+- `prettyunits 1.2.0`
+- `generics 0.1.4`
+
+</details>
+
+<a id="packages-72"></a>
+<details>
+<summary>R &#183; plumber 1.3.3 (CRAN), Rscript (20 packages)</summary>
+
+- `plumber 1.3.3`
+- `httpuv 1.6.17`
+- `later 1.4.8`
+- `promises 1.5.0`
+- `Rcpp 1.1.2`
+- `R6 2.6.1`
+- `rlang 1.3.0`
+- `lifecycle 1.0.5`
+- `cli 3.6.6`
+- `crayon 1.5.3`
+- `jsonlite 2.0.0`
+- `magrittr 2.0.5`
+- `mime 0.13`
+- `sodium 1.4.0`
+- `stringi 1.8.9`
+- `swagger 5.36.0`
+- `webutils 1.2.3`
+- `fastmap 1.2.0`
+- `otel 0.3.0`
+- `curl 8.2.0`
+
+</details>
+
+<a id="packages-73"></a>
+<details>
+<summary>R &#183; httr2 1.3.0 (CRAN) + tcltk, Rscript (13 packages)</summary>
+
+- `httr2 1.3.0`
+- `curl 8.2.0`
+- `openssl 3.0.0`
+- `askpass 1.2.1`
+- `sys 3.4.3`
+- `cli 3.6.6`
+- `glue 1.8.1`
+- `lifecycle 1.0.5`
+- `magrittr 2.0.5`
+- `R6 2.6.1`
+- `rlang 1.3.0`
+- `vctrs 0.7.3`
+- `withr 3.0.3`
+
+</details>
+
+<a id="packages-74"></a>
+<details>
+<summary>R &#183; magick 2.9.1 (CRAN, ImageMagick) + tcltk, Rscript (4 packages)</summary>
+
+- `magick 2.9.1`
+- `Rcpp 1.1.2`
+- `magrittr 2.0.5`
+- `curl 8.2.0`
+
+</details>
 
 ## GUI and web options
 

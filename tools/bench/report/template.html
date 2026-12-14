@@ -46,7 +46,7 @@
   --hk0:#ffffff; --hk1:#ffffff; --hk2:#ffffff; --hk3:#ffffff; --hk4:#191919; --hk5:#191919; --hk6:#191919;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 64px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--nav-offset, 100px); }
 body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 a { color: var(--accent); }
 header.top { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--border); }
@@ -82,10 +82,15 @@ button:focus-visible, [tabindex]:focus-visible, a:focus-visible { outline: 2px s
 .seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 8px; overflow: hidden; flex-wrap: wrap; }
 .seg button { border: 0; border-radius: 0; padding: 5px 11px; background: transparent; color: var(--ink-2); font-size: 13.5px; }
 .seg button + button { border-left: 1px solid var(--grid); }
-.seg button[aria-pressed="true"] { background: var(--series); color: #fff; font-weight: 600; }
+.seg button[aria-pressed="true"] { background: var(--h4); color: var(--hk4); font-weight: 600; }
 .seg button:disabled { opacity: .4; cursor: default; }
 .seg .n { opacity: .75; font-size: 12px; margin-left: 3px; }
 .stats { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 16px 0 0; }
+.stat { border-left: 3px solid var(--k-native); padding-left: 10px; }
+.stat:nth-child(2) { border-color: var(--k-interp); }
+.stat:nth-child(3) { border-color: var(--k-vm); }
+.stat:nth-child(4) { border-color: var(--k-js); }
+.eyebrow, .stat .value { color: var(--accent); }
 .stat .value { font-size: 24px; font-weight: 650; line-height: 1.15; }
 .stat .label { font-size: 12.5px; color: var(--ink-2); }
 .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -132,7 +137,7 @@ footer { color: var(--ink-2); font-size: 13px; margin-top: 40px; }
 .chart .hit[data-lang] { cursor: pointer; }
 .chart .hit:hover, .chart .hit:focus { fill: var(--series-wash); outline: none; }
 .tip { position: fixed; pointer-events: none; z-index: 1000; background: var(--surface); color: var(--ink); border: 1px solid var(--border);
-       border-radius: 8px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 4px 18px rgba(0,0,0,.22); max-width: 360px; display: none; }
+       border-radius: 8px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 4px 18px rgba(0,0,0,.22); max-width: min(360px, calc(100vw - 16px)); overflow-wrap: anywhere; display: none; }
 .tip b { font-weight: 650; }
 .tip .k { color: var(--ink-2); }
 .tip table { width: auto; font-size: 12.5px; }
@@ -186,6 +191,47 @@ table.pgrid tbody tr:hover td.lc .lname { text-decoration: underline; }
 .ramp { display: flex; gap: 3px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); }
 .ramp .rst { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
 .ramp .rst i { width: 34px; height: 12px; border-radius: 3px; display: block; }
+
+/* Keep the language and overall score visible in every comparison. */
+#ovgrid { table-layout: fixed; }
+#ovgrid th, #ovgrid td.sc { min-width: 0; padding: 5px 2px; }
+#ovgrid th:first-child { width: 15%; }
+@media (min-width: 1180px) {
+  #ovgrid th:has([data-c="capabilities"]) { width: 7.5%; }
+  #ovgrid th:has([data-c="ecosystem"]) { width: 6.6%; }
+}
+#ovgrid .lc { position: static; white-space: normal; padding: 5px 3px; }
+#ovgrid .lname, #ovgrid .thb { max-width: 100%; overflow-wrap: anywhere; line-height: 1.3; }
+#ovgrid .variant { max-width: 100%; font-size: 12px; }
+#ovgrid th[aria-sort]:not([aria-sort="none"]) { color: var(--accent); }
+#ovgrid td.ov { font-size: 15px; }
+#ovgrid td.sc:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; }
+#ovCompare { margin-bottom: 10px; }
+#ovCompare select { max-width: 100%; }
+#ovRamp .scale { display: flex; gap: 3px; }
+#ovRamp .rst i { width: clamp(24px, 7vw, 34px); }
+@media (max-width: 1179px) {
+  #ovgrid th:first-child { width: 23%; }
+}
+@media (max-width: 699px) {
+  #ovgrid th:first-child { width: 37%; }
+  #ovgrid th { font-size: 12px; hyphens: auto; }
+  #overall .viewseg { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  #overall .viewseg button { padding: 6px; }
+  #ovgrid td.sc.best::after { font-size: 10px; }
+}
+:is(#kitTable, #toolTable, #codeTable, #costTable, #scoreTable) th,
+:is(#kitTable, #toolTable) td, :is(#codeTable, #costTable, #scoreTable) td:nth-child(2) {
+  white-space: normal; overflow-wrap: anywhere;
+}
+#kitTable td:last-child { text-align: left; min-width: 10em; max-width: 26em; }
+#kitTable summary { margin: 0; color: var(--accent); }
+#kitTable .packages { max-height: 14em; overflow-y: auto; }
+#kitTable td, #toolTable td { vertical-align: top; }
+#kitTable td:nth-child(2), #toolTable td:nth-child(2), #codeTable td:nth-child(2) { min-width: 12em; }
+#toolTable td:last-child { min-width: 15em; }
+#heat td:first-child, #heat th:first-child { position: sticky; left: 0; background: var(--surface); }
+#heat td:first-child .variant { max-width: min(22vw, 220px); }
 
 /* B: language card */
 dialog { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--ink); padding: 0; box-shadow: 0 12px 48px rgba(0,0,0,.35); }
@@ -280,6 +326,14 @@ table.caps td.lv0 { background: var(--muted-cell); color: var(--ink-2); }
 
 @media (max-width: 640px) {
   header.top { position: static; }
+  html { scroll-padding-top: 12px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .stat:last-child { grid-column: 1 / -1; }
+  .controls > *, select { max-width: 100%; min-width: 0; }
+  #host { max-width: min(230px, 65vw); }
+  #heat td:first-child { white-space: normal; }
+  #heat td:first-child .variant { display: block; max-width: 110px; }
+  #heat .lname { max-width: 110px; }
   .bar h1 { font-size: 15px; } .stat .value { font-size: 20px; }
   .card, .pdetail { padding: 12px; }
   section > h2 { font-size: 20px; }
@@ -317,10 +371,11 @@ table.caps td.lv0 { background: var(--muted-cell); color: var(--ink-2); }
   <section id="overall">
     <p class="eyebrow">The short answer</p>
     <h2>Overall score</h2>
-    <p class="lede">One row per language, best toolchain, on the machine picked at the top. <b>Overall</b> is the average of two scores from the sections below: <b>Jobs</b>, the mean of the eight job scores, and <b>All tasks</b>, the composite over every task with the weights from the score section. The columns after it are what feeds them (100 = best on every task). Colour follows the score scale above the table; click a heading to sort, hover a cell for detail.</p>
+    <p class="lede"><b>Overall</b> averages two scores on the selected machine. <a href="#jobs">Jobs</a> averages the available job scores. <a href="#score">All tasks</a> uses your scoring weights and each language’s best eligible toolchain. Higher scores are better, up to 100.</p>
     <div class="card">
       <div class="filterrow"><div class="seg viewseg" role="group" aria-label="Which code counts"></div><div class="ramp" id="ovRamp"></div></div>
-      <div class="scroll"><table class="pgrid" id="ovgrid"></table></div>
+      <div id="ovCompare" hidden><label>Compare <select id="ovGroup"></select></label></div>
+      <table class="pgrid" id="ovgrid" aria-label="Overall scores by language"></table>
       <p class="note" id="ovNote"></p>
     </div>
   </section>
@@ -884,10 +939,9 @@ function sortableTable(el, headers, data, initial, opts = {}) {
 function renderIntro() {
   const h = host();
   const impl = LANGS.reduce((a, l) => a + Object.values(l.tasks || {}).filter(t => t.status === "implemented").length, 0);
-  $("introText").innerHTML = `The same everyday tasks and small apps, written in ${LANGS.length} languages with each language's standard library (plus separate rows with common third-party libraries). ` +
-    `Every program is built, run ${h ? h.settings.runs : "N"} times after ${h ? h.settings.warmup : "N"} warm-up run(s) and its output verified, while the harness measures wall time, CPU, memory, I/O, network traffic and disk size. ` +
-    `Everything is on <a href="${REPO}">GitHub</a>: the <a href="${REPO}/tree/main/languages">source for every language</a>, the <a href="${REPO}/tree/main/tasks">task specifications</a>, the <a href="${REPO}/tree/main/results/runs">raw results</a> and the <a href="${REPO}/tree/main/tools/bench">harness</a>. ` +
-    `The page starts with what each language can do, then which fits which job, then the measurements behind it.`;
+  $("introText").innerHTML = `Compare ${LANGS.length} languages on the same tasks and small apps. ` +
+    (h ? `Each program runs ${h.settings.runs} times after ${h.settings.warmup} warm-up ${h.settings.warmup === 1 ? "run" : "runs"}. The harness verifies the output and measures time, CPU, memory, I/O, network traffic and disk size. ` : "") +
+    `<a href="${REPO}/tree/main/languages">Source code</a> · <a href="${REPO}/tree/main/tasks">Tasks</a> · <a href="${REPO}/tree/main/results/runs">Raw results</a> · <a href="${REPO}/tree/main/tools/bench">Harness</a>`;
   const R = rows();
   const ok = h ? h.results.filter(r => r.status === "ok").length : 0;
   const fails = h ? h.results.filter(r => FAIL_STATUSES.includes(r.status)).length : 0;
@@ -1017,7 +1071,8 @@ function renderGrid() {
     if (va == null && vb == null) return a.name.localeCompare(b.name); if (va == null) return 1; if (vb == null) return -1;
     return (typeof va === "string" ? va.localeCompare(vb) : va - vb) * (asc ? 1 : -1);
   });
-  const th = (c, label, title) => `<th ${c === "lang" ? "" : `class="num"`} aria-sort="${col === c ? (asc ? "ascending" : "descending") : "none"}" ${title ? `title="${esc(title)}"` : ""}><button type="button" class="thb" data-c="${esc(c)}">${esc(label)}${col === c ? (asc ? " ▲" : " ▼") : ""}</button></th>`;
+  const narrowLabels = { capabilities: "Capa\u00adbil\u00adities", ecosystem: "Eco\u00adsystem", memory: "Mem\u00adory", stdlib_coverage: "Task cov\u00aderage" };
+  const th = (c, label, title) => `<th ${c === "lang" ? "" : `class="num"`} aria-sort="${col === c ? (asc ? "ascending" : "descending") : "none"}" ${title ? `title="${esc(title)}"` : ""}><button type="button" class="thb" data-c="${esc(c)}">${esc(phoneScores.matches ? narrowLabels[c] || label : label)}${col === c ? (asc ? " ▲" : " ▼") : ""}</button></th>`;
   el.innerHTML = `<thead><tr>${th("lang", "Language")}${PROFILES.map(p => th(p.id, pShort(p), p.name)).join("")}${th("mean", "Mean", "Mean of the jobs the language has a score for")}</tr></thead><tbody>` +
     data.map(d => `<tr><td class="lc">${langBtn(d.id)}</td>${PROFILES.map(p => {
       const v = d.sc[p.id];
@@ -1416,9 +1471,15 @@ function renderKits() {
     kits.push({ l, v, lines, os: v.platforms?.length ? [...v.platforms] : null });
   }
   $("kitCard").style.display = kits.length ? "" : "none";
+  function packages(names = []) {
+    const list = names.map(esc).join(", ");
+    return { v: names.length, html: names.length > 3
+      ? `<details><summary>${names.length} packages</summary><div class="packages">${list}</div></details>`
+      : list || "none" };
+  }
   sortableTable($("kitTable"), ["Language", "Variant", "Tasks", "OS", "Code lines", "Third-party"],
     kits.map(k => [langCell(k.l.id), k.v.label, k.v.tasks.join(", "), k.os ? k.os.join(", ") : "all",
-      { v: k.lines || null, f: x => x == null ? "—" : fmtNum(x) }, (k.v.third_party || []).join(", ") || "none"]), -1, { textCols: 4 });
+      { v: k.lines || null, f: x => x == null ? "—" : fmtNum(x) }, packages(k.v.third_party)]), -1, { textCols: 4 });
 }
 function renderCode() {
   renderKits();
@@ -1759,8 +1820,13 @@ function renderScore() {
 // ============================================================================================
 const OV_PARTS = [["speed", "Speed"], ["cpu", "CPU"], ["memory", "Memory"], ["startup", "Start-up"], ["artifact", "Disk size"], ["code_size", "Code size"],
   ["stdlib_coverage", "Task coverage"], ["capabilities", "Capabilities"], ["options", "GUI/web options"], ["ecosystem", "Ecosystem"]];
+const phoneScores = matchMedia("(max-width: 699px)");
+const compactScores = matchMedia("(max-width: 1179px)");
+for (const query of [phoneScores, compactScores]) query.addEventListener("change", renderOverall);
+$("ovGroup").onchange = () => { S.ovGroup = +$("ovGroup").value; renderOverall(); };
 function renderOverall() {
   const el = $("ovgrid"), h = host();
+  $("ovCompare").hidden = !h || !compactScores.matches;
   if (!h) { el.innerHTML = `<tr><td class="empty">No results yet.</td></tr>`; $("ovRamp").innerHTML = ""; $("ovNote").textContent = ""; return; }
   const measuredP = PROFILES.filter(p => !pUnmeasured(p.id).length);
   const comp = (COMPOSITE || []).filter(x => S.view === "libs" || !x.row.third.length);
@@ -1773,9 +1839,21 @@ function renderOverall() {
     return { id, name: LANG[id]?.name || id, jobs: jm, nJobs: jobs.length, all: best?.total ?? null, row: best?.row, s: best?.s || {},
       overall: parts.length === 2 ? (parts[0] + parts[1]) / 2 : null };
   });
-  const cols = [["overall", "Overall"], ["jobs", "Jobs"], ["all", "All tasks"], ...OV_PARTS];
+  const metrics = [["jobs", "Jobs"], ["all", "All tasks"], ...OV_PARTS];
+  const size = phoneScores.matches ? 2 : compactScores.matches ? 6 : metrics.length;
+  const start = Math.floor((S.ovGroup || 0) / size) * size;
+  const cols = [["overall", "Overall"], ...metrics.slice(start, start + size)];
+  const options = [];
+  for (let i = 0; i < metrics.length; i += size) {
+    const group = metrics.slice(i, i + size);
+    const label = size === 2 ? group.map(m => m[1]).join(" + ") : group[0][1] + " through " + group.at(-1)[1];
+    options.push(`<option value="${i}">${esc(label)}</option>`);
+  }
+  $("ovGroup").innerHTML = options.join("");
+  $("ovGroup").value = String(start);
   const val = (d, c) => c === "lang" ? d.name : c in d ? d[c] : d.s[c];
-  S.ovSort = S.ovSort || { col: "overall", asc: false };
+  if (S.ovSort?.col !== "lang" && !cols.some(([key]) => key === S.ovSort?.col))
+    S.ovSort = { col: "overall", asc: false };
   const { col, asc } = S.ovSort;
   data.sort((a, b) => {
     const va = val(a, col), vb = val(b, col);
@@ -1783,16 +1861,17 @@ function renderOverall() {
     return (typeof va === "string" ? va.localeCompare(vb) : va - vb) * (asc ? 1 : -1);
   });
   const top = Object.fromEntries(cols.map(([c]) => { const v = data.map(d => val(d, c)).filter(x => x != null).map(Math.round); return [c, v.length ? Math.max(...v) : null]; }));
-  const th = (c, label, title) => `<th ${c === "lang" ? "" : `class="num"`} aria-sort="${col === c ? (asc ? "ascending" : "descending") : "none"}" ${title ? `title="${esc(title)}"` : ""}><button type="button" class="thb" data-c="${esc(c)}">${esc(label)}${col === c ? (asc ? " ▲" : " ▼") : ""}</button></th>`;
+  const narrowLabels = { capabilities: "Capa\u00adbil\u00adities", ecosystem: "Eco\u00adsystem", memory: "Mem\u00adory", stdlib_coverage: "Task cov\u00aderage" };
+  const th = (c, label, title) => `<th ${c === "lang" ? "" : `class="num"`} aria-sort="${col === c ? (asc ? "ascending" : "descending") : "none"}" ${title ? `title="${esc(title)}"` : ""}><button type="button" class="thb" data-c="${esc(c)}">${esc(phoneScores.matches ? narrowLabels[c] || label : label)}${col === c ? (asc ? " ▲" : " ▼") : ""}</button></th>`;
   const titles = { overall: "Average of Jobs and All tasks", jobs: `Mean of the job scores (${measuredP.length} jobs measured here)`, all: "Composite over every task, weighted as in the score section" };
-  el.innerHTML = `<thead><tr>${th("lang", "Language")}${cols.map(([c, l], i) => th(c, l, titles[c]) + (i === 2 ? `<th class="gap" aria-hidden="true"></th>` : "")).join("")}</tr></thead><tbody>` +
+  el.innerHTML = `<thead><tr>${th("lang", "Language")}${cols.map(([c, l], i) => th(c, l, titles[c]) + (i === 2 && start === 0 && size > 2 ? `<th class="gap" aria-hidden="true"></th>` : "")).join("")}</tr></thead><tbody>` +
     data.map(d => `<tr><td class="lc">${langBtn(d.id)}${d.row ? `<div class="variant" title="${esc(d.row.full || d.row.label)}">${esc(d.row.label)}</div>` : ""}</td>${cols.map(([c], i) => {
       const v = val(d, c);
       const cell = v == null ? `<td class="sc none" tabindex="0" data-c="${esc(d.id)}|${c}">—</td>`
         : `<td class="sc${Math.round(v) === top[c] ? " best" : ""}${c === "overall" ? " ov" : ""}" tabindex="0" data-c="${esc(d.id)}|${c}" style="background:var(--h${scoreBin(v)});color:var(--hk${scoreBin(v)})">${Math.round(v)}</td>`;
-      return cell + (i === 2 ? `<td class="gap"></td>` : "");
+      return cell + (i === 2 && start === 0 && size > 2 ? `<td class="gap"></td>` : "");
     }).join("")}</tr>`).join("") + `</tbody>`;
-  el.querySelectorAll("th .thb").forEach(b => b.onclick = () => { const c = b.dataset.c; S.ovSort = S.ovSort.col === c ? { col: c, asc: !S.ovSort.asc } : { col: c, asc: c === "lang" }; renderOverall(); });
+  el.querySelectorAll("th .thb").forEach(b => b.onclick = () => { const c = b.dataset.c; S.ovSort = S.ovSort.col === c ? { col: c, asc: !S.ovSort.asc } : { col: c, asc: c === "lang" }; renderOverall(); el.querySelector(`button[data-c="${c}"]`).focus({ preventScroll: true }); });
   el.querySelectorAll("td.sc").forEach(td => {
     const [id, c] = td.dataset.c.split("|"), d = data.find(x => x.id === id);
     bindTip(td, () => `<b>${esc(d.name)}</b>${d.row ? ` <span class="k">${esc(d.row.full || d.row.label)}</span>` : ""}<br>` + (
@@ -1802,9 +1881,8 @@ function renderOverall() {
       : `${esc(OV_PARTS.find(x => x[0] === c)?.[1] || c)}: <b>${d.s[c] == null ? "—" : d.s[c].toFixed(0)}</b> (100 = best on every task)`));
   });
   const labels = ["< 30", "30", "40", "50", "60", "70", "80+"];
-  $("ovRamp").innerHTML = `<span style="margin-right:4px">Score</span>` + labels.map((l, i) => `<span class="rst"><i style="background:var(--h${i})"></i>${l}</span>`).join("") + `<span style="margin-left:10px">★ outlined = best in column · — = no score</span>`;
-  $("ovNote").innerHTML = `Jobs uses the ${S.view === "libs" ? "with-common-libraries" : "first-party"} view (switch above); All tasks and its parts come from the language's best-scoring toolchain${S.view === "libs" ? "" : " without third-party code"}. ` +
-    `Scores compare languages on this machine only. A language without an Overall number is missing one of the two halves: hover it to see why.`;
+  $("ovRamp").innerHTML = `<span class="scale">` + labels.map((l, i) => `<span class="rst"><i style="background:var(--h${i})"></i>${l}</span>`).join("") + `</span><span>★ Column leader · — No score</span>`;
+  $("ovNote").textContent = "Select a heading to sort or a language to open its report. Hover over or focus a score for details. Overall requires both Jobs and All tasks.";
 }
 
 function renderMethod() {
@@ -1836,6 +1914,8 @@ function renderAll() {
   renderTask(); renderHeat(); renderCode(); renderCaps(); renderEco(); renderCost(); renderMethod();
 }
 (function boot() {
+  const header = document.querySelector("header.top");
+  new ResizeObserver(() => document.documentElement.style.setProperty("--nav-offset", (header.offsetHeight + 12) + "px")).observe(header);
   for (const k of KINDS) if (/^#[0-9a-f]{6}$/i.test(k.color || "")) document.documentElement.style.setProperty(`--k-${k.id}`, k.color);
   $("host").innerHTML = HOSTS.length ? HOSTS.map((h, i) => `<option value="${i}">${esc(h.label)}</option>`).join("") : `<option>no results yet</option>`;
   const savedHost = HOSTS.findIndex(h => h.label === store.get("host"));

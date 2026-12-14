@@ -233,7 +233,19 @@ static partial class Report
         var langById = langs.ToDictionary(l => l.Id);
         sb.AppendLine("# Benchmark results");
         sb.AppendLine();
-        sb.AppendLine($"_Generated {DateTimeOffset.Now:yyyy-MM-dd HH:mm zzz} by `bench report`. Interactive version: [testbed.webluke.net](https://testbed.webluke.net/). Source and raw results: [github.com/webluke/TestBed](https://github.com/webluke/TestBed). Method: [METHODOLOGY.md](METHODOLOGY.md)._");
+        sb.AppendLine($"_Generated {DateTimeOffset.Now:yyyy-MM-dd HH:mm zzz} by `bench report`._");
+        sb.AppendLine();
+        sb.AppendLine("[Interactive scores](https://testbed.webluke.net/#overall) · [Methodology](METHODOLOGY.md) · [Source and raw results](https://github.com/webluke/TestBed)");
+        sb.AppendLine();
+        if (hosts.Count > 0)
+        {
+            sb.AppendLine("| Machine | Job rankings | Measurements |");
+            sb.AppendLine("|---|---|---|");
+            foreach (var h in hosts)
+                sb.AppendLine($"| {Esc(h.Host.OsVersion)} ({h.Host.Arch}) | [Top languages](#{h.Label}) | [Timings and costs](#machine-{h.Label}) |");
+            sb.AppendLine();
+        }
+        sb.AppendLine("[Profiles](#use-case-profiles) · [Tasks](#the-tasks-what-each-program-does-and-how-it-is-checked) · [Code size](#code-size-dependencies-and-cost-to-write) · [GUI and web options](#gui-and-web-options) · [Screenshots](#gui-screenshots)");
         sb.AppendLine();
         ProfileOverview(sb, profileCfg, reportCfg, hosts, tasks, langs, caps, eco);
         sb.AppendLine("---");
@@ -276,26 +288,30 @@ static partial class Report
                   $"{string.Join(", ", unmeasured.Select(t => $"`{t}`"))} have no results here yet. " +
                   "**incomplete** = the row implements a measured task but has no passing result for it.");
             sb.AppendLine();
-            sb.AppendLine("| Language | Variant | " + string.Join(" | ", tasks.Select(t => t.Id)) + $" | geo-mean × ({(unmeasured.Count == 0 ? "all" : tasks.Count - unmeasured.Count)} tasks) |");
-            sb.AppendLine("|---|---|" + string.Concat(tasks.Select(_ => "---:|")) + "---:|");
-            foreach (var r in rows.OrderBy(r => r.Partial).ThenBy(r => Geo(r) ?? double.MaxValue))
+            var ordered = rows.Select(r => (Row: r, Mean: Geo(r)))
+                .OrderBy(x => x.Row.Partial).ThenBy(x => x.Mean ?? double.MaxValue).ToList();
+            foreach (var group in tasks.Chunk(4))
             {
-                var cells = tasks.Select(t =>
+                sb.AppendLine("| Language | Variant | " + string.Join(" | ", group.Select(t => t.Id)) + $" | geo-mean × ({(unmeasured.Count == 0 ? "all" : tasks.Count - unmeasured.Count)} tasks) |");
+                sb.AppendLine("|---|---|" + string.Concat(group.Select(_ => "---:|")) + "---:|");
+                foreach (var (r, g) in ordered)
                 {
-                    var e = Get(h, r, t.Id);
-                    if (e == null || e.Status is "missing-toolchain" or "no-display") return "—";
-                    if (e.Status is "unsupported") return "n/a";
-                    if (e.Status is "todo") return "todo";
-                    if (e.Status != "ok") return "fail";
-                    var w = e.Summary["wall_ms"].Median;
-                    return $"{Util.FormatMs(w)} ×{Ratio(w / best[t.Id])}";
-                });
-                var g = Geo(r);
-                var inc = r.Partial ? new List<string>() : Incomplete(r);
-                var gCell = g.HasValue ? "×" + Ratio(g.Value) : inc.Count > 0 ? $"incomplete ({string.Join(", ", inc)})" : "—";
-                sb.AppendLine($"| {langById[r.Lang].Name} | {r.Label} | {string.Join(" | ", cells)} | {gCell} |");
+                    var cells = group.Select(t =>
+                    {
+                        var e = Get(h, r, t.Id);
+                        if (e == null || e.Status is "missing-toolchain" or "no-display") return "—";
+                        if (e.Status is "unsupported") return "n/a";
+                        if (e.Status is "todo") return "todo";
+                        if (e.Status != "ok") return "fail";
+                        var w = e.Summary["wall_ms"].Median;
+                        return $"{Util.FormatMs(w)} ×{Ratio(w / best[t.Id])}";
+                    });
+                    var inc = r.Partial ? new List<string>() : Incomplete(r);
+                    var gCell = g.HasValue ? "×" + Ratio(g.Value) : inc.Count > 0 ? $"incomplete ({string.Join(", ", inc)})" : "—";
+                    sb.AppendLine($"| {langById[r.Lang].Name} | {r.Label} | {string.Join(" | ", cells)} | {gCell} |");
+                }
+                sb.AppendLine();
             }
-            sb.AppendLine();
 
             // Per task details
             foreach (var t in tasks)
@@ -419,13 +435,23 @@ static partial class Report
             sb.AppendLine();
             sb.AppendLine("| Language | Variant | Tasks | OS | Code lines | Third-party |");
             sb.AppendLine("|---|---|---|---|---:|---|");
+            var packageLists = new List<string>();
             foreach (var (l, v, os) in kits)
             {
                 var lines = v.Tasks.Select(t => CodeStats.ForVariant(l, v, t)?.CodeLines).Where(n => n != null).Sum();
+                var packages = v.ThirdParty.Count == 0 ? "none" : Esc(string.Join(", ", v.ThirdParty));
+                if (v.ThirdParty.Count > 3)
+                {
+                    var anchor = $"packages-{packageLists.Count + 1}";
+                    packages = $"[{v.ThirdParty.Count} packages](#{anchor})";
+                    packageLists.Add($"<a id=\"{anchor}\"></a>\n<details>\n<summary>{System.Net.WebUtility.HtmlEncode($"{l.Name} · {v.Label} ({v.ThirdParty.Count} packages)")}</summary>\n\n" +
+                                     string.Join("\n", v.ThirdParty.Select(name => $"- `{name}`")) + "\n\n</details>\n");
+                }
                 sb.AppendLine($"| {l.Name} | {Esc(v.Label)} | {string.Join(", ", v.Tasks)} | {(os.Count > 0 ? string.Join(", ", os) : "all")} | " +
-                              $"{(lines > 0 ? lines : "—")} | {(v.ThirdParty.Count > 0 ? string.Join(", ", v.ThirdParty) : "none")} |");
+                              $"{(lines > 0 ? lines : "—")} | {packages} |");
             }
             sb.AppendLine();
+            foreach (var details in packageLists) sb.AppendLine(details);
         }
 
         Options.AppendMarkdown(sb, Options.Load(), hosts, langs);
@@ -515,7 +541,7 @@ static partial class Report
             if (nm != null) return $"**not measured**: no results here for {Code(nm.Missing)}";
             var inc = r.Where(s => s.Status == "incomplete").ToList();
             var top = r.Any(s => s.Total != null)
-                ? string.Join(" · ", r.Where(s => s.Total != null).Take(3).Select((s, i) => $"{i + 1}. {langById[s.Lang].Name} **{s.Total:0}**"
+                ? string.Join("<br>", r.Where(s => s.Total != null).Take(3).Select((s, i) => $"{i + 1}. {langById[s.Lang].Name} **{s.Total:0}**"
                     + (s.Libs.Count > 0 ? $" (with {string.Join("; ", s.Libs)})" : "")))
                 : "no complete results yet";
             return top + (inc.Count > 0 ? $"<br>_incomplete, not ranked:_ {string.Join("; ", inc.Select(s => $"{langById[s.Lang].Name} ({Code(s.Missing)})"))}" : "");
@@ -523,12 +549,13 @@ static partial class Report
 
         sb.AppendLine("## At a glance");
         sb.AppendLine();
-        sb.AppendLine("Which language fits which kind of job? Each use-case profile scores every language 0–100 (higher is better) on the tasks that matter for that job. " +
-                      "**First-party only** counts the rows that use the standard library and packages published by the language's own organization (Microsoft for C#, JetBrains for Kotlin, the Rust project, ...); **with common libraries** also counts third-party variants. " +
-                      "What each profile weighs is under [Use-case profiles](#use-case-profiles); the method is in [METHODOLOGY.md](METHODOLOGY.md#use-case-profiles). " +
-                      "Scores compare languages on one machine; don't compare them across machines. " +
-                      "A job is **not measured** on a machine until every task it weights has results there, and then a language that implements one of those tasks " +
-                      "without a passing result of its own is **incomplete** and not ranked.");
+        sb.AppendLine("Each job scores languages from **0 to 100** on the tasks that matter for that job. Higher is better. Compare scores **within one machine**.");
+        sb.AppendLine();
+        sb.AppendLine("- **First-party only** includes the standard library and packages from the language’s own organization.");
+        sb.AppendLine("- **With common libraries** also includes third-party variants.");
+        sb.AppendLine("- **Not measured** means a required task has no results on this machine. **Incomplete** means a language lacks a passing result for a task it implements and cannot rank for that job.");
+        sb.AppendLine();
+        sb.AppendLine("See the [profile weights](#use-case-profiles) and [scoring method](METHODOLOGY.md#use-case-profiles).");
         sb.AppendLine();
         if (hosts.Count == 0) { sb.AppendLine("No results yet."); sb.AppendLine(); return; }
 
@@ -567,7 +594,9 @@ static partial class Report
                     .Select(id => (id, scores: list.Select(p => ranked[Profiles.Id(p)].FirstOrDefault(s => s.Lang == id)?.Total).ToList()))
                     .OrderByDescending(x => x.scores.Where(v => v != null).Select(v => v!.Value).DefaultIfEmpty(-1).Average())
                     .ThenBy(x => langById[x.id].Order).ToList();
-                sb.AppendLine($"Languages × jobs, {title} (score 0–100; **★** = best in the column; **n/m** = job not measured here; **inc.** = incomplete, see above; **—** = no passing task of that profile here):");
+                sb.AppendLine($"#### Job scores · {title}");
+                sb.AppendLine();
+                sb.AppendLine("**★** Column leader · **n/m** Not measured · **inc.** Incomplete · **—** No passing task for this job");
                 sb.AppendLine();
                 sb.AppendLine("| Language | Runs as | " + string.Join(" | ", list.Select(Short)) + " |");
                 sb.AppendLine("|---|---|" + string.Concat(list.Select(_ => "---:|")));
